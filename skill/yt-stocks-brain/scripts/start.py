@@ -22,7 +22,7 @@ REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))  # skill/yt-stocks-
 
 
 def video_id(arg):
-    m = re.search(r"(?:v=|youtu\.be/|shorts/)([\w-]{11})", arg) or re.fullmatch(r"([\w-]{11})", arg)
+    m = re.search(r"(?:v=|youtu\.be/|shorts/|live/)([\w-]{11})", arg) or re.fullmatch(r"([\w-]{11})", arg)
     if not m:
         sys.exit(f"error: no video id in {arg!r}")
     return m.group(1)
