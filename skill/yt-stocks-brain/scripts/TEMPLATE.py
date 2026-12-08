@@ -92,3 +92,7 @@ OTHER_NEWS = [
 GLOSSARY = [
     # {"term": "...", "def": "..."} × as needed, one tightened sentence each
 ]
+
+# Optional, long-form/masterclass briefs only (omit otherwise):
+#   theme["part"] = "Part I · Create"  -> part divider + jump links
+# PLAYBOOK = [{"name": "...", "when": "daily", "steps": ["..."]}]  -> exercise cards

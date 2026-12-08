@@ -91,7 +91,7 @@ sys.dont_write_bytecode = True  # don't litter the working directory with __pyca
 REQUIRED_FIELDS = ["META", "SNAPSHOT", "THEMES", "TAKEAWAYS", "OTHER_NEWS", "GLOSSARY"]
 # HOT_TAKES / CLAIMS / RELATIONS are optional so data files written before they existed still
 # regenerate. RISKS (removed) is silently ignored if an old data file still defines it.
-OPTIONAL_LISTS = ["HOT_TAKES", "CLAIMS", "RELATIONS"]
+OPTIONAL_LISTS = ["HOT_TAKES", "CLAIMS", "RELATIONS", "PLAYBOOK"]
 
 # Knowledge-graph vocabularies. Data files must draw from these — unknown values print a
 # warning (not a hard fail) so an old brief can never be blocked from regenerating.
@@ -176,6 +176,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -531,6 +539,41 @@ def render_theme(t):
 """
 
 
+def render_themes(themes):
+    """Long-form briefs may set theme['part']: each new part gets a divider and a jump link."""
+    out, parts, last = [], [], None
+    for t in themes:
+        part = t.get("part")
+        if part and part != last:
+            last = part
+            parts.append(part)
+            out.append(f'<h2 class="part" id="part-{len(parts)}">{esc(part)}</h2>')
+        out.append(render_theme(t))
+    return "".join(out), parts
+
+
+def render_partnav(parts, playbook):
+    if not parts:
+        return ""
+    links = [f'<a href="#part-{i}">{esc(p)}</a>' for i, p in enumerate(parts, 1)]
+    if playbook:
+        links.append('<a href="#playbook">The playbook</a>')
+    return f'<nav class="partnav" aria-label="Parts">{"".join(links)}</nav>'
+
+
+def render_playbook(items):
+    """Optional PLAYBOOK: [{"name", "when", "steps": [...]}] -- the exercises, as cards."""
+    if not items:
+        return ""
+    cards = "".join(
+        f'<div class="card"><div class="sec-eye">{esc(p.get("when", ""))}</div><h3>{esc(p["name"])}</h3>'
+        f'<ol>{"".join(f"<li>{emph(x, auto=False)}</li>" for x in p["steps"])}</ol></div>'
+        for p in items
+    )
+    return (f'<section class="sec" id="playbook"><div class="sec-eye">Do these, not just read them</div>'
+            f'<h2>The Playbook</h2><div class="playbook">{cards}</div></section>')
+
+
 def render_icards(items, icon_default="\U0001F4CC", with_tag_detail=False, inline_tag=False):
     if not items:
         return '<p class="empty">Nothing notable found in this category for this video.</p>'
@@ -617,6 +660,7 @@ def build_html(data):
     META = data.META
     thread_count = len(data.THEMES)
     thread_line = META.get("thread_line") or f"{thread_count} threads"
+    themes_html, parts = render_themes(data.THEMES)
     html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -648,7 +692,9 @@ def build_html(data):
       <div class="card" style="margin-top:16px;">{render_snapshot(data.SNAPSHOT)}</div>
     </section>
 
-    {''.join(render_theme(t) for t in data.THEMES)}
+    {render_partnav(parts, data.PLAYBOOK)}
+    {themes_html}
+    {render_playbook(data.PLAYBOOK)}
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>
@@ -707,6 +753,7 @@ def build_json(data):
         "relations": data.RELATIONS,
         "other_news": data.OTHER_NEWS,
         "glossary": data.GLOSSARY,
+        **({"playbook": data.PLAYBOOK} if data.PLAYBOOK else {}),
     }
 
 
