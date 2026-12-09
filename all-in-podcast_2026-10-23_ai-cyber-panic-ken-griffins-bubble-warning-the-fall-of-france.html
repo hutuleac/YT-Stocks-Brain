@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="ai-bubble">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">AI CAPEX NAMES SOLD OFF OCT 22, 2026</span><span class="ttag">ai-infra</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Griffin's bubble call vs Chamath's diffusion problem</h2>
+  <h2 style="border-left:4px solid #8a6918;">Griffin's bubble call vs Chamath's diffusion problem</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">The besties accept Griffin's productivity worry but relocate it: AI spend is concentrated in a circular, VC-funded loop that has to diffuse into profitable companies.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Ken Griffin (Citadel) at its future-of-markets conference: AI is 'almost certainly a bubble', bubbles are normal, and companies are looking at their Anthropic and OpenAI bills asking where the productivity is.</li><li><span class="dot" style="background:#93711b;"></span>Thursday selloff: CoreWeave <b>(CRWV)</b> -10%, Meta (META) -6% after earnings, AMD -5%, SpaceX -5%.</li><li><span class="dot" style="background:#93711b;"></span>Chamath's estimate, confirmed by Ramp's chief economist: <b>1%</b> of companies make up 90% of AI token spend, and 80% of that comes from unprofitable VC-backed startups.</li><li><span class="dot" style="background:#93711b;"></span>The loop: LPs fund VCs, VCs fund startups, startups buy tokens and show traction, then raise again; Chamath warns about valuations where 75 cents of every dollar is startups passing money back and forth.</li><li><span class="dot" style="background:#93711b;"></span>Cloud analogy: early AWS customers were also startups, but <b>AWS</b> sat on top of an already break-even Amazon retail business; this cycle is money-losing firms funding each other.</li><li><span class="dot" style="background:#93711b;"></span>Jason's counter: startups flooding a technology is a tell; they chased cloud, WeWork and mispriced Facebook ads for the same reason; he invests in ~100 startups a year and evaluates 10,000+.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Ken Griffin (Citadel) at its future-of-markets conference: AI is 'almost certainly a bubble', bubbles are normal, and companies are looking at their Anthropic and OpenAI bills asking where the productivity is.</li><li><span class="dot" style="background:#8a6918;"></span>Thursday selloff: CoreWeave <b>(CRWV)</b> -10%, Meta (META) -6% after earnings, AMD -5%, SpaceX -5%.</li><li><span class="dot" style="background:#8a6918;"></span>Chamath's estimate, confirmed by Ramp's chief economist: <b>1%</b> of companies make up 90% of AI token spend, and 80% of that comes from unprofitable VC-backed startups.</li><li><span class="dot" style="background:#8a6918;"></span>The loop: LPs fund VCs, VCs fund startups, startups buy tokens and show traction, then raise again; Chamath warns about valuations where 75 cents of every dollar is startups passing money back and forth.</li><li><span class="dot" style="background:#8a6918;"></span>Cloud analogy: early AWS customers were also startups, but <b>AWS</b> sat on top of an already break-even Amazon retail business; this cycle is money-losing firms funding each other.</li><li><span class="dot" style="background:#8a6918;"></span>Jason's counter: startups flooding a technology is a tell; they chased cloud, WeWork and mispriced Facebook ads for the same reason; he invests in ~100 startups a year and evaluates 10,000+.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;AI has a diffusion problem. It is too concentrated and ripping around in a small little ecosystem.&#8221;<cite>— Chamath Palihapitiya</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Citadel<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Ken Griffin's firm; venue of the bubble remarks</span></div><div class="namechip"><b>CoreWeave (CRWV)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>down 10% in the data-center selloff</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>down 6% after earnings on AI spend</span></div><div class="namechip"><b>AMD<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>down 5% in the same session</span></div><div class="namechip"><b>SpaceX (SPCX)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>down 5% in the same session</span></div><div class="namechip"><b>Ramp<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>spend data confirming Chamath's concentration estimate</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Ramp has not published the chart yet; Chamath's team previewed it. Ramp mostly serves startups, as Jason noted on air.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;AI has a diffusion problem. It is too concentrated and ripping around in a small little ecosystem.&#8221;<cite>— Chamath Palihapitiya</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Citadel<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Ken Griffin's firm; venue of the bubble remarks</span></div><div class="namechip"><b>CoreWeave (CRWV)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>down 10% in the data-center selloff</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>down 6% after earnings on AI spend</span></div><div class="namechip"><b>AMD<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>down 5% in the same session</span></div><div class="namechip"><b>SpaceX (SPCX)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>down 5% in the same session</span></div><div class="namechip"><b>Ramp<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>spend data confirming Chamath's concentration estimate</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Ramp has not published the chart yet; Chamath's team previewed it. Ramp mostly serves startups, as Jason noted on air.</div></div>
     </div>
   </div>
 </section>
@@ -183,7 +192,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;There's not enough computer in the world to satisfy us.&#8221;<cite>— Nikesh Arora</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Palo Alto Networks (PANW)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Nikesh's company; prefers open-weight models, runs 10-20 MW of inference</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#93711b;">CASUAL MENTION · 2028</span></b><span>chip supply sold out to 2028; profit pool expected to shift toward compute holders</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>AWS spend cut by a large US bank building its own data centers</span></div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>GCP spend cut by the same bank</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Palo Alto Networks (PANW)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Nikesh's company; prefers open-weight models, runs 10-20 MW of inference</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#8a6918;">CASUAL MENTION · 2028</span></b><span>chip supply sold out to 2028; profit pool expected to shift toward compute holders</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>AWS spend cut by a large US bank building its own data centers</span></div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>GCP spend cut by the same bank</span></div></div>
       
     </div>
   </div>
@@ -202,25 +211,25 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;Both Jason, I think 10 days is too long.&#8221;<cite>— Nikesh Arora</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Cloudflare (NET)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>reported millions of attack attempts; offers perimeter virtual patching</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>brought ~50 companies in to harden systems ahead of Mythos</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>frontier model capable of finding and chaining vulnerabilities</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Nikesh sells the perimeter 'virtual patch' products he recommends.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Cloudflare (NET)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>reported millions of attack attempts; offers perimeter virtual patching</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>brought ~50 companies in to harden systems ahead of Mythos</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>frontier model capable of finding and chaining vulnerabilities</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Nikesh sells the perimeter 'virtual patch' products he recommends.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="cyber-defense">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Mixed</span>
+    <span class="badge" style="background:#8a6918;">Mixed</span>
     <span class="theme-status">NIKESH ON THREE COMMON THEORIES</span><span class="ttag">software</span><span class="ttag">career</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Assume breach: why white-hat compute doesn't win yet</h2>
+  <h2 style="border-left:4px solid #8a6918;">Assume breach: why white-hat compute doesn't win yet</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Nikesh rejects 'whoever has more compute wins' for now; companies are buried in technical debt, so the goal is to detect and eject attackers fast.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>White-hat compute beating hackers in North Korea, Russia or China isn't true today: infrastructure is too fragmented to launch 'defensive swarms', e.g. a firm cataloging 5,000 websites.</li><li><span class="dot" style="background:#93711b;"></span>Continuous self-testing (Metasploit-style) helps, but each new model finds more holes, so it's cat-and-mouse; the better plan is to aggregate all signals and hunt anomalous behavior.</li><li><span class="dot" style="background:#93711b;"></span>Chamath on why tech debt piles up: nobody wants maintenance work, and VPC deployments create version drift where a vendor supports 19 versions at once.</li><li><span class="dot" style="background:#93711b;"></span>Nikesh: CIOs are paid for low cost and uptime, not modernity; Jason compares it to security budgets cut after years without a 9/11.</li><li><span class="dot" style="background:#93711b;"></span>Cyber is 4-<b>10%</b> of IT budgets: about 10% in financial services and federal government, 4-5% for cloud-native firms; Jason says it has to rise.</li><li><span class="dot" style="background:#93711b;"></span>Nikesh: AI security harnesses don't exist yet (no one built the TSA when the Wright brothers flew); a researcher just showed a shared Muse conversation can leak private data.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>White-hat compute beating hackers in North Korea, Russia or China isn't true today: infrastructure is too fragmented to launch 'defensive swarms', e.g. a firm cataloging 5,000 websites.</li><li><span class="dot" style="background:#8a6918;"></span>Continuous self-testing (Metasploit-style) helps, but each new model finds more holes, so it's cat-and-mouse; the better plan is to aggregate all signals and hunt anomalous behavior.</li><li><span class="dot" style="background:#8a6918;"></span>Chamath on why tech debt piles up: nobody wants maintenance work, and VPC deployments create version drift where a vendor supports 19 versions at once.</li><li><span class="dot" style="background:#8a6918;"></span>Nikesh: CIOs are paid for low cost and uptime, not modernity; Jason compares it to security budgets cut after years without a 9/11.</li><li><span class="dot" style="background:#8a6918;"></span>Cyber is 4-<b>10%</b> of IT budgets: about 10% in financial services and federal government, 4-5% for cloud-native firms; Jason says it has to rise.</li><li><span class="dot" style="background:#8a6918;"></span>Nikesh: AI security harnesses don't exist yet (no one built the TSA when the Wright brothers flew); a researcher just showed a shared Muse conversation can leak private data.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I think I think, you know, the CISOs could become the next CEOs.&#8221;<cite>— Nikesh Arora</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I think I think, you know, the CISOs could become the next CEOs.&#8221;<cite>— Nikesh Arora</cite></div>
       
       
     </div>
@@ -229,19 +238,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="agent-liability">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">BANK TERMS OF SERVICE BAN AGENT LOGINS</span><span class="ttag">software</span><span class="ttag">finance</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Who pays when an agent drains your bank account</h2>
+  <h2 style="border-left:4px solid #8a6918;">Who pays when an agent drains your bank account</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Banks can't tell agents from users, and the panel splits on who is liable: Nikesh and Chamath say the user, Friedberg says the agent maker unless it warns.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Personal agents log in with your credentials, so banks can't tell your traffic from the agent's; AI now solves captchas, or hands them back to you in a virtual browser.</li><li><span class="dot" style="background:#93711b;"></span>Banks have used API intermediaries like Plaid; Nikesh says their recent unauthorized-access spike is likely the PHP hole, a separate problem from agents.</li><li><span class="dot" style="background:#93711b;"></span>Nikesh: bank ToS saying 'no agents' are about liability, not FUD; banks already pay small card disputes because a support call costs more, and agent disputes would multiply that cost.</li><li><span class="dot" style="background:#93711b;"></span>Friedberg: if the bank's ToS forbids agents and the agent doesn't block or warn, the agent maker is liable; once it warns and you override, it's on you.</li><li><span class="dot" style="background:#93711b;"></span>Jason's example: Amazon blocked shopping agents, so Grok now fills your cart but won't hit buy.</li><li><span class="dot" style="background:#93711b;"></span>Nikesh: 'there's a word in agent, it's called agency' — the user owns it, except a rogue agent is product liability; Chamath calls user liability the only scalable answer.</li><li><span class="dot" style="background:#93711b;"></span>Jason's incubated <b>Obliteration AI</b> sells guardrail-free models to red teams; Chamath finds it scarier than alignment, Nikesh likens it to handing out a nuclear bomb or a DIY aspirin kit.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Personal agents log in with your credentials, so banks can't tell your traffic from the agent's; AI now solves captchas, or hands them back to you in a virtual browser.</li><li><span class="dot" style="background:#8a6918;"></span>Banks have used API intermediaries like Plaid; Nikesh says their recent unauthorized-access spike is likely the PHP hole, a separate problem from agents.</li><li><span class="dot" style="background:#8a6918;"></span>Nikesh: bank ToS saying 'no agents' are about liability, not FUD; banks already pay small card disputes because a support call costs more, and agent disputes would multiply that cost.</li><li><span class="dot" style="background:#8a6918;"></span>Friedberg: if the bank's ToS forbids agents and the agent doesn't block or warn, the agent maker is liable; once it warns and you override, it's on you.</li><li><span class="dot" style="background:#8a6918;"></span>Jason's example: Amazon blocked shopping agents, so Grok now fills your cart but won't hit buy.</li><li><span class="dot" style="background:#8a6918;"></span>Nikesh: 'there's a word in agent, it's called agency' — the user owns it, except a rogue agent is product liability; Chamath calls user liability the only scalable answer.</li><li><span class="dot" style="background:#8a6918;"></span>Jason's incubated <b>Obliteration AI</b> sells guardrail-free models to red teams; Chamath finds it scarier than alignment, Nikesh likens it to handing out a nuclear bomb or a DIY aspirin kit.</li></ul>
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Plaid<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>API intermediary banks traditionally use for verified app access</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>blocks agent checkouts</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Jason incubated Obliteration AI, the guardrail-free model company he defends here.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Plaid<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>API intermediary banks traditionally use for verified app access</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>blocks agent checkouts</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Jason incubated Obliteration AI, the guardrail-free model company he defends here.</div></div>
     </div>
   </div>
 </section>
@@ -260,7 +269,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The activist-store image story is unconfirmed by Friedberg himself ('I don't know that it's true or not'). Jason's link to gun rights ('rooftop Koreans') is his own aside.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The activist-store image story is unconfirmed by Friedberg himself ('I don't know that it's true or not'). Jason's link to gun rights ('rooftop Koreans') is his own aside.</div></div>
     </div>
   </div>
 </section>
@@ -278,31 +287,32 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;I think you need to take France to like 8% and just break them.&#8221;<cite>— Chamath Palihapitiya</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Polymarket<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>downgrade and state-of-emergency odds; All-In partner</span></div><div class="namechip"><b>Moody's (MCO), S&amp;P Global (SPGI)<span class="stance" style="background:#93711b;">CASUAL MENTION · 2026-10-31</span></b><span>91% odds one downgrades France by Oct 31</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Polymarket is the show's partner, as Jason says on air.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Polymarket<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>downgrade and state-of-emergency odds; All-In partner</span></div><div class="namechip"><b>Moody's (MCO), S&amp;P Global (SPGI)<span class="stance" style="background:#8a6918;">CASUAL MENTION · 2026-10-31</span></b><span>91% odds one downgrades France by Oct 31</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Polymarket is the show's partner, as Jason says on air.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="us-reform">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">MIDTERMS NOVEMBER 3, 2026</span><span class="ttag">policy</span><span class="ttag">macro-rates</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Friedberg's reset plan, Elon's SpaceX gift and the minimum-wage fight</h2>
+  <h2 style="border-left:4px solid #8a6918;">Friedberg's reset plan, Elon's SpaceX gift and the minimum-wage fight</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Friedberg wants to unwind federal programs and turn Social Security into owned equity; Jason wants Trump to talk about minimum wage and housing.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Friedberg's four fixes: wind down federal student loans and delete existing debt (tuition right-sizes in ~10 years); shrink federal home-loan underwriting even if middle-class net worth drops 10-<b>20%</b>.</li><li><span class="dot" style="background:#93711b;"></span>Ban defined-benefit plans, Social Security included, moving <b>10%</b> of what you're owed into personal accounts each year for 10 years; push health care to employers, with HIPAA and housing rules in the way.</li><li><span class="dot" style="background:#93711b;"></span>Chamath backs making student debt dischargeable in bankruptcy; Jason points to Australia's superannuation and Norway; Friedberg notes ERISA pushed private firms out of defined-benefit plans.</li><li><span class="dot" style="background:#93711b;"></span>Chamath's challenge: France already has free college (300 euros a year, costing the state 12,000) and free health care and still riots; Jason answers with wait times and 60-kid classrooms.</li><li><span class="dot" style="background:#93711b;"></span>Elon pledged a SpaceX share (~<b>$150</b>-170) to every American child, roughly a $10 billion gift; Jason wants Invest America accounts and calls Kara Swisher's 'just give cash' critique hypocritical.</li><li><span class="dot" style="background:#93711b;"></span>Jason: raise the federal minimum wage <b>$1 </b>a year for 7 years to $15 by 2032 (affects ~15 million people); Friedberg: California's AB 1228 jump to $20 cost 18,000 fast-food jobs, and a zero tax rate for the bottom bracket is better.</li><li><span class="dot" style="background:#93711b;"></span>Chamath: Trump is right to focus on data centers because the AI buildout is basically all of GDP growth and lifts middle-class wages; Jason says his approval is low because he doesn't talk about housing or wages.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Friedberg's four fixes: wind down federal student loans and delete existing debt (tuition right-sizes in ~10 years); shrink federal home-loan underwriting even if middle-class net worth drops 10-<b>20%</b>.</li><li><span class="dot" style="background:#8a6918;"></span>Ban defined-benefit plans, Social Security included, moving <b>10%</b> of what you're owed into personal accounts each year for 10 years; push health care to employers, with HIPAA and housing rules in the way.</li><li><span class="dot" style="background:#8a6918;"></span>Chamath backs making student debt dischargeable in bankruptcy; Jason points to Australia's superannuation and Norway; Friedberg notes ERISA pushed private firms out of defined-benefit plans.</li><li><span class="dot" style="background:#8a6918;"></span>Chamath's challenge: France already has free college (300 euros a year, costing the state 12,000) and free health care and still riots; Jason answers with wait times and 60-kid classrooms.</li><li><span class="dot" style="background:#8a6918;"></span>Elon pledged a SpaceX share (~<b>$150</b>-170) to every American child, roughly a $10 billion gift; Jason wants Invest America accounts and calls Kara Swisher's 'just give cash' critique hypocritical.</li><li><span class="dot" style="background:#8a6918;"></span>Jason: raise the federal minimum wage <b>$1 </b>a year for 7 years to $15 by 2032 (affects ~15 million people); Friedberg: California's AB 1228 jump to $20 cost 18,000 fast-food jobs, and a zero tax rate for the bottom bracket is better.</li><li><span class="dot" style="background:#8a6918;"></span>Chamath: Trump is right to focus on data centers because the AI buildout is basically all of GDP growth and lifts middle-class wages; Jason says his approval is low because he doesn't talk about housing or wages.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Fundamentally, socialism destroys progress.&#8221;<cite>— David Friedberg</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX (SPCX)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Elon's one-share gift to every American child</span></div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Fundamentally, socialism destroys progress.&#8221;<cite>— David Friedberg</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX (SPCX)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Elon's one-share gift to every American child</span></div></div>
       
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

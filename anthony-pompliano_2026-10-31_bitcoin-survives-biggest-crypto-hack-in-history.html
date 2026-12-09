@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,40 +159,41 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="binance-hack">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Confirmed event</span>
+    <span class="badge" style="background:#8a6918;">Confirmed event</span>
     <span class="theme-status">BINANCE HACKED, $6B — BACKSTOP PROMISED</span><span class="ttag">crypto</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">A $6B Binance hack moved Bitcoin just 5%, and the crypto ethos softened with it</h2>
+  <h2 style="border-left:4px solid #8a6918;">A $6B Binance hack moved Bitcoin just 5%, and the crypto ethos softened with it</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">The largest theft on record barely dented Bitcoin, because stablecoin issuers froze funds and Binance promised to cover users.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Binance hacked for $6 billion, reportedly through an engineer's laptop; rumors point to <b>North Korea</b>. Bitcoin sold off ~5%.</li><li><span class="dot" style="background:#93711b;"></span>Tether, Circle and World Liberty Financial froze multiple billions almost immediately, so Binance won't have to cover the full <b>$6B</b> it pledged to backstop.</li><li><span class="dot" style="background:#93711b;"></span>Pompliano: 10 years ago this would have meant a 20-<b>40%</b> Bitcoin drawdown; the backstop doubles as marketing for Binance, but trades away some of the bearer-asset ethos (ETFs may gain).</li><li><span class="dot" style="background:#93711b;"></span>Visser frames it as AI-agent hacking, not a crypto story: Revolut, an apparel company and healthcare firms have been hit too, a wave he dates to around June.</li><li><span class="dot" style="background:#93711b;"></span>Normalize the move: Google fell <b>13%</b>, Intel 25%, and Eli Lilly rose 10% in two days. Bitcoin is now less volatile than the AI names.</li><li><span class="dot" style="background:#93711b;"></span>1999 NASDAQ analogy: a new electronic system broke under load until it earned trust. Banks that once called crypto garbage (Jamie Dimon) are now in tokenization, so they will force a security plan.</li><li><span class="dot" style="background:#93711b;"></span>Quantum is the bigger fear Visser hears: BlackRock is spending time on it after quantum firms said publicly they could break Bitcoin <b>by 2028</b> (while raising capital).</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Binance hacked for $6 billion, reportedly through an engineer's laptop; rumors point to <b>North Korea</b>. Bitcoin sold off ~5%.</li><li><span class="dot" style="background:#8a6918;"></span>Tether, Circle and World Liberty Financial froze multiple billions almost immediately, so Binance won't have to cover the full <b>$6B</b> it pledged to backstop.</li><li><span class="dot" style="background:#8a6918;"></span>Pompliano: 10 years ago this would have meant a 20-<b>40%</b> Bitcoin drawdown; the backstop doubles as marketing for Binance, but trades away some of the bearer-asset ethos (ETFs may gain).</li><li><span class="dot" style="background:#8a6918;"></span>Visser frames it as AI-agent hacking, not a crypto story: Revolut, an apparel company and healthcare firms have been hit too, a wave he dates to around June.</li><li><span class="dot" style="background:#8a6918;"></span>Normalize the move: Google fell <b>13%</b>, Intel 25%, and Eli Lilly rose 10% in two days. Bitcoin is now less volatile than the AI names.</li><li><span class="dot" style="background:#8a6918;"></span>1999 NASDAQ analogy: a new electronic system broke under load until it earned trust. Banks that once called crypto garbage (Jamie Dimon) are now in tokenization, so they will force a security plan.</li><li><span class="dot" style="background:#8a6918;"></span>Quantum is the bigger fear Visser hears: BlackRock is spending time on it after quantum firms said publicly they could break Bitcoin <b>by 2028</b> (while raising capital).</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I'm going to take the side that this is just a normal maturation process of a new technology that's going through the headaches&#8221;<cite>— Jordi Visser</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Binance<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Hacked for $6B; pledged to backstop all user losses.</span></div><div class="namechip"><b>Tether, Circle (CRCL), World Liberty Financial<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Stablecoin issuers that froze multiple billions of the stolen funds.</span></div><div class="namechip"><b>BlackRock (BLK)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Said to be spending real time on quantum risk to Bitcoin.</span></div><div class="namechip"><b>JPMorgan (JPM)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Fiduciary banks now share the space with Binance, which raises the security bar.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">How much is ultimately frozen or recovered, and whether law enforcement gets involved, is still open.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I'm going to take the side that this is just a normal maturation process of a new technology that's going through the headaches&#8221;<cite>— Jordi Visser</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Binance<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Hacked for $6B; pledged to backstop all user losses.</span></div><div class="namechip"><b>Tether, Circle (CRCL), World Liberty Financial<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Stablecoin issuers that froze multiple billions of the stolen funds.</span></div><div class="namechip"><b>BlackRock (BLK)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Said to be spending real time on quantum risk to Bitcoin.</span></div><div class="namechip"><b>JPMorgan (JPM)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Fiduciary banks now share the space with Binance, which raises the security bar.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">How much is ultimately frozen or recovered, and whether law enforcement gets involved, is still open.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="bitcoin-mud">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">NEAR-TERM CAUTIOUS · LONG-TERM BULL</span><span class="ttag">crypto</span><span class="ttag">macro-rates</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Bitcoin's bull case is fundamentals; the next stop may be the 200-day line</h2>
+  <h2 style="border-left:4px solid #8a6918;">Bitcoin's bull case is fundamentals; the next stop may be the 200-day line</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Visser is bullish because 'nobody owns it' yet, but expects a retest lower first, since Bitcoin now trades with semis.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Rally ran from <b>$59,000 </b>to ~$87-88K; Visser expects a retest of the 200-day moving average (~$73-74K) and maybe a brief break below it.</li><li><span class="dot" style="background:#93711b;"></span>Over the past month and a half Bitcoin has tracked semiconductors one-for-one, and an index of oil plus 10-year rates.</li><li><span class="dot" style="background:#93711b;"></span>Bull case is fundamentals next year: tokenization (a <b>DTCC</b> announcement this week) and Stripe's agent-commerce volumes, while institutions and the wealthy still barely own it.</li><li><span class="dot" style="background:#93711b;"></span>AI lesson: you can't wait for the data to be good. By the time earnings showed up, AI names were up 500-<b>1,000%</b>.</li><li><span class="dot" style="background:#93711b;"></span>Pompliano's firefight analogy: FTX collapsed in November 2022 (bottom ~<b>$15.6K</b>); the hack is bullet nine and the midterms are the last one, then a leg higher.</li><li><span class="dot" style="background:#93711b;"></span>Visser: 2026 is a horrible trading environment for anything held longer than ~6 weeks; money was made in a small window in the first half.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Rally ran from <b>$59,000 </b>to ~$87-88K; Visser expects a retest of the 200-day moving average (~$73-74K) and maybe a brief break below it.</li><li><span class="dot" style="background:#8a6918;"></span>Over the past month and a half Bitcoin has tracked semiconductors one-for-one, and an index of oil plus 10-year rates.</li><li><span class="dot" style="background:#8a6918;"></span>Bull case is fundamentals next year: tokenization (a <b>DTCC</b> announcement this week) and Stripe's agent-commerce volumes, while institutions and the wealthy still barely own it.</li><li><span class="dot" style="background:#8a6918;"></span>AI lesson: you can't wait for the data to be good. By the time earnings showed up, AI names were up 500-<b>1,000%</b>.</li><li><span class="dot" style="background:#8a6918;"></span>Pompliano's firefight analogy: FTX collapsed in November 2022 (bottom ~<b>$15.6K</b>); the hack is bullet nine and the midterms are the last one, then a leg higher.</li><li><span class="dot" style="background:#8a6918;"></span>Visser: 2026 is a horrible trading environment for anything held longer than ~6 weeks; money was made in a small window in the first half.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Bitcoin is the purest AI trade. I believe that AI is only going to intensify the downside going forward.&#8221;<cite>— Jordi Visser</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Bitcoin is the purest AI trade. I believe that AI is only going to intensify the downside going forward.&#8221;<cite>— Jordi Visser</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · 2027</span></b><span>Long-term bull on adoption and tokenization; near term expects a test of the 200-day.</span></div><div class="namechip"><b>Stripe<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Agent commerce will only grow from here.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Pompliano's 'bottom is in after the midterms' framing is his own; Visser didn't sign on and stays cautious near term.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Pompliano's 'bottom is in after the midterms' framing is his own; Visser didn't sign on and stays cautious near term.</div></div>
     </div>
   </div>
 </section>
@@ -202,7 +211,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I'm not worried about a bubble. So, I'm believing that over the next 6 months, even if it's mud, you're getting good entry points right here.&#8221;<cite>— Jordi Visser</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Oracle (ORCL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · through 2030</span></b><span>Investor day said little new funding needed through 2030; its debt stress marked the start of the mud.</span></div><div class="namechip"><b>Anthropic (ANT)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>S1 better than feared; path to &gt;$100B ARR; IPO coming.</span></div><div class="namechip"><b>Micron (MU)<span class="stance" style="background:#3f6b2e;">OWNS · Low</span></b><span>Small purchase in July/August.</span></div><div class="namechip"><b>SpaceX (SPCX)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Raised via Apollo and an SPV; reported 160% revenue growth.</span></div><div class="namechip"><b>Apollo (APO)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Private-market funding channel for SpaceX.</span></div><div class="namechip"><b>Goldman Sachs (GS), Citi (C)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Goldman's PCE call; Citi on cancelling long-end supply.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Oracle (ORCL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · through 2030</span></b><span>Investor day said little new funding needed through 2030; its debt stress marked the start of the mud.</span></div><div class="namechip"><b>Anthropic (ANT)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>S1 better than feared; path to &gt;$100B ARR; IPO coming.</span></div><div class="namechip"><b>Micron (MU)<span class="stance" style="background:#3f6b2e;">OWNS · Low</span></b><span>Small purchase in July/August.</span></div><div class="namechip"><b>SpaceX (SPCX)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Raised via Apollo and an SPV; reported 160% revenue growth.</span></div><div class="namechip"><b>Apollo (APO)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Private-market funding channel for SpaceX.</span></div><div class="namechip"><b>Goldman Sachs (GS), Citi (C)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Goldman's PCE call; Citi on cancelling long-end supply.</span></div></div>
       
     </div>
   </div>
@@ -210,19 +219,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="microsoft-labor-capital">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">60,000 BUYOUT OFFERS</span><span class="ttag">ai-infra</span><span class="ttag">policy</span><span class="ttag">software</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Microsoft's 60,000 buyouts open a labor-versus-capital fight, and that's bullish Bitcoin</h2>
+  <h2 style="border-left:4px solid #8a6918;">Microsoft's 60,000 buyouts open a labor-versus-capital fight, and that's bullish Bitcoin</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Visser sees the buyout as Microsoft signalling how much AI will replace, a shift that squeezes tax receipts and turns affordability into politics.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>60,000 people is <b>27%</b> of Microsoft's 223,000 staff; the last offer went to 8,000. At ~$400,000 a person with healthcare, that's $24 billion a year if all took it.</li><li><span class="dot" style="background:#93711b;"></span>Headcount would fall back to 2020 levels while revenue will have grown <b>70%</b> by next year, so revenue per employee goes through the roof.</li><li><span class="dot" style="background:#93711b;"></span>Tax arbitrage: the employees pay <b>50%</b>+ in taxes, Microsoft pays far less in corporate tax. Visser's Substack compares this to France, with affordability as the common thread.</li><li><span class="dot" style="background:#93711b;"></span>Those 60,000 people vote; QE will return in a new form as governments respond to affordability.</li><li><span class="dot" style="background:#93711b;"></span>Pompliano's public company: compute was <b>$550,000/month</b> in March 2026, now down ~50%; he aims to leave frontier models for own models and hardware (97% per-token saving); ~$10M total savings expected.</li><li><span class="dot" style="background:#93711b;"></span>Ten people shipped five products in five days. Grokbot ships 50-100 features a week, so productivity is exploding while costs fall.</li><li><span class="dot" style="background:#93711b;"></span>Software split: Salesforce still down for the year; the four hyperscalers are flat as a group, with Microsoft up <b>9%</b>.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>60,000 people is <b>27%</b> of Microsoft's 223,000 staff; the last offer went to 8,000. At ~$400,000 a person with healthcare, that's $24 billion a year if all took it.</li><li><span class="dot" style="background:#8a6918;"></span>Headcount would fall back to 2020 levels while revenue will have grown <b>70%</b> by next year, so revenue per employee goes through the roof.</li><li><span class="dot" style="background:#8a6918;"></span>Tax arbitrage: the employees pay <b>50%</b>+ in taxes, Microsoft pays far less in corporate tax. Visser's Substack compares this to France, with affordability as the common thread.</li><li><span class="dot" style="background:#8a6918;"></span>Those 60,000 people vote; QE will return in a new form as governments respond to affordability.</li><li><span class="dot" style="background:#8a6918;"></span>Pompliano's public company: compute was <b>$550,000/month</b> in March 2026, now down ~50%; he aims to leave frontier models for own models and hardware (97% per-token saving); ~$10M total savings expected.</li><li><span class="dot" style="background:#8a6918;"></span>Ten people shipped five products in five days. Grokbot ships 50-100 features a week, so productivity is exploding while costs fall.</li><li><span class="dot" style="background:#8a6918;"></span>Software split: Salesforce still down for the year; the four hyperscalers are flat as a group, with Microsoft up <b>9%</b>.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I think this is becoming a labor verse capital story that is much much bigger than people realize because we're just entering the productivity boom.&#8221;<cite>— Jordi Visser</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>60,000 buyout offers; up 9% YTD, the best hyperscaler.</span></div><div class="namechip"><b>Salesforce (CRM)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Still down for the year as SaaS struggles outside the AI trade.</span></div><div class="namechip"><b>xAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Grokbot shipping 50-100 features a week.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The $24B figure assumes every offer is taken at ~$400K fully loaded, which is Visser's own back-of-envelope math. Microsoft doesn't expect everyone to accept.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I think this is becoming a labor verse capital story that is much much bigger than people realize because we're just entering the productivity boom.&#8221;<cite>— Jordi Visser</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>60,000 buyout offers; up 9% YTD, the best hyperscaler.</span></div><div class="namechip"><b>Salesforce (CRM)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Still down for the year as SaaS struggles outside the AI trade.</span></div><div class="namechip"><b>xAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Grokbot shipping 50-100 features a week.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The $24B figure assumes every offer is taken at ~$400K fully loaded, which is Visser's own back-of-envelope math. Microsoft doesn't expect everyone to accept.</div></div>
     </div>
   </div>
 </section>
@@ -240,7 +249,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Instinct<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>$500M → $10B, rumored at $30B; growing 10% a day.</span></div><div class="namechip"><b>Cognition, Ramp<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Rumored $40B+ rounds.</span></div><div class="namechip"><b>Palantir (PLTR)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Only software position; becoming bigger relative to semis.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Instinct<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>$500M → $10B, rumored at $30B; growing 10% a day.</span></div><div class="namechip"><b>Cognition, Ramp<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Rumored $40B+ rounds.</span></div><div class="namechip"><b>Palantir (PLTR)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Only software position; becoming bigger relative to semis.</span></div></div>
       
     </div>
   </div>
@@ -259,8 +268,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I've said that I believe in the next 5 years they will become the biggest company.&#8221;<cite>— Jordi Visser</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Eli Lilly (LLY)<span class="stance" style="background:#3f6b2e;">OWNS · High · 5 years</span></b><span>Biggest position; biggest company within 5 years.</span></div><div class="namechip"><b>Marvell (MRVL)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Was his biggest position until a 20% drop.</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#93711b;">UNCERTAIN · Low</span></b><span>Collapsed P/E doesn't make him more bullish; cyclical overbuild risk.</span></div><div class="namechip"><b>Intel (INTC)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Down 25% as memory costs hit PC sales.</span></div><div class="namechip"><b>Novo Nordisk (NVO)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Used its GLP-1 cash for dividends rather than bets.</span></div><div class="namechip"><b>Tesla (TSLA), Meta (META)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>The next two companies Lilly is catching in market cap.</span></div><div class="namechip"><b>Moderna (MRNA)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Example of a discovery-driven re-rating.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Visser owns it as his largest position (it became #1 after Marvell fell 20%), so this is a holder's case.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Eli Lilly (LLY)<span class="stance" style="background:#3f6b2e;">OWNS · High · 5 years</span></b><span>Biggest position; biggest company within 5 years.</span></div><div class="namechip"><b>Marvell (MRVL)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Was his biggest position until a 20% drop.</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#8a6918;">UNCERTAIN · Low</span></b><span>Collapsed P/E doesn't make him more bullish; cyclical overbuild risk.</span></div><div class="namechip"><b>Intel (INTC)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Down 25% as memory costs hit PC sales.</span></div><div class="namechip"><b>Novo Nordisk (NVO)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Used its GLP-1 cash for dividends rather than bets.</span></div><div class="namechip"><b>Tesla (TSLA), Meta (META)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>The next two companies Lilly is catching in market cap.</span></div><div class="namechip"><b>Moderna (MRNA)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Example of a discovery-driven re-rating.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Visser owns it as his largest position (it became #1 after Marvell fell 20%), so this is a holder's case.</div></div>
     </div>
   </div>
 </section>
@@ -279,11 +288,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Sylvia is Pompliano's own company, so the Legacy segment is a founder's pitch.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Sylvia is Pompliano's own company, so the Legacy segment is a founder's pitch.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

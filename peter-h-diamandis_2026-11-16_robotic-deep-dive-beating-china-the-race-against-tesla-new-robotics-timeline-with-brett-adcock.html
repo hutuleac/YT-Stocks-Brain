@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="home-timeline">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -165,7 +174,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;We're like in the flip phone era for humanoids.&#8221;<cite>— Brett Adcock</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Figure AI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · home tasks sub 6 months; full by 2027</span></b><span>Home and commercial humanoids; private</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Adcock repeatedly says he 'can't promise' the timeline. Peter Diamandis discloses he is an early investor in Figure.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Adcock repeatedly says he 'can't promise' the timeline. Peter Diamandis discloses he is an early investor in Figure.</div></div>
     </div>
   </div>
 </section>
@@ -191,18 +200,18 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="compute-crunch">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Supply warning</span>
+    <span class="badge" style="background:#8a6918;">Supply warning</span>
     <span class="theme-status">NSCALE CLUSTER ONLINE H2 2027</span><span class="ttag">ai-infra</span><span class="ttag">semis</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">The world ran out of compute — and memory makers aren't forecasting robots</h2>
+  <h2 style="border-left:4px solid #8a6918;">The world ran out of compute — and memory makers aren't forecasting robots</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Figure got zero bids when it tried to double capacity months after a cheap Blackwell deal; Adcock says compute and memory are now the hard constraint.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Figure pays low nine figures a year for compute, 50-<b>70%</b> on pre-training, and is doubling internal compute next week.</li><li><span class="dot" style="background:#93711b;"></span>The Nscale deal: 100,000 Vera Rubin GPUs, ~$3 billion+, second half of 2027 — 'well over 100x' current compute; he expects <b>billion-dollar training runs</b> on Helix next summer.</li><li><span class="dot" style="background:#93711b;"></span>Seven months ago four vendors bid; three to four months ago none did, then one bid back at a steep price; even old H100s trade above par.</li><li><span class="dot" style="background:#93711b;"></span>A top memory OEM's C-suite said it has no capacity for Figure and no humanoids in its projections; Figure has struck memory partnerships for the next few years.</li><li><span class="dot" style="background:#93711b;"></span>Custom chips are a 2-3 year bet on an architecture that keeps changing; Dave Blundin points to Positron, Etched and Groq on 6 nm as a stopgap.</li><li><span class="dot" style="background:#93711b;"></span>Diamandis cites <b>$9 trillion</b> of new liquidity from Anthropic's IPO and Nvidia's run-up as making SF the financial capital too.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Figure pays low nine figures a year for compute, 50-<b>70%</b> on pre-training, and is doubling internal compute next week.</li><li><span class="dot" style="background:#8a6918;"></span>The Nscale deal: 100,000 Vera Rubin GPUs, ~$3 billion+, second half of 2027 — 'well over 100x' current compute; he expects <b>billion-dollar training runs</b> on Helix next summer.</li><li><span class="dot" style="background:#8a6918;"></span>Seven months ago four vendors bid; three to four months ago none did, then one bid back at a steep price; even old H100s trade above par.</li><li><span class="dot" style="background:#8a6918;"></span>A top memory OEM's C-suite said it has no capacity for Figure and no humanoids in its projections; Figure has struck memory partnerships for the next few years.</li><li><span class="dot" style="background:#8a6918;"></span>Custom chips are a 2-3 year bet on an architecture that keeps changing; Dave Blundin points to Positron, Etched and Groq on 6 nm as a stopgap.</li><li><span class="dot" style="background:#8a6918;"></span>Diamandis cites <b>$9 trillion</b> of new liquidity from Anthropic's IPO and Nvidia's run-up as making SF the financial capital too.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;September 2026, the world ran out of comput. You just can't get it.&#8221;<cite>— Brett Adcock</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nscale<span class="stance" style="background:#93711b;">CASUAL MENTION · H2 2027</span></b><span>~$3B, 100k Vera Rubin GPU deal with Figure for H2 2027</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>'you can't train on anything else'; everything at capacity</span></div><div class="namechip"><b>Positron<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Blundin: 6 nm inference chips as a stopgap</span></div><div class="namechip"><b>Etched<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Blundin: 6 nm inference chips as a stopgap</span></div><div class="namechip"><b>Groq<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Blundin: 6 nm inference chips as a stopgap</span></div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;September 2026, the world ran out of comput. You just can't get it.&#8221;<cite>— Brett Adcock</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nscale<span class="stance" style="background:#8a6918;">CASUAL MENTION · H2 2027</span></b><span>~$3B, 100k Vera Rubin GPU deal with Figure for H2 2027</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>'you can't train on anything else'; everything at capacity</span></div><div class="namechip"><b>Positron<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Blundin: 6 nm inference chips as a stopgap</span></div><div class="namechip"><b>Etched<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Blundin: 6 nm inference chips as a stopgap</span></div><div class="namechip"><b>Groq<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Blundin: 6 nm inference chips as a stopgap</span></div></div>
       
     </div>
   </div>
@@ -229,19 +238,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="china-race">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">FCC BAN ON CHINESE HUMANOIDS</span><span class="ttag">robotics</span><span class="ttag">geopolitics</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">China is the rival, Tesla is quiet, and dancing is the wrong race</h2>
+  <h2 style="border-left:4px solid #8a6918;">China is the rival, Tesla is quiet, and dancing is the wrong race</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Adcock calls collective China the closest competitor but says its showcase robots run open-loop motion-capture routines that are '180 degrees' from general robotics.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Chinese demos use deep mimic: mocap-suited humans, RL controllers replayed open loop, lidar to avoid collisions in parades.</li><li><span class="dot" style="background:#93711b;"></span>About 150 Chinese humanoid companies; hardware and models 'all crap right now', but year-over-year progress is great.</li><li><span class="dot" style="background:#93711b;"></span><b>Unitree</b> robots are tiny, lack hands and have compute 'the size of a USB stick'; researchers bolt on compute backpacks.</li><li><span class="dot" style="background:#93711b;"></span>Diamandis relays MIT CSAIL's Danielle Rus saying lobby Chinese robots there transmit video and audio back to China.</li><li><span class="dot" style="background:#93711b;"></span>The FCC ban on Chinese robots was 'a shock'; Adcock would like a level playing field and says he doesn't lobby in DC.</li><li><span class="dot" style="background:#93711b;"></span>Bay Area is the best place to build robotics (12 disciplines, everyone relocates), with Shenzhen second.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Chinese demos use deep mimic: mocap-suited humans, RL controllers replayed open loop, lidar to avoid collisions in parades.</li><li><span class="dot" style="background:#8a6918;"></span>About 150 Chinese humanoid companies; hardware and models 'all crap right now', but year-over-year progress is great.</li><li><span class="dot" style="background:#8a6918;"></span><b>Unitree</b> robots are tiny, lack hands and have compute 'the size of a USB stick'; researchers bolt on compute backpacks.</li><li><span class="dot" style="background:#8a6918;"></span>Diamandis relays MIT CSAIL's Danielle Rus saying lobby Chinese robots there transmit video and audio back to China.</li><li><span class="dot" style="background:#8a6918;"></span>The FCC ban on Chinese robots was 'a shock'; Adcock would like a level playing field and says he doesn't lobby in DC.</li><li><span class="dot" style="background:#8a6918;"></span>Bay Area is the best place to build robotics (12 disciplines, everyone relocates), with Shenzhen second.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I personally haven't seen it much out of Tesla in two or three years.&#8221;<cite>— Brett Adcock</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I personally haven't seen it much out of Tesla in two or three years.&#8221;<cite>— Brett Adcock</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Unitree<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Adcock: poor hardware, no hands, tiny compute</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Optimus: not much seen in 2-3 years beyond teleoperation</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Adcock is a direct competitor to the companies he critiques.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Adcock is a direct competitor to the companies he critiques.</div></div>
     </div>
   </div>
 </section>
@@ -260,11 +269,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;the iPhone's going to go away&#8221;<cite>— Brett Adcock</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Hark<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · sub 90 days to pass Figure</span></b><span>Adcock's personal-AI company; voice for Figure robots</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Former Figure Series B lead and board member, dropped</span></div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · High · 10 years</span></b><span>Missed the AI pivot; iPhone challenged</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Glasses called horrible</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Adcock owns both Hark and Figure and is promoting an unreleased Hark device.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Adcock owns both Hark and Figure and is promoting an unreleased Hark device.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

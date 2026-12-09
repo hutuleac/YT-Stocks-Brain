@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="jagged-frontier">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">Framework</span>
@@ -172,36 +181,36 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="agi-and-deployment-gap">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Counterintuitive take</span>
+    <span class="badge" style="background:#8a6918;">Counterintuitive take</span>
     <span class="theme-status">ENTERPRISE REALITY CHECK</span><span class="ttag">ai-infra</span><span class="ttag">software</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">AGI is a red herring; the real gap is pilot vs production</h2>
+  <h2 style="border-left:4px solid #8a6918;">AGI is a red herring; the real gap is pilot vs production</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">The industry overreacts to ill-defined terms and underrates how unreliable-in-the-tail models block deployment.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Shoham: AI uses "ill-defined and imprecise terms and builds mountains around them"; intelligence is not one thing.</li><li><span class="dot" style="background:#93711b;"></span>Boardrooms and earnings calls are full of experimentation, but apps that are <b>95% brilliant and 5% total garbage</b> are a nonstarter.</li><li><span class="dot" style="background:#93711b;"></span>Satish (Dell): the gap is real but <b>narrowing</b>; nobody is fine-tuning or waiting for the newest model anymore.</li><li><span class="dot" style="background:#93711b;"></span>Dell runs frontier models plus <b>N-1 and N-2 models</b>; many N-2 models are "good enough."</li><li><span class="dot" style="background:#93711b;"></span>Dell's Fortune 50/100 customers now ask what Dell is doing with AI internally, not about its products.</li><li><span class="dot" style="background:#93711b;"></span>Satish closer: "you don't need a Ferrari to go grocery shopping" — don't wait for the greatest model.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Shoham: AI uses "ill-defined and imprecise terms and builds mountains around them"; intelligence is not one thing.</li><li><span class="dot" style="background:#8a6918;"></span>Boardrooms and earnings calls are full of experimentation, but apps that are <b>95% brilliant and 5% total garbage</b> are a nonstarter.</li><li><span class="dot" style="background:#8a6918;"></span>Satish (Dell): the gap is real but <b>narrowing</b>; nobody is fine-tuning or waiting for the newest model anymore.</li><li><span class="dot" style="background:#8a6918;"></span>Dell runs frontier models plus <b>N-1 and N-2 models</b>; many N-2 models are "good enough."</li><li><span class="dot" style="background:#8a6918;"></span>Dell's Fortune 50/100 customers now ask what Dell is doing with AI internally, not about its products.</li><li><span class="dot" style="background:#8a6918;"></span>Satish closer: "you don't need a Ferrari to go grocery shopping" — don't wait for the greatest model.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;AGI is not a thing. It never was, never will be.&#8221;<cite>— Yoav Shoham</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;AGI is not a thing. It never was, never will be.&#8221;<cite>— Yoav Shoham</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Satish speaks as a Dell executive; Dell sells the infrastructure these enterprise deployments run on.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Satish speaks as a Dell executive; Dell sells the infrastructure these enterprise deployments run on.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="what-stays-human">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Principle</span>
+    <span class="badge" style="background:#8a6918;">Principle</span>
     <span class="theme-status">PANEL CONSENSUS, NOT SETTLED</span><span class="ttag">mindset</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">What machines shouldn't take: accountability and ownership</h2>
+  <h2 style="border-left:4px solid #8a6918;">What machines shouldn't take: accountability and ownership</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">The test isn't whether AI does it better, but what humans lose and who stays accountable when it does.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Parli: when AI teaches well, what do humans miss? Stanford faculty report students <b>no longer come to office hours</b> — lost social skills are an unintended side effect.</li><li><span class="dot" style="background:#93711b;"></span>Satish: machines can do the work, but <b>humans remain accountable for outcomes</b>.</li><li><span class="dot" style="background:#93711b;"></span>Shoham: machines shouldn't take human life or <b>intermediate person-to-person communication</b>; the answer is coexistence with human ownership, control and accountability, not legislating it away.</li><li><span class="dot" style="background:#93711b;"></span>On dependence: technology is always both — more capable overall, less in specifics (mental arithmetic, navigation). Open question is whether AI keeps challenging us or makes us <i>intellectually lazy</i>, citing mathematicians' worry over a solved open math problem.</li><li><span class="dot" style="background:#93711b;"></span>Satish: AI makes us more productive and more <b>intent-driven</b>, not dumber (Google Maps analogy).</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Parli: when AI teaches well, what do humans miss? Stanford faculty report students <b>no longer come to office hours</b> — lost social skills are an unintended side effect.</li><li><span class="dot" style="background:#8a6918;"></span>Satish: machines can do the work, but <b>humans remain accountable for outcomes</b>.</li><li><span class="dot" style="background:#8a6918;"></span>Shoham: machines shouldn't take human life or <b>intermediate person-to-person communication</b>; the answer is coexistence with human ownership, control and accountability, not legislating it away.</li><li><span class="dot" style="background:#8a6918;"></span>On dependence: technology is always both — more capable overall, less in specifics (mental arithmetic, navigation). Open question is whether AI keeps challenging us or makes us <i>intellectually lazy</i>, citing mathematicians' worry over a solved open math problem.</li><li><span class="dot" style="background:#8a6918;"></span>Satish: AI makes us more productive and more <b>intent-driven</b>, not dumber (Google Maps analogy).</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;The hardest thing is to know what to want.&#8221;<cite>— Yoav Shoham (a phrase he half-remembers from The Unbearable Lightness of Being)</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;The hardest thing is to know what to want.&#8221;<cite>— Yoav Shoham (a phrase he half-remembers from The Unbearable Lightness of Being)</cite></div>
       
       
     </div>
@@ -222,7 +231,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Host's 250,000-agents line is a framing, not a sourced figure; Satish declined to give a Dell workforce strategy.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Host's 250,000-agents line is a framing, not a sourced figure; Satish declined to give a Dell workforce strategy.</div></div>
     </div>
   </div>
 </section>
@@ -241,11 +250,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;The real question is who are we when technology is just part of us and we are part of technology.&#8221;<cite>— Yoav Shoham</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Minsky's grant-motive anecdote is the host's secondhand recollection.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Minsky's grant-motive anecdote is the host's secondhand recollection.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="coreweave-credit">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">CDS ~953 BPS · STOCK -10-20%</span><span class="ttag">ai-infra</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">CoreWeave's credit scare: the sharps price a coin-flip default</h2>
+  <h2 style="border-left:4px solid #8a6918;">CoreWeave's credit scare: the sharps price a coin-flip default</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Credit markets, not equity, flagged CoreWeave: rising rates squeeze a business built on borrowing at a spread.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Trigger: Chamath tweeted that a CoreWeave loan yield hit <b>15%</b>; Elon replied 'Yikes'. CoreWeave, IREN and Nebius fell 10-15% in a day (~20% over the week); Nvidia slipped 3%, and Oracle and Dell also fell.</li><li><span class="dot" style="background:#93711b;"></span>Chamath: CDS spiked to ~953 bps, which implies about a 16% annual default chance, or <b>~55% over five years</b>.</li><li><span class="dot" style="background:#93711b;"></span>CoreWeave has raised &gt;$35B and needs <b>another ~$35B</b> of debt to fund signed contracts. Its average rate is ~8.5%, but its DDTL 1.0 GPU loan sleeve hit 15%.</li><li><span class="dot" style="background:#93711b;"></span>Risks: contracts are fixed-price (no upside when spot rises); <b>75%</b> of revenue comes from three customers; Chamath's team puts it within ±$5B of break-even and a debt covenant.</li><li><span class="dot" style="background:#93711b;"></span>Chamath's fix: pay penalties to exit some fixed contracts and sell on spot; the spread leaves <b>$20</b>-30B on the table. Only ~half of contracted capacity is built.</li><li><span class="dot" style="background:#93711b;"></span>Sacks: the unsecured bonds trade at ~80 cents (implied coupon <b>9.6%</b> → ~15%), but CoreWeave still pays 9.6%, and new 'boxes' use asset-backed debt secured by GPUs and investment-grade tenants.</li><li><span class="dot" style="background:#93711b;"></span>Polymarket gives a <b>15%</b> chance of CoreWeave bankruptcy by end-2027 and 23% by end-2028. Sacks calls it dumb: the opco/propco structure means only an asset-level box can go upside down.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Trigger: Chamath tweeted that a CoreWeave loan yield hit <b>15%</b>; Elon replied 'Yikes'. CoreWeave, IREN and Nebius fell 10-15% in a day (~20% over the week); Nvidia slipped 3%, and Oracle and Dell also fell.</li><li><span class="dot" style="background:#8a6918;"></span>Chamath: CDS spiked to ~953 bps, which implies about a 16% annual default chance, or <b>~55% over five years</b>.</li><li><span class="dot" style="background:#8a6918;"></span>CoreWeave has raised &gt;$35B and needs <b>another ~$35B</b> of debt to fund signed contracts. Its average rate is ~8.5%, but its DDTL 1.0 GPU loan sleeve hit 15%.</li><li><span class="dot" style="background:#8a6918;"></span>Risks: contracts are fixed-price (no upside when spot rises); <b>75%</b> of revenue comes from three customers; Chamath's team puts it within ±$5B of break-even and a debt covenant.</li><li><span class="dot" style="background:#8a6918;"></span>Chamath's fix: pay penalties to exit some fixed contracts and sell on spot; the spread leaves <b>$20</b>-30B on the table. Only ~half of contracted capacity is built.</li><li><span class="dot" style="background:#8a6918;"></span>Sacks: the unsecured bonds trade at ~80 cents (implied coupon <b>9.6%</b> → ~15%), but CoreWeave still pays 9.6%, and new 'boxes' use asset-backed debt secured by GPUs and investment-grade tenants.</li><li><span class="dot" style="background:#8a6918;"></span>Polymarket gives a <b>15%</b> chance of CoreWeave bankruptcy by end-2027 and 23% by end-2028. Sacks calls it dumb: the opco/propco structure means only an asset-level box can go upside down.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;That's not what I'm saying. That's what the insurance market was saying about their debt.&#8221;<cite>— Chamath Palihapitiya</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>CoreWeave (CRWV)<span class="stance" style="background:#93711b;">UNCERTAIN · Medium · next month</span></b><span>CDS implies ~55% 5-yr default; needs ~$35B more debt; fixed-price contracts.</span></div><div class="namechip"><b>IREN<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Neocloud sold off with CoreWeave.</span></div><div class="namechip"><b>Nebius (NBIS)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Neocloud sold off with CoreWeave.</span></div><div class="namechip"><b>Oracle (ORCL), Dell (DELL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Took 'strays' in the selloff.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Chamath: 'I don't think that they're in real risk' — this is a confidence game that resolves over the next month. Big offtakers also impose liquidated-damages penalties if a data center can't be serviced.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;That's not what I'm saying. That's what the insurance market was saying about their debt.&#8221;<cite>— Chamath Palihapitiya</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>CoreWeave (CRWV)<span class="stance" style="background:#8a6918;">UNCERTAIN · Medium · next month</span></b><span>CDS implies ~55% 5-yr default; needs ~$35B more debt; fixed-price contracts.</span></div><div class="namechip"><b>IREN<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Neocloud sold off with CoreWeave.</span></div><div class="namechip"><b>Nebius (NBIS)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Neocloud sold off with CoreWeave.</span></div><div class="namechip"><b>Oracle (ORCL), Dell (DELL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Took 'strays' in the selloff.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Chamath: 'I don't think that they're in real risk' — this is a confidence game that resolves over the next month. Big offtakers also impose liquidated-damages penalties if a data center can't be serviced.</div></div>
     </div>
   </div>
 </section>
@@ -183,25 +192,25 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;We don't really have a lack of demand in AI. So I think the dynamics will be different.&#8221;<cite>— Ben Horowitz</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Controls packaging and HBM capacity, so spot stays elevated.</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#93711b;">CASUAL MENTION · 2028</span></b><span>Andy Jassy: capacity sold out beyond 2028.</span></div><div class="namechip"><b>SpaceX<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>~1-year payback, ~$50B per GW selling near spot.</span></div><div class="namechip"><b>Andreessen Horowitz<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Not invested in any neocloud; financing structure scares Ben.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Sacks would get nervous if payback periods lengthen, which could come from falling spot prices, weaker demand or execution delays.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Controls packaging and HBM capacity, so spot stays elevated.</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#8a6918;">CASUAL MENTION · 2028</span></b><span>Andy Jassy: capacity sold out beyond 2028.</span></div><div class="namechip"><b>SpaceX<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>~1-year payback, ~$50B per GW selling near spot.</span></div><div class="namechip"><b>Andreessen Horowitz<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Not invested in any neocloud; financing structure scares Ben.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Sacks would get nervous if payback periods lengthen, which could come from falling spot prices, weaker demand or execution delays.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="rates-power">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Macro risk</span>
+    <span class="badge" style="background:#8a6918;">Macro risk</span>
     <span class="theme-status">10-YEAR = THE ACHILLES HEEL</span><span class="ttag">macro-rates</span><span class="ttag">energy</span><span class="ttag">geopolitics</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Rates and power are the real limits on the AI build-out</h2>
+  <h2 style="border-left:4px solid #8a6918;">Rates and power are the real limits on the AI build-out</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Chamath sees two risks outside the AI companies' control: the risk-free rate and electricity.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>If bond markets push the 10-year to 5.5-<b>6%</b> (debt-to-GDP, not AI), every business that lives on a financing spread becomes 'roadkill'.</li><li><span class="dot" style="background:#93711b;"></span>His prescription after the midterms: focus on deficits and cut waste; big new spending programmes push the 10-year up.</li><li><span class="dot" style="background:#93711b;"></span>Worst case, neoclouds need Microsoft, Google, Meta and Nvidia to backstop them through a one- to two-year correction.</li><li><span class="dot" style="background:#93711b;"></span><b>Power is the moat</b>: the US is ~1.4 TW-hours short by 2050 (about six Californias), even if every planned project lands on time, before new AI load.</li><li><span class="dot" style="background:#93711b;"></span>Chamath no longer thinks you can rely on hyperscalers. A bank like JPMorgan or Citi could fail customers because its cloud can't secure power. Own land, power and shell; 'get long energy'.</li><li><span class="dot" style="background:#93711b;"></span>Lost opportunity: Saudi Arabia, the UAE and Qatar could have been AI data-center hubs, but drone attacks mean that without drone defense 'you can't go there'.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>If bond markets push the 10-year to 5.5-<b>6%</b> (debt-to-GDP, not AI), every business that lives on a financing spread becomes 'roadkill'.</li><li><span class="dot" style="background:#8a6918;"></span>His prescription after the midterms: focus on deficits and cut waste; big new spending programmes push the 10-year up.</li><li><span class="dot" style="background:#8a6918;"></span>Worst case, neoclouds need Microsoft, Google, Meta and Nvidia to backstop them through a one- to two-year correction.</li><li><span class="dot" style="background:#8a6918;"></span><b>Power is the moat</b>: the US is ~1.4 TW-hours short by 2050 (about six Californias), even if every planned project lands on time, before new AI load.</li><li><span class="dot" style="background:#8a6918;"></span>Chamath no longer thinks you can rely on hyperscalers. A bank like JPMorgan or Citi could fail customers because its cloud can't secure power. Own land, power and shell; 'get long energy'.</li><li><span class="dot" style="background:#8a6918;"></span>Lost opportunity: Saudi Arabia, the UAE and Qatar could have been AI data-center hubs, but drone attacks mean that without drone defense 'you can't go there'.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I'm telling you guys you got to get long energy.&#8221;<cite>— Chamath Palihapitiya</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I'm telling you guys you got to get long energy.&#8221;<cite>— Chamath Palihapitiya</cite></div>
       
       
     </div>
@@ -221,8 +230,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;almost like there's almost nothing that you can hold in a portfolio that those two companies don't threaten.&#8221;<cite>— Ben Horowitz</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · IPO late 2026</span></b><span>$16.8B Q3 revenue; IPO ~Thanksgiving at ~$2T; panel sees a strong IPO.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>a16z's larger position; duopoly with Anthropic; IPO expected.</span></div><div class="namechip"><b>Polymarket<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>74% odds Anthropic IPOs this year.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Ben's firm is long both labs, with a much bigger OpenAI position. The investor-day numbers are leaks; Sacks warns 'everyone's kind of talking their book'.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · IPO late 2026</span></b><span>$16.8B Q3 revenue; IPO ~Thanksgiving at ~$2T; panel sees a strong IPO.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>a16z's larger position; duopoly with Anthropic; IPO expected.</span></div><div class="namechip"><b>Polymarket<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>74% odds Anthropic IPOs this year.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Ben's firm is long both labs, with a much bigger OpenAI position. The investor-day numbers are leaks; Sacks warns 'everyone's kind of talking their book'.</div></div>
     </div>
   </div>
 </section>
@@ -260,7 +269,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;We've gone from the Terminator is coming to your toaster is going to kill you.&#8221;<cite>— David Sacks</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · High</span></b><span>Accused of fear-mongering against open source; security criticised.</span></div><div class="namechip"><b>Coinbase (COIN)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Fine-tuned Qwen 3.5 9B cut fraud ~30% vs Opus 4.5.</span></div><div class="namechip"><b>XBOW<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Top HackerOne bot; won a $250K Chrome bounty.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Sacks pushed the administration against regulating open source on distillation, so he is a party to this fight. Ben's firm holds Anthropic but a far larger OpenAI stake.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Sacks pushed the administration against regulating open source on distillation, so he is a party to this fight. Ben's firm holds Anthropic but a far larger OpenAI stake.</div></div>
     </div>
   </div>
 </section>
@@ -278,12 +287,13 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;Zero of those four have been met.&#8221;<cite>— Ben Horowitz</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Databricks<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>CEO Ali Ghodsi's four preconditions for AI take-off.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Chamath's claim that Gates 'essentially induced' COVID through funding gain-of-function research is his own assertion; the episode offers no sourcing for it.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Databricks<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>CEO Ali Ghodsi's four preconditions for AI take-off.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Chamath's claim that Gates 'essentially induced' COVID through funding gain-of-function research is his own assertion; the episode offers no sourcing for it.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

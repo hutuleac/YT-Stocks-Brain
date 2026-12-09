@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="why-it-works">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">Framework</span>
@@ -165,26 +174,26 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;human motivation is kind of a solved problem&#8221;<cite>— Niels Hoven</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Mentava<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Self-paced early-literacy software, $500/month; Tim is an investor.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Tim is an early Mentava investor, and Eric Ries (who introduced them) and Alpha School are investors too. The stories are anecdotes, not RCTs, as Tim notes.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Tim is an early Mentava investor, and Eric Ries (who introduced them) and Alpha School are investors too. The stories are anecdotes, not RCTs, as Tim notes.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="acceleration-in-school">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Structural critique</span>
+    <span class="badge" style="background:#8a6918;">Structural critique</span>
     <span class="theme-status">SCHOOLS SLOW DOWN FAST LEARNERS</span><span class="ttag">parenting</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Keep the public school, give back one hour a day at the child's own pace</h2>
+  <h2 style="border-left:4px solid #8a6918;">Keep the public school, give back one hour a day at the child's own pace</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Niels believes in public school with same-age peers, and wants fast learners allowed to self-study one subject instead of waiting.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Niels did independent math study at the back of class from 3rd to 6th grade, rejoined for pre-calculus in 7th and took calculus in 8th. Self-teaching is a skill he still depends on.</li><li><span class="dot" style="background:#93711b;"></span>His son, after a lot of back-and-forth with the school, got one teacher's permission to use an app during math class. He finished 8th-grade math in 3rd grade.</li><li><span class="dot" style="background:#93711b;"></span>Alpha School shares the insight: self-paced kids fit the school day into very little time. It's an investor, and Joe Liemandt offered to take the entire round. Niels's kid uses Alpha's homeschool program.</li><li><span class="dot" style="background:#93711b;"></span>Phonics war: for ~30 years schools resisted phonics while cognitive science settled it. He calls teachers victims, told in teachers college that phonics turns kids off reading.</li><li><span class="dot" style="background:#93711b;"></span>Tim's worry: will a kid 3-4 years ahead just watch the clock? Niels's answer is the one-hour self-study model. And an early reader is a <b>negotiating lever</b>: 'my kid can already read' forces the school to offer more.</li><li><span class="dot" style="background:#93711b;"></span>One educator told him 'you will never convince me that results are the driver of education'. Tim points to the documentary <i>Waiting for Superman</i>.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Niels did independent math study at the back of class from 3rd to 6th grade, rejoined for pre-calculus in 7th and took calculus in 8th. Self-teaching is a skill he still depends on.</li><li><span class="dot" style="background:#8a6918;"></span>His son, after a lot of back-and-forth with the school, got one teacher's permission to use an app during math class. He finished 8th-grade math in 3rd grade.</li><li><span class="dot" style="background:#8a6918;"></span>Alpha School shares the insight: self-paced kids fit the school day into very little time. It's an investor, and Joe Liemandt offered to take the entire round. Niels's kid uses Alpha's homeschool program.</li><li><span class="dot" style="background:#8a6918;"></span>Phonics war: for ~30 years schools resisted phonics while cognitive science settled it. He calls teachers victims, told in teachers college that phonics turns kids off reading.</li><li><span class="dot" style="background:#8a6918;"></span>Tim's worry: will a kid 3-4 years ahead just watch the clock? Niels's answer is the one-hour self-study model. And an early reader is a <b>negotiating lever</b>: 'my kid can already read' forces the school to offer more.</li><li><span class="dot" style="background:#8a6918;"></span>One educator told him 'you will never convince me that results are the driver of education'. Tim points to the documentary <i>Waiting for Superman</i>.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;everybody in cognitive science, everybody in the rest of academia completely understands that phonics is the only way to teach reading&#8221;<cite>— Niels Hoven</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;everybody in cognitive science, everybody in the rest of academia completely understands that phonics is the only way to teach reading&#8221;<cite>— Niels Hoven</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Alpha School<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Self-paced school model; Mentava investor and user.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Tim cautions that Niels's public fights on X can read as Mentava vs teachers. Niels says he tries hard not to position it that way.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Tim cautions that Niels's public fights on X can read as Mentava vs teachers. Niels says he tries hard not to position it that way.</div></div>
     </div>
   </div>
 </section>
@@ -229,19 +238,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="homepage-rebuild">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Recommendation</span>
+    <span class="badge" style="background:#8a6918;">Recommendation</span>
     <span class="theme-status">MOCKUPS DRAFTED WITH CLAUDE</span><span class="ttag">career</span><span class="ttag">dev-workflow</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Make the homepage a testimonial page with a readiness quiz</h2>
+  <h2 style="border-left:4px solid #8a6918;">Make the homepage a testimonial page with a readiness quiz</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">The current homepage hides its strongest asset: the testimonials sit below a silent autoplay video and an abstract tagline.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>On a 13-inch MacBook the fold ends at 'Try it for free'. The giant autoplay video has no way to turn on audio, the most-clicked element likely does nothing, and the testimonials are below the fold.</li><li><span class="dot" style="background:#93711b;"></span>Cut 'Most education companies try to lift the floor. We want to remove the ceiling' and 'unusually fast learners'. Gifted, IQ and top-<b>1%</b> language shrinks the market — a kid doesn't need to be a genius to benefit.</li><li><span class="dot" style="background:#93711b;"></span>Lead with a testimonial: 'more progress in one week than six months of kindergarten', plus a 'we dropped our tutor' one to handle price. Use AIDA (the <i>Glengarry Glen Ross</i> scene).</li><li><span class="dot" style="background:#93711b;"></span>Bio edits under 'when in doubt, take it out': drop 'unusually', 'high-achieving' and 'top-performing'. Keep the Pocket Gems line, the 'money shot'. Tim is in the middle of cutting his own 870-page manuscript to 350.</li><li><span class="dot" style="background:#93711b;"></span>Mockups made with Claude in a short time, using Lenny Rachitsky's tips on making an AI a designer. Tim rejects 'Some kids are ready to read before school is ready to teach them' because 'ready' and 'read' collide.</li><li><span class="dot" style="background:#93711b;"></span>Leading with price has worked for them. Mockup copy: '<b>$500 </b>a month per child, most families finish in 6-12 months, free 14-day trial', plus a real coach call and 24/7 parent chat.</li><li><span class="dot" style="background:#93711b;"></span>Niels's line Tim loves: 'we don't push kids, we stop making them wait'. Culture-war replies get views but make readers pick a side instead of picturing their own child; the twins video works because it doesn't.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>On a 13-inch MacBook the fold ends at 'Try it for free'. The giant autoplay video has no way to turn on audio, the most-clicked element likely does nothing, and the testimonials are below the fold.</li><li><span class="dot" style="background:#8a6918;"></span>Cut 'Most education companies try to lift the floor. We want to remove the ceiling' and 'unusually fast learners'. Gifted, IQ and top-<b>1%</b> language shrinks the market — a kid doesn't need to be a genius to benefit.</li><li><span class="dot" style="background:#8a6918;"></span>Lead with a testimonial: 'more progress in one week than six months of kindergarten', plus a 'we dropped our tutor' one to handle price. Use AIDA (the <i>Glengarry Glen Ross</i> scene).</li><li><span class="dot" style="background:#8a6918;"></span>Bio edits under 'when in doubt, take it out': drop 'unusually', 'high-achieving' and 'top-performing'. Keep the Pocket Gems line, the 'money shot'. Tim is in the middle of cutting his own 870-page manuscript to 350.</li><li><span class="dot" style="background:#8a6918;"></span>Mockups made with Claude in a short time, using Lenny Rachitsky's tips on making an AI a designer. Tim rejects 'Some kids are ready to read before school is ready to teach them' because 'ready' and 'read' collide.</li><li><span class="dot" style="background:#8a6918;"></span>Leading with price has worked for them. Mockup copy: '<b>$500 </b>a month per child, most families finish in 6-12 months, free 14-day trial', plus a real coach call and 24/7 parent chat.</li><li><span class="dot" style="background:#8a6918;"></span>Niels's line Tim loves: 'we don't push kids, we stop making them wait'. Culture-war replies get views but make readers pick a side instead of picturing their own child; the twins video works because it doesn't.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I would make the main page the testimonial page.&#8221;<cite>— Tim Ferriss</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I would make the main page the testimonial page.&#8221;<cite>— Tim Ferriss</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Every tagline here is a split-test candidate, not a verdict. Tim stresses he's not a parent and has blind spots.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Every tagline here is a split-test candidate, not a verdict. Tim stresses he's not a parent and has blind spots.</div></div>
     </div>
   </div>
 </section>
@@ -284,6 +293,7 @@ html.dark .namechip .stance{color:#fff;}
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

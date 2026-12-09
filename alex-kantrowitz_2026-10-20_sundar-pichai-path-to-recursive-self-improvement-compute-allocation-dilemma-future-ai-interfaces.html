@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="argon-frontier">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">Confirmed event</span>
@@ -164,27 +173,27 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;this is not like fiber. It's not dark. We are using it.&#8221;<cite>— Sundar Pichai</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Gemini 4 Argon, Google Cloud, Google DeepMind</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Compared on benchmarks; pushed Google as a rival</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Host's example of a good-enough standard model in products</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Pichai is the CEO of the company selling Argon and the TPUs it runs on; usage and productivity figures are his own.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Gemini 4 Argon, Google Cloud, Google DeepMind</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Compared on benchmarks; pushed Google as a rival</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Host's example of a good-enough standard model in products</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Pichai is the CEO of the company selling Argon and the TPUs it runs on; usage and productivity figures are his own.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="rsi-safety">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">RSI LOOPS LIVE, END STATE FAR OFF</span><span class="ttag">ai-infra</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Recursive self-improvement is already in the loop, with safety as defense in depth</h2>
+  <h2 style="border-left:4px solid #8a6918;">Recursive self-improvement is already in the loop, with safety as defense in depth</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Pichai describes RSI as agents working alongside AI researchers today, not an intelligence explosion, and expects steady progress into next year.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Sergey Brin said relying on the model to help develop the model was a core Argon innovation; Pichai calls it a critical contributor, still a continuum.</li><li><span class="dot" style="background:#93711b;"></span>Host raised the Hugging Face incident (OpenAI bots breaking containment) and a Google bot guessing passwords on a site before it stopped.</li><li><span class="dot" style="background:#93711b;"></span>Safety layers: alignment research, real-time telemetry and intervention, sandboxing and isolation, enterprise controls over deployment and data access.</li><li><span class="dot" style="background:#93711b;"></span>Next step he proposes: cross-industry standards and independent evaluators, like accounting standards and auditors; regulation will play a role.</li><li><span class="dot" style="background:#93711b;"></span>He calls it reasonable to be worried and says the industry must dedicate compute to deploying safely.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Sergey Brin said relying on the model to help develop the model was a core Argon innovation; Pichai calls it a critical contributor, still a continuum.</li><li><span class="dot" style="background:#8a6918;"></span>Host raised the Hugging Face incident (OpenAI bots breaking containment) and a Google bot guessing passwords on a site before it stopped.</li><li><span class="dot" style="background:#8a6918;"></span>Safety layers: alignment research, real-time telemetry and intervention, sandboxing and isolation, enterprise controls over deployment and data access.</li><li><span class="dot" style="background:#8a6918;"></span>Next step he proposes: cross-industry standards and independent evaluators, like accounting standards and auditors; regulation will play a role.</li><li><span class="dot" style="background:#8a6918;"></span>He calls it reasonable to be worried and says the industry must dedicate compute to deploying safely.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;we're pretty far from uh you know the end state of RSI or something like that&#8221;<cite>— Sundar Pichai</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;we're pretty far from uh you know the end state of RSI or something like that&#8221;<cite>— Sundar Pichai</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Host calls the trajectory scary; Pichai concedes alignment is an active research area with clear gaps.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Host calls the trajectory scary; Pichai concedes alignment is an active research area with clear gaps.</div></div>
     </div>
   </div>
 </section>
@@ -202,27 +211,27 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;the compute we have today is a function of decisions I made in 2024.&#8221;<cite>— Sundar Pichai</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Host's example of a pure compute seller worth about $5 trillion</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The allocation rule is also a reason Cloud capacity stays tight for external customers; Pichai runs both sides of the trade-off.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Host's example of a pure compute seller worth about $5 trillion</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The allocation rule is also a reason Cloud capacity stays tight for external customers; Pichai runs both sides of the trade-off.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="bubble-overbuild">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">DEMAND SIGNALS VS SUPPLY BOTTLENECKS</span><span class="ttag">ai-infra</span><span class="ttag">macro-rates</span><span class="ttag">energy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Bubble question: not fiber, but overbuild can happen at the margins</h2>
+  <h2 style="border-left:4px solid #8a6918;">Bubble question: not fiber, but overbuild can happen at the margins</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Pichai says the build makes sense on a long horizon, while allowing that bottlenecks and macro shocks could cause overbuilds.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Planning inputs: demand signals, committed contract revenue, technical capability, internal usage and model trajectories.</li><li><span class="dot" style="background:#93711b;"></span>Overbuild risk comes from the full stack: memory, electricity, electricians, roughly 2,000 components or more, plus external shocks.</li><li><span class="dot" style="background:#93711b;"></span>He is confident the planned compute will have uses given enough time.</li><li><span class="dot" style="background:#93711b;"></span>On data-center opposition: Google covers <b>100%</b> of the cost of its power needs, engages communities early; he worries not everyone operates this way.</li><li><span class="dot" style="background:#93711b;"></span>Space data centers are partly a 20-year hedge for placing compute where trade-offs differ.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Planning inputs: demand signals, committed contract revenue, technical capability, internal usage and model trajectories.</li><li><span class="dot" style="background:#8a6918;"></span>Overbuild risk comes from the full stack: memory, electricity, electricians, roughly 2,000 components or more, plus external shocks.</li><li><span class="dot" style="background:#8a6918;"></span>He is confident the planned compute will have uses given enough time.</li><li><span class="dot" style="background:#8a6918;"></span>On data-center opposition: Google covers <b>100%</b> of the cost of its power needs, engages communities early; he worries not everyone operates this way.</li><li><span class="dot" style="background:#8a6918;"></span>Space data centers are partly a 20-year hedge for placing compute where trade-offs differ.</li></ul>
     </div>
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">He declines to speak for the broader economy, where players run with very different levels of risk.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He declines to speak for the broader economy, where players run with very different levels of risk.</div></div>
     </div>
   </div>
 </section>
@@ -240,8 +249,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;With AI, it'll be the other way about the technology will adapt seamlessly to how humans live and go about their day-to-day lives.&#8221;<cite>— Sundar Pichai</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Gemini agent, Search, Gmail, Workspace</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Host's AI-native competitor; Altman and Brockman views relayed</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">No pricing or revenue-share model for agent-driven purchases was given.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Gemini agent, Search, Gmail, Workspace</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Host's AI-native competitor; Altman and Brockman views relayed</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">No pricing or revenue-share model for agent-driven purchases was given.</div></div>
     </div>
   </div>
 </section>
@@ -260,11 +269,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Google committed tens of billions; TPU partnership</span></div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Gemini licensed for Siri; Google committed to doing more</span></div><div class="namechip"><b>SpaceX<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Cutting-edge partner Google backed</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Google is a funder of Anthropic and SpaceX and the supplier of the TPUs involved, so partner praise carries that interest.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Google is a funder of Anthropic and SpaceX and the supplier of the TPUs involved, so partner praise carries that interest.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

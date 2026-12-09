@@ -47,11 +47,11 @@ a data file for a video.
   color changes, and that color is the fast-scan signal for what kind of side content it is:
   pull-quote uses the theme's own stance color (it's telling you more about this theme);
   names-in-play uses a fixed neutral slate #65695f (it's reference material, not a stance
-  signal); worth-noting uses a fixed amber #93711b regardless of the theme's stance color (it
+  signal); worth-noting uses a fixed amber #8a6918 regardless of the theme's stance color (it
   always reads as "caution," even inside a green/high-conviction theme). Any of the three is
   omitted if the theme has nothing for it — never an empty card.
 - Stance colors (theme accent bar, badge, bullet dots, pull-quote sidecard only): green
-  #3f6b2e = positive/confirmed-good, amber #93711b = mixed/contested/one-eye-open, gray
+  #3f6b2e = positive/confirmed-good, amber #8a6918 = mixed/contested/one-eye-open, gray
   #65695f = speculative/low-confidence, red #a23f22 = negative/bearish. Names-in-play and
   worth-noting sidecards do NOT use the theme's stance color — they use their own fixed colors
   (above) so they stay visually consistent and scannable across every theme regardless of that
@@ -139,7 +139,7 @@ def load_data(path):
 
 STANCE_COLORS = {
     "green": "#3f6b2e",
-    "amber": "#93711b",
+    "amber": "#8a6918",
     "gray": "#65695f",
     "red": "#a23f22",
 }
@@ -237,14 +237,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -368,7 +368,7 @@ td.idx-thread span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:v
 .hitrow{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);}
 .hitrow:last-child{border-bottom:none;}
 .htype{flex:none;margin-top:1px;padding:3px 9px;border-radius:20px;background:#171916;color:#fffdf8;
-  font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;height:fit-content;}
+  font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;height:fit-content;}
 .hit-body{min-width:0;}
 .hit-text{font-size:14px;line-height:1.5;color:#232520;}
 .hit-cite{color:var(--muted);font-style:italic;font-size:12.5px;}
@@ -477,7 +477,7 @@ def render_snapshot(items):
 
 
 NAMES_ACCENT = "#65695f"  # fixed neutral slate — distinct from stance colors, reads as "reference"
-WATCH_ACCENT = "#93711b"  # fixed amber — reads as "caution", regardless of the theme's own stance color
+WATCH_ACCENT = "#8a6918"  # fixed amber — reads as "caution", regardless of the theme's own stance color
 
 
 def render_theme(t):

@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,19 +159,20 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="dead-ideas">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Cautionary tale</span>
+    <span class="badge" style="background:#8a6918;">Cautionary tale</span>
     <span class="theme-status">THREE YC APPLICATIONS, THEN THE TELEMATICA PIVOT</span><span class="ttag">career</span><span class="ttag">mindset</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Two and a half years on EV APIs taught them to test whether the problem is the customer's problem</h2>
+  <h2 style="border-left:4px solid #8a6918;">Two and a half years on EV APIs taught them to test whether the problem is the customer's problem</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">A good idea for the founders can be a fifth-priority problem for the customer, and that is a signal to move on.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Friends from adjacent dorms at BITS Pilani, building ideas since 2017; the EdTech idea ran about three years and could not expand.</li><li><span class="dot" style="background:#93711b;"></span>Their framework afterward: pick an idea, work on it for three months, and if it does not work, move on, even if that takes ten years.</li><li><span class="dot" style="background:#93711b;"></span>Telematica (APIs for electric vehicles) went from idea to YC application in <b>25 days</b>; they moved from India to London four months after acceptance because the Indian EV market was too small.</li><li><span class="dot" style="background:#93711b;"></span>Consumer demand-response never worked: remote charging control saves about <b>$50 a year</b>, which is not worth risking a car that is uncharged on a work morning; energy companies never found a business use case for the API.</li><li><span class="dot" style="background:#93711b;"></span>During the pivot an early angel investor suggested returning the money and getting a proper job; they concluded the problem might be the market, not themselves.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Friends from adjacent dorms at BITS Pilani, building ideas since 2017; the EdTech idea ran about three years and could not expand.</li><li><span class="dot" style="background:#8a6918;"></span>Their framework afterward: pick an idea, work on it for three months, and if it does not work, move on, even if that takes ten years.</li><li><span class="dot" style="background:#8a6918;"></span>Telematica (APIs for electric vehicles) went from idea to YC application in <b>25 days</b>; they moved from India to London four months after acceptance because the Indian EV market was too small.</li><li><span class="dot" style="background:#8a6918;"></span>Consumer demand-response never worked: remote charging control saves about <b>$50 a year</b>, which is not worth risking a car that is uncharged on a work morning; energy companies never found a business use case for the API.</li><li><span class="dot" style="background:#8a6918;"></span>During the pivot an early angel investor suggested returning the money and getting a proper job; they concluded the problem might be the market, not themselves.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;If it is the fifth priority, it probably isn't a problem we need to solve.&#8221;<cite>— Broccoli co-founder</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;If it is the fifth priority, it probably isn't a problem we need to solve.&#8221;<cite>— Broccoli co-founder</cite></div>
       
       
     </div>
@@ -203,7 +212,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I no longer needed to do direct door-to-door sales.&#8221;<cite>— Broccoli co-founder</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The founders are YC alumni speaking on a YC channel about their own company; all revenue and client figures are company-stated.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The founders are YC alumni speaking on a YC channel about their own company; all revenue and client figures are company-stated.</div></div>
     </div>
   </div>
 </section>
@@ -222,11 +231,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I really can't do anything other than this job.&#8221;<cite>— Broccoli co-founder</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The market figure in the title ($650B) is not cleanly spoken in the captions, so no market-size claim is recorded here.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The market figure in the title ($650B) is not cleanly spoken in the captions, so no market-size claim is recorded here.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

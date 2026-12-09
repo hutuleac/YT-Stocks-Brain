@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="benchmarks-broken">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Structural critique</span>
+    <span class="badge" style="background:#8a6918;">Structural critique</span>
     <span class="theme-status">AI INDEX 2026</span><span class="ttag">ai-infra</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Benchmarks are saturated, flawed and need rethinking</h2>
+  <h2 style="border-left:4px solid #8a6918;">Benchmarks are saturated, flawed and need rethinking</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Every year's benchmarks get surpassed, so the field of benchmarking itself must be reconsidered now that AI is out of the lab.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>The Index adds new benchmarks each year because models have <b>surpassed human capability</b> on the prior ones; the lesson is asking what they actually measure.</li><li><span class="dot" style="background:#93711b;"></span>Alex cites recent revelations around <i>Epoch's FrontierMath Tier 4</i> that the benchmark was broken, so models sit below 100% because definitions were wrong — "the benchmarks themselves are cooked."</li><li><span class="dot" style="background:#93711b;"></span>Parli: benchmarks like <i>ImageNet</i> (2012) were built for labs and did push research forward, but flaws are now known; it's "a call to action."</li><li><span class="dot" style="background:#93711b;"></span>Stanford researchers are working on a <b>science of measurement</b> that predicts real-world deployed performance.</li><li><span class="dot" style="background:#93711b;"></span>Her example: a model that passes the <b>MCAT</b> is not thereby a good doctor.</li><li><span class="dot" style="background:#93711b;"></span>Alex's challenge: AI can already write the report; asked what she'd do with a hypothetical billion dollars, Parli says not all of it can be automated and she'd fund more robust datasets plus Stanford research on education and scientific discovery.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>The Index adds new benchmarks each year because models have <b>surpassed human capability</b> on the prior ones; the lesson is asking what they actually measure.</li><li><span class="dot" style="background:#8a6918;"></span>Alex cites recent revelations around <i>Epoch's FrontierMath Tier 4</i> that the benchmark was broken, so models sit below 100% because definitions were wrong — "the benchmarks themselves are cooked."</li><li><span class="dot" style="background:#8a6918;"></span>Parli: benchmarks like <i>ImageNet</i> (2012) were built for labs and did push research forward, but flaws are now known; it's "a call to action."</li><li><span class="dot" style="background:#8a6918;"></span>Stanford researchers are working on a <b>science of measurement</b> that predicts real-world deployed performance.</li><li><span class="dot" style="background:#8a6918;"></span>Her example: a model that passes the <b>MCAT</b> is not thereby a good doctor.</li><li><span class="dot" style="background:#8a6918;"></span>Alex's challenge: AI can already write the report; asked what she'd do with a hypothetical billion dollars, Parli says not all of it can be automated and she'd fund more robust datasets plus Stanford research on education and scientific discovery.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;If a model can pass the MCAT, that does not make it a good doctor.&#8221;<cite>— Vanessa Parli</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;If a model can pass the MCAT, that does not make it a good doctor.&#8221;<cite>— Vanessa Parli</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Alex frames recursive self-improvement as already here; Parli doesn't endorse that framing.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Alex frames recursive self-improvement as already here; Parli doesn't endorse that framing.</div></div>
     </div>
   </div>
 </section>
@@ -184,26 +193,26 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;We need something better than real GDP.&#8221;<cite>— Alex</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Parli declined to answer how to measure real wealth growth under superintelligence.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Parli declined to answer how to measure real wealth growth under superintelligence.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="sovereign-ai-talent">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Confirmed event</span>
+    <span class="badge" style="background:#8a6918;">Confirmed event</span>
     <span class="theme-status">AI INDEX DATA</span><span class="ttag">geopolitics</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Sovereign AI, export controls and the talent shift</h2>
+  <h2 style="border-left:4px solid #8a6918;">Sovereign AI, export controls and the talent shift</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">The Index tracks sovereignty through models, talent and compute, and the talent data is moving sharply away from the US.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>The 2026 Index added a qualitative <b>AI sovereignty</b> section because the phrase is not well defined; the HAI policy team also released a report on how people use the term.</li><li><span class="dot" style="background:#93711b;"></span>Measured pieces so far: model development, in-country talent and in-country compute — not yet a single sovereignty metric.</li><li><span class="dot" style="background:#93711b;"></span>New talent data (from a firm tracking AI publications and patents): <b>inflow of AI talent into the US dropped 80%</b> over a few years (she can't recall exact numbers), while inflow into <b>India</b> is rising significantly.</li><li><span class="dot" style="background:#93711b;"></span>John's question: US export controls on Nvidia chips to China arguably pushed China toward more efficient open-source models. Parli: the Index didn't foresee it, but it raises questions on <b>effectiveness of export controls</b>.</li><li><span class="dot" style="background:#93711b;"></span>Alex: talent counts alone don't capture innovation, since anyone can now work with AI.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>The 2026 Index added a qualitative <b>AI sovereignty</b> section because the phrase is not well defined; the HAI policy team also released a report on how people use the term.</li><li><span class="dot" style="background:#8a6918;"></span>Measured pieces so far: model development, in-country talent and in-country compute — not yet a single sovereignty metric.</li><li><span class="dot" style="background:#8a6918;"></span>New talent data (from a firm tracking AI publications and patents): <b>inflow of AI talent into the US dropped 80%</b> over a few years (she can't recall exact numbers), while inflow into <b>India</b> is rising significantly.</li><li><span class="dot" style="background:#8a6918;"></span>John's question: US export controls on Nvidia chips to China arguably pushed China toward more efficient open-source models. Parli: the Index didn't foresee it, but it raises questions on <b>effectiveness of export controls</b>.</li><li><span class="dot" style="background:#8a6918;"></span>Alex: talent counts alone don't capture innovation, since anyone can now work with AI.</li></ul>
     </div>
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The talent data vendor name is garbled in the captions and omitted; the 80% figure is Parli's approximate recall.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The talent data vendor name is garbled in the captions and omitted; the 80% figure is Parli's approximate recall.</div></div>
     </div>
   </div>
 </section>
@@ -227,6 +236,7 @@ html.dark .namechip .stance{color:#fff;}
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="ai-debt">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Risk</span>
+    <span class="badge" style="background:#8a6918;">Risk</span>
     <span class="theme-status">FROM OWN CASH TO OTHER PEOPLE'S</span><span class="ttag">ai-infra</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">The AI boom is now debt-financed, with shoes left to drop in 2027</h2>
+  <h2 style="border-left:4px solid #8a6918;">The AI boom is now debt-financed, with shoes left to drop in 2027</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">The shift in who pays is, to Cembalest, the biggest catalyst of this year's volatility.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Tech capex went from a footnote in GDP to a third of the contributions to growth over recent quarters, past the 1999 peak as a share of GDP.</li><li><span class="dot" style="background:#93711b;"></span>Hyperscalers went from funding it from cash flow to borrowing from pensions, insurers and structured credit; widening spreads (150bp in his Meta illustration) raise capital costs for everyone.</li><li><span class="dot" style="background:#93711b;"></span>Corrections so far: S&amp;P 500 down <b>12%</b>, semiconductors and hyperscalers 40%, some cloud names 70%.</li><li><span class="dot" style="background:#93711b;"></span>Open questions: deeply unprofitable neoclouds, competition from open-weight models and how far spreads rise.</li><li><span class="dot" style="background:#93711b;"></span>Heavy token use comes from venture-funded firms spending investor money, not mainly the Fortune 500; earnings of heavy AI adopters show no difference yet.</li><li><span class="dot" style="background:#93711b;"></span>Unlike the dot-com era's unlit fiber, data center vacancy is <b>1%</b>; but both big railroad stalls produced the longest US recessions, one of 10 years.</li><li><span class="dot" style="background:#93711b;"></span>Venture funds still hold about <b>70%</b> of 10-year-old investments they would normally have sold.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Tech capex went from a footnote in GDP to a third of the contributions to growth over recent quarters, past the 1999 peak as a share of GDP.</li><li><span class="dot" style="background:#8a6918;"></span>Hyperscalers went from funding it from cash flow to borrowing from pensions, insurers and structured credit; widening spreads (150bp in his Meta illustration) raise capital costs for everyone.</li><li><span class="dot" style="background:#8a6918;"></span>Corrections so far: S&amp;P 500 down <b>12%</b>, semiconductors and hyperscalers 40%, some cloud names 70%.</li><li><span class="dot" style="background:#8a6918;"></span>Open questions: deeply unprofitable neoclouds, competition from open-weight models and how far spreads rise.</li><li><span class="dot" style="background:#8a6918;"></span>Heavy token use comes from venture-funded firms spending investor money, not mainly the Fortune 500; earnings of heavy AI adopters show no difference yet.</li><li><span class="dot" style="background:#8a6918;"></span>Unlike the dot-com era's unlit fiber, data center vacancy is <b>1%</b>; but both big railroad stalls produced the longest US recessions, one of 10 years.</li><li><span class="dot" style="background:#8a6918;"></span>Venture funds still hold about <b>70%</b> of 10-year-old investments they would normally have sold.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I have never seen a sector go from being the most profitable companies in the entire market&#8221;<cite>— Michael Cembalest</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Newly public; he cannot comment because of JPMorgan's role</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">JPMorgan, Cembalest's employer, sponsors this show and was involved in underwriting Anthropic's listing, which limits what he says about it.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I have never seen a sector go from being the most profitable companies in the entire market&#8221;<cite>— Michael Cembalest</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Newly public; he cannot comment because of JPMorgan's role</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">JPMorgan, Cembalest's employer, sponsors this show and was involved in underwriting Anthropic's listing, which limits what he says about it.</div></div>
     </div>
   </div>
 </section>
@@ -184,7 +193,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I am bullish on the US dollar.&#8221;<cite>— Michael Cembalest</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>GE Vernova (GEV)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · 2027</span></b><span>Turbines for data center power</span></div><div class="namechip"><b>Bloom Energy (BE)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · 2027</span></b><span>Fuel cells turning gas into power</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">He warns that big IPOs selling only 5-10% leave a steady insider overhang after lock-ups, in answer to a SpaceX question.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He warns that big IPOs selling only 5-10% leave a steady insider overhang after lock-ups, in answer to a SpaceX question.</div></div>
     </div>
   </div>
 </section>
@@ -229,17 +238,17 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="jobs-society">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Disruption</span>
+    <span class="badge" style="background:#8a6918;">Disruption</span>
     <span class="theme-status">ALREADY IN THE DATA</span><span class="ttag">career</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Young graduates feel it first; high-cost-of-error work moves slowly</h2>
+  <h2 style="border-left:4px solid #8a6918;">Young graduates feel it first; high-cost-of-error work moves slowly</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Job disruption is measurable in AI-exposed cohorts, and the politics have started.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>David Autor, Daron Acemoglu and Nicholas Bloom find a much harder market for young graduates than three years ago.</li><li><span class="dot" style="background:#93711b;"></span>Where mistakes are costly (air traffic control, mammograms) adoption is slow; claims processing and legal drafting move faster, and law firms are already adjusting associate hiring.</li><li><span class="dot" style="background:#93711b;"></span>Trades such as electricians and pipe fitters are only marginally exposed; radiologists were written off and are now short.</li><li><span class="dot" style="background:#93711b;"></span>Midterm referendums on data centers favoured limits almost everywhere, including Ohio.</li><li><span class="dot" style="background:#93711b;"></span>Operating data centers are one unit, with two under construction and five proposed, almost <b>80%</b> gas powered; he sees this as a 2028 political issue.</li><li><span class="dot" style="background:#93711b;"></span>Advice: white-collar entrants must learn AI tools, Python and prompting; save 5-<b>7%</b> of pre-tax income, not the 3% default.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>David Autor, Daron Acemoglu and Nicholas Bloom find a much harder market for young graduates than three years ago.</li><li><span class="dot" style="background:#8a6918;"></span>Where mistakes are costly (air traffic control, mammograms) adoption is slow; claims processing and legal drafting move faster, and law firms are already adjusting associate hiring.</li><li><span class="dot" style="background:#8a6918;"></span>Trades such as electricians and pipe fitters are only marginally exposed; radiologists were written off and are now short.</li><li><span class="dot" style="background:#8a6918;"></span>Midterm referendums on data centers favoured limits almost everywhere, including Ohio.</li><li><span class="dot" style="background:#8a6918;"></span>Operating data centers are one unit, with two under construction and five proposed, almost <b>80%</b> gas powered; he sees this as a 2028 political issue.</li><li><span class="dot" style="background:#8a6918;"></span>Advice: white-collar entrants must learn AI tools, Python and prompting; save 5-<b>7%</b> of pre-tax income, not the 3% default.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Humans were not built to absorb change like this&#8221;<cite>— Michael Cembalest</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Humans were not built to absorb change like this&#8221;<cite>— Michael Cembalest</cite></div>
       
       
     </div>
@@ -248,19 +257,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="models-chips">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">MOATS UNDER PRESSURE</span><span class="ttag">semis</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Cheaper models and three-day chip switching erode moats</h2>
+  <h2 style="border-left:4px solid #8a6918;">Cheaper models and three-day chip switching erode moats</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Competition is arriving for both the frontier labs and Nvidia.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Open-weight models are 60-<b>70%</b> as good at 20% of the cost; enterprises are building routers to Kimi, GLM and Nemotron.</li><li><span class="dot" style="background:#93711b;"></span>Nvidia held <b>85%</b> revenue share through 2025 but only 30-35% of frontier labs' forward compute deals, the rest going to AMD, Broadcom, Google, Amazon and a little Cerebras.</li><li><span class="dot" style="background:#93711b;"></span>One lab says porting to another accelerator now takes its model 3 days instead of 6-12 months.</li><li><span class="dot" style="background:#93711b;"></span>Nvidia spent <b>60%</b> of operating profit over three quarters on circular financing and may face less Asian demand.</li><li><span class="dot" style="background:#93711b;"></span>Still, its PEG ratio last Friday was far below peers; he calls it a question of price, with the stock up on Jensen Huang's rehiring.</li><li><span class="dot" style="background:#93711b;"></span>Mythos took a 32-step company takeover test from halfway to complete; Alexandr Wang posted that superintelligence is arriving.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Open-weight models are 60-<b>70%</b> as good at 20% of the cost; enterprises are building routers to Kimi, GLM and Nemotron.</li><li><span class="dot" style="background:#8a6918;"></span>Nvidia held <b>85%</b> revenue share through 2025 but only 30-35% of frontier labs' forward compute deals, the rest going to AMD, Broadcom, Google, Amazon and a little Cerebras.</li><li><span class="dot" style="background:#8a6918;"></span>One lab says porting to another accelerator now takes its model 3 days instead of 6-12 months.</li><li><span class="dot" style="background:#8a6918;"></span>Nvidia spent <b>60%</b> of operating profit over three quarters on circular financing and may face less Asian demand.</li><li><span class="dot" style="background:#8a6918;"></span>Still, its PEG ratio last Friday was far below peers; he calls it a question of price, with the stock up on Jensen Huang's rehiring.</li><li><span class="dot" style="background:#8a6918;"></span>Mythos took a 32-step company takeover test from halfway to complete; Alexandr Wang posted that superintelligence is arriving.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I think Nvidia is one of those stocks where it's a it's a question of price.&#8221;<cite>— Michael Cembalest</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#93711b;">UNCERTAIN</span></b><span>Moat narrowing, but a lot of bad news priced in</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">He says data centers in space are oversimplified: cooling is radiative only, and orbital collision cascades (the Kessler effect) are a real limit.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I think Nvidia is one of those stocks where it's a it's a question of price.&#8221;<cite>— Michael Cembalest</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#8a6918;">UNCERTAIN</span></b><span>Moat narrowing, but a lot of bad news priced in</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He says data centers in space are oversimplified: cooling is radiative only, and orbital collision cascades (the Kessler effect) are a real limit.</div></div>
     </div>
   </div>
 </section>
@@ -284,6 +293,7 @@ html.dark .namechip .stance{color:#fff;}
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

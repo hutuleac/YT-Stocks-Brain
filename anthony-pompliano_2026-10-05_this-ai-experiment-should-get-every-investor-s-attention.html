@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="mercor-accounting">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -164,27 +173,27 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;This doesn't mean accountants are replaceable. But it does suggest the job will change significantly, even if model progress stalled today.&#8221;<cite>— Mercor (quoted by Anthony Pompliano)</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Mercor<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Ran and published the accountants-vs-frontier-models study.</span></div><div class="namechip"><b>Ramp<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Among the companies that evaluated the results; agreed AI can't yet close books alone.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Mercor sells AI evaluation and training work, so a strong model result fits its business; the study is small (12 people, 20 attempts).</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Mercor<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Ran and published the accountants-vs-frontier-models study.</span></div><div class="namechip"><b>Ramp<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Among the companies that evaluated the results; agreed AI can't yet close books alone.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Mercor sells AI evaluation and training work, so a strong model result fits its business; the study is small (12 people, 20 attempts).</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="ai-labor">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Positive view</span>
+    <span class="badge" style="background:#8a6918;">Positive view</span>
     <span class="theme-status">LABOR DATA SINCE MID-2025</span><span class="ttag">career</span><span class="ttag">macro-rates</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">AI's first visible dent: finance and tech down 246k jobs while everything else adds 812k</h2>
+  <h2 style="border-left:4px solid #8a6918;">AI's first visible dent: finance and tech down 246k jobs while everything else adds 812k</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Pompliano expects tasks, not roles, to vanish, and calls the fear headlines noise, while conceding the job data already shows AI pressure in finance and tech.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Warren Pies: since mid-2025, finance and tech industries are <b>-246k jobs</b>, all other industries +812k; he expects it to intensify next year and spread to other industries.</li><li><span class="dot" style="background:#93711b;"></span>Pompliano's analogy: big companies once had floors of people doing the books; <b>Excel</b> replaced most of those hours, yet finance teams still employ plenty of people.</li><li><span class="dot" style="background:#93711b;"></span>Expect accountants to shift to higher-value work even if AI eventually closes books on its own.</li><li><span class="dot" style="background:#93711b;"></span>Steve Rattner's New York Times op-ed: since 1830, technology cut the US workweek from <b>69 to 38 hours</b> and raised real income per person roughly 20-fold — "properly managed, A.I. can do the same."</li><li><span class="dot" style="background:#93711b;"></span>His bottom line: no human should spend their time on menial tasks software can automate.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Warren Pies: since mid-2025, finance and tech industries are <b>-246k jobs</b>, all other industries +812k; he expects it to intensify next year and spread to other industries.</li><li><span class="dot" style="background:#8a6918;"></span>Pompliano's analogy: big companies once had floors of people doing the books; <b>Excel</b> replaced most of those hours, yet finance teams still employ plenty of people.</li><li><span class="dot" style="background:#8a6918;"></span>Expect accountants to shift to higher-value work even if AI eventually closes books on its own.</li><li><span class="dot" style="background:#8a6918;"></span>Steve Rattner's New York Times op-ed: since 1830, technology cut the US workweek from <b>69 to 38 hours</b> and raised real income per person roughly 20-fold — "properly managed, A.I. can do the same."</li><li><span class="dot" style="background:#8a6918;"></span>His bottom line: no human should spend their time on menial tasks software can automate.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;You are going to see scary headlines and lots of fear-mongering, but all that is just noise in my opinion.&#8221;<cite>— Anthony Pompliano</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;You are going to see scary headlines and lots of fear-mongering, but all that is just noise in my opinion.&#8221;<cite>— Anthony Pompliano</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Pompliano concedes some job impact as companies find AI's limits and workers retrain; the -246k figure is Pies' read of the data, not his.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Pompliano concedes some job impact as companies find AI's limits and workers retrain; the -246k figure is Pies' read of the data, not his.</div></div>
     </div>
   </div>
 </section>
@@ -203,11 +212,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;Memories, then semis, then ____.&#8221;<cite>— Will Manidis (quoted by Anthony Pompliano)</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Pompliano runs ProCap Financial (Nasdaq: SVIA); an accelerating-AI market narrative suits his business.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Pompliano runs ProCap Financial (Nasdaq: SVIA); an accelerating-AI market narrative suits his business.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

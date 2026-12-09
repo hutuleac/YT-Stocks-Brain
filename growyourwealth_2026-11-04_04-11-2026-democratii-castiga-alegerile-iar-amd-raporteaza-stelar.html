@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="amd-record-q3">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">Confirmed event</span>
@@ -165,83 +174,83 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Pentru noi, raportarea este fundamental pozitiva. Punct.&#8221;<cite>— GrowYourWealth</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>AMD (AMD)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · next quarters</span></b><span>Record Q3, $17B Q4 guide; Data Center ~64% of revenue.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">AMD is one of his four stated priorities in the GYW portfolio, so the positive read comes from a stakeholder.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">AMD is one of his four stated priorities in the GYW portfolio, so the positive read comes from a stakeholder.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="spacex-above-140">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">SPCX $141.31 (+3.62%) · RANGE $137.50-142.74</span><span class="ttag">space</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">SpaceX is back above $140, but the correction isn't over and the AI spend is unproven</h2>
+  <h2 style="border-left:4px solid #8a6918;">SpaceX is back above $140, but the correction isn't over and the AI spend is unproven</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">He calls SpaceX a strategic priority yet warns that AMD's results do not prove SpaceX's own AI projects will earn satisfactory returns.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Tuesday close <b>$141.31</b> (+3.62%), low $137.50, high $142.74, volume over 73 million shares; Monday closed $136.37 after the late-October correction.</li><li><span class="dot" style="background:#93711b;"></span>Instrument check: in his data SPCX is the stock of Space Exploration Technologies Corp. on Nasdaq, not a fund or leveraged product; he tells readers to verify the instrument before any order.</li><li><span class="dot" style="background:#93711b;"></span>Three economic engines: launches, satellite connectivity and AI infrastructure investment. Starlink is recurring communications revenue the market pays high multiples for; launch benefits from rocket reuse competitors still struggle to match.</li><li><span class="dot" style="background:#93711b;"></span>His view of the main advantage is the integration of launch infrastructure with satellite services; the activities need enormous investment and the valuation must ultimately be backed by profit and cash flow.</li><li><span class="dot" style="background:#93711b;"></span>Levels: support <b>$137</b>-138, then $134-136; resistance $142.74-145, then $148-150. Holding $140 and clearing $143-145 would extend the rebound; losing $137-138 raises odds of a return to $134-136.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Tuesday close <b>$141.31</b> (+3.62%), low $137.50, high $142.74, volume over 73 million shares; Monday closed $136.37 after the late-October correction.</li><li><span class="dot" style="background:#8a6918;"></span>Instrument check: in his data SPCX is the stock of Space Exploration Technologies Corp. on Nasdaq, not a fund or leveraged product; he tells readers to verify the instrument before any order.</li><li><span class="dot" style="background:#8a6918;"></span>Three economic engines: launches, satellite connectivity and AI infrastructure investment. Starlink is recurring communications revenue the market pays high multiples for; launch benefits from rocket reuse competitors still struggle to match.</li><li><span class="dot" style="background:#8a6918;"></span>His view of the main advantage is the integration of launch infrastructure with satellite services; the activities need enormous investment and the valuation must ultimately be backed by profit and cash flow.</li><li><span class="dot" style="background:#8a6918;"></span>Levels: support <b>$137</b>-138, then $134-136; resistance $142.74-145, then $148-150. Holding $140 and clearing $143-145 would extend the rebound; losing $137-138 raises odds of a return to $134-136.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Sa nu confundam o sedinta pozitiva cu incheierea unei corectii.&#8221;<cite>— GrowYourWealth</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Sa nu confundam o sedinta pozitiva cu incheierea unei corectii.&#8221;<cite>— GrowYourWealth</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX (SPCX)<span class="stance" style="background:#3f6b2e;">OWNS · High · 5-10 years</span></b><span>Strategic priority; Starlink recurring revenue and launch reuse; AI spend still unproven.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">SPCX is one of his four priorities and a GYW holding, and he asks readers to judge the position against total AI and space exposure.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">SPCX is one of his four priorities and a GYW holding, and he asks readers to judge the position against total AI and space exposure.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="oracle-financing">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">ORCL $126.25 (+5.89%) · $20B RAISE · CLOSE NOV 4</span><span class="ttag">ai-infra</span><span class="ttag">software</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Oracle rebounds, but the $20B financing puts dilution and 7-8.65% debt on the clock</h2>
+  <h2 style="border-left:4px solid #8a6918;">Oracle rebounds, but the $20B financing puts dilution and 7-8.65% debt on the clock</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Demand for Oracle's compute is real; the risk is timing between building data centers and collecting multi-year contract revenue.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Tuesday close <b>$126.25</b> (+5.89%) after -8.76% on Monday; volume over 82 million shares, range $121.35-128.10.</li><li><span class="dot" style="background:#93711b;"></span>Announced Nov 2: 86,206,897 new shares at <b>$116</b> (~$10B) plus $10B of bonds with coupons between 7.00% and 8.65%; expected close Nov 4; proceeds may fund investment, debt repayment and general purposes.</li><li><span class="dot" style="background:#93711b;"></span>Management targets over <b>$225B</b> annual revenue by fiscal 2030, which he says needs exceptional, not just good, operational execution.</li><li><span class="dot" style="background:#93711b;"></span>Risks: share issue dilutes, bond coupons raise obligations, free cash flow stays under pressure while the company builds before it collects.</li><li><span class="dot" style="background:#93711b;"></span>Three indicators he tracks: OCI revenue growth, capital spending, and when free cash flow turns positive.</li><li><span class="dot" style="background:#93711b;"></span>Levels: support <b>$121</b>-122, then $118-119 and the $116 issue price (a financial marker, not a guaranteed support); resistance $128-131.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Tuesday close <b>$126.25</b> (+5.89%) after -8.76% on Monday; volume over 82 million shares, range $121.35-128.10.</li><li><span class="dot" style="background:#8a6918;"></span>Announced Nov 2: 86,206,897 new shares at <b>$116</b> (~$10B) plus $10B of bonds with coupons between 7.00% and 8.65%; expected close Nov 4; proceeds may fund investment, debt repayment and general purposes.</li><li><span class="dot" style="background:#8a6918;"></span>Management targets over <b>$225B</b> annual revenue by fiscal 2030, which he says needs exceptional, not just good, operational execution.</li><li><span class="dot" style="background:#8a6918;"></span>Risks: share issue dilutes, bond coupons raise obligations, free cash flow stays under pressure while the company builds before it collects.</li><li><span class="dot" style="background:#8a6918;"></span>Three indicators he tracks: OCI revenue growth, capital spending, and when free cash flow turns positive.</li><li><span class="dot" style="background:#8a6918;"></span>Levels: support <b>$121</b>-122, then $118-119 and the $116 issue price (a financial marker, not a guaranteed support); resistance $128-131.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;va mintiti singuri cu un multiplu ieftin doar in aparenta&#8221;<cite>— GrowYourWealth</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;va mintiti singuri cu un multiplu ieftin doar in aparenta&#8221;<cite>— GrowYourWealth</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Oracle (ORCL)<span class="stance" style="background:#3f6b2e;">OWNS · Medium · 5-10 years</span></b><span>~$20B equity-plus-bond raise; OCI build-out; $225B FY2030 revenue target.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Oracle is a GYW priority holding; he says a lower price may look attractive but debt and dilution must be in the math.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Oracle is a GYW priority holding; he says a lower price may look attractive but debt and dilution must be in the math.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="thin-rebound-yields">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">NASDAQ +0.83% · DOW -0.38% · US10Y ~4.95%</span><span class="ttag">macro-rates</span><span class="ttag">geopolitics</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">A tech-led rebound on thin participation, with yields rising again</h2>
+  <h2 style="border-left:4px solid #8a6918;">A tech-led rebound on thin participation, with yields rising again</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">The index was held up by a few large caps, so he calls it constructive but not a healthy recovery of the whole market.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Nov 3 closes: S&amp;P 500 <b>7,568.92</b> (+0.36%), Nasdaq 25,372.01 (+0.83%), Dow 51,786.72 (-0.38%), Russell 2000 2,812.45 (+0.23%).</li><li><span class="dot" style="background:#93711b;"></span>Most S&amp;P 500 stocks closed red; Nvidia rose ~<b>2.3%</b>, Microsoft and Amazon helped, Apple fell ~1.9% on component-cost and margin worries.</li><li><span class="dot" style="background:#93711b;"></span>He wants broader participation, a steadier VIX (about 20.8, slightly lower) and Russell 2000 resilience before calling it a recovery.</li><li><span class="dot" style="background:#93711b;"></span>US10Y ~<b>4.95%</b> and US2Y ~4.61%, both higher, after ~7.5 million September job openings; higher rates hit first the companies funding expansion with borrowed money.</li><li><span class="dot" style="background:#93711b;"></span>WTI about <b>$96, </b>still falling on Iran de-escalation talk; he builds no thesis on negotiations.</li><li><span class="dot" style="background:#93711b;"></span>For Nov 4: positive case (AMD holds gains, Oracle stabilizes, yields calm) has the Nasdaq testing 25,500-25,600; base case is consolidation with rotation between AI and other sectors; negative case (yields up, election uncertainty, AMD sold at the open) makes 25,200-25,000 important. Levels are references, not predictions.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Nov 3 closes: S&amp;P 500 <b>7,568.92</b> (+0.36%), Nasdaq 25,372.01 (+0.83%), Dow 51,786.72 (-0.38%), Russell 2000 2,812.45 (+0.23%).</li><li><span class="dot" style="background:#8a6918;"></span>Most S&amp;P 500 stocks closed red; Nvidia rose ~<b>2.3%</b>, Microsoft and Amazon helped, Apple fell ~1.9% on component-cost and margin worries.</li><li><span class="dot" style="background:#8a6918;"></span>He wants broader participation, a steadier VIX (about 20.8, slightly lower) and Russell 2000 resilience before calling it a recovery.</li><li><span class="dot" style="background:#8a6918;"></span>US10Y ~<b>4.95%</b> and US2Y ~4.61%, both higher, after ~7.5 million September job openings; higher rates hit first the companies funding expansion with borrowed money.</li><li><span class="dot" style="background:#8a6918;"></span>WTI about <b>$96, </b>still falling on Iran de-escalation talk; he builds no thesis on negotiations.</li><li><span class="dot" style="background:#8a6918;"></span>For Nov 4: positive case (AMD holds gains, Oracle stabilizes, yields calm) has the Nasdaq testing 25,500-25,600; base case is consolidation with rotation between AI and other sectors; negative case (yields up, election uncertainty, AMD sold at the open) makes 25,200-25,000 important. Levels are references, not predictions.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Piata poate reactiona emotional cateva sedinte.&#8221;<cite>— GrowYourWealth</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Piata poate reactiona emotional cateva sedinte.&#8221;<cite>— GrowYourWealth</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">His preface urges followers to keep buying through events and expects stabilization from Monday; that is a conviction, not a forecast.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">His preface urges followers to keep buying through events and expects stabilization from Monday; that is a conviction, not a forecast.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="midterms-portfolio-sensitivity">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">DEMOCRATS PROJECTED TO WIN HOUSE · NOT CERTIFIED</span><span class="ttag">policy</span><span class="ttag">macro-rates</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Democrats gain at the midterms; he maps how each holding is exposed, and does not liquidate</h2>
+  <h2 style="border-left:4px solid #8a6918;">Democrats gain at the midterms; he maps how each holding is exposed, and does not liquidate</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Political repricing is a 1-4 week volatility risk and a 3-12 month policy question, and he says it doesn't change Fed policy or the competitive position of his holdings.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Per Associated Press and Reuters, Democrats won Senate races in Texas, South Carolina, North Carolina and Ohio and made governor gains; control of both chambers is not final and results are projections, not legal certification.</li><li><span class="dot" style="background:#93711b;"></span>First market reaction: US index futures down, Asian AI stocks under pressure, dollar weaker, Treasuries up (yields down), which prices a less friendly Congress and more tech regulation.</li><li><span class="dot" style="background:#93711b;"></span>Next 1-4 weeks (mechanisms, not a forecast): higher index volatility, selective pressure on AI names, possibly lower US10Y, weaker dollar, higher VIX.</li><li><span class="dot" style="background:#93711b;"></span>Main near-term risk is a further correction in high-valuation growth if stricter AI rules are priced; lower yields are the offset.</li><li><span class="dot" style="background:#93711b;"></span>3-12 months: scenario A (Democrat House, Republican Senate) is a divided Congress with less risk of fast fiscal change but budget fights; scenario B (both chambers) means stronger oversight, investigations and budget leverage, tempered by the presidential veto and Senate procedure.</li><li><span class="dot" style="background:#93711b;"></span>Sensitivity: high for ORCL, NBIS, IREN (AI rules, financing), PLTR and ONDS (defense and federal budgets), META (AI, privacy, antitrust); medium-high for SPCX, RKLB, ASTS, AMD, AVGO, TSLA, SOFI, HOOD; medium for LEU.</li><li><span class="dot" style="background:#93711b;"></span>Three priorities: keep a cash reserve, monitor combined weight of AI and financing-dependent names, and scale in only where fundamentals justify the valuation; he would not liquidate strategic positions, nor use every dip for aggressive buying.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Per Associated Press and Reuters, Democrats won Senate races in Texas, South Carolina, North Carolina and Ohio and made governor gains; control of both chambers is not final and results are projections, not legal certification.</li><li><span class="dot" style="background:#8a6918;"></span>First market reaction: US index futures down, Asian AI stocks under pressure, dollar weaker, Treasuries up (yields down), which prices a less friendly Congress and more tech regulation.</li><li><span class="dot" style="background:#8a6918;"></span>Next 1-4 weeks (mechanisms, not a forecast): higher index volatility, selective pressure on AI names, possibly lower US10Y, weaker dollar, higher VIX.</li><li><span class="dot" style="background:#8a6918;"></span>Main near-term risk is a further correction in high-valuation growth if stricter AI rules are priced; lower yields are the offset.</li><li><span class="dot" style="background:#8a6918;"></span>3-12 months: scenario A (Democrat House, Republican Senate) is a divided Congress with less risk of fast fiscal change but budget fights; scenario B (both chambers) means stronger oversight, investigations and budget leverage, tempered by the presidential veto and Senate procedure.</li><li><span class="dot" style="background:#8a6918;"></span>Sensitivity: high for ORCL, NBIS, IREN (AI rules, financing), PLTR and ONDS (defense and federal budgets), META (AI, privacy, antitrust); medium-high for SPCX, RKLB, ASTS, AMD, AVGO, TSLA, SOFI, HOOD; medium for LEU.</li><li><span class="dot" style="background:#8a6918;"></span>Three priorities: keep a cash reserve, monitor combined weight of AI and financing-dependent names, and scale in only where fundamentals justify the valuation; he would not liquidate strategic positions, nor use every dip for aggressive buying.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Aceasta este o evaluare a mecanismelor probabile, nu o prognoza certa.&#8221;<cite>— GrowYourWealth</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Aceasta este o evaluare a mecanismelor probabile, nu o prognoza certa.&#8221;<cite>— GrowYourWealth</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">He says Oracle, Nebius, AMD and Broadcom depend more on contracts, capacity use, financing and cloud-customer spend than on the House majority.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He says Oracle, Nebius, AMD and Broadcom depend more on contracts, capacity use, financing and cloud-customer spend than on the House majority.</div></div>
     </div>
   </div>
 </section>
@@ -259,12 +268,13 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Ne-au aratat si de ce nu trebuie supradimensionate.&#8221;<cite>— GrowYourWealth</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nebius (NBIS)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>+7.25% rebound; GPU capacity demand versus financing and utilization.</span></div><div class="namechip"><b>IREN (IREN)<span class="stance" style="background:#3f6b2e;">OWNS · Low</span></b><span>+11.08%, best in the portfolio; don't oversize.</span></div><div class="namechip"><b>Broadcom (AVGO)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Custom accelerators and networking exposure.</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Ad monetization and AI spend; capex versus free cash flow.</span></div><div class="namechip"><b>Palantir (PLTR)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Strong revenue, valuation and new-contract slowdown penalized.</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Autonomy, energy and auto margins.</span></div><div class="namechip"><b>Rocket Lab (RKLB)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Contracts and Neutron execution.</span></div><div class="namechip"><b>AST SpaceMobile (ASTS)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Launches, approvals, partnership monetization.</span></div><div class="namechip"><b>SoFi (SOFI)<span class="stance" style="background:#3f6b2e;">OWNS · Low</span></b><span>Profitability, deposits, credit quality.</span></div><div class="namechip"><b>Robinhood (HOOD)<span class="stance" style="background:#3f6b2e;">OWNS · Low</span></b><span>Trading activity and product diversification.</span></div><div class="namechip"><b>Ondas (ONDS)<span class="stance" style="background:#3f6b2e;">OWNS · Low</span></b><span>Contracts converting into cash matter more than short-interest swings.</span></div><div class="namechip"><b>Centrus Energy (LEU)<span class="stance" style="background:#3f6b2e;">OWNS · Low</span></b><span>Nuclear fuel capacity as the strategic catalyst.</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>+~2.3% on Tuesday, leading the tech rebound.</span></div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>-~1.9% on component-cost and margin worries.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">These are his own portfolio holdings, so every read comes from an owner; prices are the official Nov 3 closes, not extended-hours quotes.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nebius (NBIS)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>+7.25% rebound; GPU capacity demand versus financing and utilization.</span></div><div class="namechip"><b>IREN (IREN)<span class="stance" style="background:#3f6b2e;">OWNS · Low</span></b><span>+11.08%, best in the portfolio; don't oversize.</span></div><div class="namechip"><b>Broadcom (AVGO)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Custom accelerators and networking exposure.</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Ad monetization and AI spend; capex versus free cash flow.</span></div><div class="namechip"><b>Palantir (PLTR)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Strong revenue, valuation and new-contract slowdown penalized.</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Autonomy, energy and auto margins.</span></div><div class="namechip"><b>Rocket Lab (RKLB)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Contracts and Neutron execution.</span></div><div class="namechip"><b>AST SpaceMobile (ASTS)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Launches, approvals, partnership monetization.</span></div><div class="namechip"><b>SoFi (SOFI)<span class="stance" style="background:#3f6b2e;">OWNS · Low</span></b><span>Profitability, deposits, credit quality.</span></div><div class="namechip"><b>Robinhood (HOOD)<span class="stance" style="background:#3f6b2e;">OWNS · Low</span></b><span>Trading activity and product diversification.</span></div><div class="namechip"><b>Ondas (ONDS)<span class="stance" style="background:#3f6b2e;">OWNS · Low</span></b><span>Contracts converting into cash matter more than short-interest swings.</span></div><div class="namechip"><b>Centrus Energy (LEU)<span class="stance" style="background:#3f6b2e;">OWNS · Low</span></b><span>Nuclear fuel capacity as the strategic catalyst.</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>+~2.3% on Tuesday, leading the tech rebound.</span></div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>-~1.9% on component-cost and margin worries.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">These are his own portfolio holdings, so every read comes from an owner; prices are the official Nov 3 closes, not extended-hours quotes.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

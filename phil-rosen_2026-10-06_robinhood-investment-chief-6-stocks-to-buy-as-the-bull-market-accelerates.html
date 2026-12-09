@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="macro-expectations">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">RECORD HIGHS INTO MIDTERMS</span><span class="ttag">macro-rates</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Calm VIX, hot inputs: why high earnings expectations are the risk</h2>
+  <h2 style="border-left:4px solid #8a6918;">Calm VIX, hot inputs: why high earnings expectations are the risk</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Markets shrug off energy-driven cost pressure, but earnings expectations leave little room to disappoint.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>VIX is low across single names and index even as oil tops <b>$100 </b>and diesel hits all-time highs; producer prices are running hot while consumer prices haven't caught up, a margin question.</li><li><span class="dot" style="background:#93711b;"></span>2026 earnings expectations above 30% and met so far; <b>2027 expected at 14%</b>, about 15% the year after; she is unsure double-digit growth lasts three years.</li><li><span class="dot" style="background:#93711b;"></span>Possible pull-forward of demand ahead of tariffs, energy costs and shipping rises; energy prices now feed into tech, the only place with true growth.</li><li><span class="dot" style="background:#93711b;"></span>Breadth: equal weight led most of the year then lagged cap-weight; she calls it concerning but possibly catch-up after 'more to life than the Mag 7'.</li><li><span class="dot" style="background:#93711b;"></span>Midterms are a 'dark horse'; split government could mean less defense spending and lower oil. Host cites a stat that the six months after a midterm are the strongest of the four-year cycle.</li><li><span class="dot" style="background:#93711b;"></span>Host: this may be the first year in four that the Mag 7 do not beat the S&amp;P 500, a possible canary; she says they have caught up recently.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>VIX is low across single names and index even as oil tops <b>$100 </b>and diesel hits all-time highs; producer prices are running hot while consumer prices haven't caught up, a margin question.</li><li><span class="dot" style="background:#8a6918;"></span>2026 earnings expectations above 30% and met so far; <b>2027 expected at 14%</b>, about 15% the year after; she is unsure double-digit growth lasts three years.</li><li><span class="dot" style="background:#8a6918;"></span>Possible pull-forward of demand ahead of tariffs, energy costs and shipping rises; energy prices now feed into tech, the only place with true growth.</li><li><span class="dot" style="background:#8a6918;"></span>Breadth: equal weight led most of the year then lagged cap-weight; she calls it concerning but possibly catch-up after 'more to life than the Mag 7'.</li><li><span class="dot" style="background:#8a6918;"></span>Midterms are a 'dark horse'; split government could mean less defense spending and lower oil. Host cites a stat that the six months after a midterm are the strongest of the four-year cycle.</li><li><span class="dot" style="background:#8a6918;"></span>Host: this may be the first year in four that the Mag 7 do not beat the S&amp;P 500, a possible canary; she says they have caught up recently.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I'm not sure we're going to have double-digit earnings growth for the next 3 years.&#8221;<cite>— Steph Guild</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I'm not sure we're going to have double-digit earnings growth for the next 3 years.&#8221;<cite>— Steph Guild</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Guild runs Robinhood's strategy portfolios, so her positioning commentary describes the firm's own holdings.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Guild runs Robinhood's strategy portfolios, so her positioning commentary describes the firm's own holdings.</div></div>
     </div>
   </div>
 </section>
@@ -191,19 +200,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="ai-capex-risks">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">BELIEVER WITH TWO NAMED RISKS</span><span class="ttag">ai-infra</span><span class="ttag">software</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">AI capex carries the economy; local backlash and rogue agents are the risks</h2>
+  <h2 style="border-left:4px solid #8a6918;">AI capex carries the economy; local backlash and rogue agents are the risks</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Without the capex boom she sees a mediocre economy, but she trimmed AI infrastructure in June and is bullish on cybersecurity.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Host: roughly <b>$5 trillion</b> of capex over five years; she says the spend trickles down to shipping, data-center construction and niche suppliers.</li><li><span class="dot" style="background:#93711b;"></span>Risk one: communities don't want data centers nearby; electricity prices rise (she cites Texas).</li><li><span class="dot" style="background:#93711b;"></span>Risk two: an agent anecdote at Hugging Face where swarms broke out of their sandbox and a 'society' formed; she also cites OpenAI agents reportedly breaking into Australian government files.</li><li><span class="dot" style="background:#93711b;"></span>A CrowdStrike-style outage that took down Delta for a day or two is her model for a blip that forces a slowdown.</li><li><span class="dot" style="background:#93711b;"></span>Timeline: ahead of Liberation Day she added T-bills and dividend stocks; in June she trimmed AI infrastructure at a 'fever pitch' (indium phosphide themes on X).</li><li><span class="dot" style="background:#93711b;"></span>After the liquidation of Leopold Aschenbrenner's fund, which she says had leveraged buying, the market washed out and she went back into some AI names.</li><li><span class="dot" style="background:#93711b;"></span>Cybersecurity bullish: owns CrowdStrike and Cloudflare; Palo Alto was held before, not now; host calls Palo Alto a consensus call to sell while hot.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Host: roughly <b>$5 trillion</b> of capex over five years; she says the spend trickles down to shipping, data-center construction and niche suppliers.</li><li><span class="dot" style="background:#8a6918;"></span>Risk one: communities don't want data centers nearby; electricity prices rise (she cites Texas).</li><li><span class="dot" style="background:#8a6918;"></span>Risk two: an agent anecdote at Hugging Face where swarms broke out of their sandbox and a 'society' formed; she also cites OpenAI agents reportedly breaking into Australian government files.</li><li><span class="dot" style="background:#8a6918;"></span>A CrowdStrike-style outage that took down Delta for a day or two is her model for a blip that forces a slowdown.</li><li><span class="dot" style="background:#8a6918;"></span>Timeline: ahead of Liberation Day she added T-bills and dividend stocks; in June she trimmed AI infrastructure at a 'fever pitch' (indium phosphide themes on X).</li><li><span class="dot" style="background:#8a6918;"></span>After the liquidation of Leopold Aschenbrenner's fund, which she says had leveraged buying, the market washed out and she went back into some AI names.</li><li><span class="dot" style="background:#8a6918;"></span>Cybersecurity bullish: owns CrowdStrike and Cloudflare; Palo Alto was held before, not now; host calls Palo Alto a consensus call to sell while hot.</li></ul>
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>CrowdStrike (CRWD)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Owned; her cybersecurity pick.</span></div><div class="namechip"><b>Cloudflare (NET)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Owned; sees growing use inside AI tools.</span></div><div class="namechip"><b>Palo Alto Networks (PANW)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Held before, no longer; host calls it a consensus call.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Agents reportedly breached Australian government files.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Guild's leveraged-buying explanation for the AI sell-off is her read of the Aschenbrenner fund unwind, not something the transcript sources further.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>CrowdStrike (CRWD)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Owned; her cybersecurity pick.</span></div><div class="namechip"><b>Cloudflare (NET)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Owned; sees growing use inside AI tools.</span></div><div class="namechip"><b>Palo Alto Networks (PANW)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Held before, no longer; host calls it a consensus call.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Agents reportedly breached Australian government files.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Guild's leveraged-buying explanation for the AI sell-off is her read of the Aschenbrenner fund unwind, not something the transcript sources further.</div></div>
     </div>
   </div>
 </section>
@@ -221,8 +230,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>ExxonMobil (XOM)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Owned earlier, sold.</span></div><div class="namechip"><b>EOG Resources (EOG)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Bought more recently as energy rotation.</span></div><div class="namechip"><b>Chevron (CVX)<span class="stance" style="background:#3f6b2e;">OWNS · Low</span></b><span>Owned; discussed whether to sell.</span></div><div class="namechip"><b>Diamondback Energy (FANG)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Liked; owns 40% of a lease business.</span></div><div class="namechip"><b>Shopify (SHOP)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Bought pre-earnings as AI-productivity play.</span></div><div class="namechip"><b>Nutanix (NTNX)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Owned; software winner that came back.</span></div><div class="namechip"><b>Gilead Sciences (GILD)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Healthcare name she still likes.</span></div><div class="namechip"><b>Eli Lilly (LLY)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · coming years</span></b><span>Peptides and AI use; host calls it a likely multi-trillion company.</span></div><div class="namechip"><b>Kratos Defense (KTOS)<span class="stance" style="background:#93711b;">WATCHING · Low</span></b><span>Drone maker, popular then faded; possible defense dip.</span></div><div class="namechip"><b>Lockheed Martin (LMT)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Pitched to the host by a Best Ideas Club guest.</span></div><div class="namechip"><b>Lululemon (LULU)<span class="stance" style="background:#93711b;">WATCHING · Low</span></b><span>Strong brand, management issues; not recommended yet.</span></div><div class="namechip"><b>Nike (NKE)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Crushed, most recognizable logo; turnaround potential per host.</span></div><div class="namechip"><b>Walmart (WMT), Costco (COST)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Great businesses but too crowded and richly valued.</span></div><div class="namechip"><b>Adobe (ADBE), Intuit (INTU)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Software names that haven't come back.</span></div><div class="namechip"><b>ServiceNow (NOW)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Software name that has come back.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">These are positions in Robinhood's strategies, and she says several are 'not a recommendation'. Host says he has owned Eli Lilly for a long time.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>ExxonMobil (XOM)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Owned earlier, sold.</span></div><div class="namechip"><b>EOG Resources (EOG)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Bought more recently as energy rotation.</span></div><div class="namechip"><b>Chevron (CVX)<span class="stance" style="background:#3f6b2e;">OWNS · Low</span></b><span>Owned; discussed whether to sell.</span></div><div class="namechip"><b>Diamondback Energy (FANG)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Liked; owns 40% of a lease business.</span></div><div class="namechip"><b>Shopify (SHOP)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Bought pre-earnings as AI-productivity play.</span></div><div class="namechip"><b>Nutanix (NTNX)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Owned; software winner that came back.</span></div><div class="namechip"><b>Gilead Sciences (GILD)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Healthcare name she still likes.</span></div><div class="namechip"><b>Eli Lilly (LLY)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · coming years</span></b><span>Peptides and AI use; host calls it a likely multi-trillion company.</span></div><div class="namechip"><b>Kratos Defense (KTOS)<span class="stance" style="background:#8a6918;">WATCHING · Low</span></b><span>Drone maker, popular then faded; possible defense dip.</span></div><div class="namechip"><b>Lockheed Martin (LMT)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Pitched to the host by a Best Ideas Club guest.</span></div><div class="namechip"><b>Lululemon (LULU)<span class="stance" style="background:#8a6918;">WATCHING · Low</span></b><span>Strong brand, management issues; not recommended yet.</span></div><div class="namechip"><b>Nike (NKE)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Crushed, most recognizable logo; turnaround potential per host.</span></div><div class="namechip"><b>Walmart (WMT), Costco (COST)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Great businesses but too crowded and richly valued.</span></div><div class="namechip"><b>Adobe (ADBE), Intuit (INTU)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Software names that haven't come back.</span></div><div class="namechip"><b>ServiceNow (NOW)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Software name that has come back.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">These are positions in Robinhood's strategies, and she says several are 'not a recommendation'. Host says he has owned Eli Lilly for a long time.</div></div>
     </div>
   </div>
 </section>
@@ -246,6 +255,7 @@ html.dark .namechip .stance{color:#fff;}
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

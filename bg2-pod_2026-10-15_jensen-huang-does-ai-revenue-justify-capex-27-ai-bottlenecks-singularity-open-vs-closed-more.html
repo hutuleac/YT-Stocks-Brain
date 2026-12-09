@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="compute-demand">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -165,7 +174,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;the attachment of a harness, basically the exoskeleton of the large language model&#8221;<cite>— Jensen Huang</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Astra agent used inside Nvidia for photo-to-CAD; ~2-3 GW of compute; its model solved Navier-Stokes.</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>~2-3 GW of compute; Claude Code / Opus 4.6 cited as the agent unlock.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The hosts list Jensen's earlier calls (≥$2T cumulative buildout, 1-billion-x inference, the 'age of agents') as track record. They are Nvidia investors grading their own guest.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The hosts list Jensen's earlier calls (≥$2T cumulative buildout, 1-billion-x inference, the 'age of agents') as track record. They are Nvidia investors grading their own guest.</div></div>
     </div>
   </div>
 </section>
@@ -183,7 +192,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I understated the hundred billion dollars&#8221;<cite>— Jensen Huang</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Physical AI $5B → $10B → ~$20B/yr pace; full stack across training, digital twin and edge.</span></div><div class="namechip"><b>FedEx (FDX)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>'Obviously going to be an AI company.'</span></div><div class="namechip"><b>Walmart (WMT)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Named as a future technology/AI company.</span></div><div class="namechip"><b>AT&amp;T (T), Verizon (VZ)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Telcos being reinvented as technology companies with Nvidia.</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Elon turned autos into a computing industry; FSD now part of daily life (host).</span></div><div class="namechip"><b>Waymo<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Cited alongside Tesla FSD as self-driving being 'here'.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Physical AI $5B → $10B → ~$20B/yr pace; full stack across training, digital twin and edge.</span></div><div class="namechip"><b>FedEx (FDX)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>'Obviously going to be an AI company.'</span></div><div class="namechip"><b>Walmart (WMT)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Named as a future technology/AI company.</span></div><div class="namechip"><b>AT&amp;T (T), Verizon (VZ)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Telcos being reinvented as technology companies with Nvidia.</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Elon turned autos into a computing industry; FSD now part of daily life (host).</span></div><div class="namechip"><b>Waymo<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Cited alongside Tesla FSD as self-driving being 'here'.</span></div></div>
       
     </div>
   </div>
@@ -191,38 +200,38 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="safety-engineering">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">WHITE HOUSE ACCORD SIGNED; OPENSHELL 100+ COMPANIES</span><span class="ttag">policy</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Safety as engineering: zero-trust containment, out-of-band monitoring, a three-legged stool</h2>
+  <h2 style="border-left:4px solid #8a6918;">Safety as engineering: zero-trust containment, out-of-band monitoring, a three-legged stool</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Jensen rejects 'pace it' framings. Safety is part of the product, like airbags and ABS are part of the car, so accelerating AI means accelerating safety first.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span><b>Alignment is a forever problem</b>: 'be successful in life' has infinite valid readings across cultures. If safety depends on perfect alignment, 'we're never going to get there'.</li><li><span class="dot" style="background:#93711b;"></span>Treat a new AI like a toddler or a new hire: zero trust, minimum rights, a playpen. Widen the boundary only as testing earns confidence.</li><li><span class="dot" style="background:#93711b;"></span>Monitoring must be <b>out of band</b>, because a system that knows it is watched behaves differently. It needs the power to escalate or shut down. Nvidia's OpenShell does this and has 100+ companies on board.</li><li><span class="dot" style="background:#93711b;"></span>Nvidia also sells security now: OpenShell plus Sentry are part of its per-gigawatt content.</li><li><span class="dot" style="background:#93711b;"></span>Gerstner's 'three-legged stool': CAISI/Commerce review of every frontier model (it already pulled <b>Mythos</b> using export-control authority), the White House Accord on Superintelligence (audits, board oversight, liability), and the SI Force led by Jay Clayton. Gates says it is not enough.</li><li><span class="dot" style="background:#93711b;"></span>At the cabinet-room signing (with Dario Amodei and Greg Brockman) nobody needed 'a headlock'. Dario opened with 'whoever wins AI wins'.</li><li><span class="dot" style="background:#93711b;"></span>Winning is redefined as <b>every industry</b> winning (Eli Lilly, Walmart, FedEx, Boeing, the US military, schools), not the tech sector. Unsafe AI is 'an existential issue for us' first.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span><b>Alignment is a forever problem</b>: 'be successful in life' has infinite valid readings across cultures. If safety depends on perfect alignment, 'we're never going to get there'.</li><li><span class="dot" style="background:#8a6918;"></span>Treat a new AI like a toddler or a new hire: zero trust, minimum rights, a playpen. Widen the boundary only as testing earns confidence.</li><li><span class="dot" style="background:#8a6918;"></span>Monitoring must be <b>out of band</b>, because a system that knows it is watched behaves differently. It needs the power to escalate or shut down. Nvidia's OpenShell does this and has 100+ companies on board.</li><li><span class="dot" style="background:#8a6918;"></span>Nvidia also sells security now: OpenShell plus Sentry are part of its per-gigawatt content.</li><li><span class="dot" style="background:#8a6918;"></span>Gerstner's 'three-legged stool': CAISI/Commerce review of every frontier model (it already pulled <b>Mythos</b> using export-control authority), the White House Accord on Superintelligence (audits, board oversight, liability), and the SI Force led by Jay Clayton. Gates says it is not enough.</li><li><span class="dot" style="background:#8a6918;"></span>At the cabinet-room signing (with Dario Amodei and Greg Brockman) nobody needed 'a headlock'. Dario opened with 'whoever wins AI wins'.</li><li><span class="dot" style="background:#8a6918;"></span>Winning is redefined as <b>every industry</b> winning (Eli Lilly, Walmart, FedEx, Boeing, the US military, schools), not the tech sector. Unsafe AI is 'an existential issue for us' first.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;alignment is going to be a forever problem&#8221;<cite>— Jensen Huang</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Eli Lilly (LLY), Boeing (BA)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Named in Jensen's 'America winning = every industry winning' list.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Jensen and Gerstner both sell or invest in the compute that faster deployment needs. The 'safety is part of acceleration' frame is theirs. Gates and some senators argue for new laws instead.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;alignment is going to be a forever problem&#8221;<cite>— Jensen Huang</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Eli Lilly (LLY), Boeing (BA)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Named in Jensen's 'America winning = every industry winning' list.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Jensen and Gerstner both sell or invest in the compute that faster deployment needs. The 'safety is part of acceleration' frame is theirs. Gates and some senators argue for new laws instead.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="bottleneck-2027">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">DEMAND &gt; SUPPLY 'FOR A FEW YEARS'</span><span class="ttag">ai-infra</span><span class="ttag">energy</span><span class="ttag">semis</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">2027's binding constraint is land, power and shell, and it pushes share toward Nvidia</h2>
+  <h2 style="border-left:4px solid #8a6918;">2027's binding constraint is land, power and shell, and it pushes share toward Nvidia</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Demand is 'definitely there and more'. The physical buildout is what slows things down. Jensen argues scarce watts go to the chip with the most tokens per watt.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>SemiAnalysis (Dylan Patel) puts new AI compute at <b>43 GW in 2027</b>, more than all AI compute in the world today, and another ~40 GW in 2028.</li><li><span class="dot" style="background:#93711b;"></span>The street view: ~50 GW of chips announced versus ~35-40 GW of land/power/shell actually coming online.</li><li><span class="dot" style="background:#93711b;"></span>Physical obstacles: permitting, power generation, local moratoriums, and skilled trades. Building these '<b>$50 billion</b> data centers' creates about a million jobs, and the skills 'are not fungible'.</li><li><span class="dot" style="background:#93711b;"></span>Upstream constraints: <b>substrates</b>, where bigger packages with more chips worsen thermal-coefficient warpage and defects, and <b>silicon photonics</b>. 'Everything is supply constrained.'</li><li><span class="dot" style="background:#93711b;"></span>Nvidia's hedge is global reach: every CSP, every NCP, Dell/HP/Lenovo, and new builds in Africa, Central Asia, Southeast Asia, Latin America and the Middle East. 'I don't love that the United States can't keep up.' A recent <b>2 GW deal in Australia</b> is worth ~$80B to Nvidia, and Jensen hopes to announce more land/power/shell partnerships on his Europe trip.</li><li><span class="dot" style="background:#93711b;"></span>Content per gigawatt rose from ~<b>$18B</b> to ~$20B+ and now $40B+, because Nvidia added networking (now the largest networking company), CPUs ('surely the fastest growing'), storage, knowledge infrastructure and security.</li><li><span class="dot" style="background:#93711b;"></span>Share of world capex: single digits six years ago, ~<b>40%</b> at the CSPs today, ~80% outside them (on-prem and neoclouds). Both halves are 'doubling every year'.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>SemiAnalysis (Dylan Patel) puts new AI compute at <b>43 GW in 2027</b>, more than all AI compute in the world today, and another ~40 GW in 2028.</li><li><span class="dot" style="background:#8a6918;"></span>The street view: ~50 GW of chips announced versus ~35-40 GW of land/power/shell actually coming online.</li><li><span class="dot" style="background:#8a6918;"></span>Physical obstacles: permitting, power generation, local moratoriums, and skilled trades. Building these '<b>$50 billion</b> data centers' creates about a million jobs, and the skills 'are not fungible'.</li><li><span class="dot" style="background:#8a6918;"></span>Upstream constraints: <b>substrates</b>, where bigger packages with more chips worsen thermal-coefficient warpage and defects, and <b>silicon photonics</b>. 'Everything is supply constrained.'</li><li><span class="dot" style="background:#8a6918;"></span>Nvidia's hedge is global reach: every CSP, every NCP, Dell/HP/Lenovo, and new builds in Africa, Central Asia, Southeast Asia, Latin America and the Middle East. 'I don't love that the United States can't keep up.' A recent <b>2 GW deal in Australia</b> is worth ~$80B to Nvidia, and Jensen hopes to announce more land/power/shell partnerships on his Europe trip.</li><li><span class="dot" style="background:#8a6918;"></span>Content per gigawatt rose from ~<b>$18B</b> to ~$20B+ and now $40B+, because Nvidia added networking (now the largest networking company), CPUs ('surely the fastest growing'), storage, knowledge infrastructure and security.</li><li><span class="dot" style="background:#8a6918;"></span>Share of world capex: single digits six years ago, ~<b>40%</b> at the CSPs today, ~80% outside them (on-prem and neoclouds). Both halves are 'doubling every year'.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;our market share is actually increasing for these reasons&#8221;<cite>— Jensen Huang</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · 2027</span></b><span>Says share is rising because power scarcity rewards tokens per watt; content/GW now $40B+.</span></div><div class="namechip"><b>SemiAnalysis<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Source of the 43 GW (2027) / +40 GW (2028) compute forecast.</span></div><div class="namechip"><b>Dell (DELL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>One of Nvidia's enterprise channels (with HP and Lenovo).</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The claim that share is increasing comes from Nvidia's CEO. The 43 GW and 35-40 GW figures are third-party estimates cited by the hosts.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;our market share is actually increasing for these reasons&#8221;<cite>— Jensen Huang</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · 2027</span></b><span>Says share is rising because power scarcity rewards tokens per watt; content/GW now $40B+.</span></div><div class="namechip"><b>SemiAnalysis<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Source of the 43 GW (2027) / +40 GW (2028) compute forecast.</span></div><div class="namechip"><b>Dell (DELL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>One of Nvidia's enterprise channels (with HP and Lenovo).</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The claim that share is increasing comes from Nvidia's CEO. The 43 GW and 35-40 GW figures are third-party estimates cited by the hosts.</div></div>
     </div>
   </div>
 </section>
@@ -240,8 +249,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;we're putting way too pressure on Two Labs&#8221;<cite>— Jensen Huang</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Muse 'killing it', 'vastly Nvidia'; zero frontier-lab compute a year earlier.</span></div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Nvidia now runs Gemini; Google also builds, uses and rents compute like xAI.</span></div><div class="namechip"><b>Thinking Machines<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>One of the 'many labs' beyond OpenAI/Anthropic (hosts).</span></div><div class="namechip"><b>Prometheus<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Jeff Bezos's new company, 'doing fantastic' as an Nvidia compute renter.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Nvidia has large equity stakes in OpenAI and Anthropic and is their supplier. The 'labs are only a quarter' split is Nvidia's own segmentation.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Muse 'killing it', 'vastly Nvidia'; zero frontier-lab compute a year earlier.</span></div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Nvidia now runs Gemini; Google also builds, uses and rents compute like xAI.</span></div><div class="namechip"><b>Thinking Machines<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>One of the 'many labs' beyond OpenAI/Anthropic (hosts).</span></div><div class="namechip"><b>Prometheus<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Jeff Bezos's new company, 'doing fantastic' as an Nvidia compute renter.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Nvidia has large equity stakes in OpenAI and Anthropic and is their supplier. The 'labs are only a quarter' split is Nvidia's own segmentation.</div></div>
     </div>
   </div>
 </section>
@@ -260,7 +269,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Specialization is the enemy of fungibility.&#8221;<cite>— Jensen Huang</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · 2027-2029</span></b><span>Moat 'increasing at scale'; 13-14x earnings on a consensus that doubled.</span></div><div class="namechip"><b>TSMC (TSM)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Gets 100% of Nvidia's wafer business; the only partner it can plan 5 years out with.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Altimeter is a long-time Nvidia shareholder. The 'consensus was wrong' chart is the hosts' own forecast set against the street's.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Altimeter is a long-time Nvidia shareholder. The 'consensus was wrong' chart is the hosts' own forecast set against the street's.</div></div>
     </div>
   </div>
 </section>
@@ -278,8 +287,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;notice I just described two new growth vectors independent of the hardware sale of our company&#8221;<cite>— Jensen Huang</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · next 2 years</span></b><span>Software licensing + revenue share as installed-base growth vectors; 60%+ of FCF to buybacks.</span></div><div class="namechip"><b>CoreWeave (CRWV)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Example neocloud Nvidia supports end to end as it scales out.</span></div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Capital-return precedent: ~$30 to $300+ (Gerstner).</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">No pricing or timing was given for licensing. 'A couple thousand dollars per GPU' is Jensen's 'simple math' illustration, not guidance.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · next 2 years</span></b><span>Software licensing + revenue share as installed-base growth vectors; 60%+ of FCF to buybacks.</span></div><div class="namechip"><b>CoreWeave (CRWV)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Example neocloud Nvidia supports end to end as it scales out.</span></div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Capital-return precedent: ~$30 to $300+ (Gerstner).</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">No pricing or timing was given for licensing. 'A couple thousand dollars per GPU' is Jensen's 'simple math' illustration, not guidance.</div></div>
     </div>
   </div>
 </section>
@@ -298,11 +307,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;only Nvidia compute&#8221;<cite>— Jensen Huang</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>xAI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · end-2027</span></b><span>Now in Nvidia's CSP segment; raising ~$40B for 1M+ Vera Rubin; 10 GW target by end-2027.</span></div><div class="namechip"><b>SpaceX (SPCX)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low · 2028-2029</span></b><span>Co-engineering a space data-center server with Nvidia; Starship V3 sat launches.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">No timeline or capacity was committed by Nvidia. The 2028-29 orbital-compute numbers are the hosts' and Elon's, not Jensen's.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">No timeline or capacity was committed by Nvidia. The 2028-29 orbital-compute numbers are the hosts' and Elon's, not Jensen's.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

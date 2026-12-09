@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="natural-money-maker">
   <div class="theme-badgerow">
     <span class="badge" style="background:#65695f;">Framework</span>
@@ -165,26 +174,26 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;They just sort of sniff out [ __ ] where [ __ ] is. is they sniff out opportunity where opportunity is and they win across multiple categories.&#8221;<cite>— Shaan Puri</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">An off-the-cuff taxonomy built from friends and podcast guests; Sam leans toward 'born with it or raised around it' but doesn't settle nature vs nurture.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">An off-the-cuff taxonomy built from friends and podcast guests; Sam leans toward 'born with it or raised around it' but doesn't settle nature vs nurture.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="cold-maximizers">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Framework</span>
+    <span class="badge" style="background:#8a6918;">Framework</span>
     <span class="theme-status">THREE ATTRIBUTES · ONE DISPUTED</span><span class="ttag">mindset</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Cold, maximizing, and unbothered by complexity — or just seeing it as simple</h2>
+  <h2 style="border-left:4px solid #8a6918;">Cold, maximizing, and unbothered by complexity — or just seeing it as simple</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Sam's attributes hold up, but Shaan reframes the complexity one: the reason is simple, the execution hard, and they find the simple version.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span><b>Unemotional:</b> Carl Icahn bought (Sam believes) a shipping company, fired 12 floors of people within two weeks, and months later nobody had noticed they were gone.</li><li><span class="dot" style="background:#93711b;"></span><b>Maximizers:</b> a wealthy mutual friend, on his phone at dinner, buying defaulted credit-card debt for ~14% returns; Sam just buys index funds and calls direct indexing's tiny spread 'too much trouble'.</li><li><span class="dot" style="background:#93711b;"></span>Jay Gould — whom Rockefeller called the greatest business mind — dying of tuberculosis, told his family he had to 'return to my first love, which is making money', bought a failing railroad and died ~6 months later.</li><li><span class="dot" style="background:#93711b;"></span><b>Complexity:</b> Sam sees very high IQs and deals full of contingencies; Syed Balkhi went from a WordPress blog to plugins, real estate, stocks, private companies and <b>$200,000 gas stations</b> despite being worth hundreds of millions.</li><li><span class="dot" style="background:#93711b;"></span>Shaan's counter: a DTC founder facing rising COGS on 6-14% EBITDA margins found a European factory, asked the machine price and <b>two-month payback</b>, paid them to install it in the US — COGS halved within a year.</li><li><span class="dot" style="background:#93711b;"></span>Balkhi on gas stations: 'a hard corner in a good area' on a <b>triple net lease</b> — nothing to manage. Shaan: 'I'm confusing uncertainty with risk... unfamiliarity with complexity.'</li><li><span class="dot" style="background:#93711b;"></span>What separates smart non-money-makers, per Sam: a competitive 'gene of wanting to conquer' from a young age (Napoleon: 'descendants of conquerors').</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span><b>Unemotional:</b> Carl Icahn bought (Sam believes) a shipping company, fired 12 floors of people within two weeks, and months later nobody had noticed they were gone.</li><li><span class="dot" style="background:#8a6918;"></span><b>Maximizers:</b> a wealthy mutual friend, on his phone at dinner, buying defaulted credit-card debt for ~14% returns; Sam just buys index funds and calls direct indexing's tiny spread 'too much trouble'.</li><li><span class="dot" style="background:#8a6918;"></span>Jay Gould — whom Rockefeller called the greatest business mind — dying of tuberculosis, told his family he had to 'return to my first love, which is making money', bought a failing railroad and died ~6 months later.</li><li><span class="dot" style="background:#8a6918;"></span><b>Complexity:</b> Sam sees very high IQs and deals full of contingencies; Syed Balkhi went from a WordPress blog to plugins, real estate, stocks, private companies and <b>$200,000 gas stations</b> despite being worth hundreds of millions.</li><li><span class="dot" style="background:#8a6918;"></span>Shaan's counter: a DTC founder facing rising COGS on 6-14% EBITDA margins found a European factory, asked the machine price and <b>two-month payback</b>, paid them to install it in the US — COGS halved within a year.</li><li><span class="dot" style="background:#8a6918;"></span>Balkhi on gas stations: 'a hard corner in a good area' on a <b>triple net lease</b> — nothing to manage. Shaan: 'I'm confusing uncertainty with risk... unfamiliarity with complexity.'</li><li><span class="dot" style="background:#8a6918;"></span>What separates smart non-money-makers, per Sam: a competitive 'gene of wanting to conquer' from a young age (Napoleon: 'descendants of conquerors').</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;They don't need to write a six-page memo to convince themselves. The logic fits on a fortune cookie.&#8221;<cite>— Shaan Puri</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;They don't need to write a six-page memo to convince themselves. The logic fits on a fortune cookie.&#8221;<cite>— Shaan Puri</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The two hosts disagree on whether natural money makers embrace complexity (Sam) or simply don't perceive it (Shaan).</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The two hosts disagree on whether natural money makers embrace complexity (Sam) or simply don't perceive it (Shaan).</div></div>
     </div>
   </div>
 </section>
@@ -210,17 +219,17 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="useless-dollars">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Counterintuitive take</span>
+    <span class="badge" style="background:#8a6918;">Counterintuitive take</span>
     <span class="theme-status">SHAAN PURI</span><span class="ttag">mindset</span><span class="ttag">family</span><span class="ttag">relationships</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Natural money makers aren't misers — but many trade valuable hours for useless dollars</h2>
+  <h2 style="border-left:4px solid #8a6918;">Natural money makers aren't misers — but many trade valuable hours for useless dollars</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Happiness spreads across this group like any other; the real trap is staying in the feedback loop you're good at instead of the life areas you're bad at.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Sam sees no link between the type and unhappiness: friend Val is happy and generous; others are 'pains in the asses' and misers. Brian Johnson says he's happy skipping birthday cake.</li><li><span class="dot" style="background:#93711b;"></span>Dismissing disciplined people as 'no fun' is a defensive reaction to guilt, per Shaan — get curious and steal what fits instead.</li><li><span class="dot" style="background:#93711b;"></span>Past the point money improves life, they keep trading time for money they'll never spend, justified as 'for my kids' — who mostly want them home.</li><li><span class="dot" style="background:#93711b;"></span>Shaan's own avoidance: reading the next article over going for a run; asking how to add <b>20% more fun</b> and spark to his marriage instead of more portfolio dollars.</li><li><span class="dot" style="background:#93711b;"></span>He became a <b>beginner piano player</b> last year — no money, no status, sucking for months — and it added a new kind of joy.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Sam sees no link between the type and unhappiness: friend Val is happy and generous; others are 'pains in the asses' and misers. Brian Johnson says he's happy skipping birthday cake.</li><li><span class="dot" style="background:#8a6918;"></span>Dismissing disciplined people as 'no fun' is a defensive reaction to guilt, per Shaan — get curious and steal what fits instead.</li><li><span class="dot" style="background:#8a6918;"></span>Past the point money improves life, they keep trading time for money they'll never spend, justified as 'for my kids' — who mostly want them home.</li><li><span class="dot" style="background:#8a6918;"></span>Shaan's own avoidance: reading the next article over going for a run; asking how to add <b>20% more fun</b> and spark to his marriage instead of more portfolio dollars.</li><li><span class="dot" style="background:#8a6918;"></span>He became a <b>beginner piano player</b> last year — no money, no status, sucking for months — and it added a new kind of joy.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;You're trading valuable hours for useless dollars.&#8221;<cite>— Shaan Puri</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;You're trading valuable hours for useless dollars.&#8221;<cite>— Shaan Puri</cite></div>
       
       
     </div>
@@ -241,11 +250,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;It's a conviction arbitrage. You you you believe before everybody else believes.&#8221;<cite>— Shaan Puri</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Sniffers differ from money makers: enthusiastic, high-conviction, and they share; natural money makers 'shut up'.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Sniffers differ from money makers: enthusiastic, high-conviction, and they share; natural money makers 'shut up'.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

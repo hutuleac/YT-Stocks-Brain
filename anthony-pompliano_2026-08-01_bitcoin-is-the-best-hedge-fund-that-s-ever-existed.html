@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="leopold-cleansing-event">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">WATCHING — more liquidations expected into early August</span><span class="ttag">finance</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Leopold Aschenbrenner's Forced Unwind Was a Leverage 'Cleansing Event,' Not a Broken Thesis</h2>
+  <h2 style="border-left:4px solid #8a6918;">Leopold Aschenbrenner's Forced Unwind Was a Leverage 'Cleansing Event,' Not a Broken Thesis</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>Visser, who lived through LTCM, the 2007 quant unwind, and Archegos, reads the Leopold Aschenbrenner blowup the same way:</b> crowded leveraged positioning forced a liquidation once prime brokers saw the exposure and started hedging — the AI mid-cycle slowdown was the trigger, not the cause.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Reportedly up ~<b>400%</b> through June with ~$25B in the fund he started 2-3 years ago, Leopold's fund gave back a large share of gains (widely reported near 70-80%) in a four-day move that intensified in the two hours after the Fed decision — Visser says he's still up roughly 80% year-to-date.</li><li><span class="dot" style="background:#93711b;"></span>Visser doesn't believe (and says nobody will ever confirm) the theory that Citadel intentionally leaked a surprise-rate-hike story to force Leopold's hand — points out the market-implied hike probability was already close to <b>40%</b> independent of any leak.</li><li><span class="dot" style="background:#93711b;"></span>July saw a 'record factor unwind' as narratives cycled weekly (Anthropic in trouble, hyperscalers in trouble, open-source threat) even though nothing fundamental changed — same pattern as Liberation Day's <b>20%</b> drawdown with no change to earnings or the economy.</li><li><span class="dot" style="background:#93711b;"></span>Structural read: hedge fund gross leverage hit an all-time high this year (Goldman Sachs called it the largest 5-month increase in gross exposure on record) at the same time terminal value (the ability to value a company 3 years out) was falling — a mismatch he says guarantees more 'speed crashes,' not fewer.</li><li><span class="dot" style="background:#93711b;"></span>Expects prime brokers to extend less leverage going forward given quarterly-liquidity hedge funds can't exit AI-adjacent positions fast enough when momentum unwinds — predicts multiple compression in indices and more Leopold-style blowups within individual funds, not a return to prior leverage levels.</li><li><span class="dot" style="background:#93711b;"></span>On his own trading: bought more Micron into this specific weakness (a second purchase after an initial nibble two weeks earlier), and plans a 'Combing Through the Carnage' report naming which AI names technically held up versus broke down.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Reportedly up ~<b>400%</b> through June with ~$25B in the fund he started 2-3 years ago, Leopold's fund gave back a large share of gains (widely reported near 70-80%) in a four-day move that intensified in the two hours after the Fed decision — Visser says he's still up roughly 80% year-to-date.</li><li><span class="dot" style="background:#8a6918;"></span>Visser doesn't believe (and says nobody will ever confirm) the theory that Citadel intentionally leaked a surprise-rate-hike story to force Leopold's hand — points out the market-implied hike probability was already close to <b>40%</b> independent of any leak.</li><li><span class="dot" style="background:#8a6918;"></span>July saw a 'record factor unwind' as narratives cycled weekly (Anthropic in trouble, hyperscalers in trouble, open-source threat) even though nothing fundamental changed — same pattern as Liberation Day's <b>20%</b> drawdown with no change to earnings or the economy.</li><li><span class="dot" style="background:#8a6918;"></span>Structural read: hedge fund gross leverage hit an all-time high this year (Goldman Sachs called it the largest 5-month increase in gross exposure on record) at the same time terminal value (the ability to value a company 3 years out) was falling — a mismatch he says guarantees more 'speed crashes,' not fewer.</li><li><span class="dot" style="background:#8a6918;"></span>Expects prime brokers to extend less leverage going forward given quarterly-liquidity hedge funds can't exit AI-adjacent positions fast enough when momentum unwinds — predicts multiple compression in indices and more Leopold-style blowups within individual funds, not a return to prior leverage levels.</li><li><span class="dot" style="background:#8a6918;"></span>On his own trading: bought more Micron into this specific weakness (a second purchase after an initial nibble two weeks earlier), and plans a 'Combing Through the Carnage' report naming which AI names technically held up versus broke down.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;This was a cleansing event in my opinion. It doesn't mean that we're not going to see continued volatility.&#8221;<cite>— Jordi Visser</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;This was a cleansing event in my opinion. It doesn't mean that we're not going to see continued volatility.&#8221;<cite>— Jordi Visser</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Micron (MU)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · High</span></b><span>Bought further into this week's weakness after an initial small purchase two weeks earlier — a second, deliberate add on the dip.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Visser explicitly says nobody will ever know whether Citadel's rate-hike commentary was coincidental or targeted — he treats the conspiracy theory as unconfirmable, not as fact.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Visser explicitly says nobody will ever know whether Citadel's rate-hike commentary was coincidental or targeted — he treats the conspiracy theory as unconfirmable, not as fact.</div></div>
     </div>
   </div>
 </section>
@@ -183,7 +192,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Compute scarcity is a reality, and I don't care what anyone says about all the CDS on the hyperscalers and all of this.&#8221;<cite>— Jordi Visser</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Framed as a compute 'gobbler' advantaged by scarcity, though Dario Amodei is described as actively scrambling for more capacity.</span></div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Raised $80 billion and bought excess compute capacity from SpaceX despite being a major cloud provider without enough of its own.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Framed as a compute 'gobbler' advantaged by scarcity, though Dario Amodei is described as actively scrambling for more capacity.</span></div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Raised $80 billion and bought excess compute capacity from SpaceX despite being a major cloud provider without enough of its own.</span></div></div>
       
     </div>
   </div>
@@ -221,12 +230,13 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;You don't find Bitcoin, Bitcoin finds you. You don't find Bitcoin until you're either personally or your business has been so destructed that you can't get out of a hole.&#8221;<cite>— Jordi Visser, quoting Michael Saylor</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">OWNS · High · 5 years</span></b><span>Central store-of-value holding; framed as the best hedge fund that's ever existed and the asset least exposed to AI-driven multiple compression.</span></div><div class="namechip"><b>Ethereum (ETH)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Outperforming Bitcoin; read as evidence agentic/stablecoin network effects are kicking in across his 40-name basket.</span></div><div class="namechip"><b>Gold<span class="stance" style="background:#3f6b2e;">OWNS · Medium · 3 years</span></b><span>Chosen as his secondary store-of-value pick over other crypto assets given uncertainty about which altcoins survive 3 years out.</span></div><div class="namechip"><b>Micron (MU)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Core 'scarcity' holding tied to physical memory constraints AI can't deflate away quickly.</span></div><div class="namechip"><b>GE Vernova (GEV)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Named alongside Micron as a physical-scarcity holding within his AI-infrastructure thesis.</span></div><div class="namechip"><b>BitTensor<span class="stance" style="background:#93711b;">UNCERTAIN</span></b><span>The most AI-crypto-overlapping asset on his radar, but he says he hasn't researched it enough yet to hold a real view.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Visser is explicit that his BitTensor view isn't formed yet and that his crypto-share-of-wealth number ($100 trillion in a decade) is his own working framework, not a modeled forecast.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">OWNS · High · 5 years</span></b><span>Central store-of-value holding; framed as the best hedge fund that's ever existed and the asset least exposed to AI-driven multiple compression.</span></div><div class="namechip"><b>Ethereum (ETH)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Outperforming Bitcoin; read as evidence agentic/stablecoin network effects are kicking in across his 40-name basket.</span></div><div class="namechip"><b>Gold<span class="stance" style="background:#3f6b2e;">OWNS · Medium · 3 years</span></b><span>Chosen as his secondary store-of-value pick over other crypto assets given uncertainty about which altcoins survive 3 years out.</span></div><div class="namechip"><b>Micron (MU)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Core 'scarcity' holding tied to physical memory constraints AI can't deflate away quickly.</span></div><div class="namechip"><b>GE Vernova (GEV)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Named alongside Micron as a physical-scarcity holding within his AI-infrastructure thesis.</span></div><div class="namechip"><b>BitTensor<span class="stance" style="background:#8a6918;">UNCERTAIN</span></b><span>The most AI-crypto-overlapping asset on his radar, but he says he hasn't researched it enough yet to hold a real view.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Visser is explicit that his BitTensor view isn't formed yet and that his crypto-share-of-wealth number ($100 trillion in a decade) is his own working framework, not a modeled forecast.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

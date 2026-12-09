@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="retail-leverage-hood">
   <div class="theme-badgerow">
     <span class="badge" style="background:#a23f22;">High conviction</span>
@@ -164,8 +173,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;sub nicio forma nu ne epuizam lichiditatile.&#8221;<cite>— AM</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Robinhood (HOOD)<span class="stance" style="background:#93711b;">WATCHING · Medium · next report</span></b><span>Its report will show whether hyperactive retail is spent or liquidated.</span></div><div class="namechip"><b>SOXL<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>3x semiconductor ETF with record $9B two-week inflow.</span></div><div class="namechip"><b>TQQQ<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>3x Nasdaq ETF with $1.3B in two weeks.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">AM runs a subscriber-focused service and says he invests in small tranches in companies he holds with conviction.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Robinhood (HOOD)<span class="stance" style="background:#8a6918;">WATCHING · Medium · next report</span></b><span>Its report will show whether hyperactive retail is spent or liquidated.</span></div><div class="namechip"><b>SOXL<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>3x semiconductor ETF with record $9B two-week inflow.</span></div><div class="namechip"><b>TQQQ<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>3x Nasdaq ETF with $1.3B in two weeks.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">AM runs a subscriber-focused service and says he invests in small tranches in companies he holds with conviction.</div></div>
     </div>
   </div>
 </section>
@@ -183,25 +192,25 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;Criza Chinei din 2008 se intampla acum&#8221;<cite>— AM</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>MiniMax<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Lost $150B with Zhipu from highs.</span></div><div class="namechip"><b>Zhipu<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Lost $150B with MiniMax from highs.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The index and property figures are as AM states them without sources.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>MiniMax<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Lost $150B with Zhipu from highs.</span></div><div class="namechip"><b>Zhipu<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Lost $150B with MiniMax from highs.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The index and property figures are as AM states them without sources.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="brazil-election">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Confirmed event</span>
+    <span class="badge" style="background:#8a6918;">Confirmed event</span>
     <span class="theme-status">LULA WINS · BRAZIL ETFS -27%</span><span class="ttag">geopolitics</span><span class="ttag">policy</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Lula's win catches Brazil positioning on the wrong foot</h2>
+  <h2 style="border-left:4px solid #8a6918;">Lula's win catches Brazil positioning on the wrong foot</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Markets had priced a Bolsonaro win, and equity ETFs fell as much as 27% on the surprise.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Luiz Inácio Lula da Silva beat Flávio Bolsonaro <b>51.8% to 48.2%</b> for an unprecedented fourth term.</li><li><span class="dot" style="background:#93711b;"></span>Markets had positioned for tighter fiscal policy and lower rates, with Lula's odds down to about <b>10%</b> before the vote; Brazilian equity ETFs dropped as much as 27%.</li><li><span class="dot" style="background:#93711b;"></span>Lula is the first candidate in modern Brazilian democracy to lose the first round and win the runoff.</li><li><span class="dot" style="background:#93711b;"></span>AM's lesson: never position aggressively on a single political scenario, however sure the odds look.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Luiz Inácio Lula da Silva beat Flávio Bolsonaro <b>51.8% to 48.2%</b> for an unprecedented fourth term.</li><li><span class="dot" style="background:#8a6918;"></span>Markets had positioned for tighter fiscal policy and lower rates, with Lula's odds down to about <b>10%</b> before the vote; Brazilian equity ETFs dropped as much as 27%.</li><li><span class="dot" style="background:#8a6918;"></span>Lula is the first candidate in modern Brazilian democracy to lose the first round and win the runoff.</li><li><span class="dot" style="background:#8a6918;"></span>AM's lesson: never position aggressively on a single political scenario, however sure the odds look.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;nu te pozitionezi niciodata agresiv pe un singur scenariu politic&#8221;<cite>— AM</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;nu te pozitionezi niciodata agresiv pe un singur scenariu politic&#8221;<cite>— AM</cite></div>
       
       
     </div>
@@ -210,18 +219,18 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="ai-money-circularity">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">META ~$35B RAISE · SPACEX $40B LEASE</span><span class="ttag">ai-infra</span><span class="ttag">finance</span><span class="ttag">semis</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Big money keeps flowing into AI infrastructure, and it is circular</h2>
+  <h2 style="border-left:4px solid #8a6918;">Big money keeps flowing into AI infrastructure, and it is circular</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Chip suppliers want Meta's stock while Meta raises ~$95B of capacity to buy their chips.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Meta filed an S-3 shelf and plans ~<b>$35B</b>: $22.5B of Class A common via forward sales and $12.5B of depositary shares in mandatorily convertible preferred.</li><li><span class="dot" style="background:#93711b;"></span>NVDA, AMD and AVGO expressed non-binding interest in buying up to <b>$5B</b> of Meta shares combined; Meta also prepares a possible $60B program of non-voting Class C shares from Q1 2027, about $95B of equity capacity against $135-145B of 2026 capex.</li><li><span class="dot" style="background:#93711b;"></span>AM's point: when chip suppliers buy stock in their client and the client raises nearly <b>$100B</b> to buy chips from them, money circulates inside one AI ecosystem; he doesn't say the model fails, only to be aware of the circularity.</li><li><span class="dot" style="background:#93711b;"></span>AVGO closed a <b>$63B</b> deal to finance AI chips for Anthropic. Oracle unveiled Fusion Companion and Fusion Agentic Home at Oracle AI World, letting ChatGPT run workflows across finance, HR, supply chain, sales and service with enterprise permissions.</li><li><span class="dot" style="background:#93711b;"></span>SpaceX signed a firm commitment with an Apollo-managed entity to finance GPU clusters and data-center equipment via leasing, ~<b>$40B</b> of principal over 5 to 5.25 years; closing expected before year-end, deliveries and lease payments from H1 2027, financing cost not yet set.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Meta filed an S-3 shelf and plans ~<b>$35B</b>: $22.5B of Class A common via forward sales and $12.5B of depositary shares in mandatorily convertible preferred.</li><li><span class="dot" style="background:#8a6918;"></span>NVDA, AMD and AVGO expressed non-binding interest in buying up to <b>$5B</b> of Meta shares combined; Meta also prepares a possible $60B program of non-voting Class C shares from Q1 2027, about $95B of equity capacity against $135-145B of 2026 capex.</li><li><span class="dot" style="background:#8a6918;"></span>AM's point: when chip suppliers buy stock in their client and the client raises nearly <b>$100B</b> to buy chips from them, money circulates inside one AI ecosystem; he doesn't say the model fails, only to be aware of the circularity.</li><li><span class="dot" style="background:#8a6918;"></span>AVGO closed a <b>$63B</b> deal to finance AI chips for Anthropic. Oracle unveiled Fusion Companion and Fusion Agentic Home at Oracle AI World, letting ChatGPT run workflows across finance, HR, supply chain, sales and service with enterprise permissions.</li><li><span class="dot" style="background:#8a6918;"></span>SpaceX signed a firm commitment with an Apollo-managed entity to finance GPU clusters and data-center equipment via leasing, ~<b>$40B</b> of principal over 5 to 5.25 years; closing expected before year-end, deliveries and lease payments from H1 2027, financing cost not yet set.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;banii se rotesc in interiorul aceluiasi ecosistem AI&#8221;<cite>— AM</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>~$35B equity raise, shelf registration, possible $60B Class C program.</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Non-binding interest in Meta shares (up to $5B with AMD and AVGO).</span></div><div class="namechip"><b>AMD<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Non-binding interest in Meta shares.</span></div><div class="namechip"><b>Broadcom (AVGO)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Interest in Meta shares; $63B deal financing AI chips for Anthropic.</span></div><div class="namechip"><b>Oracle (ORCL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Fusion Companion and Agentic Home let ChatGPT execute enterprise workflows.</span></div><div class="namechip"><b>SpaceX<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low · close by year-end</span></b><span>~$40B GPU lease financing from Apollo; entering compute economy.</span></div><div class="namechip"><b>Apollo Global Management (APO)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Entity it manages buys the equipment and leases it to SpaceX.</span></div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;banii se rotesc in interiorul aceluiasi ecosistem AI&#8221;<cite>— AM</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>~$35B equity raise, shelf registration, possible $60B Class C program.</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Non-binding interest in Meta shares (up to $5B with AMD and AVGO).</span></div><div class="namechip"><b>AMD<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Non-binding interest in Meta shares.</span></div><div class="namechip"><b>Broadcom (AVGO)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Interest in Meta shares; $63B deal financing AI chips for Anthropic.</span></div><div class="namechip"><b>Oracle (ORCL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Fusion Companion and Agentic Home let ChatGPT execute enterprise workflows.</span></div><div class="namechip"><b>SpaceX<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low · close by year-end</span></b><span>~$40B GPU lease financing from Apollo; entering compute economy.</span></div><div class="namechip"><b>Apollo Global Management (APO)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Entity it manages buys the equipment and leases it to SpaceX.</span></div></div>
       
     </div>
   </div>
@@ -240,31 +249,32 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Nebius are o sansa reala sa devina un gigant al economiei AI.&#8221;<cite>— AM</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>AST SpaceMobile (ASTS)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Brazil spectrum approval and four operator deals.</span></div><div class="namechip"><b>Rocket Lab (RKLB)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Neutron stages delivered to Launch Complex 3.</span></div><div class="namechip"><b>Nebius (NBIS)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>~$8B cash, $9B+ prepayments, Token Factory.</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Barclays upgrade to Overweight, $450 target.</span></div><div class="namechip"><b>Barclays (BCS)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Upgraded Tesla; analyst Dan Levy.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">ASTS, RKLB and NBIS are what AM calls "our companies", so he is positioned in them.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>AST SpaceMobile (ASTS)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Brazil spectrum approval and four operator deals.</span></div><div class="namechip"><b>Rocket Lab (RKLB)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Neutron stages delivered to Launch Complex 3.</span></div><div class="namechip"><b>Nebius (NBIS)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>~$8B cash, $9B+ prepayments, Token Factory.</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Barclays upgrade to Overweight, $450 target.</span></div><div class="namechip"><b>Barclays (BCS)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Upgraded Tesla; analyst Dan Levy.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">ASTS, RKLB and NBIS are what AM calls "our companies", so he is positioned in them.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="anthropic-s1-am">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">ANTHROPIC S-1 · TICKER ANT</span><span class="ttag">ai-infra</span><span class="ttag">software</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Anthropic's S-1: staggering growth, huge commitments, AM won't buy at listing</h2>
+  <h2 style="border-left:4px solid #8a6918;">Anthropic's S-1: staggering growth, huge commitments, AM won't buy at listing</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Revenue is exploding, but $265.6B of minimum commitments and a rich valuation keep AM on the sidelines.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Listing on the Nasdaq Global Select Market as <b>ANT</b>, led by Goldman Sachs, Morgan Stanley and J.P. Morgan; price range and share count not yet disclosed.</li><li><span class="dot" style="background:#93711b;"></span>Revenue: H1 2026 <b>$16.3B</b> vs $1.16B in H1 2025; 2025 $4.59B vs $386M in 2024. Customers over $100K: 11,900+ (from 950+); over $1M: 1,900+; over $10M: about 250. $13.1B (80% of H1) from consumption, $3.2B (20%) from subscriptions.</li><li><span class="dot" style="background:#93711b;"></span>Losses: H1 operating loss $693M and net loss <b>$80.7B</b>, of which $72.4B is a fair-value accounting adjustment on convertible notes tracking its rising valuation; 2025 also included a $1.5B Bartz copyright settlement.</li><li><span class="dot" style="background:#93711b;"></span>Compute: <b>$8.9B</b> spent in H1; minimum future commitments of $114.5B to Google through July 2033, $110B to Amazon through April 2036 and $44.9B to Microsoft through May 2033, about $265.6B owed regardless of use.</li><li><span class="dot" style="background:#93711b;"></span>Balance sheet: <b>$131.7B</b> cash and short-term investments plus up to $77B of note facilities ($20B Google, $15B Amazon, $42B Broadcom). Public benefit corporation; Class F (Founder LLC, Dario and Daniela Amodei plus 5 co-founders) holds 50.1% of votes, Class N partner shares are non-voting, Amazon capped at 12% and Google at 14.99%; ~5,300 employees; 5% of shares go to the Anthropic Public Benefit Fund.</li><li><span class="dot" style="background:#93711b;"></span>The S-1 itself warns advanced AI could pose catastrophic or existential risks to humanity.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Listing on the Nasdaq Global Select Market as <b>ANT</b>, led by Goldman Sachs, Morgan Stanley and J.P. Morgan; price range and share count not yet disclosed.</li><li><span class="dot" style="background:#8a6918;"></span>Revenue: H1 2026 <b>$16.3B</b> vs $1.16B in H1 2025; 2025 $4.59B vs $386M in 2024. Customers over $100K: 11,900+ (from 950+); over $1M: 1,900+; over $10M: about 250. $13.1B (80% of H1) from consumption, $3.2B (20%) from subscriptions.</li><li><span class="dot" style="background:#8a6918;"></span>Losses: H1 operating loss $693M and net loss <b>$80.7B</b>, of which $72.4B is a fair-value accounting adjustment on convertible notes tracking its rising valuation; 2025 also included a $1.5B Bartz copyright settlement.</li><li><span class="dot" style="background:#8a6918;"></span>Compute: <b>$8.9B</b> spent in H1; minimum future commitments of $114.5B to Google through July 2033, $110B to Amazon through April 2036 and $44.9B to Microsoft through May 2033, about $265.6B owed regardless of use.</li><li><span class="dot" style="background:#8a6918;"></span>Balance sheet: <b>$131.7B</b> cash and short-term investments plus up to $77B of note facilities ($20B Google, $15B Amazon, $42B Broadcom). Public benefit corporation; Class F (Founder LLC, Dario and Daniela Amodei plus 5 co-founders) holds 50.1% of votes, Class N partner shares are non-voting, Amazon capped at 12% and Google at 14.99%; ~5,300 employees; 5% of shares go to the Anthropic Public Benefit Fund.</li><li><span class="dot" style="background:#8a6918;"></span>The S-1 itself warns advanced AI could pose catastrophic or existential risks to humanity.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;evaluarea cu care Anthropic vrea sa iasa pe piata este o gluma proasta&#8221;<cite>— AM</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium · at listing</span></b><span>S-1 filed; $16.3B H1 revenue, $265.6B minimum commitments; AM won't buy at listing.</span></div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Anthropic owes it at least $114.5B to 2033; owns up to 14.99%.</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>$110B minimum commitments through 2036; capped at 12%.</span></div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>$44.9B minimum commitments through May 2033.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">AM doesn't negotiate with the market: he would revisit if the price becomes rational.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;evaluarea cu care Anthropic vrea sa iasa pe piata este o gluma proasta&#8221;<cite>— AM</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium · at listing</span></b><span>S-1 filed; $16.3B H1 revenue, $265.6B minimum commitments; AM won't buy at listing.</span></div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Anthropic owes it at least $114.5B to 2033; owns up to 14.99%.</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>$110B minimum commitments through 2036; capped at 12%.</span></div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>$44.9B minimum commitments through May 2033.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">AM doesn't negotiate with the market: he would revisit if the price becomes rational.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

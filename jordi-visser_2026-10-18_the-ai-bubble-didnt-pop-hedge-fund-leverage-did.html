@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="leverage-unwind">
   <div class="theme-badgerow">
     <span class="badge" style="background:#a23f22;">High conviction</span>
@@ -164,27 +173,27 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;CoreWeave, not a problem. Hedge funds, big problem.&#8221;<cite>— Jordi Visser</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Lone Pine Capital<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Erased a 44% gain in a quarter; he stresses the fund itself is not in trouble</span></div><div class="namechip"><b>Situational Awareness<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Fund that fell sharply and was bailed out; one of several July losers</span></div><div class="namechip"><b>Goldman Sachs (GS)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Source of the crowded hedge fund longs and AI winners-vs-losers baskets</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">He sells subscriber research on the same names and market-structure tools he says are taking hedge funds' edge.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Lone Pine Capital<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Erased a 44% gain in a quarter; he stresses the fund itself is not in trouble</span></div><div class="namechip"><b>Situational Awareness<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Fund that fell sharply and was bailed out; one of several July losers</span></div><div class="namechip"><b>Goldman Sachs (GS)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Source of the crowded hedge fund longs and AI winners-vs-losers baskets</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He sells subscriber research on the same names and market-structure tools he says are taking hedge funds' edge.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="contagion-map">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">PAIN TRADE MAY RUN INTO HYPERSCALER EARNINGS / MIDTERMS</span><span class="ttag">finance</span><span class="ttag">macro-rates</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Contagion is spreading from the AI pair trade into credit and converts</h2>
+  <h2 style="border-left:4px solid #8a6918;">Contagion is spreading from the AI pair trade into credit and converts</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">The equity hit is narrow, but credit and convertibles joining in is what makes this phase dangerous for multi-strat pods.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Week: Qs down <b>5.5%</b>, S&amp;P down 1.95%, IWM down ~3% (six straight down weeks for small caps), yet 350 S&amp;P stocks rose; two 1% S&amp;P moves after ~100 days without one; VIX jumped 25 points in a week but still closed below 20.</li><li><span class="dot" style="background:#93711b;"></span>S&amp;P up <b>12%</b> and Nasdaq up 13% YTD; semis (SMH) still up ~50% YTD; the AI trade is ~25% of the market and the crowded long everyone shares.</li><li><span class="dot" style="background:#93711b;"></span>Correlation break: the <b>Mexican Bolsa</b> went from near 52-week lows straight up while the Qs fell; fertilizer/crop-input and short-SaaS trades also unwound.</li><li><span class="dot" style="background:#93711b;"></span>Credit: a long HYG / short IEF synthetic credit trade gave back all its summer gains in one week; he heard biotech was a major pod problem in September.</li><li><span class="dot" style="background:#93711b;"></span>Converts (CoreWeave, MicroStrategy) were hit in a "waterfall", as giant AI capital raises — Broadcom and Google each over <b>$100B</b> this year, plus SpaceX, Anthropic and OpenAI — force holders to sell other assets.</li><li><span class="dot" style="background:#93711b;"></span>Volatility: single-name vol exploded while index vol barely moved, so there is no S&amp;P put that hedges a cross-sector AI book; the MOVE index stayed calm, keeping this an equity event.</li><li><span class="dot" style="background:#93711b;"></span>Timeline: deleveraging could take another month; the pain trade runs into hyperscaler earnings, possibly the midterms, then a year-end snapback if he's right.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Week: Qs down <b>5.5%</b>, S&amp;P down 1.95%, IWM down ~3% (six straight down weeks for small caps), yet 350 S&amp;P stocks rose; two 1% S&amp;P moves after ~100 days without one; VIX jumped 25 points in a week but still closed below 20.</li><li><span class="dot" style="background:#8a6918;"></span>S&amp;P up <b>12%</b> and Nasdaq up 13% YTD; semis (SMH) still up ~50% YTD; the AI trade is ~25% of the market and the crowded long everyone shares.</li><li><span class="dot" style="background:#8a6918;"></span>Correlation break: the <b>Mexican Bolsa</b> went from near 52-week lows straight up while the Qs fell; fertilizer/crop-input and short-SaaS trades also unwound.</li><li><span class="dot" style="background:#8a6918;"></span>Credit: a long HYG / short IEF synthetic credit trade gave back all its summer gains in one week; he heard biotech was a major pod problem in September.</li><li><span class="dot" style="background:#8a6918;"></span>Converts (CoreWeave, MicroStrategy) were hit in a "waterfall", as giant AI capital raises — Broadcom and Google each over <b>$100B</b> this year, plus SpaceX, Anthropic and OpenAI — force holders to sell other assets.</li><li><span class="dot" style="background:#8a6918;"></span>Volatility: single-name vol exploded while index vol barely moved, so there is no S&amp;P put that hedges a cross-sector AI book; the MOVE index stayed calm, keeping this an equity event.</li><li><span class="dot" style="background:#8a6918;"></span>Timeline: deleveraging could take another month; the pain trade runs into hyperscaler earnings, possibly the midterms, then a year-end snapback if he's right.</li></ul>
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>MicroStrategy (MSTR)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Big presence in a concentrated convertible-bond market now under pressure</span></div><div class="namechip"><b>Broadcom (AVGO)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Over $100B of capital raised this year; CEO's 'casino gamblers' comments called a mistranslation</span></div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Over $100B raised across equity and bonds</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">He says outright that knowing when hedge fund pain is done is very difficult; the timing is a guess.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>MicroStrategy (MSTR)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Big presence in a concentrated convertible-bond market now under pressure</span></div><div class="namechip"><b>Broadcom (AVGO)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Over $100B of capital raised this year; CEO's 'casino gamblers' comments called a mistranslation</span></div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Over $100B raised across equity and bonds</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He says outright that knowing when hedge fund pain is done is very difficult; the timing is a guess.</div></div>
     </div>
   </div>
 </section>
@@ -203,7 +212,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;If GPU prices are going higher, it's very hard to be bearish on CoreWeave&#8221;<cite>— Jordi Visser</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>CoreWeave (CRWV)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · next couple years</span></b><span>Fundamentals intact; prefers its bonds over the equity at current levels</span></div><div class="namechip"><b>ASML (ASML)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low · through 2028</span></b><span>Expects AI chip supply shortages through 2028</span></div><div class="namechip"><b>Lumentum (LITE)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low · through 2029</span></b><span>Sold out of AI parts until 2029</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>AI compute sold out beyond 2028; hyperscalers at new highs</span></div><div class="namechip"><b>Barclays (BCS)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Desk's AI revenue framework dismissed as linear guesswork</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">He grants capital is the biggest risk and CoreWeave's equity can keep building a higher risk premium; Jim Chanos' view that it may not be a good equity business stands.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He grants capital is the biggest risk and CoreWeave's equity can keep building a higher risk premium; Jim Chanos' view that it may not be a good equity business stands.</div></div>
     </div>
   </div>
 </section>
@@ -221,8 +230,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;If they just stay at the same level, they've won.&#8221;<cite>— Jordi Visser</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>On pace for 90-100B revenue this year, up ~10x</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Its progress pulls robotics forward; valuation success story</span></div><div class="namechip"><b>SemiAnalysis<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Best AI research shop on the street; example of AI-native growth</span></div><div class="namechip"><b>Unitree<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Chinese humanoid maker; ~11,000 robots sold this year</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Revenue upside rests on markets (robotics, drug discovery, agents) he concedes haven't started yet.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>On pace for 90-100B revenue this year, up ~10x</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Its progress pulls robotics forward; valuation success story</span></div><div class="namechip"><b>SemiAnalysis<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Best AI research shop on the street; example of AI-native growth</span></div><div class="namechip"><b>Unitree<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Chinese humanoid maker; ~11,000 robots sold this year</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Revenue upside rests on markets (robotics, drug discovery, agents) he concedes haven't started yet.</div></div>
     </div>
   </div>
 </section>
@@ -241,21 +250,21 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;The majority of my portfolio moved into crypto. I'm very, very happy about that.&#8221;<cite>— Jordi Visser</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Core of his portfolio; held up during the AI selloff</span></div><div class="namechip"><b>Marvell (MRVL)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Still held in the reduced AI book</span></div><div class="namechip"><b>Micron (MU)<span class="stance" style="background:#3f6b2e;">OWNS · Low</span></b><span>Small remaining position; 35% of revenue contracted through 2030</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Still held; P/E compressed despite beats</span></div><div class="namechip"><b>Eli Lilly (LLY)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Still held</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">He is about to list a tokenized product with his own crypto, so the tokenization thesis is also his business.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He is about to list a tokenized product with his own crypto, so the tokenization thesis is also his business.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="jobs-confidence">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Watch item</span>
+    <span class="badge" style="background:#8a6918;">Watch item</span>
     <span class="theme-status">MARGIN AND POLITICS RISK INTO THE MIDTERMS</span><span class="ttag">macro-rates</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Consumer confidence at a 2013 low as agent workflows hit jobs</h2>
+  <h2 style="border-left:4px solid #8a6918;">Consumer confidence at a 2013 low as agent workflows hit jobs</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">The jobs market is weaker than headline unemployment shows, and agent adoption makes it a profit-margin and political story.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Consumer confidence fell to its lowest level since 2013, below the pandemic.</li><li><span class="dot" style="background:#93711b;"></span>Jobs plentiful vs hard to get implies unemployment closer to <b>6%</b>, like 2013.</li><li><span class="dot" style="background:#93711b;"></span>Warren Pies: financials and tech payrolls are shrinking; excluding health care, jobs growth has been negative for about 18 months.</li><li><span class="dot" style="background:#93711b;"></span>S&amp;P earnings growth is running at <b>29%</b> even as job creation slows, which he frames as a margin story, not a recession, though it could drive politics and the Fed.</li><li><span class="dot" style="background:#93711b;"></span>Normal distribution of outcomes is breaking: losers (retail malls) lose growth to AI, winners (Amazon) compound, and middle names like banks drift toward losers.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Consumer confidence fell to its lowest level since 2013, below the pandemic.</li><li><span class="dot" style="background:#8a6918;"></span>Jobs plentiful vs hard to get implies unemployment closer to <b>6%</b>, like 2013.</li><li><span class="dot" style="background:#8a6918;"></span>Warren Pies: financials and tech payrolls are shrinking; excluding health care, jobs growth has been negative for about 18 months.</li><li><span class="dot" style="background:#8a6918;"></span>S&amp;P earnings growth is running at <b>29%</b> even as job creation slows, which he frames as a margin story, not a recession, though it could drive politics and the Fed.</li><li><span class="dot" style="background:#8a6918;"></span>Normal distribution of outcomes is breaking: losers (retail malls) lose growth to AI, winners (Amazon) compound, and middle names like banks drift toward losers.</li></ul>
     </div>
     <div class="theme-side">
       
@@ -265,6 +274,7 @@ html.dark .namechip .stance{color:#fff;}
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

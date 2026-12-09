@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,16 +159,17 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="gpt-bottlenecks">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Framework</span>
+    <span class="badge" style="background:#8a6918;">Framework</span>
     <span class="theme-status">SUSAN ATHEY ON GENERAL-PURPOSE TECHNOLOGIES</span><span class="ttag">software</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">General-purpose technologies take years to show up in GDP because each solved bottleneck reveals another</h2>
+  <h2 style="border-left:4px solid #8a6918;">General-purpose technologies take years to show up in GDP because each solved bottleneck reveals another</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Cheap software development removes a major bottleneck, but adoption, training and restructuring still slow the payoff.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Electricity, industrialization and the PC all had profound local effects without big GDP growth for a long time.</li><li><span class="dot" style="background:#93711b;"></span>Full use usually requires restructuring industries and production, not just buying the tool.</li><li><span class="dot" style="background:#93711b;"></span>Athey's less-discussed point: <b>software development itself is a general-purpose technology</b>; digitization helps small firms scale and increases span of control.</li><li><span class="dot" style="background:#93711b;"></span>Past adoption blockers: high fixed costs, hiring trouble (e.g. a bank in Wisconsin, or in Brazil or Argentina), clunky software changed rarely, and small firms running on paper, WhatsApp or WeChat.</li><li><span class="dot" style="background:#93711b;"></span>Example: a nursing assistant is buildable today, yet she does not predict nursing assistants everywhere next year: you must decide what to do, onboard and train nurses.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Electricity, industrialization and the PC all had profound local effects without big GDP growth for a long time.</li><li><span class="dot" style="background:#8a6918;"></span>Full use usually requires restructuring industries and production, not just buying the tool.</li><li><span class="dot" style="background:#8a6918;"></span>Athey's less-discussed point: <b>software development itself is a general-purpose technology</b>; digitization helps small firms scale and increases span of control.</li><li><span class="dot" style="background:#8a6918;"></span>Past adoption blockers: high fixed costs, hiring trouble (e.g. a bank in Wisconsin, or in Brazil or Argentina), clunky software changed rarely, and small firms running on paper, WhatsApp or WeChat.</li><li><span class="dot" style="background:#8a6918;"></span>Example: a nursing assistant is buildable today, yet she does not predict nursing assistants everywhere next year: you must decide what to do, onboard and train nurses.</li></ul>
     </div>
     <div class="theme-side">
       
@@ -172,19 +181,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="safety-net">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Recommendation</span>
+    <span class="badge" style="background:#8a6918;">Recommendation</span>
     <span class="theme-status">NEALE MAHONEY ON JOBS AND SAFETY NETS</span><span class="ttag">policy</span><span class="ttag">career</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Nobody knows which jobs AI disrupts, so build the safety net now</h2>
+  <h2 style="border-left:4px solid #8a6918;">Nobody knows which jobs AI disrupts, so build the safety net now</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Mahoney's answer to what to do about AI job loss: invest in a social safety net while we are behind a veil of ignorance.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Joke: he has no clue what jobs get disrupted, but knows exactly what to do about it.</li><li><span class="dot" style="background:#93711b;"></span><b>Rawls's veil of ignorance:</b> some of us will lose a job or see skills devalued, we don't know who, so now is the right time to build protections.</li><li><span class="dot" style="background:#93711b;"></span>Example: in the US, losing a job likely means losing health insurance; he calls that crazy, and worse if <b>5-10%</b> of people lose their primary occupation to AI.</li><li><span class="dot" style="background:#93711b;"></span>Economist David Autor's fact: about <b>70%</b> of today's occupations did not exist 70 years ago.</li><li><span class="dot" style="background:#93711b;"></span>If AI diffuses geographically spread out and not too fast, we adapt; concentrated and rapid change (factory towns hollowed out by China's WTO accession and automation) was devastating and needed policy.</li><li><span class="dot" style="background:#93711b;"></span>He doesn't know which timeline we're on, likely a mix of the two.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Joke: he has no clue what jobs get disrupted, but knows exactly what to do about it.</li><li><span class="dot" style="background:#8a6918;"></span><b>Rawls's veil of ignorance:</b> some of us will lose a job or see skills devalued, we don't know who, so now is the right time to build protections.</li><li><span class="dot" style="background:#8a6918;"></span>Example: in the US, losing a job likely means losing health insurance; he calls that crazy, and worse if <b>5-10%</b> of people lose their primary occupation to AI.</li><li><span class="dot" style="background:#8a6918;"></span>Economist David Autor's fact: about <b>70%</b> of today's occupations did not exist 70 years ago.</li><li><span class="dot" style="background:#8a6918;"></span>If AI diffuses geographically spread out and not too fast, we adapt; concentrated and rapid change (factory towns hollowed out by China's WTO accession and automation) was devastating and needed policy.</li><li><span class="dot" style="background:#8a6918;"></span>He doesn't know which timeline we're on, likely a mix of the two.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I have no clue on what jobs are gonna be disrupted, but I know exactly what to do about it.&#8221;<cite>— Neale Mahoney</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I have no clue on what jobs are gonna be disrupted, but I know exactly what to do about it.&#8221;<cite>— Neale Mahoney</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Mahoney says he is wearing his political hat on the health-insurance point.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Mahoney says he is wearing his political hat on the health-insurance point.</div></div>
     </div>
   </div>
 </section>
@@ -203,26 +212,26 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;AI really augments... a horizontal technology that can superpower humans.&#8221;<cite>— Fei-Fei Li</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Li runs a startup in spatial intelligence while partially on leave from Stanford; she also advocates through Stanford HAI.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Li runs a startup in spatial intelligence while partially on leave from Stanford; she also advocates through Stanford HAI.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="regulation-competition">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">REGULATION, MARKET POWER, OPEN MODELS</span><span class="ttag">policy</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Regulate with data, keep competition alive, and watch who pays for AI</h2>
+  <h2 style="border-left:4px solid #8a6918;">Regulate with data, keep competition alive, and watch who pays for AI</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Li's three-point framework for AI policy and Athey's warnings on concentration and pricing.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Li (Stanford HAI) framework: <b>science, not science fiction</b> (data and measurement over doomsday); <b>pragmatic, not ideological</b> (use existing frameworks like FDA); <b>invest in the public sector</b> and universities.</li><li><span class="dot" style="background:#93711b;"></span>Her analogy: teaching a six-year-old to cook an egg on the stove; technology is always a double-edged sword, so innovation and guardrails stay in tension.</li><li><span class="dot" style="background:#93711b;"></span>Athey: concentration follows scale economies, but a little competition beats none; her toll-booth example is card-transaction fees, a few basis points on every payment.</li><li><span class="dot" style="background:#93711b;"></span>Open-source models pull prices down for every business; the push to hold them back faded after <b>DeepSeek</b> came out.</li><li><span class="dot" style="background:#93711b;"></span>Risk for smaller countries that buy expensive AI and automate labor: wages fall while goods prices don't.</li><li><span class="dot" style="background:#93711b;"></span>Government functionality worries Athey: public leadership may be more essential than ever just as it looks less functional.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Li (Stanford HAI) framework: <b>science, not science fiction</b> (data and measurement over doomsday); <b>pragmatic, not ideological</b> (use existing frameworks like FDA); <b>invest in the public sector</b> and universities.</li><li><span class="dot" style="background:#8a6918;"></span>Her analogy: teaching a six-year-old to cook an egg on the stove; technology is always a double-edged sword, so innovation and guardrails stay in tension.</li><li><span class="dot" style="background:#8a6918;"></span>Athey: concentration follows scale economies, but a little competition beats none; her toll-booth example is card-transaction fees, a few basis points on every payment.</li><li><span class="dot" style="background:#8a6918;"></span>Open-source models pull prices down for every business; the push to hold them back faded after <b>DeepSeek</b> came out.</li><li><span class="dot" style="background:#8a6918;"></span>Risk for smaller countries that buy expensive AI and automate labor: wages fall while goods prices don't.</li><li><span class="dot" style="background:#8a6918;"></span>Government functionality worries Athey: public leadership may be more essential than ever just as it looks less functional.</li></ul>
     </div>
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Athey spent two years at the Justice Department; Li runs a startup affected by regulation.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Athey spent two years at the Justice Department; Li runs a startup affected by regulation.</div></div>
     </div>
   </div>
 </section>
@@ -246,6 +255,7 @@ html.dark .namechip .stance{color:#fff;}
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

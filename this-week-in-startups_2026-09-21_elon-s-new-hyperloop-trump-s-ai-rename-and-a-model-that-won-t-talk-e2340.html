@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,20 +159,21 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="hyperloop-vs-ca-rail">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">ANNOUNCED — Boring Company targeting Austin-San Antonio</span><span class="ttag">policy</span><span class="ttag">consumer</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Elon Revives the Hyperloop While California's Rail Money Burns</h2>
+  <h2 style="border-left:4px solid #8a6918;">Elon Revives the Hyperloop While California's Rail Money Burns</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Elon Musk is reviving his 2013 hyperloop concept through the Boring Company for a Texas route, drawn in sharp contrast to California's high-speed rail project, which the hosts call a waste-and-fraud case study.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Musk originally published the hyperloop white paper in <b>August 2013</b> as an open-source concept while Tesla was struggling to ship the Model 3; a separate startup (Hyperloop One, led by Shervin Pishavar) tried and failed to commercialize it.</li><li><span class="dot" style="background:#93711b;"></span>The Boring Company is now targeting an Austin-San Antonio hyperloop, claiming it could cut the ~90-120 minute drive to <b>30 minutes</b> using above-ground magnetic-levitation tubes (distinct from Boring's existing underground tunnel projects, like the one running in Las Vegas).</li><li><span class="dot" style="background:#93711b;"></span>The Vegas system's operator recently raised <b>$3B</b>, led by the UAE, to bring the technology to the Middle East.</li><li><span class="dot" style="background:#93711b;"></span>Hosts frame a hyperloop connecting Austin, Dallas, Houston, and San Antonio as effectively merging central Texas into one mega-economic region, citing real-estate growth already spreading south of Austin toward Buda, Kyle, and San Marcos.</li><li><span class="dot" style="background:#93711b;"></span>By contrast, California's high-speed rail project has consumed roughly <b>$15B</b> so far and is now projected to cost <b>$150B</b> total, having abandoned the original San Francisco-LA corridor for a shorter Central Valley segment — cited as a waste/fraud example the hosts want investigative journalists and whistleblower rewards aimed at.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Musk originally published the hyperloop white paper in <b>August 2013</b> as an open-source concept while Tesla was struggling to ship the Model 3; a separate startup (Hyperloop One, led by Shervin Pishavar) tried and failed to commercialize it.</li><li><span class="dot" style="background:#8a6918;"></span>The Boring Company is now targeting an Austin-San Antonio hyperloop, claiming it could cut the ~90-120 minute drive to <b>30 minutes</b> using above-ground magnetic-levitation tubes (distinct from Boring's existing underground tunnel projects, like the one running in Las Vegas).</li><li><span class="dot" style="background:#8a6918;"></span>The Vegas system's operator recently raised <b>$3B</b>, led by the UAE, to bring the technology to the Middle East.</li><li><span class="dot" style="background:#8a6918;"></span>Hosts frame a hyperloop connecting Austin, Dallas, Houston, and San Antonio as effectively merging central Texas into one mega-economic region, citing real-estate growth already spreading south of Austin toward Buda, Kyle, and San Marcos.</li><li><span class="dot" style="background:#8a6918;"></span>By contrast, California's high-speed rail project has consumed roughly <b>$15B</b> so far and is now projected to cost <b>$150B</b> total, having abandoned the original San Francisco-LA corridor for a shorter Central Valley segment — cited as a waste/fraud example the hosts want investigative journalists and whistleblower rewards aimed at.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;It is insane to think we'll spend $150 billion dollars on this thing.&#8221;<cite>— Jason Calacanis</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>The original 2013 hyperloop white paper was published under the Tesla name.</span></div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;It is insane to think we'll spend $150 billion dollars on this thing.&#8221;<cite>— Jason Calacanis</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>The original 2013 hyperloop white paper was published under the Tesla name.</span></div></div>
       
     </div>
   </div>
@@ -184,7 +193,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;If your software is not good enough to release, don't release your software. Keep it in the lab... until such time as it's good enough.&#8221;<cite>— Jason Calacanis</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Calacanis pushes back hard on the Robo Harm benchmark itself, calling it a 'bull crap demo' because it tests general-purpose LLMs (not purpose-built world/robotics models with real-world safety protocols) — a methodology critique worth weighing against the raw completion numbers.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Calacanis pushes back hard on the Robo Harm benchmark itself, calling it a 'bull crap demo' because it tests general-purpose LLMs (not purpose-built world/robotics models with real-world safety protocols) — a methodology critique worth weighing against the raw completion numbers.</div></div>
     </div>
   </div>
 </section>
@@ -210,19 +219,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="amazon-blocks-muse">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">DEVELOPING — Amazon vs. shopping agents, ongoing litigation with Perplexity</span><span class="ttag">consumer</span><span class="ttag">software</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Amazon Locks Muse Out of Checkout — the Agentic Shopping Turf War</h2>
+  <h2 style="border-left:4px solid #8a6918;">Amazon Locks Muse Out of Checkout — the Agentic Shopping Turf War</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Amazon started blocking Meta's Muse from completing purchases on its site, extending a pattern of shutting out third-party shopping agents even as it lacks a comparable one of its own.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Amazon now shows an 'unauthorized AI agent' popup blocking Muse checkouts, saying Meta never disclosed the agent would browse its site, that it doesn't properly identify itself, and that it appears to capture/store login credentials — despite Meta and Amazon otherwise being close partners (Amazon products sell inside Facebook/Instagram, and Meta just signed a multi-billion-dollar deal to run AI workloads on AWS).</li><li><span class="dot" style="background:#93711b;"></span>This follows Amazon's lawsuit against Perplexity and its moves to block shopping agents from Google and OpenAI over similar access concerns; Amazon has reportedly kept losing appeals in the Perplexity case.</li><li><span class="dot" style="background:#93711b;"></span>Kevin's framing: Amazon's real fear is losing its 'front door' status for e-commerce if agents like Grokbot, Muse, or Perplexity Comet can transact on a user's behalf across any retailer, not just Amazon.</li><li><span class="dot" style="background:#93711b;"></span>Amazon does have its own shopping AI (an Alexa-based companion) but hosts say it doesn't match the autonomy of Grokbot or Muse — it answers product questions well (surfacing review data, e.g. '<b>87%</b> of buyers don't return this product') but doesn't independently execute purchases the way Grokbot does.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Amazon now shows an 'unauthorized AI agent' popup blocking Muse checkouts, saying Meta never disclosed the agent would browse its site, that it doesn't properly identify itself, and that it appears to capture/store login credentials — despite Meta and Amazon otherwise being close partners (Amazon products sell inside Facebook/Instagram, and Meta just signed a multi-billion-dollar deal to run AI workloads on AWS).</li><li><span class="dot" style="background:#8a6918;"></span>This follows Amazon's lawsuit against Perplexity and its moves to block shopping agents from Google and OpenAI over similar access concerns; Amazon has reportedly kept losing appeals in the Perplexity case.</li><li><span class="dot" style="background:#8a6918;"></span>Kevin's framing: Amazon's real fear is losing its 'front door' status for e-commerce if agents like Grokbot, Muse, or Perplexity Comet can transact on a user's behalf across any retailer, not just Amazon.</li><li><span class="dot" style="background:#8a6918;"></span>Amazon does have its own shopping AI (an Alexa-based companion) but hosts say it doesn't match the autonomy of Grokbot or Muse — it answers product questions well (surfacing review data, e.g. '<b>87%</b> of buyers don't return this product') but doesn't independently execute purchases the way Grokbot does.</li></ul>
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium · near-term</span></b><span>Blocking third-party shopping agents (Muse, Perplexity, Google, OpenAI) to protect its e-commerce 'front door' position; hosts are split on whether this is smart defense or self-sabotage.</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Muse now blocked from Amazon checkout despite the companies' broader AWS/ad partnership.</span></div><div class="namechip"><b>Perplexity<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Ongoing litigation with Amazon over its shopping agent (Comet); reportedly winning on appeal so far.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Jason calls Amazon's move potentially self-defeating ('shooting themselves in the foot') rather than obviously correct strategy — an open question, not a settled read.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium · near-term</span></b><span>Blocking third-party shopping agents (Muse, Perplexity, Google, OpenAI) to protect its e-commerce 'front door' position; hosts are split on whether this is smart defense or self-sabotage.</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Muse now blocked from Amazon checkout despite the companies' broader AWS/ad partnership.</span></div><div class="namechip"><b>Perplexity<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Ongoing litigation with Amazon over its shopping agent (Comet); reportedly winning on appeal so far.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Jason calls Amazon's move potentially self-defeating ('shooting themselves in the foot') rather than obviously correct strategy — an open question, not a settled read.</div></div>
     </div>
   </div>
 </section>
@@ -259,12 +268,13 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>World Labs<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Raised $1.46B in a Series C; building world models, led by Fei-Fei Li.</span></div><div class="namechip"><b>Runway<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Raised $1.17B in a Series D; world-model work applied to Hollywood VFX.</span></div><div class="namechip"><b>AMI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Raised ~$1B at seed stage; building world models that learn from real-world sensor data.</span></div><div class="namechip"><b>Field AI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Building software for mobile robots to collect and analyze real-world data.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>World Labs<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Raised $1.46B in a Series C; building world models, led by Fei-Fei Li.</span></div><div class="namechip"><b>Runway<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Raised $1.17B in a Series D; world-model work applied to Hollywood VFX.</span></div><div class="namechip"><b>AMI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Raised ~$1B at seed stage; building world models that learn from real-world sensor data.</span></div><div class="namechip"><b>Field AI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Building software for mobile robots to collect and analyze real-world data.</span></div></div>
       
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

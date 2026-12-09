@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="leu-no-government">
   <div class="theme-badgerow">
     <span class="badge" style="background:#a23f22;">Confirmed event</span>
@@ -165,7 +174,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;Sa fim uniti in mizerie? N-am inteles. Stabilitatea pe ultimul loc in Europa?&#8221;<cite>— Dumitru Bortun</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Figures come from the host's opening and are not sourced on air; the diesel price and tank cost are stated together as given.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Figures come from the host's opening and are not sourced on air; the diesel price and tank cost are stated together as given.</div></div>
     </div>
   </div>
 </section>
@@ -184,7 +193,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;Societatea romaneasca asta a ajuns. E o societate departe de starea de echilibru.&#8221;<cite>— Dumitru Bortun</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">He says he has not read this as a poll finding but from conversations, articles and books with sociologists and others.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He says he has not read this as a poll finding but from conversations, articles and books with sociologists and others.</div></div>
     </div>
   </div>
 </section>
@@ -203,43 +212,43 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;Nicusor nu a tradat. Stiti ce a facut? A mintit.&#8221;<cite>— Dumitru Bortun</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The host pushes back that Bolojan was sidelined and could not change laws in the first month; Bortun says he could have tried.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The host pushes back that Bolojan was sidelined and could not change laws in the first month; Bortun says he could have tried.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="universal-particular">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Framework</span>
+    <span class="badge" style="background:#8a6918;">Framework</span>
     <span class="theme-status">THE PENDULUM FRAME</span><span class="ttag">mindset</span><span class="ttag">policy</span><span class="ttag">geopolitics</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Universalism vs particularism: from school uniforms to Ceausism</h2>
+  <h2 style="border-left:4px solid #8a6918;">Universalism vs particularism: from school uniforms to Ceausism</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Both poles have costs; the danger is particularism pulled to extremes or dressed up as universalism.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Cosmopolitan/universalist: judge people by honesty and reason, not kin or neighborhood; rule of law and tolerance, but excess brings televangelism and stereotyped beauty norms.</li><li><span class="dot" style="background:#93711b;"></span>Particularist: celebrates the unique; at extremes it yields nationalism, tribalism, "super-patriotism", and hostility to human rights and equality before the law.</li><li><span class="dot" style="background:#93711b;"></span><b>School uniforms</b> are a universalist equalizer against status competition (jewelry, trainers); Bortun backs them now to restore order; top British schools ban watches, jewelry and phones, with spartan dorms.</li><li><span class="dot" style="background:#93711b;"></span>Britain's democratic strain: round table, Robin Hood, House of Commons in green; Marx, Freud and Rushdie sheltered there.</li><li><span class="dot" style="background:#93711b;"></span>Ceausescu was particularism with a universalist face: left-wing rhetoric, "creative development" of theory, paying off foreign debt, losing the US Most Favored Nation status, then hunger, darkness and cold.</li><li><span class="dot" style="background:#93711b;"></span>Personal story: queueing from 4 a.m. in Brasov at -20 degrees for four liters of milk while a university assistant with two children.</li><li><span class="dot" style="background:#93711b;"></span>Romania has had no societal project for 35 years; he proposes moving from periphery to semi-periphery by <b>2050</b>.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Cosmopolitan/universalist: judge people by honesty and reason, not kin or neighborhood; rule of law and tolerance, but excess brings televangelism and stereotyped beauty norms.</li><li><span class="dot" style="background:#8a6918;"></span>Particularist: celebrates the unique; at extremes it yields nationalism, tribalism, "super-patriotism", and hostility to human rights and equality before the law.</li><li><span class="dot" style="background:#8a6918;"></span><b>School uniforms</b> are a universalist equalizer against status competition (jewelry, trainers); Bortun backs them now to restore order; top British schools ban watches, jewelry and phones, with spartan dorms.</li><li><span class="dot" style="background:#8a6918;"></span>Britain's democratic strain: round table, Robin Hood, House of Commons in green; Marx, Freud and Rushdie sheltered there.</li><li><span class="dot" style="background:#8a6918;"></span>Ceausescu was particularism with a universalist face: left-wing rhetoric, "creative development" of theory, paying off foreign debt, losing the US Most Favored Nation status, then hunger, darkness and cold.</li><li><span class="dot" style="background:#8a6918;"></span>Personal story: queueing from 4 a.m. in Brasov at -20 degrees for four liters of milk while a university assistant with two children.</li><li><span class="dot" style="background:#8a6918;"></span>Romania has had no societal project for 35 years; he proposes moving from periphery to semi-periphery by <b>2050</b>.</li></ul>
     </div>
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Examples such as Miss America and Kimberly Guilfoyle are Bortun's illustrations of standardization, not data; the host notes the uniform debate is mostly in private schools.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Examples such as Miss America and Kimberly Guilfoyle are Bortun's illustrations of standardization, not data; the host notes the uniform debate is mostly in private schools.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="left-behind">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Cautionary tale</span>
+    <span class="badge" style="background:#8a6918;">Cautionary tale</span>
     <span class="theme-status">HOST AND GUEST OBSERVATIONS</span><span class="ttag">romania</span><span class="ttag">mindset</span><span class="ttag">consumer</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Left behind: low-cost airlines, a faded diaspora status and TikTok sovereigntism</h2>
+  <h2 style="border-left:4px solid #8a6918;">Left behind: low-cost airlines, a faded diaspora status and TikTok sovereigntism</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">People feel uprooted and disrespected, and emotion-first reasoning plus short video feeds channels that into sovereigntism.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Host stranded at 1 a.m. by a low-cost airline (Wizz Air named; Ryanair similar): no assistance, <b>340 euros</b> for a middle seat home; Gen Z "stare" (looking through you) at counters.</li><li><span class="dot" style="background:#93711b;"></span>Bortun: low-cost carriers reinvented themselves for working-class passengers after EU opening; Air France-KLM, Lufthansa and Alitalia suffered; airports are International Style metal and glass.</li><li><span class="dot" style="background:#93711b;"></span>Diaspora used to return with 1,000 euros and authority; Romania has caught up and now treats them like anyone else; some ask if emigrating was in vain.</li><li><span class="dot" style="background:#93711b;"></span>A Roma woman at the airport praised community (coffee, talk) versus Romanians' individualism; both feel unmoored.</li><li><span class="dot" style="background:#93711b;"></span>TikTok built for people with no reading habit; Basu's <i>Reason to Be Happy</i> (Romanian edition, Publica, 2024): reason is the least-used quality, emotion decides and reason rationalizes after.</li><li><span class="dot" style="background:#93711b;"></span>Teodor Paleologu's <i>What Do We Do with So Many Fools?</i> cited: some are too ignorant to know it; ends in conspiracy and guru worship (Calin Georgescu named).</li><li><span class="dot" style="background:#93711b;"></span>Three attitudes: <b>passeists</b> (golden age, from Ceausism to Dacians), <b>progressives</b>, and the <b>stay-put</b> beneficiaries (state employees, special pensions, local barons).</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Host stranded at 1 a.m. by a low-cost airline (Wizz Air named; Ryanair similar): no assistance, <b>340 euros</b> for a middle seat home; Gen Z "stare" (looking through you) at counters.</li><li><span class="dot" style="background:#8a6918;"></span>Bortun: low-cost carriers reinvented themselves for working-class passengers after EU opening; Air France-KLM, Lufthansa and Alitalia suffered; airports are International Style metal and glass.</li><li><span class="dot" style="background:#8a6918;"></span>Diaspora used to return with 1,000 euros and authority; Romania has caught up and now treats them like anyone else; some ask if emigrating was in vain.</li><li><span class="dot" style="background:#8a6918;"></span>A Roma woman at the airport praised community (coffee, talk) versus Romanians' individualism; both feel unmoored.</li><li><span class="dot" style="background:#8a6918;"></span>TikTok built for people with no reading habit; Basu's <i>Reason to Be Happy</i> (Romanian edition, Publica, 2024): reason is the least-used quality, emotion decides and reason rationalizes after.</li><li><span class="dot" style="background:#8a6918;"></span>Teodor Paleologu's <i>What Do We Do with So Many Fools?</i> cited: some are too ignorant to know it; ends in conspiracy and guru worship (Calin Georgescu named).</li><li><span class="dot" style="background:#8a6918;"></span>Three attitudes: <b>passeists</b> (golden age, from Ceausism to Dacians), <b>progressives</b>, and the <b>stay-put</b> beneficiaries (state employees, special pensions, local barons).</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Noi nu avem cultura politica, avem doar psihologie politica.&#8221;<cite>— Dumitru Bortun</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Noi nu avem cultura politica, avem doar psihologie politica.&#8221;<cite>— Dumitru Bortun</cite></div>
       
       
     </div>
@@ -260,11 +269,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;Instaurarea unui regim de dreapta cu excrescente de extrema dreapta, adica autoritarism si chiar dictatura.&#8221;<cite>— Dumitru Bortun</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Poll details are his own secondary analysis; he does not name the pollsters and says pollsters publish only the "tip of the iceberg". He also says the intelligence services suffer "professional autism" but will turn to outside experts in an extreme crisis.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Poll details are his own secondary analysis; he does not name the pollsters and says pollsters publish only the "tip of the iceberg". He also says the intelligence services suffer "professional autism" but will turn to outside experts in an extreme crisis.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

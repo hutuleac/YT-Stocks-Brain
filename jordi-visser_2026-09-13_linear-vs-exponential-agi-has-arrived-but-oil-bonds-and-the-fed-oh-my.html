@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="linear-vs-exponential">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -165,7 +174,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;AGI has arrived. That should be the big news story of the week. It shouldn't be whether bond yields were up 10 basis points, whether oil was up $10.&#8221;<cite>— Jordi Visser</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">This is Visser's own framing of what "matters" — he is explicitly arguing against mainstream macro commentary (Goldman/Morgan Stanley rate forecasts), not reporting a consensus view.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">This is Visser's own framing of what "matters" — he is explicitly arguing against mainstream macro commentary (Goldman/Morgan Stanley rate forecasts), not reporting a consensus view.</div></div>
     </div>
   </div>
 </section>
@@ -183,27 +192,27 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;We're really trying to empower the individual to make it so that you can have superpowers, you can accomplish more.&#8221;<cite>— Greg Brockman</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Vera Rubin chips cited as the successor architecture behind the next Astra-scale model; Visser separately expects its multiple to compress even as demand stays strong.</span></div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Reiterated a capacity shortage this week and plans to triple its data-center compute build-out.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Released Astra; Greg Brockman describes it as merging chat, agents, desktop and Codex into one product.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The Navier-Stokes "solve" and the 3.1x research-agent productivity figure are as reported in coverage Visser read this week, not independently verified by him.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Vera Rubin chips cited as the successor architecture behind the next Astra-scale model; Visser separately expects its multiple to compress even as demand stays strong.</span></div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Reiterated a capacity shortage this week and plans to triple its data-center compute build-out.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Released Astra; Greg Brockman describes it as merging chat, agents, desktop and Codex into one product.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The Navier-Stokes "solve" and the 3.1x research-agent productivity figure are as reported in coverage Visser read this week, not independently verified by him.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="gpu-depreciation-debate">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status"></span><span class="ttag">semis</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">The GPU-depreciation bear case (Burry, Chanos) looks wrong — rental prices are rising</h2>
+  <h2 style="border-left:4px solid #8a6918;">The GPU-depreciation bear case (Burry, Chanos) looks wrong — rental prices are rising</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Visser stacks up evidence that H100 rental prices have not fallen the way depreciation-schedule bears assumed, and argues that flips the hyperscaler credit story.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>H100 rental prices are <b>almost unchanged from three years ago</b>, when the normal aging curve would have implied a 40-50% decline by now.</li><li><span class="dot" style="background:#93711b;"></span>Rental prices are <b>up 22% this month alone</b>, per Gavin Baker's thesis (which Visser flagged a month ago) that the market wrongly assumed GPU rental rates would steadily fall.</li><li><span class="dot" style="background:#93711b;"></span>Visser's tomato analogy: chips bought at "$2" are now rented out at "$6" of compute value — hyperscalers get to <i>reprice</i> existing fleets as old contracts roll off, rather than eating a falling asset value.</li><li><span class="dot" style="background:#93711b;"></span>Baker's point, per Visser: this could remove <b>hundreds of billions of dollars</b> of expected hyperscaler credit/financing needs if cash flow from repricing existing compute is this much higher than modeled.</li><li><span class="dot" style="background:#93711b;"></span>This directly rebuts the Michael Burry/Jim Chanos accounting argument that H100 depreciation schedules were too generous because chip value would collapse within a few years.</li><li><span class="dot" style="background:#93711b;"></span>Microsoft's reiterated capacity shortage this week is cited as corroborating evidence that demand — not oversupply — is still the binding constraint.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>H100 rental prices are <b>almost unchanged from three years ago</b>, when the normal aging curve would have implied a 40-50% decline by now.</li><li><span class="dot" style="background:#8a6918;"></span>Rental prices are <b>up 22% this month alone</b>, per Gavin Baker's thesis (which Visser flagged a month ago) that the market wrongly assumed GPU rental rates would steadily fall.</li><li><span class="dot" style="background:#8a6918;"></span>Visser's tomato analogy: chips bought at "$2" are now rented out at "$6" of compute value — hyperscalers get to <i>reprice</i> existing fleets as old contracts roll off, rather than eating a falling asset value.</li><li><span class="dot" style="background:#8a6918;"></span>Baker's point, per Visser: this could remove <b>hundreds of billions of dollars</b> of expected hyperscaler credit/financing needs if cash flow from repricing existing compute is this much higher than modeled.</li><li><span class="dot" style="background:#8a6918;"></span>This directly rebuts the Michael Burry/Jim Chanos accounting argument that H100 depreciation schedules were too generous because chip value would collapse within a few years.</li><li><span class="dot" style="background:#8a6918;"></span>Microsoft's reiterated capacity shortage this week is cited as corroborating evidence that demand — not oversupply — is still the binding constraint.</li></ul>
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Central to the depreciation debate — H100 rental prices unchanged to higher over three years.</span></div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Reiterated a capacity/compute shortage this week, cited as demand-side evidence.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">This is Visser relaying Gavin Baker's thesis and his own read of rental-price data, not an independent audit of hyperscaler books; Paul Tudor Jones's more skeptical note on AI this week is mentioned but not engaged with in detail.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Central to the depreciation debate — H100 rental prices unchanged to higher over three years.</span></div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Reiterated a capacity/compute shortage this week, cited as demand-side evidence.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">This is Visser relaying Gavin Baker's thesis and his own read of rental-price data, not an independent audit of hyperscaler books; Paul Tudor Jones's more skeptical note on AI this week is mentioned but not engaged with in detail.</div></div>
     </div>
   </div>
 </section>
@@ -222,7 +231,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I really do believe we're going to see a similar number at a similar time where someone who's in TradFi is finally going to give up and say, 'I don't understand how to value this thing.'&#8221;<cite>— Jordi Visser</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Ethereum (ETH)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Broke out to its highest level since January; Visser's central long-term crypto thesis this episode.</span></div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>The comparison asset — Visser expects Ethereum to outperform it in this bull-market phase.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Visser flags his own history here as a caution, not an endorsement of timing it perfectly: he was macro/oil-focused and dismissed Amazon as un-investable at the time, by his own account.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Visser flags his own history here as a caution, not an endorsement of timing it perfectly: he was macro/oil-focused and dismissed Amazon as un-investable at the time, by his own account.</div></div>
     </div>
   </div>
 </section>
@@ -240,8 +249,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Robin Hood is basically the epicenter of AI crypto macro nexus.&#8221;<cite>— Jordi Visser</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Robinhood (HOOD)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Visser's central tokenization/AI-agent convergence thesis for the episode; Bernstein sees 31% upside.</span></div><div class="namechip"><b>Arbitrum (ARB)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Ethereum layer-2 underlying Robinhood Chain's app layer; up 7.87% on the fee news.</span></div><div class="namechip"><b>Nasdaq (NDAQ)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Invested $100M in Kraken this week, eyeing 2027 tokenized-stock trading.</span></div><div class="namechip"><b>Kraken<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Received a $100M investment from Nasdaq tied to 2027 tokenized-stock ambitions.</span></div><div class="namechip"><b>Coinbase (COIN)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Brian Armstrong said the Clarity Act is ready for a yes vote.</span></div><div class="namechip"><b>Visa (V)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Stablecoin card business described as "exploding" this week.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The Clarity Act probability and the Apple-strategy comparison are Visser's own estimates, not something Robinhood itself has stated.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Robinhood (HOOD)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Visser's central tokenization/AI-agent convergence thesis for the episode; Bernstein sees 31% upside.</span></div><div class="namechip"><b>Arbitrum (ARB)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Ethereum layer-2 underlying Robinhood Chain's app layer; up 7.87% on the fee news.</span></div><div class="namechip"><b>Nasdaq (NDAQ)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Invested $100M in Kraken this week, eyeing 2027 tokenized-stock trading.</span></div><div class="namechip"><b>Kraken<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Received a $100M investment from Nasdaq tied to 2027 tokenized-stock ambitions.</span></div><div class="namechip"><b>Coinbase (COIN)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Brian Armstrong said the Clarity Act is ready for a yes vote.</span></div><div class="namechip"><b>Visa (V)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Stablecoin card business described as "exploding" this week.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The Clarity Act probability and the Apple-strategy comparison are Visser's own estimates, not something Robinhood itself has stated.</div></div>
     </div>
   </div>
 </section>
@@ -260,11 +269,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The $500-to-$5,100 result and the back-test performance are self-reported from Visser's own build this week, not independently audited.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The $500-to-$5,100 result and the back-test performance are self-reported from Visser's own build this week, not independently audited.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

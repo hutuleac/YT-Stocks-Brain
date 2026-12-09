@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="buy-sell-hold">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">BUY / SELL / HOLD GAME — NOT FINANCIAL ADVICE</span><span class="ttag">finance</span><span class="ttag">crypto</span><span class="ttag">semis</span><span class="ttag">space</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">The buy/sell/hold game: defense is a buy, Bitcoin and Nvidia draw sells, real estate is local</h2>
+  <h2 style="border-left:4px solid #8a6918;">The buy/sell/hold game: defense is a buy, Bitcoin and Nvidia draw sells, real estate is local</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">The guests refuse blanket calls and answer by asset, with most answers tied to individual outcomes and asset allocation.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span><b>Gold:</b> hold (Robbins has very little; answer depends on the person's outcomes and inflation exposure).</li><li><span class="dot" style="background:#93711b;"></span><b>Bitcoin:</b> one guest sells, calling it only a trading vehicle (sell when up, buy when down) after a move from about $62,000 to $78,000; the other says Bitcoin holders are the same people holding tech, so a tech drop forces leveraged sells; one guest holds some.</li><li><span class="dot" style="background:#93711b;"></span><b>Nvidia:</b> one guest is a seller 'right now', the other holds; <b>Palantir:</b> a holder, and 'an owner for full disclosure'; <b>Tesla</b> and <b>SpaceX:</b> holds.</li><li><span class="dot" style="background:#93711b;"></span><b>Defense companies:</b> a definite buy; host praises an early call on Palmer Luckey's company, which he says could reach a trillion-dollar valuation depending on scale.</li><li><span class="dot" style="background:#93711b;"></span><b>S&amp;P 500:</b> one guest is a seller today; Magnificent Seven are 32% of the S&amp;P versus a prior peak of about 17%, 'a challenge waiting to happen'.</li><li><span class="dot" style="background:#93711b;"></span><b>Real estate:</b> commercial and single-family are local; Texas and Tennessee buys, Florida hold-or-buy, Illinois hold; <b>collectible cards:</b> hold if owned, not a buyer; <b>sports teams:</b> 'big buyers every day'; <b>nuclear:</b> depends on the newest types.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span><b>Gold:</b> hold (Robbins has very little; answer depends on the person's outcomes and inflation exposure).</li><li><span class="dot" style="background:#8a6918;"></span><b>Bitcoin:</b> one guest sells, calling it only a trading vehicle (sell when up, buy when down) after a move from about $62,000 to $78,000; the other says Bitcoin holders are the same people holding tech, so a tech drop forces leveraged sells; one guest holds some.</li><li><span class="dot" style="background:#8a6918;"></span><b>Nvidia:</b> one guest is a seller 'right now', the other holds; <b>Palantir:</b> a holder, and 'an owner for full disclosure'; <b>Tesla</b> and <b>SpaceX:</b> holds.</li><li><span class="dot" style="background:#8a6918;"></span><b>Defense companies:</b> a definite buy; host praises an early call on Palmer Luckey's company, which he says could reach a trillion-dollar valuation depending on scale.</li><li><span class="dot" style="background:#8a6918;"></span><b>S&amp;P 500:</b> one guest is a seller today; Magnificent Seven are 32% of the S&amp;P versus a prior peak of about 17%, 'a challenge waiting to happen'.</li><li><span class="dot" style="background:#8a6918;"></span><b>Real estate:</b> commercial and single-family are local; Texas and Tennessee buys, Florida hold-or-buy, Illinois hold; <b>collectible cards:</b> hold if owned, not a buyer; <b>sports teams:</b> 'big buyers every day'; <b>nuclear:</b> depends on the newest types.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;You can't have an answer to this question if you don't know what your outcomes are and you have to know what your asset allocation is.&#8221;<cite>— Tony Robbins</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low · trading only</span></b><span>One guest sells (trading vehicle only after a $62K to $78K move); the other holds some.</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#93711b;">UNCERTAIN · Low</span></b><span>One guest is a seller right now; the other holds.</span></div><div class="namechip"><b>Palantir (PLTR)<span class="stance" style="background:#3f6b2e;">OWNS</span></b><span>A guest is a holder and owner, disclosed.</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#93711b;">WATCHING</span></b><span>Hold.</span></div><div class="namechip"><b>SpaceX (SPCX)<span class="stance" style="background:#93711b;">WATCHING</span></b><span>Hold ('we hold together').</span></div><div class="namechip"><b>Gold<span class="stance" style="background:#93711b;">WATCHING</span></b><span>Hold; Robbins has very little exposure.</span></div><div class="namechip"><b>Anduril<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Host's early call on Palmer Luckey's defense-tech firm; 'could be a trillion dollar valuation'.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Both guests hold stakes tied to what they discuss: Robbins is a partner and investor in CAZ Investments (since 2021) and owns a West Virginia power plant; Zook's firm holds sports-team and GP stakes.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;You can't have an answer to this question if you don't know what your outcomes are and you have to know what your asset allocation is.&#8221;<cite>— Tony Robbins</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low · trading only</span></b><span>One guest sells (trading vehicle only after a $62K to $78K move); the other holds some.</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#8a6918;">UNCERTAIN · Low</span></b><span>One guest is a seller right now; the other holds.</span></div><div class="namechip"><b>Palantir (PLTR)<span class="stance" style="background:#3f6b2e;">OWNS</span></b><span>A guest is a holder and owner, disclosed.</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#8a6918;">WATCHING</span></b><span>Hold.</span></div><div class="namechip"><b>SpaceX (SPCX)<span class="stance" style="background:#8a6918;">WATCHING</span></b><span>Hold ('we hold together').</span></div><div class="namechip"><b>Gold<span class="stance" style="background:#8a6918;">WATCHING</span></b><span>Hold; Robbins has very little exposure.</span></div><div class="namechip"><b>Anduril<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Host's early call on Palmer Luckey's defense-tech firm; 'could be a trillion dollar valuation'.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Both guests hold stakes tied to what they discuss: Robbins is a partner and investor in CAZ Investments (since 2021) and owns a West Virginia power plant; Zook's firm holds sports-team and GP stakes.</div></div>
     </div>
   </div>
 </section>
@@ -184,7 +193,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;You want to get off the roller coaster and onto an escalator.&#8221;<cite>— Christopher Zook</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Zook and Robbins sell exposure to the private-market strategy they describe (their book and fund); the 39-year private-equity figure is their own cited statistic.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Zook and Robbins sell exposure to the private-market strategy they describe (their book and fund); the 39-year private-equity figure is their own cited statistic.</div></div>
     </div>
   </div>
 </section>
@@ -202,8 +211,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>CAZ Investments<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Zook's firm; owns GP stakes, sports and energy exposure; Robbins is a partner (2021).</span></div><div class="namechip"><b>Trivest<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Miami PE firm buying founder businesses at ~7x cash flow, selling at 10-12x; one of CAZ's largest positions.</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Thursday Night Football is the top Prime sign-up driver.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Robbins holds stakes in the Dodgers, Red Sox and Warriors via CAZ, and bought the WV plant; Zook's firm owns the GP stakes cited. The fund purchase details and website are the guests' own promotion and are not captured here.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>CAZ Investments<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Zook's firm; owns GP stakes, sports and energy exposure; Robbins is a partner (2021).</span></div><div class="namechip"><b>Trivest<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Miami PE firm buying founder businesses at ~7x cash flow, selling at 10-12x; one of CAZ's largest positions.</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Thursday Night Football is the top Prime sign-up driver.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Robbins holds stakes in the Dodgers, Red Sox and Warriors via CAZ, and bought the WV plant; Zook's firm owns the GP stakes cited. The fund purchase details and website are the guests' own promotion and are not captured here.</div></div>
     </div>
   </div>
 </section>
@@ -222,26 +231,26 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Don't think dollars. The only thing that matters is percentages.&#8221;<cite>— Christopher Zook</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The vetting framework comes from the seller of private-market funds.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The vetting framework comes from the seller of private-market funds.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="next-36-months">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Speculative</span>
+    <span class="badge" style="background:#8a6918;">Speculative</span>
     <span class="theme-status">AGI, QUANTUM, ROBOTS AND RESKILLING</span><span class="ttag">ai-infra</span><span class="ttag">robotics</span><span class="ttag">career</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">The next 36 months: AGI, a quantum threat to banks, robots, and a reskilling answer</h2>
+  <h2 style="border-left:4px solid #8a6918;">The next 36 months: AGI, a quantum threat to banks, robots, and a reskilling answer</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Robbins says AGI is certain within 36 months and that people are replaced by those who use AI, not by AI itself.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span><b>AGI</b> within 36 months ('zero question', some say it's here); <b>superintelligence</b> in 5-6 years; 'more change in 10 years than all of human history'.</li><li><span class="dot" style="background:#93711b;"></span><b>Quantum:</b> per Gary Cohn (vice chairman of IBM), whoever gets quantum could control others' militaries and codes; JPMorgan has quantum-resistant defenses, Bank of America and Citi do not; an executive order could require it for government vendors; Israeli quantum founders say under 36 months.</li><li><span class="dot" style="background:#93711b;"></span><b>Robotics:</b> he says that within 10 years there will be more robots than humans and 'labor will be like electricity'; the host cites Musk's 10-30 million Tesla robots.</li><li><span class="dot" style="background:#93711b;"></span>Jobs: 8 million jobs lost in 2008; self-driving could remove truck, taxi and Uber drivers in 8-12 years; a 60-year-old brother-in-law was let go with 650 colleagues after a software company's sale.</li><li><span class="dot" style="background:#93711b;"></span>His fix: an AI-guided, <b>debt-free college initiative</b> (United Colleges of America) — over 100,000 sign-ups in four months, target 1 million in 36 months; 500,000 electricians ($85K starting) and 500,000 nurses needed.</li><li><span class="dot" style="background:#93711b;"></span>Corporate side: his firm helps implement AI agents so staff drop boring work (40-<b>60%</b>); he works with the UAE on an agentic government and presents at Salesforce's Dreamforce.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span><b>AGI</b> within 36 months ('zero question', some say it's here); <b>superintelligence</b> in 5-6 years; 'more change in 10 years than all of human history'.</li><li><span class="dot" style="background:#8a6918;"></span><b>Quantum:</b> per Gary Cohn (vice chairman of IBM), whoever gets quantum could control others' militaries and codes; JPMorgan has quantum-resistant defenses, Bank of America and Citi do not; an executive order could require it for government vendors; Israeli quantum founders say under 36 months.</li><li><span class="dot" style="background:#8a6918;"></span><b>Robotics:</b> he says that within 10 years there will be more robots than humans and 'labor will be like electricity'; the host cites Musk's 10-30 million Tesla robots.</li><li><span class="dot" style="background:#8a6918;"></span>Jobs: 8 million jobs lost in 2008; self-driving could remove truck, taxi and Uber drivers in 8-12 years; a 60-year-old brother-in-law was let go with 650 colleagues after a software company's sale.</li><li><span class="dot" style="background:#8a6918;"></span>His fix: an AI-guided, <b>debt-free college initiative</b> (United Colleges of America) — over 100,000 sign-ups in four months, target 1 million in 36 months; 500,000 electricians ($85K starting) and 500,000 nurses needed.</li><li><span class="dot" style="background:#8a6918;"></span>Corporate side: his firm helps implement AI agents so staff drop boring work (40-<b>60%</b>); he works with the UAE on an agentic government and presents at Salesforce's Dreamforce.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;You're not going to be replaced by an AI. You're going to be replaced by somebody who knows how to use an AI.&#8221;<cite>— Tony Robbins</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>JPMorgan (JPM)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Has quantum-resistant security, per Gary Cohn.</span></div><div class="namechip"><b>Bank of America (BAC)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Named as lacking quantum defenses.</span></div><div class="namechip"><b>Citigroup (C)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Named as lacking quantum defenses.</span></div><div class="namechip"><b>Salesforce (CRM)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Robbins to present at Dreamforce; works with Marc Benioff.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The reskilling program, agent-implementation firm and UAE/Salesforce work are Robbins' own ventures; sign-up figures are his statements.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;You're not going to be replaced by an AI. You're going to be replaced by somebody who knows how to use an AI.&#8221;<cite>— Tony Robbins</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>JPMorgan (JPM)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Has quantum-resistant security, per Gary Cohn.</span></div><div class="namechip"><b>Bank of America (BAC)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Named as lacking quantum defenses.</span></div><div class="namechip"><b>Citigroup (C)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Named as lacking quantum defenses.</span></div><div class="namechip"><b>Salesforce (CRM)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Robbins to present at Dreamforce; works with Marc Benioff.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The reskilling program, agent-implementation firm and UAE/Salesforce work are Robbins' own ventures; sign-up figures are his statements.</div></div>
     </div>
   </div>
 </section>
@@ -259,8 +268,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;We're drowning in information. We're starving for wisdom.&#8221;<cite>— Tony Robbins</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>iPhone-spend vs owning the stock example: ~$22,000 of phones vs ~$331,000 of stock.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Robbins calls Dalio a dear friend and says his own summary of Dalio's view 'is not exactly what he believes'.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>iPhone-spend vs owning the stock example: ~$22,000 of phones vs ~$331,000 of stock.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Robbins calls Dalio a dear friend and says his own summary of Dalio's view 'is not exactly what he believes'.</div></div>
     </div>
   </div>
 </section>
@@ -284,6 +293,7 @@ html.dark .namechip .stance{color:#fff;}
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

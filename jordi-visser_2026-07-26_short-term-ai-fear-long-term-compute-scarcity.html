@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="china-state-backing">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">WATCHING — capital needs intensifying on both sides</span><span class="ttag">geopolitics</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">China Is Fully State-Backing Its AI Race and Its Stock Market — This Is a Two-Horse Race</h2>
+  <h2 style="border-left:4px solid #8a6918;">China Is Fully State-Backing Its AI Race and Its Stock Market — This Is a Two-Horse Race</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>Visser directly rebuts the idea that China isn't racing the US in AI</b>, walking through a week of evidence that Chinese state capital is directly propping up both its stock market and its leading AI companies.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>China's state-owned funds bought nearly 9 billion shares to support the market this week, is changing listing standards to speed index inclusion, and state-backed insurers publicly committed to boosting equity holdings — Visser ties this to China's falling housing market creating pressure for a stable alternative asset class.</li><li><span class="dot" style="background:#93711b;"></span>DeepSeek (called China's most important AI company) closed a <b>$7B</b>+ funding round in June with an unusual structure where the Chinese government was the only outside party granted voting rights — its associated hedge fund reportedly fell 16% over the week discussed.</li><li><span class="dot" style="background:#93711b;"></span>Moonshot AI (maker of Kimi K3) is seeking a <b>$50 billion</b> valuation in pre-IPO rounds — Visser contrasts this directly with Anthropic's reported $350 billion valuation to illustrate the capital-scale gap between the two countries' AI ecosystems, even as both sides race to raise more.</li><li><span class="dot" style="background:#93711b;"></span>Frames China's strategic bet as open-source/abundance-focused versus the US's capitalist/monetization-focused approach, and explicitly says he thinks the US approach will run into difficulty generating the revenue levels people currently assume.</li><li><span class="dot" style="background:#93711b;"></span>Connects this to why he isn't worried about widening hyperscaler bond spreads or the broader wave of capital raises (Google's <b>$80B</b> raise, Chinese AI raises, OpenAI, Anthropic, SpaceX's $116B unlock) — he frames all of this issuance as liquidity being temporarily absorbed during low-volume summer trading, not a funding crisis.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>China's state-owned funds bought nearly 9 billion shares to support the market this week, is changing listing standards to speed index inclusion, and state-backed insurers publicly committed to boosting equity holdings — Visser ties this to China's falling housing market creating pressure for a stable alternative asset class.</li><li><span class="dot" style="background:#8a6918;"></span>DeepSeek (called China's most important AI company) closed a <b>$7B</b>+ funding round in June with an unusual structure where the Chinese government was the only outside party granted voting rights — its associated hedge fund reportedly fell 16% over the week discussed.</li><li><span class="dot" style="background:#8a6918;"></span>Moonshot AI (maker of Kimi K3) is seeking a <b>$50 billion</b> valuation in pre-IPO rounds — Visser contrasts this directly with Anthropic's reported $350 billion valuation to illustrate the capital-scale gap between the two countries' AI ecosystems, even as both sides race to raise more.</li><li><span class="dot" style="background:#8a6918;"></span>Frames China's strategic bet as open-source/abundance-focused versus the US's capitalist/monetization-focused approach, and explicitly says he thinks the US approach will run into difficulty generating the revenue levels people currently assume.</li><li><span class="dot" style="background:#8a6918;"></span>Connects this to why he isn't worried about widening hyperscaler bond spreads or the broader wave of capital raises (Google's <b>$80B</b> raise, Chinese AI raises, OpenAI, Anthropic, SpaceX's $116B unlock) — he frames all of this issuance as liquidity being temporarily absorbed during low-volume summer trading, not a funding crisis.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;This is important for you guys to think about... China was heavily involved in supporting [its AI companies] because they've got their own issues if their stock market goes down.&#8221;<cite>— Jordi Visser</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">UNCERTAIN · Medium</span></b><span>Not bearish on the company, but its growth rate is expected to fall short of levels discussed just a month prior, given intensifying competition.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Visser is explicit that China and the US are pursuing different strategic goals (open-source abundance vs. capitalist monetization), not identical playbooks — the 'race' framing doesn't imply either side is copying the other.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;This is important for you guys to think about... China was heavily involved in supporting [its AI companies] because they've got their own issues if their stock market goes down.&#8221;<cite>— Jordi Visser</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">UNCERTAIN · Medium</span></b><span>Not bearish on the company, but its growth rate is expected to fall short of levels discussed just a month prior, given intensifying competition.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Visser is explicit that China and the US are pursuing different strategic goals (open-source abundance vs. capitalist monetization), not identical playbooks — the 'race' framing doesn't imply either side is copying the other.</div></div>
     </div>
   </div>
 </section>
@@ -184,7 +193,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;The exploding backlog supports the thesis that returns will materialize over the five to seven-year depreciation window if conversion rates hold.&#8221;<cite>— Jordi Visser</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · 3-5 years</span></b><span>Backlog grew from $106B to $514B in one year despite a headline-negative free cash flow quarter; ~70-75% odds the capex program proves value-creative over 3-5 years.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Visser explicitly frames this as a probabilistic bet (70-75%, not certainty) and names the specific failure modes (chip obsolescence, off-balance-sheet commitments, backlog concentration) rather than dismissing the bear case outright.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Visser explicitly frames this as a probabilistic bet (70-75%, not certainty) and names the specific failure modes (chip obsolescence, off-balance-sheet commitments, backlog concentration) rather than dismissing the bear case outright.</div></div>
     </div>
   </div>
 </section>
@@ -222,7 +231,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;This is not disrupting the business... you still need the compute power.&#8221;<cite>— Jordi Visser</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Marvell (MRVL)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Remains his largest position on an anticipated optical/photonics earnings step-up not yet reflected in results.</span></div><div class="namechip"><b>Applied Optoelectronics (AOI)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · Medium</span></b><span>New addition this week after screening for a sufficiently large technical correction plus a plausible earnings catalyst.</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Reportedly in full Vera Rubin production, with an unverified production-rate figure cited (~1,000 racks/day).</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The Nvidia Vera Rubin production-rate figure (1,000 racks/day) is explicitly flagged by Visser as unverified/speculative, not confirmed company guidance.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The Nvidia Vera Rubin production-rate figure (1,000 racks/day) is explicitly flagged by Visser as unverified/speculative, not confirmed company guidance.</div></div>
     </div>
   </div>
 </section>
@@ -240,7 +249,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Don't let this hype that goes through X's perma-bear porn get you in this position.&#8221;<cite>— Jordi Visser</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Oracle (ORCL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>CDS spreads widening on a $7B guarantee — dismissed by Visser as a trivial figure relative to the scale of hyperscaler balance sheets.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Oracle (ORCL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>CDS spreads widening on a $7B guarantee — dismissed by Visser as a trivial figure relative to the scale of hyperscaler balance sheets.</span></div></div>
       
     </div>
   </div>
@@ -248,23 +257,24 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="crypto-clarity-act-stalls">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">OWNS — Bitcoin and Ethereum, both still technically bear markets</span><span class="ttag">crypto</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Clarity Act Stalls Below 50%, Bitcoin and Ethereum Hold Gains, Dogecoin Signals Retail Is Still Absent</h2>
+  <h2 style="border-left:4px solid #8a6918;">Clarity Act Stalls Below 50%, Bitcoin and Ethereum Hold Gains, Dogecoin Signals Retail Is Still Absent</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>A mixed crypto update:</b> legislative progress on the Clarity Act stalled even as institutional voices push for it, while Bitcoin and Ethereum quietly held recent gains without confirming a real trend change.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Treasury Secretary Bessent said he believes the Clarity Act is 'at the one-yard line' in the Senate, but Visser notes probability markets still have it below <b>50%</b> (falling back into the 30s) — Goldman's David Solomon separately called for advancing the crypto bill.</li><li><span class="dot" style="background:#93711b;"></span>Cites Sandy Kaul's writing on why agentic AI needs crypto/blockchain rails, using the memory-limitation analogy from the film '50 First Dates' to explain why consumer AI agents need massive persistent memory (remembering every past interaction, not just one session) before they can truly function — ties this directly to expected future crypto transaction volume growth.</li><li><span class="dot" style="background:#93711b;"></span>S&amp;P launched its first-ever crypto index tied to Bitcoin this week — cited as further mainstream institutional legitimization alongside Japan, South Korea, and now Russia's parliament passing a law regulating its crypto market.</li><li><span class="dot" style="background:#93711b;"></span>Bitcoin held stable around <b>$64,000 </b>and Ethereum bounced off its lows, but Visser repeats that both remain technically in bear markets until they clear their 200-day moving averages.</li><li><span class="dot" style="background:#93711b;"></span>Dogecoin (his preferred 'retail energy' gauge, chosen because retail speculative behavior shows up there before broader crypto) has now spent 67 consecutive days below its 20-day moving average — the longest such streak in its history — which he reads as clear evidence retail investors remain absent from the market.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Treasury Secretary Bessent said he believes the Clarity Act is 'at the one-yard line' in the Senate, but Visser notes probability markets still have it below <b>50%</b> (falling back into the 30s) — Goldman's David Solomon separately called for advancing the crypto bill.</li><li><span class="dot" style="background:#8a6918;"></span>Cites Sandy Kaul's writing on why agentic AI needs crypto/blockchain rails, using the memory-limitation analogy from the film '50 First Dates' to explain why consumer AI agents need massive persistent memory (remembering every past interaction, not just one session) before they can truly function — ties this directly to expected future crypto transaction volume growth.</li><li><span class="dot" style="background:#8a6918;"></span>S&amp;P launched its first-ever crypto index tied to Bitcoin this week — cited as further mainstream institutional legitimization alongside Japan, South Korea, and now Russia's parliament passing a law regulating its crypto market.</li><li><span class="dot" style="background:#8a6918;"></span>Bitcoin held stable around <b>$64,000 </b>and Ethereum bounced off its lows, but Visser repeats that both remain technically in bear markets until they clear their 200-day moving averages.</li><li><span class="dot" style="background:#8a6918;"></span>Dogecoin (his preferred 'retail energy' gauge, chosen because retail speculative behavior shows up there before broader crypto) has now spent 67 consecutive days below its 20-day moving average — the longest such streak in its history — which he reads as clear evidence retail investors remain absent from the market.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;The energy in retail is still non-existent until we start seeing Dogecoin trend positively.&#8221;<cite>— Jordi Visser</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held stable around $64,000; still technically in a bear market until it clears its 200-day moving average.</span></div><div class="namechip"><b>Ethereum (ETH)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Bounced off its lows; still technically in a bear market until it clears its 200-day moving average.</span></div><div class="namechip"><b>Dogecoin (DOGE)<span class="stance" style="background:#93711b;">WATCHING · Low</span></b><span>67 consecutive days below its 20-day moving average, the longest streak in its history — used as a gauge for absent retail speculative energy.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Visser is explicit that Bitcoin and Ethereum 'are not out of their bear market' despite the quiet, stable price action — holding gains is not the same as confirming a new uptrend in his framework.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;The energy in retail is still non-existent until we start seeing Dogecoin trend positively.&#8221;<cite>— Jordi Visser</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held stable around $64,000; still technically in a bear market until it clears its 200-day moving average.</span></div><div class="namechip"><b>Ethereum (ETH)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Bounced off its lows; still technically in a bear market until it clears its 200-day moving average.</span></div><div class="namechip"><b>Dogecoin (DOGE)<span class="stance" style="background:#8a6918;">WATCHING · Low</span></b><span>67 consecutive days below its 20-day moving average, the longest streak in its history — used as a gauge for absent retail speculative energy.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Visser is explicit that Bitcoin and Ethereum 'are not out of their bear market' despite the quiet, stable price action — holding gains is not the same as confirming a new uptrend in his framework.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

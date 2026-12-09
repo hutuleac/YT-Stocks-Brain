@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="extreme-codesign">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -164,8 +173,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;We need things to be as complex as necessary but as simple as possible.&#8221;<cite>— Jensen Huang</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Rack-scale 'AI factory' design: Vera Rubin pod, NVL72, annual cadence</span></div><div class="namechip"><b>Groq<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>A Groq rack is part of the new Vera Rubin system for running agents</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Speaker is Nvidia's CEO describing his own product roadmap and organization.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Rack-scale 'AI factory' design: Vera Rubin pod, NVL72, annual cadence</span></div><div class="namechip"><b>Groq<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>A Groq rack is part of the new Vera Rubin system for running agents</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Speaker is Nvidia's CEO describing his own product roadmap and organization.</div></div>
     </div>
   </div>
 </section>
@@ -183,8 +192,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>CUDA install base and annual velocity named as the core moat</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>AWS capacity with Nvidia 'ramping like crazy'</span></div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Google Cloud listed among Nvidia platforms</span></div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Azure listed among Nvidia platforms</span></div><div class="namechip"><b>CoreWeave (CRWV)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Neocloud running Nvidia architecture</span></div><div class="namechip"><b>Nscale<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>New cloud company running Nvidia architecture</span></div><div class="namechip"><b>Eli Lilly (LLY)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Runs an Nvidia supercomputer; Nvidia wants Lilly to have the best biology AI</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Moat claims come from the CEO of the company being assessed.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>CUDA install base and annual velocity named as the core moat</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>AWS capacity with Nvidia 'ramping like crazy'</span></div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Google Cloud listed among Nvidia platforms</span></div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Azure listed among Nvidia platforms</span></div><div class="namechip"><b>CoreWeave (CRWV)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Neocloud running Nvidia architecture</span></div><div class="namechip"><b>Nscale<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>New cloud company running Nvidia architecture</span></div><div class="namechip"><b>Eli Lilly (LLY)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Runs an Nvidia supercomputer; Nvidia wants Lilly to have the best biology AI</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Moat claims come from the CEO of the company being assessed.</div></div>
     </div>
   </div>
 </section>
@@ -202,27 +211,27 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Inference is thinking, and I think thinking is way harder than reading.&#8221;<cite>— Jensen Huang</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Claude and Claude Code named as models/agents that reached the capability OpenClaw needed</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>GPT and Codex named alongside Claude as the capability base for agents</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Jensen sells the compute that agent and inference scaling consumes.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Claude and Claude Code named as models/agents that reached the capability OpenClaw needed</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>GPT and Codex named alongside Claude as the capability base for agents</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Jensen sells the compute that agent and inference scaling consumes.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="supply-power-space">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">BOTTLENECKS: SUPPLY CHAIN, POWER, SPACE</span><span class="ttag">semis</span><span class="ttag">energy</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Supply chain 'checked off', idle grid capacity, TSMC trust and compute in space</h2>
+  <h2 style="border-left:4px solid #8a6918;">Supply chain 'checked off', idle grid capacity, TSMC trust and compute in space</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Jensen says he sleeps well on supply because he told partners what he needs and believes what they will build — power is the one he wants to engineer around.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Efficiency: Moore's law would have delivered ~100x in ten years; Nvidia claims ~1,000,000x via co-design; token cost falls about an order of magnitude a year even as system prices rise.</li><li><span class="dot" style="background:#93711b;"></span>He briefs hundreds of CEOs (a GTC keynote with practically the whole IT and infrastructure supply chain) and gets multi-billion-dollar capex per supplier; ~200 suppliers feed the ~1.3-1.5M-component Vera Rubin rack.</li><li><span class="dot" style="background:#93711b;"></span>About three years ago he convinced DRAM CEOs that HBM and phone-style LPDDR memory would go mainstream in data centers; all three had record years.</li><li><span class="dot" style="background:#93711b;"></span>NVLink 72 moved supercomputer integration into the supply chain: racks ship at 2-3 tons each; a 50 GW build rate would imply about 1 GW of power per week of manufacturing.</li><li><span class="dot" style="background:#93711b;"></span>Grid idea: it runs near <b>60%</b> of peak, so 99% of the time it has idle capacity; asks customers to drop six-nines uptime contracts, build gracefully degrading data centers, and have utilities sell lower-guarantee power next month instead of in 5 years.</li><li><span class="dot" style="background:#93711b;"></span>Elon's xAI Colossus in Memphis (built in ~4 months, now 200,000 GPUs): Jensen praises questioning necessity, minimalism, presence at the point of action and urgency that pulls suppliers along.</li><li><span class="dot" style="background:#93711b;"></span>TSMC: more than tech — it orchestrates volatile demand from hundreds of customers, balances technology and service, and holds trust; ~3 decades, hundreds of billions of dollars with no contract; Morris Chang offered Jensen the TSMC CEO job in 2013 and he declined.</li><li><span class="dot" style="background:#93711b;"></span>Space: Nvidia GPUs are already in space for edge imaging; he sends engineers on radiation, redundancy and cooling (radiators only) but prioritizes eliminating waste on Earth; software goal: 'the computer never breaks, it just gets slower'.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Efficiency: Moore's law would have delivered ~100x in ten years; Nvidia claims ~1,000,000x via co-design; token cost falls about an order of magnitude a year even as system prices rise.</li><li><span class="dot" style="background:#8a6918;"></span>He briefs hundreds of CEOs (a GTC keynote with practically the whole IT and infrastructure supply chain) and gets multi-billion-dollar capex per supplier; ~200 suppliers feed the ~1.3-1.5M-component Vera Rubin rack.</li><li><span class="dot" style="background:#8a6918;"></span>About three years ago he convinced DRAM CEOs that HBM and phone-style LPDDR memory would go mainstream in data centers; all three had record years.</li><li><span class="dot" style="background:#8a6918;"></span>NVLink 72 moved supercomputer integration into the supply chain: racks ship at 2-3 tons each; a 50 GW build rate would imply about 1 GW of power per week of manufacturing.</li><li><span class="dot" style="background:#8a6918;"></span>Grid idea: it runs near <b>60%</b> of peak, so 99% of the time it has idle capacity; asks customers to drop six-nines uptime contracts, build gracefully degrading data centers, and have utilities sell lower-guarantee power next month instead of in 5 years.</li><li><span class="dot" style="background:#8a6918;"></span>Elon's xAI Colossus in Memphis (built in ~4 months, now 200,000 GPUs): Jensen praises questioning necessity, minimalism, presence at the point of action and urgency that pulls suppliers along.</li><li><span class="dot" style="background:#8a6918;"></span>TSMC: more than tech — it orchestrates volatile demand from hundreds of customers, balances technology and service, and holds trust; ~3 decades, hundreds of billions of dollars with no contract; Morris Chang offered Jensen the TSMC CEO job in 2013 and he declined.</li><li><span class="dot" style="background:#8a6918;"></span>Space: Nvidia GPUs are already in space for edge imaging; he sends engineers on radiation, redundancy and cooling (radiators only) but prioritizes eliminating waste on Earth; software goal: 'the computer never breaks, it just gets slower'.</li></ul>
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>TSMC<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Close ~30-year supplier; trust, manufacturing orchestration and technology cited as unmatched</span></div><div class="namechip"><b>ASML<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>EUV lithography named by host as a supply-chain constraint</span></div><div class="namechip"><b>SK Hynix<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>HBM named by host as a supply-chain constraint</span></div><div class="namechip"><b>xAI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Colossus Memphis built in ~4 months, 200,000 GPUs; Jensen praises Elon's execution</span></div><div class="namechip"><b>GE Vernova (GEV), Caterpillar (CAT)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Downstream power-equipment suppliers named by host and confirmed by Jensen</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Jensen controls how much he discloses about supplier commitments; ASML EUV, TSMC CoWoS packaging and SK Hynix HBM were named by the host as bottlenecks and he said he works on them 'all the time'.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>TSMC<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Close ~30-year supplier; trust, manufacturing orchestration and technology cited as unmatched</span></div><div class="namechip"><b>ASML<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>EUV lithography named by host as a supply-chain constraint</span></div><div class="namechip"><b>SK Hynix<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>HBM named by host as a supply-chain constraint</span></div><div class="namechip"><b>xAI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Colossus Memphis built in ~4 months, 200,000 GPUs; Jensen praises Elon's execution</span></div><div class="namechip"><b>GE Vernova (GEV), Caterpillar (CAT)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Downstream power-equipment suppliers named by host and confirmed by Jensen</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Jensen controls how much he discloses about supplier commitments; ASML EUV, TSMC CoWoS packaging and SK Hynix HBM were named by the host as bottlenecks and he said he works on them 'all the time'.</div></div>
     </div>
   </div>
 </section>
@@ -241,45 +250,45 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Nvidia is not in the market share business. Almost everything that I just talked about doesn't exist.&#8221;<cite>— Jensen Huang</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · near future</span></b><span>CEO argues $3T revenue is feasible and growth 'inevitable' on token-factory demand</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">All forecasts come from the CEO of the company; the host asked about a $10T valuation and Jensen answered in terms of revenue potential, not a price target.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">All forecasts come from the CEO of the company; the host asked about a $10T valuation and Jensen answered in terms of revenue potential, not a price target.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="china-open-source">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">CHINA AND OPEN-SOURCE AI</span><span class="ttag">geopolitics</span><span class="ttag">ai-infra</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">China's innovation engine and why Nvidia open-sources Nemotron</h2>
+  <h2 style="border-left:4px solid #8a6918;">China's innovation engine and why Nvidia open-sources Nemotron</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Jensen calls China the fastest-innovating country, and says Nvidia must open-source models to diffuse AI beyond language.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Facts he cites: roughly <b>50%</b> of the world's AI researchers are Chinese, mostly still in China; their tech industry arrived with the mobile-cloud software era.</li><li><span class="dot" style="background:#93711b;"></span>Competing provinces and mayors produce many EV and AI companies; a family-first, schoolmates-for-life culture favors sharing, so open source is natural.</li><li><span class="dot" style="background:#93711b;"></span>Contrast: US leaders are mostly lawyers; China's are often engineers; 'a builder nation'.</li><li><span class="dot" style="background:#93711b;"></span>Nemotron 3 Super is a 120B open-weight model (transformer plus SSM) with open weights, data and training recipe.</li><li><span class="dot" style="background:#93711b;"></span>Three reasons to open-source: stay close to model-architecture evolution (Nvidia's earlier work on progressive GANs led to diffusion), diffuse AI to every industry and country, and push non-language AI (biology, physics, weather, cars).</li><li><span class="dot" style="background:#93711b;"></span>Proprietary frontier models can still be products; open source 'activates' every industry, researcher and country.</li><li><span class="dot" style="background:#93711b;"></span>DeepSeek is named among Chinese open-source leaders by the host.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Facts he cites: roughly <b>50%</b> of the world's AI researchers are Chinese, mostly still in China; their tech industry arrived with the mobile-cloud software era.</li><li><span class="dot" style="background:#8a6918;"></span>Competing provinces and mayors produce many EV and AI companies; a family-first, schoolmates-for-life culture favors sharing, so open source is natural.</li><li><span class="dot" style="background:#8a6918;"></span>Contrast: US leaders are mostly lawyers; China's are often engineers; 'a builder nation'.</li><li><span class="dot" style="background:#8a6918;"></span>Nemotron 3 Super is a 120B open-weight model (transformer plus SSM) with open weights, data and training recipe.</li><li><span class="dot" style="background:#8a6918;"></span>Three reasons to open-source: stay close to model-architecture evolution (Nvidia's earlier work on progressive GANs led to diffusion), diffuse AI to every industry and country, and push non-language AI (biology, physics, weather, cars).</li><li><span class="dot" style="background:#8a6918;"></span>Proprietary frontier models can still be products; open source 'activates' every industry, researcher and country.</li><li><span class="dot" style="background:#8a6918;"></span>DeepSeek is named among Chinese open-source leaders by the host.</li></ul>
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>DeepSeek<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Named by host as part of China's open-source push</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Jensen has a commercial interest in open models that run on Nvidia hardware and in China market access.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>DeepSeek<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Named by host as part of China's open-source push</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Jensen has a commercial interest in open models that run on Nvidia hardware and in China market access.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="jobs-agi-intelligence">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Counterintuitive take</span>
+    <span class="badge" style="background:#8a6918;">Counterintuitive take</span>
     <span class="theme-status">AGI, JOBS AND THE VALUE OF INTELLIGENCE</span><span class="ttag">career</span><span class="ttag">ai-infra</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">'We've achieved AGI' — but jobs are purposes, not tasks</h2>
+  <h2 style="border-left:4px solid #8a6918;">'We've achieved AGI' — but jobs are purposes, not tasks</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Jensen says AGI is here under a narrow definition, yet insists jobs survive because tools change while a job's purpose doesn't.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Host's test: an AI that starts and runs a &gt;$1B technology company. Jensen: 'I think we've achieved AGI' — an agent could build a viral app used by billions for a while; odds that 100,000 agents build Nvidia: <b>0%</b>.</li><li><span class="dot" style="background:#93711b;"></span>Radiology example: computer vision was superhuman around 2019-20, yet radiologists grew and there is now a shortage — the purpose (diagnosis) expanded as scans got faster.</li><li><span class="dot" style="background:#93711b;"></span>He expects Nvidia's software engineer headcount to grow; coding is now 'specification', so coders go from ~30 million to ~1 billion and 'every carpenter will be a coder'.</li><li><span class="dot" style="background:#93711b;"></span>Advice: hire the AI-expert graduate over the novice; every college student should graduate an AI expert; if your job is the task, you're at risk.</li><li><span class="dot" style="background:#93711b;"></span>Underspecify on purpose: he gives strategies specific enough to act on but loose enough for 43,000 people to improve.</li><li><span class="dot" style="background:#93711b;"></span>'Intelligence is a commodity'; his ~60 direct reports are all 'superhuman' in their areas; the thing to elevate is humanity and character.</li><li><span class="dot" style="background:#93711b;"></span>He says chips won't feel nervousness, though AI can recognize it; open to being surprised on consciousness.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Host's test: an AI that starts and runs a &gt;$1B technology company. Jensen: 'I think we've achieved AGI' — an agent could build a viral app used by billions for a while; odds that 100,000 agents build Nvidia: <b>0%</b>.</li><li><span class="dot" style="background:#8a6918;"></span>Radiology example: computer vision was superhuman around 2019-20, yet radiologists grew and there is now a shortage — the purpose (diagnosis) expanded as scans got faster.</li><li><span class="dot" style="background:#8a6918;"></span>He expects Nvidia's software engineer headcount to grow; coding is now 'specification', so coders go from ~30 million to ~1 billion and 'every carpenter will be a coder'.</li><li><span class="dot" style="background:#8a6918;"></span>Advice: hire the AI-expert graduate over the novice; every college student should graduate an AI expert; if your job is the task, you're at risk.</li><li><span class="dot" style="background:#8a6918;"></span>Underspecify on purpose: he gives strategies specific enough to act on but loose enough for 43,000 people to improve.</li><li><span class="dot" style="background:#8a6918;"></span>'Intelligence is a commodity'; his ~60 direct reports are all 'superhuman' in their areas; the thing to elevate is humanity and character.</li><li><span class="dot" style="background:#8a6918;"></span>He says chips won't feel nervousness, though AI can recognize it; open to being surprised on consciousness.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;The purpose of your job and the tasks and tools you use to do your job are related, not the same.&#8221;<cite>— Jensen Huang</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;The purpose of your job and the tasks and tools you use to do your job are related, not the same.&#8221;<cite>— Jensen Huang</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Jensen sells the compute behind AI automation, and the radiology claim is his anecdote, not a cited study.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Jensen sells the compute behind AI automation, and the radiology claim is his anecdote, not a cited study.</div></div>
     </div>
   </div>
 </section>
@@ -298,11 +307,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Personal reflections and wishes, not forecasts for the business.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Personal reflections and wishes, not forecasts for the business.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

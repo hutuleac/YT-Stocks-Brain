@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="bull-market-catalysts">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -165,26 +174,26 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">OWNS · High · multi-year</span></b><span>Largest holding; held $60K lows, now ~ $80K</span></div><div class="namechip"><b>Ethereum (ETH)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Second-largest holding; rallied before the run</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Visser runs a research website and a token index aimed at retail, so he benefits from attention to the thesis.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Visser runs a research website and a token index aimed at retail, so he benefits from attention to the thesis.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="ai-fireworks-over">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">AI TRADE RE-RATING</span><span class="ttag">ai-infra</span><span class="ttag">semis</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">The AI fireworks show is over, but AI is not</h2>
+  <h2 style="border-left:4px solid #8a6918;">The AI fireworks show is over, but AI is not</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Visser says the easy, parabolic phase of the AI trade ended and soaked energy out of crypto, leaving higher volatility and higher return potential in crypto.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>His June 4 article 'The fireworks show is over' said AI was too crowded, with hedge funds, Korean retail and global money in; he began rotating out in mid-May, specifically Micron, on which he made a lot.</li><li><span class="dot" style="background:#93711b;"></span>His 100-name AI thematic portfolio is up about <b>40%</b> year to date, but its volatility is near 40 versus Bitcoin's 31 on a rolling 126-day measure.</li><li><span class="dot" style="background:#93711b;"></span>He still sees the agentic compute trade in early innings, with three to five more years, but says buying Micron at 200 and watching it go to 1,400 was a risk-free feeling that is gone.</li><li><span class="dot" style="background:#93711b;"></span>Nvidia alone is <b>$5T</b>, bigger than crypto's market cap; builders now need a risk premium for an uncertain five years.</li><li><span class="dot" style="background:#93711b;"></span>Tokenized equities: over a weekend AI names fell 5-<b>7%</b> and Micron went from 880 to seven-something while markets were closed, which he calls the start of the hedge-fund-leverage nightmare in 24/7 trading.</li><li><span class="dot" style="background:#93711b;"></span>He argues there is nothing in public equities that isn't tied to AI anymore, so Sharpe-ratio-driven allocators will look elsewhere.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>His June 4 article 'The fireworks show is over' said AI was too crowded, with hedge funds, Korean retail and global money in; he began rotating out in mid-May, specifically Micron, on which he made a lot.</li><li><span class="dot" style="background:#8a6918;"></span>His 100-name AI thematic portfolio is up about <b>40%</b> year to date, but its volatility is near 40 versus Bitcoin's 31 on a rolling 126-day measure.</li><li><span class="dot" style="background:#8a6918;"></span>He still sees the agentic compute trade in early innings, with three to five more years, but says buying Micron at 200 and watching it go to 1,400 was a risk-free feeling that is gone.</li><li><span class="dot" style="background:#8a6918;"></span>Nvidia alone is <b>$5T</b>, bigger than crypto's market cap; builders now need a risk premium for an uncertain five years.</li><li><span class="dot" style="background:#8a6918;"></span>Tokenized equities: over a weekend AI names fell 5-<b>7%</b> and Micron went from 880 to seven-something while markets were closed, which he calls the start of the hedge-fund-leverage nightmare in 24/7 trading.</li><li><span class="dot" style="background:#8a6918;"></span>He argues there is nothing in public equities that isn't tied to AI anymore, so Sharpe-ratio-driven allocators will look elsewhere.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;there's nothing you can buy in basically public equities that isn't related to AI anymore&#8221;<cite>— Jordi Visser</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Micron (MU)<span class="stance" style="background:#93711b;">UNCERTAIN · Low</span></b><span>Rotated out mid-May; fell from 880 to seven-something on a tokenized weekend crash</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>$5T market cap, larger than crypto</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Visser was long Micron and says he made a lot of money before rotating out in mid-May.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;there's nothing you can buy in basically public equities that isn't related to AI anymore&#8221;<cite>— Jordi Visser</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Micron (MU)<span class="stance" style="background:#8a6918;">UNCERTAIN · Low</span></b><span>Rotated out mid-May; fell from 880 to seven-something on a tokenized weekend crash</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>$5T market cap, larger than crypto</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Visser was long Micron and says he made a lot of money before rotating out in mid-May.</div></div>
     </div>
   </div>
 </section>
@@ -202,7 +211,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;The crypto guardrails were built not for humans. They were built for AI agents.&#8221;<cite>— Jordi Visser</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Stripe<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Collison says agentic commerce on its rails went vertical; owns OpenRouter</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Stripe<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Collison says agentic commerce on its rails went vertical; owns OpenRouter</span></div></div>
       
     </div>
   </div>
@@ -221,8 +230,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Solana (SOL)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Third-largest holding</span></div><div class="namechip"><b>NEAR Protocol (NEAR)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Invested after getting to know co-founder Ilya Polosukhin</span></div><div class="namechip"><b>Dogecoin (DOGE)<span class="stance" style="background:#93711b;">WATCHING</span></b><span>Retail-breakout signal he wants to see before turning fully bullish</span></div><div class="namechip"><b>Uniswap (UNI)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Record monthly revenue</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">He is building a website and index to bring this research to retail, so followers can invest alongside him.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Solana (SOL)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Third-largest holding</span></div><div class="namechip"><b>NEAR Protocol (NEAR)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Invested after getting to know co-founder Ilya Polosukhin</span></div><div class="namechip"><b>Dogecoin (DOGE)<span class="stance" style="background:#8a6918;">WATCHING</span></b><span>Retail-breakout signal he wants to see before turning fully bullish</span></div><div class="namechip"><b>Uniswap (UNI)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Record monthly revenue</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He is building a website and index to bring this research to retail, so followers can invest alongside him.</div></div>
     </div>
   </div>
 </section>
@@ -241,30 +250,31 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Zcash (ZEC)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Part of his privacy basket</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">He says he is a macro person who doesn't usually pick names and isn't sure NEAR is the best way to play privacy.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He says he is a macro person who doesn't usually pick names and isn't sure NEAR is the best way to play privacy.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="risks-million-math">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Speculative</span>
+    <span class="badge" style="background:#8a6918;">Speculative</span>
     <span class="theme-status">2027 SCENARIOS · $1M BITCOIN</span><span class="ttag">crypto</span><span class="ttag">macro-rates</span><span class="ttag">geopolitics</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">What could break it, and the math for $1 million Bitcoin</h2>
+  <h2 style="border-left:4px solid #8a6918;">What could break it, and the math for $1 million Bitcoin</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Visser names three risks he finds unlikely, then shows how $900T of real-world assets coming on-chain could put Bitcoin near $1M.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Risk 1: an AI bubble that bursts hard and drags equities; he says it would retest the recent lows but not end the bull market.</li><li><span class="dot" style="background:#93711b;"></span>Risk 2: an inflation spike like 2022 forcing hikes; this year rates rose on growth, and headline inflation rose because of Iran, not core.</li><li><span class="dot" style="background:#93711b;"></span>Risk 3: an AI-enabled hack of Bitcoin or Ethereum; he rates all three as low probability.</li><li><span class="dot" style="background:#93711b;"></span>Upside view: 2027 could be a deflation year for AI via agents, lowering rates, while AI investment is a smaller tailwind than this year.</li><li><span class="dot" style="background:#93711b;"></span>He puts over <b>50%</b> odds on a significant hack at a traditional bank or exchange in the next year, which speeds up tokenization.</li><li><span class="dot" style="background:#93711b;"></span>The math: $900T of real-world assets, crypto at $4T; convert to a $100T crypto cap, Bitcoin at 33% is about $33T versus $2T today, near <b>$1M</b>.</li><li><span class="dot" style="background:#93711b;"></span>He has given up predicting it ('I learned with Micron that anything is possible with AI') and says world money supply will rise as assets come online.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Risk 1: an AI bubble that bursts hard and drags equities; he says it would retest the recent lows but not end the bull market.</li><li><span class="dot" style="background:#8a6918;"></span>Risk 2: an inflation spike like 2022 forcing hikes; this year rates rose on growth, and headline inflation rose because of Iran, not core.</li><li><span class="dot" style="background:#8a6918;"></span>Risk 3: an AI-enabled hack of Bitcoin or Ethereum; he rates all three as low probability.</li><li><span class="dot" style="background:#8a6918;"></span>Upside view: 2027 could be a deflation year for AI via agents, lowering rates, while AI investment is a smaller tailwind than this year.</li><li><span class="dot" style="background:#8a6918;"></span>He puts over <b>50%</b> odds on a significant hack at a traditional bank or exchange in the next year, which speeds up tokenization.</li><li><span class="dot" style="background:#8a6918;"></span>The math: $900T of real-world assets, crypto at $4T; convert to a $100T crypto cap, Bitcoin at 33% is about $33T versus $2T today, near <b>$1M</b>.</li><li><span class="dot" style="background:#8a6918;"></span>He has given up predicting it ('I learned with Micron that anything is possible with AI') and says world money supply will rise as assets come online.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;you will be able to pay for a coffee with your house&#8221;<cite>— Jordi Visser</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;you will be able to pay for a coffee with your house&#8221;<cite>— Jordi Visser</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The $1M scenario is a framework, not a forecast; Visser says he doesn't predict it.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The $1M scenario is a framework, not a forecast; Visser says he doesn't predict it.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

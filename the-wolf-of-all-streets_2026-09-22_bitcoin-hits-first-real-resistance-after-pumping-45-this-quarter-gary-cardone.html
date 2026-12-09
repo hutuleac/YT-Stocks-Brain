@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="etf-flows-institutional">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">Confirmed event</span>
@@ -164,7 +173,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;That's retail demand, right? Like that's what jumped out to me is that Morgan Stanley number is absolutely retail demand.&#8221;<cite>— Andrew</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Spot ETFs pulled in ~$9B in a single day, with the average holder back in profit for the first time since January.</span></div><div class="namechip"><b>Morgan Stanley (MS)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Posted its largest-ever single-day Bitcoin ETF inflow, read as a genuine retail wealth-management demand signal.</span></div><div class="namechip"><b>Fidelity<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Reported large Bitcoin ETF inflows alongside Morgan Stanley on the same day.</span></div><div class="namechip"><b>ARK<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Reported large Bitcoin ETF inflows the same day.</span></div><div class="namechip"><b>Bitwise<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Reported large Bitcoin ETF inflows the same day.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Spot ETFs pulled in ~$9B in a single day, with the average holder back in profit for the first time since January.</span></div><div class="namechip"><b>Morgan Stanley (MS)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Posted its largest-ever single-day Bitcoin ETF inflow, read as a genuine retail wealth-management demand signal.</span></div><div class="namechip"><b>Fidelity<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Reported large Bitcoin ETF inflows alongside Morgan Stanley on the same day.</span></div><div class="namechip"><b>ARK<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Reported large Bitcoin ETF inflows the same day.</span></div><div class="namechip"><b>Bitwise<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Reported large Bitcoin ETF inflows the same day.</span></div></div>
       
     </div>
   </div>
@@ -183,7 +192,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I've made $750,000 on STRC while I didn't know what the market was doing. I was confused.&#8221;<cite>— Gary Cardone</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Strategy (MSTR)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · High</span></b><span>Its STRC preferred stock delivered Gary an 11.5% yield and ~$750K in dividends while he waited out Bitcoin's dip instead of buying spot at $98K.</span></div><div class="namechip"><b>Coinbase (COIN)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Lending platform Gary borrows against at 7.5% as part of the STRC arbitrage spread.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Strategy (MSTR)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · High</span></b><span>Its STRC preferred stock delivered Gary an 11.5% yield and ~$750K in dividends while he waited out Bitcoin's dip instead of buying spot at $98K.</span></div><div class="namechip"><b>Coinbase (COIN)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Lending platform Gary borrows against at 7.5% as part of the STRC arbitrage spread.</span></div></div>
       
     </div>
   </div>
@@ -191,38 +200,38 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="regime-change-price-action">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">DEVELOPING — near-term pullback debated, longer trend seen as intact</span><span class="ttag">crypto</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Bitcoin's Regime Change: From Sell-the-Rip to Buy-the-Dip</h2>
+  <h2 style="border-left:4px solid #8a6918;">Bitcoin's Regime Change: From Sell-the-Rip to Buy-the-Dip</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Bitcoin has reclaimed every long-term moving average and hosts argue the market has structurally flipped from a bear-market sell-rallies posture to a bull-market buy-dips one, even as a near-term pullback looks likely.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Bitcoin is up ~<b>45%</b> this quarter and hit resistance near $88,000-90,000, having reclaimed every one of its long-term moving averages — a level Andrew calls a genuine higher high.</li><li><span class="dot" style="background:#93711b;"></span>Andrew's statistical framing: after a 40%+ move in a two-week span, Bitcoin is roughly <b>90% more likely</b> to retrace back down 10% than to continue up another 10% from current levels, since risk/reward resets with every big move.</li><li><span class="dot" style="background:#93711b;"></span>Supply overhang: roughly 180 'strategy' (MicroStrategy-style) treasury companies are working through pressure to sell down a combined ~600,000 BTC; one such company (heard on captions as 'Satsuma') reportedly imploded, with about 600 BTC coming back onto the market.</li><li><span class="dot" style="background:#93711b;"></span>Gary won a bet with his brother that Bitcoin would hit <b>$75,000 </b>before $81,700 — it happened within two days, briefly touching $75,000 for only about 20 seconds before squeezing away.</li><li><span class="dot" style="background:#93711b;"></span>Old-school, narrative-driven Bitcoiners are capitulating out of coins and some have rotated into Zcash, chasing an 'anarchist coin' narrative Gary calls naive; hosts read this OG capitulation as a genuine changing-of-the-guard moment for the asset.</li><li><span class="dot" style="background:#93711b;"></span>Both hosts expect any pullback to be a slow bleed into the low-to-mid 70s rather than a violent single-day crash, and would be surprised to revisit <b>$75,000 </b>within the next 90 days.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Bitcoin is up ~<b>45%</b> this quarter and hit resistance near $88,000-90,000, having reclaimed every one of its long-term moving averages — a level Andrew calls a genuine higher high.</li><li><span class="dot" style="background:#8a6918;"></span>Andrew's statistical framing: after a 40%+ move in a two-week span, Bitcoin is roughly <b>90% more likely</b> to retrace back down 10% than to continue up another 10% from current levels, since risk/reward resets with every big move.</li><li><span class="dot" style="background:#8a6918;"></span>Supply overhang: roughly 180 'strategy' (MicroStrategy-style) treasury companies are working through pressure to sell down a combined ~600,000 BTC; one such company (heard on captions as 'Satsuma') reportedly imploded, with about 600 BTC coming back onto the market.</li><li><span class="dot" style="background:#8a6918;"></span>Gary won a bet with his brother that Bitcoin would hit <b>$75,000 </b>before $81,700 — it happened within two days, briefly touching $75,000 for only about 20 seconds before squeezing away.</li><li><span class="dot" style="background:#8a6918;"></span>Old-school, narrative-driven Bitcoiners are capitulating out of coins and some have rotated into Zcash, chasing an 'anarchist coin' narrative Gary calls naive; hosts read this OG capitulation as a genuine changing-of-the-guard moment for the asset.</li><li><span class="dot" style="background:#8a6918;"></span>Both hosts expect any pullback to be a slow bleed into the low-to-mid 70s rather than a violent single-day crash, and would be surprised to revisit <b>$75,000 </b>within the next 90 days.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;In a bear market, you were looking to sell rips. Now you should be looking to buy dips.&#8221;<cite>— Andrew</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;In a bear market, you were looking to sell rips. Now you should be looking to buy dips.&#8221;<cite>— Andrew</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Zcash<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Old-school Bitcoin narrative holders are rotating into it, which Gary dismisses as an 'incredibly naive, very childlike' anarchist-coin narrative.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Andrew flags that the exact identity and spelling of the imploded treasury company referenced in this segment is uncertain from the audio — treated here as a described event, not a confirmed company name.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Andrew flags that the exact identity and spelling of the imploded treasury company referenced in this segment is uncertain from the audio — treated here as a described event, not a confirmed company name.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="wall-street-structural-thesis">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Speculative</span>
+    <span class="badge" style="background:#8a6918;">Speculative</span>
     <span class="theme-status">EARLY — collateral market and sovereign-stake ideas not yet realized</span><span class="ttag">crypto</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Bitcoin as Collateral, and a Sovereign Wealth Fund Twist</h2>
+  <h2 style="border-left:4px solid #8a6918;">Bitcoin as Collateral, and a Sovereign Wealth Fund Twist</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Hosts argue Bitcoin's next major adoption unlock is becoming usable loan collateral like real estate, and float the idea that a more interventionist US government could eventually add Bitcoin to a strategic reserve.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Tilman's thesis: real estate created wealth largely because it's liquid collateral you can HELOC against the next day; once banks offer preferred lending rates against Bitcoin collateral (cheaper to repossess, easier to price), Bitcoin becomes a genuine household-name collateral asset.</li><li><span class="dot" style="background:#93711b;"></span>Gary is already doing this manually via STRC/Bitcoin-backed borrowing at 5.5-<b>7.5%</b>, well below the 11.5% yield he's collecting — a preview of what mainstream bank lending against Bitcoin could look like.</li><li><span class="dot" style="background:#93711b;"></span>Tilman raises the idea that Trump's Intel equity stake could be a precedent for broader US government stakes in corporates (<b>10%</b> stakes, or steering money-market/401k flows into US equities) to compete with sovereign-backed rivals like China's state-supported companies.</li><li><span class="dot" style="background:#93711b;"></span>Gary adds that this could extend to Bitcoin directly — a government strategic Bitcoin reserve alongside equity stakes — framing it as a diversification play he hadn't previously considered but now sees as plausible.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Tilman's thesis: real estate created wealth largely because it's liquid collateral you can HELOC against the next day; once banks offer preferred lending rates against Bitcoin collateral (cheaper to repossess, easier to price), Bitcoin becomes a genuine household-name collateral asset.</li><li><span class="dot" style="background:#8a6918;"></span>Gary is already doing this manually via STRC/Bitcoin-backed borrowing at 5.5-<b>7.5%</b>, well below the 11.5% yield he's collecting — a preview of what mainstream bank lending against Bitcoin could look like.</li><li><span class="dot" style="background:#8a6918;"></span>Tilman raises the idea that Trump's Intel equity stake could be a precedent for broader US government stakes in corporates (<b>10%</b> stakes, or steering money-market/401k flows into US equities) to compete with sovereign-backed rivals like China's state-supported companies.</li><li><span class="dot" style="background:#8a6918;"></span>Gary adds that this could extend to Bitcoin directly — a government strategic Bitcoin reserve alongside equity stakes — framing it as a diversification play he hadn't previously considered but now sees as plausible.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;One day, the collateral value of Bitcoin will be absolutely the creme de la creme collateral.&#8221;<cite>— Gary Cardone</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Intel (INTC)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Cited as the precedent for the Trump administration taking direct equity stakes in US companies.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">This entire thread is speculative extrapolation from a single cited precedent (the Intel stake) — no policy or lending product discussed here currently exists.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;One day, the collateral value of Bitcoin will be absolutely the creme de la creme collateral.&#8221;<cite>— Gary Cardone</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Intel (INTC)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Cited as the precedent for the Trump administration taking direct equity stakes in US companies.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">This entire thread is speculative extrapolation from a single cited precedent (the Intel stake) — no policy or lending product discussed here currently exists.</div></div>
     </div>
   </div>
 </section>
@@ -240,7 +249,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;He who has the gold makes the rules.&#8221;<cite>— Tilman</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Berkshire Hathaway (BRK.B)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Buffett stepping down as chairman after an estimated 6.6 million% tenure return; cash fell from $397B to $360B in the latest quarter.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Berkshire Hathaway (BRK.B)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Buffett stepping down as chairman after an estimated 6.6 million% tenure return; cash fell from $397B to $360B in the latest quarter.</span></div></div>
       
     </div>
   </div>
@@ -248,23 +257,24 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="scarce-assets-vs-cheap-services">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">DISAGREEMENT — Gary and Tilman split on the inflation/deflation framing</span><span class="ttag">macro-rates</span><span class="ttag">crypto</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Will Everything Get More Expensive — or Just Hard Assets?</h2>
+  <h2 style="border-left:4px solid #8a6918;">Will Everything Get More Expensive — or Just Hard Assets?</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Tilman and Gary openly disagree on the next decade's inflation story: Tilman sees broad-based price increases from continued money-printing, while Gary sees services and access getting dramatically cheaper even as scarce hard assets hold their premium.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Tilman's view: continued government money-printing to service debt with cheaper dollars means everything will be more expensive in 20 years, and Bitcoin should catch more of that inflation 'fever' than most assets since it has no cost of carry.</li><li><span class="dot" style="background:#93711b;"></span>Gary disagrees on the general claim, arguing the next 5-10 years will be deflationary for services and access — citing free access to an MIT-level education and direct access to high-profile people that used to require years of relationship-building.</li><li><span class="dot" style="background:#93711b;"></span>Both agree scarce hard assets are the exception: gold at <b>$4,500 </b>is delivering ~60% margins for producers, and oil at $150 a barrel would represent roughly a 300% return on production cost — both examples where rising prices pull in capital until competition compresses the trade.</li><li><span class="dot" style="background:#93711b;"></span>Gary frames shorting America itself as 'insane' given the scale of forthcoming reinvestment (public and possibly government-directed) into US corporates.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Tilman's view: continued government money-printing to service debt with cheaper dollars means everything will be more expensive in 20 years, and Bitcoin should catch more of that inflation 'fever' than most assets since it has no cost of carry.</li><li><span class="dot" style="background:#8a6918;"></span>Gary disagrees on the general claim, arguing the next 5-10 years will be deflationary for services and access — citing free access to an MIT-level education and direct access to high-profile people that used to require years of relationship-building.</li><li><span class="dot" style="background:#8a6918;"></span>Both agree scarce hard assets are the exception: gold at <b>$4,500 </b>is delivering ~60% margins for producers, and oil at $150 a barrel would represent roughly a 300% return on production cost — both examples where rising prices pull in capital until competition compresses the trade.</li><li><span class="dot" style="background:#8a6918;"></span>Gary frames shorting America itself as 'insane' given the scale of forthcoming reinvestment (public and possibly government-directed) into US corporates.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Everything will be more expensive when we [look] in 20 years than it is now. Period. Everything.&#8221;<cite>— Tilman</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Gold<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Cited as a scarce hard asset benefiting from the same dynamic as Bitcoin — trading at $4,500 with ~60% producer margins.</span></div><div class="namechip"><b>Silver<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Grouped with gold as a scarce hard asset that benefits from continued money-printing.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">This is an explicit on-air disagreement between the two hosts, not a resolved consensus view.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Everything will be more expensive when we [look] in 20 years than it is now. Period. Everything.&#8221;<cite>— Tilman</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Gold<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Cited as a scarce hard asset benefiting from the same dynamic as Bitcoin — trading at $4,500 with ~60% producer margins.</span></div><div class="namechip"><b>Silver<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Grouped with gold as a scarce hard asset that benefits from continued money-printing.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">This is an explicit on-air disagreement between the two hosts, not a resolved consensus view.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

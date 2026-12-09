@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="space-based-ai-compute">
   <div class="theme-badgerow">
     <span class="badge" style="background:#65695f;">Speculative</span>
@@ -165,26 +174,26 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;My prediction is that it will be by far the cheapest place to put AI — space — in 36 months or less. Maybe 30 months.&#8221;<cite>— Elon Musk</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX</b><span>Musk's vehicle for space-based AI compute — projects becoming a de facto hyperscaler via mass Starship launch cadence.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">This is Musk's own forward prediction about businesses he runs and stands to profit from; he acknowledges the engineering challenges (radiation hardening, orbital laser links replacing InfiniBand) without fully detailing solutions.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">This is Musk's own forward prediction about businesses he runs and stands to profit from; he acknowledges the engineering challenges (radiation hardening, orbital laser links replacing InfiniBand) without fully detailing solutions.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="bottleneck-stack">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">High conviction</span>
+    <span class="badge" style="background:#8a6918;">High conviction</span>
     <span class="theme-status">STATED — power bottleneck now, chip bottleneck by ~2029</span><span class="ttag">ai-infra</span><span class="ttag">energy</span><span class="ttag">semis</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">The bottleneck stack: power today, chips within 3-4 years</h2>
+  <h2 style="border-left:4px solid #8a6918;">The bottleneck stack: power today, chips within 3-4 years</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>Musk's own sequencing of what's actually limiting AI scale: electricity generation is the binding constraint right now; chip manufacturing capacity becomes the binding constraint roughly 3-4 years out.</b></p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>The real per-gigawatt power math, per Musk: roughly 330,000 GB300s (including networking, CPU, storage, peak-cooling margin, and reserve for taking generators offline to service them) requires about 1 gigawatt at the generation level — far more than naive chip-wattage multiplication suggests.</li><li><span class="dot" style="background:#93711b;"></span>The single hardest physical bottleneck he names is turbine blade and vane casting — only three companies worldwide make them, they're backlogged, and turbines generally are sold out through 2030; he says SpaceX and Tesla will likely have to build blade-casting capability in-house.</li><li><span class="dot" style="background:#93711b;"></span>Solar tariffs of "several hundred percent" and thin domestic production are slowing an alternative path, even as both SpaceX and Tesla carry a mandate to reach 100 gigawatts/year of solar cell production, done fully from raw materials rather than partial assembly.</li><li><span class="dot" style="background:#93711b;"></span>The XAI Colossus 2 buildout illustrates the pain directly: permitting issues forced the team to run high-power lines across the Tennessee-Mississippi border and build a dedicated power plant rather than rely on the grid, after a year-long utility interconnection study became the alternative.</li><li><span class="dot" style="background:#93711b;"></span>On chips, Musk says Nvidia, Samsung, and TSMC capacity is fully booked, and the fab-to-volume-production cycle (build fab, ramp yield, reach volume) takes about 5 years — he's told TSMC and Samsung directly to build fabs faster and guaranteed to buy the output.</li><li><span class="dot" style="background:#93711b;"></span>He identifies memory, not logic, as his bigger manufacturing worry, and describes a plan for an in-house "Terafab" building logic, memory, and packaging together — targeting a production rate "north of a million" wafers a month by 2030, starting with a small pilot fab to "make our mistakes at a small scale."</li><li><span class="dot" style="background:#93711b;"></span>Overall prediction: chip production will start outpacing the ability to power those chips on ("turn them on") toward the end of this year for concentrated data-center compute — though he notes distributed edge compute (e.g. cars/robots charging at night) isn't power-constrained the same way, since US peak power capacity (~1,000GW) is roughly double average daytime usage (~500GW).</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>The real per-gigawatt power math, per Musk: roughly 330,000 GB300s (including networking, CPU, storage, peak-cooling margin, and reserve for taking generators offline to service them) requires about 1 gigawatt at the generation level — far more than naive chip-wattage multiplication suggests.</li><li><span class="dot" style="background:#8a6918;"></span>The single hardest physical bottleneck he names is turbine blade and vane casting — only three companies worldwide make them, they're backlogged, and turbines generally are sold out through 2030; he says SpaceX and Tesla will likely have to build blade-casting capability in-house.</li><li><span class="dot" style="background:#8a6918;"></span>Solar tariffs of "several hundred percent" and thin domestic production are slowing an alternative path, even as both SpaceX and Tesla carry a mandate to reach 100 gigawatts/year of solar cell production, done fully from raw materials rather than partial assembly.</li><li><span class="dot" style="background:#8a6918;"></span>The XAI Colossus 2 buildout illustrates the pain directly: permitting issues forced the team to run high-power lines across the Tennessee-Mississippi border and build a dedicated power plant rather than rely on the grid, after a year-long utility interconnection study became the alternative.</li><li><span class="dot" style="background:#8a6918;"></span>On chips, Musk says Nvidia, Samsung, and TSMC capacity is fully booked, and the fab-to-volume-production cycle (build fab, ramp yield, reach volume) takes about 5 years — he's told TSMC and Samsung directly to build fabs faster and guaranteed to buy the output.</li><li><span class="dot" style="background:#8a6918;"></span>He identifies memory, not logic, as his bigger manufacturing worry, and describes a plan for an in-house "Terafab" building logic, memory, and packaging together — targeting a production rate "north of a million" wafers a month by 2030, starting with a small pilot fab to "make our mistakes at a small scale."</li><li><span class="dot" style="background:#8a6918;"></span>Overall prediction: chip production will start outpacing the ability to power those chips on ("turn them on") toward the end of this year for concentrated data-center compute — though he notes distributed edge compute (e.g. cars/robots charging at night) isn't power-constrained the same way, since US peak power capacity (~1,000GW) is roughly double average daytime usage (~500GW).</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;None of that [is] impossible to scale quickly — the turbines are sold out through 2030.&#8221;<cite>— Elon Musk</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;None of that [is] impossible to scale quickly — the turbines are sold out through 2030.&#8221;<cite>— Elon Musk</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>TSMC (TSM)</b><span>Fully booked on Tesla AI chip fab capacity; Musk says he's directly asked them to build fabs faster and guaranteed to buy the output.</span></div><div class="namechip"><b>Samsung (005930.KS)</b><span>Named alongside TSMC as a fab partner fully booked and building as fast as possible.</span></div><div class="namechip"><b>Micron (MU)</b><span>Named as one of the memory suppliers Musk has pushed to expand fab capacity faster.</span></div><div class="namechip"><b>ASML (ASML)</b><span>Cited as one of only a handful of companies making the equipment fabs depend on; also credited as the actual reason China lacks leading-edge chips (export bans on ASML tools, not a TSMC-replication failure).</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Musk himself flags several of these figures as rough approximations ("give or take an order of magnitude") rather than precise modeling.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Musk himself flags several of these figures as rough approximations ("give or take an order of magnitude") rather than precise modeling.</div></div>
     </div>
   </div>
 </section>
@@ -203,7 +212,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;I don't think humans will be in control of something that is vastly more intelligent than humans.&#8221;<cite>— Elon Musk</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic</b><span>Credited by Musk for leading interpretability work xAI is modeling its own AI-debugging approach on.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">This entire framework is Musk's own stated philosophy for a company he runs — Dwarkesh explicitly presses him on whether truth-seeking capability actually predicts good values, and the exchange ends without full agreement.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">This entire framework is Musk's own stated philosophy for a company he runs — Dwarkesh explicitly presses him on whether truth-seeking capability actually predicts good values, and the exchange ends without full agreement.</div></div>
     </div>
   </div>
 </section>
@@ -222,26 +231,26 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;If you have a human emulator, you can basically create one of the most valuable companies in the world overnight.&#8221;<cite>— Elon Musk</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)</b><span>Cited by Musk as an example of a company whose entire output is already effectively digital (design files sent to Taiwan for fabrication).</span></div><div class="namechip"><b>Apple (AAPL)</b><span>Cited alongside Nvidia as a company that doesn't manufacture anything itself — its output is digital files sent to contract manufacturers.</span></div><div class="namechip"><b>Microsoft (MSFT)</b><span>Named as another example of a company with purely digital output, including outsourced Xbox manufacturing.</span></div><div class="namechip"><b>Meta (META)</b><span>Named as a company whose product output is digital.</span></div><div class="namechip"><b>Alphabet (GOOGL)</b><span>Named alongside Meta as a digital-output company in Musk's TAM framing.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The "solved by end of this year" digital-human-emulation claim is an aggressive, self-interested timeline Musk gives no independent verification for.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The "solved by end of this year" digital-human-emulation claim is an aggressive, self-interested timeline Musk gives no independent verification for.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="optimus-humanoid-robots">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">IN PROGRESS — Optimus 3 targeting ~1M units/year</span><span class="ttag">robotics</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Optimus: the hand is the hardest problem, and there's no existing supply chain</h2>
+  <h2 style="border-left:4px solid #8a6918;">Optimus: the hand is the hardest problem, and there's no existing supply chain</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>Musk says Optimus's electromechanical hand is harder to solve than everything else about the robot combined — and Tesla is building a 10,000-30,000-robot "Optimus Academy" for real-world self-play since it has no equivalent to its car fleet's data flywheel.</b></p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Musk names three genuinely hard problems for humanoid robots: real-world intelligence, the hand, and manufacturing at scale — and says no other demoed robot has matched a human hand's degrees of freedom, which Optimus achieves via fully custom-designed actuators, motors, gears, power electronics, and controls with no existing supply chain to draw from.</li><li><span class="dot" style="background:#93711b;"></span>Optimus reuses Tesla's vision-based driving stack (processing roughly 1.5GB/second of input down to about 2KB/second of control output) — the same underlying "photons in, motor controls out" compression problem as the car, just with far more degrees of freedom.</li><li><span class="dot" style="background:#93711b;"></span>Because Optimus can't yet replicate the car fleet's advantage of millions of hours of real-world human demonstration data, Tesla plans to field 10,000-30,000 physical robots doing self-play in the real world, combined with millions of simulated robots in Tesla's physics-accurate simulator, to close the sim-to-real gap.</li><li><span class="dot" style="background:#93711b;"></span>Musk envisions Grok as the orchestration layer directing fleets of Optimus robots on complex tasks (e.g. "build a factory") while Optimus handles lower-level motor policy — though he deflects Dwarkesh's follow-up on whether this implies an eventual Tesla-xAI merger as "public company" territory he can't discuss.</li><li><span class="dot" style="background:#93711b;"></span>Production targets: Optimus 3 is designed to scale to roughly 1 million units/year; Musk says Optimus 4 will likely be needed before 10 million units/year is realistic, and that manufacturing ramp-up, as with any new hardware line, follows a slow-then-exponential S-curve.</li><li><span class="dot" style="background:#93711b;"></span>On Chinese humanoid competitors selling for <b>$6,000</b>-13,000 (he names Unitree): Musk argues Optimus isn't the same product — it's built for full human-level dexterity and higher onboard intelligence, which raises cost versus a smaller, less capable robot — but expects Optimus costs to fall quickly once Optimus robots start building Optimus robots.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Musk names three genuinely hard problems for humanoid robots: real-world intelligence, the hand, and manufacturing at scale — and says no other demoed robot has matched a human hand's degrees of freedom, which Optimus achieves via fully custom-designed actuators, motors, gears, power electronics, and controls with no existing supply chain to draw from.</li><li><span class="dot" style="background:#8a6918;"></span>Optimus reuses Tesla's vision-based driving stack (processing roughly 1.5GB/second of input down to about 2KB/second of control output) — the same underlying "photons in, motor controls out" compression problem as the car, just with far more degrees of freedom.</li><li><span class="dot" style="background:#8a6918;"></span>Because Optimus can't yet replicate the car fleet's advantage of millions of hours of real-world human demonstration data, Tesla plans to field 10,000-30,000 physical robots doing self-play in the real world, combined with millions of simulated robots in Tesla's physics-accurate simulator, to close the sim-to-real gap.</li><li><span class="dot" style="background:#8a6918;"></span>Musk envisions Grok as the orchestration layer directing fleets of Optimus robots on complex tasks (e.g. "build a factory") while Optimus handles lower-level motor policy — though he deflects Dwarkesh's follow-up on whether this implies an eventual Tesla-xAI merger as "public company" territory he can't discuss.</li><li><span class="dot" style="background:#8a6918;"></span>Production targets: Optimus 3 is designed to scale to roughly 1 million units/year; Musk says Optimus 4 will likely be needed before 10 million units/year is realistic, and that manufacturing ramp-up, as with any new hardware line, follows a slow-then-exponential S-curve.</li><li><span class="dot" style="background:#8a6918;"></span>On Chinese humanoid competitors selling for <b>$6,000</b>-13,000 (he names Unitree): Musk argues Optimus isn't the same product — it's built for full human-level dexterity and higher onboard intelligence, which raises cost versus a smaller, less capable robot — but expects Optimus costs to fall quickly once Optimus robots start building Optimus robots.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;From an electromechanical standpoint, the hand is more difficult than everything else combined.&#8221;<cite>— Elon Musk</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;From an electromechanical standpoint, the hand is more difficult than everything else combined.&#8221;<cite>— Elon Musk</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Tesla (TSLA)</b><span>Building Optimus with custom-designed actuators and no existing supply chain, targeting roughly 1 million units/year with Optimus 3.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Dwarkesh explicitly raises the historical pattern of compelling robotics demos taking many years to reach real deployment (citing self-driving's own decade-long gap) — Musk doesn't fully address the parallel beyond noting Tesla's five-to-six years of prior humanoid work.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Dwarkesh explicitly raises the historical pattern of compelling robotics demos taking many years to reach real deployment (citing self-driving's own decade-long gap) — Musk doesn't fully address the parallel beyond noting Tesla's five-to-six years of prior humanoid work.</div></div>
     </div>
   </div>
 </section>
@@ -260,7 +269,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;We definitely can't win on the human front... but we might have a shot at the robot front.&#8221;<cite>— Elon Musk</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>BYD (1211.HK)</b><span>Cited as reaching Tesla-scale sales volume, signaling a broader coming wave of competitive Chinese-manufactured exports.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Musk's claim about comparative work ethic between countries is his own stated opinion, not sourced to any study.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Musk's claim about comparative work ethic between countries is his own stated opinion, not sourced to any study.</div></div>
     </div>
   </div>
 </section>
@@ -317,11 +326,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;We are 1,000% going to go bankrupt as a country and fail as a country without AI and robots. Nothing else will solve the national debt.&#8221;<cite>— Elon Musk</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The core fraud-scale disagreement between Musk and the IG report Dwarkesh cites is left explicitly unresolved in the conversation itself.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The core fraud-scale disagreement between Musk and the IG report Dwarkesh cites is left explicitly unresolved in the conversation itself.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

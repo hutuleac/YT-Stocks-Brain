@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="ai-bubble">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">REAL WAVE + REAL SPECULATION</span><span class="ttag">ai-infra</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">AI is both a real wave and a bubble, and circular deals are the tell</h2>
+  <h2 style="border-left:4px solid #8a6918;">AI is both a real wave and a bubble, and circular deals are the tell</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Gurley says bubble behavior comes with every real technology wave, and even the largest companies are now making deals he wouldn't call clean.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Carlota Perez's <i>Technological Revolutions and Financial Capital</i> (2002), flagged by his Benchmark partner Peter: fast wealth creation draws speculators and carpetbaggers, so the bubble and the wave <b>come as a pair</b>.</li><li><span class="dot" style="background:#93711b;"></span>Tim cites Jeff Bezos's distinction between a financial bubble (2008) and an <b>industrial bubble</b> (1998-2000), where durable technology survives. Bezos puts AI in the industrial category.</li><li><span class="dot" style="background:#93711b;"></span><b>Circular deals</b> began with Microsoft investing in OpenAI while OpenAI agreed to buy Microsoft services; Nvidia funded CoreWeave and also agreed to buy any leftover capacity.</li><li><span class="dot" style="background:#93711b;"></span>Dario Amodei at DealBook: "Amazon wanted us to spend money we didn't have, so they gave us even more money." Gurley: "that's precisely why this is a questionable behavior."</li><li><span class="dot" style="background:#93711b;"></span>One explanation he's heard: like a gambler on a hot streak, winners feel less loss aversion and take more risk.</li><li><span class="dot" style="background:#93711b;"></span>Retail warning: <b>SPVs</b> sold by "interlopers", some without the underlying stock. The 100x AI returns came from investments made before the boom, so odds now are "really, really low".</li><li><span class="dot" style="background:#93711b;"></span>Tim: your real risk tolerance isn't known until you've lived through a big drawdown. Most VC-backed companies go to zero, and private-company financials are "super loosey goosey".</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Carlota Perez's <i>Technological Revolutions and Financial Capital</i> (2002), flagged by his Benchmark partner Peter: fast wealth creation draws speculators and carpetbaggers, so the bubble and the wave <b>come as a pair</b>.</li><li><span class="dot" style="background:#8a6918;"></span>Tim cites Jeff Bezos's distinction between a financial bubble (2008) and an <b>industrial bubble</b> (1998-2000), where durable technology survives. Bezos puts AI in the industrial category.</li><li><span class="dot" style="background:#8a6918;"></span><b>Circular deals</b> began with Microsoft investing in OpenAI while OpenAI agreed to buy Microsoft services; Nvidia funded CoreWeave and also agreed to buy any leftover capacity.</li><li><span class="dot" style="background:#8a6918;"></span>Dario Amodei at DealBook: "Amazon wanted us to spend money we didn't have, so they gave us even more money." Gurley: "that's precisely why this is a questionable behavior."</li><li><span class="dot" style="background:#8a6918;"></span>One explanation he's heard: like a gambler on a hot streak, winners feel less loss aversion and take more risk.</li><li><span class="dot" style="background:#8a6918;"></span>Retail warning: <b>SPVs</b> sold by "interlopers", some without the underlying stock. The 100x AI returns came from investments made before the boom, so odds now are "really, really low".</li><li><span class="dot" style="background:#8a6918;"></span>Tim: your real risk tolerance isn't known until you've lived through a big drawdown. Most VC-backed companies go to zero, and private-company financials are "super loosey goosey".</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;If the wave is real, then you're going to have bubble-like behavior.&#8221;<cite>— Bill Gurley</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Started the circular-deal pattern by investing in OpenAI, which buys its services.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Receives Microsoft money and spends it back on Microsoft services.</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Gave Anthropic money it then spends on Amazon, per Amodei.</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Dario Amodei defended the Amazon money at DealBook.</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Funds CoreWeave and backstops its unsold capacity, which Gurley calls "not ideal".</span></div><div class="namechip"><b>CoreWeave (CRWV)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Nvidia invested in it and agreed to buy its leftover services.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Gurley is a retired Benchmark VC who still talks his industry's book on AI; his criticism is of deal structure, not of the companies' technology.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;If the wave is real, then you're going to have bubble-like behavior.&#8221;<cite>— Bill Gurley</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Started the circular-deal pattern by investing in OpenAI, which buys its services.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Receives Microsoft money and spends it back on Microsoft services.</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Gave Anthropic money it then spends on Amazon, per Amodei.</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Dario Amodei defended the Amazon money at DealBook.</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Funds CoreWeave and backstops its unsold capacity, which Gurley calls "not ideal".</span></div><div class="namechip"><b>CoreWeave (CRWV)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Nvidia invested in it and agreed to buy its leftover services.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Gurley is a retired Benchmark VC who still talks his industry's book on AI; his criticism is of deal structure, not of the companies' technology.</div></div>
     </div>
   </div>
 </section>
@@ -184,26 +193,26 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;the best way to protect against any risk of your career being obuscated or eliminated from AI is to be the most AI enabled version of yourself you can possibly be.&#8221;<cite>— Bill Gurley</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Zillow (Z)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Gurley's board seat; 5 years of realtor workflow tools (ShowingTime) as an AI-defensible moat.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Gurley is on Zillow's board, so his workflow example is his own company.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Gurley is on Zillow's board, so his workflow example is his own company.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="china">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">7TH TRIP — 6 CITIES IN 10 DAYS</span><span class="ttag">geopolitics</span><span class="ttag">robotics</span><span class="ttag">energy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">China is misread: province-level hyper-competition, cheap nuclear and real innovation</h2>
+  <h2 style="border-left:4px solid #8a6918;">China is misread: province-level hyper-competition, cheap nuclear and real innovation</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Gurley came back convinced that "communism" hides an engine of brutal competition, and that the US makes bad policy when it misunderstands it.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Dan Wang's <i>Breakneck</i>: provinces compete under the five-year plan and their leaders get promoted for results, creating <b>hyper-competition</b> with hundreds of firms in solar, EVs and robotics (and some ghost cities).</li><li><span class="dot" style="background:#93711b;"></span>Xiaomi founder Lei Jun, whom Gurley has known since <b>2005</b> (Joyo, sold to Amazon), is "the Steve Jobs of China": Xiaomi is #3 in handsets, then built a car with no factory experience after sanctions threats.</li><li><span class="dot" style="background:#93711b;"></span>Lei Jun drove <b>200 employees' cars</b>, asking each owner for three positives and three negatives. Ford's CEO toured the same SU7 plant and drove one for weeks in Michigan.</li><li><span class="dot" style="background:#93711b;"></span>The Xiaomi factory used about <b>a third</b> of the employees per car, heading to a sixth in 10 years; reshoring car production would bring back hundreds of thousands of jobs, not millions.</li><li><span class="dot" style="background:#93711b;"></span>China (and South Korea) build fission plants at <b>1/4</b> the US price. Supply chains are integrated down to raw materials, so a reshored plant would be an assembly shop; Dan Wang: America is run by lawyers, China by engineers.</li><li><span class="dot" style="background:#93711b;"></span>Innovation is real: a <b>$130 MEMS lidar</b> goes on every car versus ~$5,000 for lidar on a Waymo.</li><li><span class="dot" style="background:#93711b;"></span>Critiques: the tallest tree gets cut (Jack Ma and Ant Financial); ByteDance's CEO stays invisible and won't IPO; DeepSeek and others weren't meeting Westerners; surveillance (which would upset FIRE's Greg Lukianoff, though street crime is rare) and Huawei-style intelligence gathering abroad are real problems to negotiate, as with fentanyl precursors.</li><li><span class="dot" style="background:#93711b;"></span>Gurley's provocation: China may not care about huge market caps. Does America benefit from <b>$3 trillion</b> Mag 7 market caps, or are excess profits a form of market failure?</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Dan Wang's <i>Breakneck</i>: provinces compete under the five-year plan and their leaders get promoted for results, creating <b>hyper-competition</b> with hundreds of firms in solar, EVs and robotics (and some ghost cities).</li><li><span class="dot" style="background:#8a6918;"></span>Xiaomi founder Lei Jun, whom Gurley has known since <b>2005</b> (Joyo, sold to Amazon), is "the Steve Jobs of China": Xiaomi is #3 in handsets, then built a car with no factory experience after sanctions threats.</li><li><span class="dot" style="background:#8a6918;"></span>Lei Jun drove <b>200 employees' cars</b>, asking each owner for three positives and three negatives. Ford's CEO toured the same SU7 plant and drove one for weeks in Michigan.</li><li><span class="dot" style="background:#8a6918;"></span>The Xiaomi factory used about <b>a third</b> of the employees per car, heading to a sixth in 10 years; reshoring car production would bring back hundreds of thousands of jobs, not millions.</li><li><span class="dot" style="background:#8a6918;"></span>China (and South Korea) build fission plants at <b>1/4</b> the US price. Supply chains are integrated down to raw materials, so a reshored plant would be an assembly shop; Dan Wang: America is run by lawyers, China by engineers.</li><li><span class="dot" style="background:#8a6918;"></span>Innovation is real: a <b>$130 MEMS lidar</b> goes on every car versus ~$5,000 for lidar on a Waymo.</li><li><span class="dot" style="background:#8a6918;"></span>Critiques: the tallest tree gets cut (Jack Ma and Ant Financial); ByteDance's CEO stays invisible and won't IPO; DeepSeek and others weren't meeting Westerners; surveillance (which would upset FIRE's Greg Lukianoff, though street crime is rare) and Huawei-style intelligence gathering abroad are real problems to negotiate, as with fentanyl precursors.</li><li><span class="dot" style="background:#8a6918;"></span>Gurley's provocation: China may not care about huge market caps. Does America benefit from <b>$3 trillion</b> Mag 7 market caps, or are excess profits a form of market failure?</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Whoever's saying that just hasn't been there. They don't know the facts on the ground.&#8221;<cite>— Bill Gurley</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Xiaomi<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>#3 handset maker; the SU7 plant runs at ~1/3 the workers per car; founder Lei Jun called China's Steve Jobs.</span></div><div class="namechip"><b>ByteDance<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Leading consumer AI in China with huge revenue growth, but no IPO and an invisible CEO.</span></div><div class="namechip"><b>Alibaba (BABA)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Its Ant Financial was cut down when the government went after Jack Ma.</span></div><div class="namechip"><b>Ford (F)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Its CEO toured Xiaomi's plant and praised the SU7.</span></div><div class="namechip"><b>Waymo<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Its lidar costs ~$5,000 versus a $130 Chinese MEMS lidar.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Gurley says he gets accused of being a CCP agent; he says he knows no one in the government and favors engaging and negotiating over decoupling.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Whoever's saying that just hasn't been there. They don't know the facts on the ground.&#8221;<cite>— Bill Gurley</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Xiaomi<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>#3 handset maker; the SU7 plant runs at ~1/3 the workers per car; founder Lei Jun called China's Steve Jobs.</span></div><div class="namechip"><b>ByteDance<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Leading consumer AI in China with huge revenue growth, but no IPO and an invisible CEO.</span></div><div class="namechip"><b>Alibaba (BABA)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Its Ant Financial was cut down when the government went after Jack Ma.</span></div><div class="namechip"><b>Ford (F)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Its CEO toured Xiaomi's plant and praised the SU7.</span></div><div class="namechip"><b>Waymo<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Its lidar costs ~$5,000 versus a $130 Chinese MEMS lidar.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Gurley says he gets accused of being a CCP agent; he says he knows no one in the government and favors engaging and negotiating over decoupling.</div></div>
     </div>
   </div>
 </section>
@@ -222,7 +231,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;The way that an IPO is priced is so god-awful stupid.&#8221;<cite>— Bill Gurley</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Visa (V)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · High · 5 years</span></b><span>2.5% take is "ridiculous"; stablecoins threaten it within 5 years.</span></div><div class="namechip"><b>Mastercard (MA)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · High · 5 years</span></b><span>Same stablecoin threat as Visa.</span></div><div class="namechip"><b>Goldman Sachs (GS)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>1999 email shows hot IPOs used to reward top clients.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Gurley notes the cost of these views: criticize the investment banks and you drop off their conference invite lists.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Gurley notes the cost of these views: criticize the investment banks and you drop off their conference invite lists.</div></div>
     </div>
   </div>
 </section>
@@ -240,8 +249,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;it's very unclear to me that the patent system actually adds value.&#8221;<cite>— Bill Gurley</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Musk open-sourced its patents.</span></div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Should co-fund an open-source model defensively.</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Has toyed with open source; named as a candidate for the joint defense.</span></div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Open-sourced the paper that made OpenAI possible; DeepMind's AlphaFold praised by Tim.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Gurley acknowledges he lives in a VC world where patents don't matter; drug development, with its high R&amp;D costs, is the case Tim pushed back on.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Musk open-sourced its patents.</span></div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Should co-fund an open-source model defensively.</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Has toyed with open source; named as a candidate for the joint defense.</span></div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Open-sourced the paper that made OpenAI possible; DeepMind's AlphaFold praised by Tim.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Gurley acknowledges he lives in a VC world where patents don't matter; drug development, with its high R&amp;D costs, is the case Tim pushed back on.</div></div>
     </div>
   </div>
 </section>
@@ -260,11 +269,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Well, don't halfass it.&#8221;<cite>— Matthew McConaughey's father, as relayed by Bill Gurley</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Gurley's last chapter, "It Ain't Easy", collects each subject's darkest hour; Tim notes the survivorship bias in the success stories.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Gurley's last chapter, "It Ain't Easy", collects each subject's darkest hour; Tim notes the survivorship bias in the success stories.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

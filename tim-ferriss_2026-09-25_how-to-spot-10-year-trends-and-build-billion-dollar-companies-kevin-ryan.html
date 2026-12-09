@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="ten-year-trends">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">Framework</span>
@@ -164,7 +173,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;if it's something that is hypy today and is going to be done in 2 years or started 5 years ago, you're too late&#8221;<cite>— Kevin Ryan</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Shopify (SHOP)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Tim's early advisory bet; Kevin's example for second-order supplier thinking.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Shopify (SHOP)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Tim's early advisory bet; Kevin's example for second-order supplier thinking.</span></div></div>
       
     </div>
   </div>
@@ -183,7 +192,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Getting the 100 million uniques is 90% 95% of the job.&#8221;<cite>— Kevin Ryan</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>MongoDB (MDB)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Co-founded; 10 years to IPO; still holds shares after selling a big percentage over time.</span></div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Early DoubleClick global client.</span></div><div class="namechip"><b>Procter &amp; Gamble (PG)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Early DoubleClick global client.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>MongoDB (MDB)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Co-founded; 10 years to IPO; still holds shares after selling a big percentage over time.</span></div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Early DoubleClick global client.</span></div><div class="namechip"><b>Procter &amp; Gamble (PG)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Early DoubleClick global client.</span></div></div>
       
     </div>
   </div>
@@ -203,7 +212,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Big funds focus on the 2%. We focus on the 20%.&#8221;<cite>— Kevin Ryan</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>AlleyCorp<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>His fund: Fund I ~60% IRR, $335M Fund II (July 2026), will sell ~1/3 of mature positions over the next year.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The IRR figures are Kevin's own; he credits luck and 'some great companies'.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The IRR figures are Kevin's own; he credits luck and 'some great companies'.</div></div>
     </div>
   </div>
 </section>
@@ -221,8 +230,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;this is one where it's literally going to be somewhere between 100 and a thousand or 10,000 times more&#8221;<cite>— Kevin Ryan, on robots</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Valar Atomics<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Next-gen small modular reactor; AlleyCorp in at $20M, Sequoia round at $6B.</span></div><div class="namechip"><b>Sequoia<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Led Valar Atomics' $6B round.</span></div><div class="namechip"><b>Portal<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>AlleyCorp space investment moving satellites between orbits.</span></div><div class="namechip"><b>Commonwealth Fusion Systems<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Example of fusion being the hot energy bet when Valar was funded.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">AlleyCorp owns Valar, Portal and the robot-massage company; the Valar markup is a private round, not a sale.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Valar Atomics<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Next-gen small modular reactor; AlleyCorp in at $20M, Sequoia round at $6B.</span></div><div class="namechip"><b>Sequoia<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Led Valar Atomics' $6B round.</span></div><div class="namechip"><b>Portal<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>AlleyCorp space investment moving satellites between orbits.</span></div><div class="namechip"><b>Commonwealth Fusion Systems<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Example of fusion being the hot energy bet when Valar was funded.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">AlleyCorp owns Valar, Portal and the robot-massage company; the Valar markup is a private round, not a sale.</div></div>
     </div>
   </div>
 </section>
@@ -240,8 +249,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;early worm gets the bird, but the second mouse gets the cheese&#8221;<cite>— Kevin Ryan</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Transcend Therapeutics<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Methylone for PTSD; acquired by Otsuka for $700M upfront plus up to $525M contingent.</span></div><div class="namechip"><b>Otsuka<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Acquirer of Transcend (June 2026).</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Kevin chaired and profited from Transcend; Tim says he once put ~20% of his net worth into psychedelics and is publicly frustrated that wealthy beneficiaries don't fund the science.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Transcend Therapeutics<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Methylone for PTSD; acquired by Otsuka for $700M upfront plus up to $525M contingent.</span></div><div class="namechip"><b>Otsuka<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Acquirer of Transcend (June 2026).</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Kevin chaired and profited from Transcend; Tim says he once put ~20% of his net worth into psychedelics and is publicly frustrated that wealthy beneficiaries don't fund the science.</div></div>
     </div>
   </div>
 </section>
@@ -267,23 +276,24 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="inequality-immigration">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contrarian view</span>
+    <span class="badge" style="background:#8a6918;">Contrarian view</span>
     <span class="theme-status">HIS BILLBOARD MESSAGE</span><span class="ttag">policy</span><span class="ttag">macro-rates</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Startups are fine; inequality and closed borders are the threat</h2>
+  <h2 style="border-left:4px solid #8a6918;">Startups are fine; inequality and closed borders are the threat</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Kevin worries less about tech than about mobility: tax the wealthy at 30%, shrink the deficit, retrain workers, and admit a million or two skilled immigrants.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Upward mobility has statistically diminished. With AI job losses coming, families who think their kids won't do better drift to the far right or far left.</li><li><span class="dot" style="background:#93711b;"></span>Levers: wealthy paying <b>30% taxes</b>, a smaller budget deficit to lower interest rates for everyone, and professional training and retraining.</li><li><span class="dot" style="background:#93711b;"></span>Immigration: 'a million, 2 million' a year, not 100 million. AI PhDs earning $500k start companies that employ 5,000. Immigrants from Haiti, Nigeria and Kosovo 'do great'.</li><li><span class="dot" style="background:#93711b;"></span>Yale is losing academics to Oxford, Cambridge and Canada. The Premier League is the best league because it recruits Norwegians, Egyptians and Ghanaians.</li><li><span class="dot" style="background:#93711b;"></span>New York is booming — Europeans moving in, the Knicks, World Cup and US Open summer. Its two most valuable tech companies had immigrant founders, including Datadog (French).</li><li><span class="dot" style="background:#93711b;"></span>He spends a lot of time abroad: the US is 'crushing it' in future industries, but China is doing a lot of great things.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Upward mobility has statistically diminished. With AI job losses coming, families who think their kids won't do better drift to the far right or far left.</li><li><span class="dot" style="background:#8a6918;"></span>Levers: wealthy paying <b>30% taxes</b>, a smaller budget deficit to lower interest rates for everyone, and professional training and retraining.</li><li><span class="dot" style="background:#8a6918;"></span>Immigration: 'a million, 2 million' a year, not 100 million. AI PhDs earning $500k start companies that employ 5,000. Immigrants from Haiti, Nigeria and Kosovo 'do great'.</li><li><span class="dot" style="background:#8a6918;"></span>Yale is losing academics to Oxford, Cambridge and Canada. The Premier League is the best league because it recruits Norwegians, Egyptians and Ghanaians.</li><li><span class="dot" style="background:#8a6918;"></span>New York is booming — Europeans moving in, the Knicks, World Cup and US Open summer. Its two most valuable tech companies had immigrant founders, including Datadog (French).</li><li><span class="dot" style="background:#8a6918;"></span>He spends a lot of time abroad: the US is 'crushing it' in future industries, but China is doing a lot of great things.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;everyone in Silicon Valley that has been supporting this has made their money backing immigrants&#8221;<cite>— Kevin Ryan</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Datadog (DDOG)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Founded by French entrepreneurs; one of NYC's two most valuable tech companies.</span></div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;everyone in Silicon Valley that has been supporting this has made their money backing immigrants&#8221;<cite>— Kevin Ryan</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Datadog (DDOG)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Founded by French entrepreneurs; one of NYC's two most valuable tech companies.</span></div></div>
       
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="bond-panic-overblown">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -165,7 +174,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;This is the most the biggest marketing scam I've ever seen in terms of people so fixated on this quote unquote collapse in bonds around the globe on 30-year yields.&#8221;<cite>— Jordi Visser</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Amazon (AMZN)</b><span>Cited as the proof-of-concept for AI/robotics-driven productivity: rising margins and earnings over 8 years with minimal hiring growth.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Visser frames higher yields as ultimately healthy ("weaker places, companies go out of business — that was going to happen with AI anyway") rather than a risk to his own thesis — a view that assumes the Fed/Treasury combination ("Walsh" playing tight, Bessent managing supply) holds.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Visser frames higher yields as ultimately healthy ("weaker places, companies go out of business — that was going to happen with AI anyway") rather than a risk to his own thesis — a view that assumes the Fed/Treasury combination ("Walsh" playing tight, Bessent managing supply) holds.</div></div>
     </div>
   </div>
 </section>
@@ -203,7 +212,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;If volumes and velocity are going up, the toll collectors are going to start making the money... you get paid as the house by the volume.&#8221;<cite>— Jordi Visser</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)</b><span>Core reference point throughout — the asset he argues tokenization's disruption ultimately reinforces as the scarce store of value.</span></div><div class="namechip"><b>Millennium, D.E. Shaw</b><span>Named as multi-pod aggregator hedge funds he expects to be restructured by tokenization of individual return streams.</span></div><div class="namechip"><b>Nvidia (NVDA)</b><span>Stock flat since October despite guiding 70% revenue growth vs. 44% street estimate — his example that fundamentals-driven stock alpha is fading.</span></div><div class="namechip"><b>Circle (CRCL), Robinhood (HOOD), PayPal (PYPL)</b><span>Public-market components of Visser's equal-weight crypto-adjacent basket, which correlates near-1 with Bitcoin.</span></div><div class="namechip"><b>SpaceX</b><span>Cited as an example of a US asset so attractive it will crowd out global capital once tokenized/investable.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">One named hedge fund reference in this segment (heard as "Marshall Waste", discussing already deploying agentic cost-cutting) could not be confidently resolved from auto-captions and was left out of the names index — see Risks.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">One named hedge fund reference in this segment (heard as "Marshall Waste", discussing already deploying agentic cost-cutting) could not be confidently resolved from auto-captions and was left out of the names index — see Risks.</div></div>
     </div>
   </div>
 </section>
@@ -229,19 +238,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="compute-bottleneck-and-humanoids">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">SPECULATIVE — 5+ year horizon</span><span class="ttag">robotics</span><span class="ttag">energy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Compute and Energy Scarcity Are a Good Thing — and Humanoids Go to the Mines First</h2>
+  <h2 style="border-left:4px solid #8a6918;">Compute and Energy Scarcity Are a Good Thing — and Humanoids Go to the Mines First</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Visser argues the compute shortage is buying society time to adjust to AI, and that humanoid robots' first real economic role will be dangerous industrial and mining jobs, not household delivery.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>His central claim: without the current compute shortage relative to AI capability, "it would be a much more dystopian world" — friction from politics, human behavior, and physics is slowing AGI's real-world rollout enough for people to adjust, which he now views as a positive rather than a bottleneck to fear.</li><li><span class="dot" style="background:#93711b;"></span>Notes the shift toward world models over pure LLMs — cites Google's video-trained models and a recently released video-generation model he calls "Atlas" (from World Labs) as evidence "you cannot tell what's film, what's not film" anymore, and mentions his own <b>Tesla</b> rental in Napa that drove itself the entire trip.</li><li><span class="dot" style="background:#93711b;"></span>Full self-driving is technologically ready but not socially accepted yet, which he expects to delay humanoid robot adoption even longer — Optimus-style robots will be deployed first in restricted environments (factory lines, service centers) because they lack the visual-spatial awareness to navigate the open human world.</li><li><span class="dot" style="background:#93711b;"></span>His specific economic call: humanoids' biggest impact over the next 5 years will be in mining and other dangerous manufacturing jobs (he notes China is already doing this) — pushing down the input cost of commodities like oil, copper and gold, though he says this growth will not go "parabolic."</li><li><span class="dot" style="background:#93711b;"></span>In a recent debate (his words, "in the last 48 hours") with an unnamed famous macro investor over gold versus Bitcoin, he argued AI will eventually be able to "hack" the supply side of any resource including gold (he cites a CERN example) — reinforcing his preference for Bitcoin's digital scarcity over physical scarcity that AI/robotics could eventually erode.</li><li><span class="dot" style="background:#93711b;"></span>On the US data-center political backlash: he's become less worried, crediting "behind-the-meter" power innovation (repurposed airplane turbines as gas turbines, underused natural gas pipeline capacity) with solving the bottleneck faster than politics could block it — and argues the current slower build-out pace is protecting the bond market from a bigger overbuild-driven shock.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>His central claim: without the current compute shortage relative to AI capability, "it would be a much more dystopian world" — friction from politics, human behavior, and physics is slowing AGI's real-world rollout enough for people to adjust, which he now views as a positive rather than a bottleneck to fear.</li><li><span class="dot" style="background:#8a6918;"></span>Notes the shift toward world models over pure LLMs — cites Google's video-trained models and a recently released video-generation model he calls "Atlas" (from World Labs) as evidence "you cannot tell what's film, what's not film" anymore, and mentions his own <b>Tesla</b> rental in Napa that drove itself the entire trip.</li><li><span class="dot" style="background:#8a6918;"></span>Full self-driving is technologically ready but not socially accepted yet, which he expects to delay humanoid robot adoption even longer — Optimus-style robots will be deployed first in restricted environments (factory lines, service centers) because they lack the visual-spatial awareness to navigate the open human world.</li><li><span class="dot" style="background:#8a6918;"></span>His specific economic call: humanoids' biggest impact over the next 5 years will be in mining and other dangerous manufacturing jobs (he notes China is already doing this) — pushing down the input cost of commodities like oil, copper and gold, though he says this growth will not go "parabolic."</li><li><span class="dot" style="background:#8a6918;"></span>In a recent debate (his words, "in the last 48 hours") with an unnamed famous macro investor over gold versus Bitcoin, he argued AI will eventually be able to "hack" the supply side of any resource including gold (he cites a CERN example) — reinforcing his preference for Bitcoin's digital scarcity over physical scarcity that AI/robotics could eventually erode.</li><li><span class="dot" style="background:#8a6918;"></span>On the US data-center political backlash: he's become less worried, crediting "behind-the-meter" power innovation (repurposed airplane turbines as gas turbines, underused natural gas pipeline capacity) with solving the bottleneck faster than politics could block it — and argues the current slower build-out pace is protecting the bond market from a bigger overbuild-driven shock.</li></ul>
     </div>
     <div class="theme-side">
       
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Tesla (TSLA)</b><span>Jordi's rental car in Napa drove itself the entire trip — cited as evidence full self-driving is already functionally ready.</span></div><div class="namechip"><b>World Labs</b><span>Maker of the "Atlas" video-generation/world-model product he cites as evidence AI-generated video is now indistinguishable from film.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The gold-vs-Bitcoin "AI will hack the supply side of everything" argument and the humanoid-driven commodity deflation call are both his own framing in real-time conversation, not backed by a study cited in this episode.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The gold-vs-Bitcoin "AI will hack the supply side of everything" argument and the humanoid-driven commodity deflation call are both his own framing in real-time conversation, not backed by a study cited in this episode.</div></div>
     </div>
   </div>
 </section>
@@ -260,11 +269,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;The whole thing is disclosed — this is the first book ever done this way, and it's written by me. It's all my content, crafted.&#8221;<cite>— Jordi Visser</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">This is Visser promoting his own forthcoming, disclosed commercial product within the conversation.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">This is Visser promoting his own forthcoming, disclosed commercial product within the conversation.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

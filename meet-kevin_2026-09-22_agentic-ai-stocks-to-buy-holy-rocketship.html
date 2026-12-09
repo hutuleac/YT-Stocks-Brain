@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="meta-muse-ads">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -164,7 +173,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;The more agents browse products for you, the less human eyeballs are on them.&#8221;<cite>— Kevin</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Muse app hit #1 free in the App Store; Kevin holds a large position and raised his target to $1,800.</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Banned MetaMuse from crawling its site to protect product-page traffic.</span></div><div class="namechip"><b>Google (GOOGL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Gemini competing in the agent-app rankings; also named as an ad-platform beneficiary of the agent shift.</span></div><div class="namechip"><b>Netflix<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Named as an ad-platform beneficiary wherever human eyeballs still concentrate.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Muse app hit #1 free in the App Store; Kevin holds a large position and raised his target to $1,800.</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Banned MetaMuse from crawling its site to protect product-page traffic.</span></div><div class="namechip"><b>Google (GOOGL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Gemini competing in the agent-app rankings; also named as an ad-platform beneficiary of the agent shift.</span></div><div class="namechip"><b>Netflix<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Named as an ad-platform beneficiary wherever human eyeballs still concentrate.</span></div></div>
       
     </div>
   </div>
@@ -172,38 +181,38 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="nvidia-cpu-invasion">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">DEVELOPING — Nvidia guiding $20B CPU demand for 2026</span><span class="ttag">ai-infra</span><span class="ttag">semis</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Nvidia Is Coming for AMD's CPU Turf</h2>
+  <h2 style="border-left:4px solid #8a6918;">Nvidia Is Coming for AMD's CPU Turf</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Nvidia is projecting $20 billion of CPU demand in 2026 alone — nearly six months of AMD's total revenue — from a business it had almost no presence in a year ago.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Since around March, workloads have been shifting toward CPUs because agentic AI (like Muse) runs efficiently there, unlike GPU-heavy training/chat workloads.</li><li><span class="dot" style="background:#93711b;"></span>Nvidia's <b>$20B</b> projected CPU demand for 2026 would rival roughly three quarters of AMD's entire gross profit, and is about 6 months of AMD's total revenue.</li><li><span class="dot" style="background:#93711b;"></span>Nvidia is targeting <b>50%</b> of the CPU TAM by 2030, up from the high-30s% today.</li><li><span class="dot" style="background:#93711b;"></span>AMD's Epyc Turin (5th-gen) chip is currently projected to reach ~<b>50%</b> of CPU TAM; it's x86, so it avoids ARM licensing fees.</li><li><span class="dot" style="background:#93711b;"></span>Benchmark trade-off: AMD's Helios rack system has <b>50%</b> more high-bandwidth memory and scale-out bandwidth than Nvidia's Vera Rubin, and 10-15% more tokens/sec — but AMD's newer Venice chip claims 2.8x more agents-per-watt vs Vera (a newer-vs-older comparison, per Kevin).</li><li><span class="dot" style="background:#93711b;"></span>Supply commitments through ~2031: AMD has locked ~<b>$30B</b> (wafers/substrates/components) vs Nvidia's $334B in the same window — Nvidia has 11x AMD's committed supply while being only 5x its market cap.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Since around March, workloads have been shifting toward CPUs because agentic AI (like Muse) runs efficiently there, unlike GPU-heavy training/chat workloads.</li><li><span class="dot" style="background:#8a6918;"></span>Nvidia's <b>$20B</b> projected CPU demand for 2026 would rival roughly three quarters of AMD's entire gross profit, and is about 6 months of AMD's total revenue.</li><li><span class="dot" style="background:#8a6918;"></span>Nvidia is targeting <b>50%</b> of the CPU TAM by 2030, up from the high-30s% today.</li><li><span class="dot" style="background:#8a6918;"></span>AMD's Epyc Turin (5th-gen) chip is currently projected to reach ~<b>50%</b> of CPU TAM; it's x86, so it avoids ARM licensing fees.</li><li><span class="dot" style="background:#8a6918;"></span>Benchmark trade-off: AMD's Helios rack system has <b>50%</b> more high-bandwidth memory and scale-out bandwidth than Nvidia's Vera Rubin, and 10-15% more tokens/sec — but AMD's newer Venice chip claims 2.8x more agents-per-watt vs Vera (a newer-vs-older comparison, per Kevin).</li><li><span class="dot" style="background:#8a6918;"></span>Supply commitments through ~2031: AMD has locked ~<b>$30B</b> (wafers/substrates/components) vs Nvidia's $334B in the same window — Nvidia has 11x AMD's committed supply while being only 5x its market cap.</li></ul>
     </div>
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The Helios-vs-Vera-Rubin and Venice-vs-Vera benchmark comparisons mix chip generations (newer AMD product vs an older Nvidia chip) — Kevin flags this himself rather than treating it as apples-to-apples.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The Helios-vs-Vera-Rubin and Venice-vs-Vera benchmark comparisons mix chip generations (newer AMD product vs an older Nvidia chip) — Kevin flags this himself rather than treating it as apples-to-apples.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="amd-vs-nvidia-valuation">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">AMD overbought — RSI ~73 daily, ~70 weekly</span><span class="ttag">semis</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">AMD Looks Overbought and Overpriced Next to Nvidia</h2>
+  <h2 style="border-left:4px solid #8a6918;">AMD Looks Overbought and Overpriced Next to Nvidia</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">AMD's margins have improved sharply but Nvidia is still dramatically more profitable, cheaper on a growth-adjusted basis, and better funded to lock in supply and customers.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>AMD gross margin climbed from 39.8% to <b>53.7%</b>, with 17.2% net margin (just out of a loss); Nvidia sits at 75% gross and 63% net.</li><li><span class="dot" style="background:#93711b;"></span>Operating income: AMD ~<b>$2B</b> in three months vs Nvidia ~$63B — roughly 30x.</li><li><span class="dot" style="background:#93711b;"></span>Valuation: AMD trades near a 1.5-1.6 PEG ratio vs Nvidia's ~0.7-1.0 — AMD is more than <b>2x</b> as expensive on a growth-adjusted basis.</li><li><span class="dot" style="background:#93711b;"></span>AMD gave Meta and OpenAI warrants to buy AMD shares at <b>$0.01/share</b> (exercisable for Meta through Feb 23, 2031, and OpenAI through Oct 5, 2030) in exchange for ~6 gigawatts of chip purchases — dilutive, and Kevin calls it a cash-poor version of what Nvidia does.</li><li><span class="dot" style="background:#93711b;"></span>Nvidia's own version: <b>$42B</b> of equity and $21B of debt purchased in other companies in six months, funded by $70B of free cash flow over that period — vs AMD's $4B FCF in six months (Nvidia ~17.5x richer on cash flow).</li><li><span class="dot" style="background:#93711b;"></span>Kevin's price targets: Nvidia $600+ (would make it the first $10T company) vs AMD ~$944 (current $747, ~82x current-year earnings against ~55% growth); he says he would <b>not add to AMD</b> at current levels — 'a little toasty and a little euphoric.'</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>AMD gross margin climbed from 39.8% to <b>53.7%</b>, with 17.2% net margin (just out of a loss); Nvidia sits at 75% gross and 63% net.</li><li><span class="dot" style="background:#8a6918;"></span>Operating income: AMD ~<b>$2B</b> in three months vs Nvidia ~$63B — roughly 30x.</li><li><span class="dot" style="background:#8a6918;"></span>Valuation: AMD trades near a 1.5-1.6 PEG ratio vs Nvidia's ~0.7-1.0 — AMD is more than <b>2x</b> as expensive on a growth-adjusted basis.</li><li><span class="dot" style="background:#8a6918;"></span>AMD gave Meta and OpenAI warrants to buy AMD shares at <b>$0.01/share</b> (exercisable for Meta through Feb 23, 2031, and OpenAI through Oct 5, 2030) in exchange for ~6 gigawatts of chip purchases — dilutive, and Kevin calls it a cash-poor version of what Nvidia does.</li><li><span class="dot" style="background:#8a6918;"></span>Nvidia's own version: <b>$42B</b> of equity and $21B of debt purchased in other companies in six months, funded by $70B of free cash flow over that period — vs AMD's $4B FCF in six months (Nvidia ~17.5x richer on cash flow).</li><li><span class="dot" style="background:#8a6918;"></span>Kevin's price targets: Nvidia $600+ (would make it the first $10T company) vs AMD ~$944 (current $747, ~82x current-year earnings against ~55% growth); he says he would <b>not add to AMD</b> at current levels — 'a little toasty and a little euphoric.'</li></ul>
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Far cheaper than AMD on PEG despite better margins and cash flow; target $600+, potential first $10T company.</span></div><div class="namechip"><b>AMD (AMD)<span class="stance" style="background:#93711b;">WATCHING · Medium · near-term</span></b><span>Already holds a position but says he wouldn't add more here given overbought RSI and a richer PEG than Nvidia; target ~$944, ~50% implied upside.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Received AMD warrants at $0.01/share tied to chip-purchase commitments, exercisable through Oct 5, 2030.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Kevin discloses he holds exposure to most of the names discussed here (Meta, AMD, Nvidia, Intel) and says he isn't short anything — a standing bias he states directly rather than hides.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Far cheaper than AMD on PEG despite better margins and cash flow; target $600+, potential first $10T company.</span></div><div class="namechip"><b>AMD (AMD)<span class="stance" style="background:#8a6918;">WATCHING · Medium · near-term</span></b><span>Already holds a position but says he wouldn't add more here given overbought RSI and a richer PEG than Nvidia; target ~$944, ~50% implied upside.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Received AMD warrants at $0.01/share tied to chip-purchase commitments, exercisable through Oct 5, 2030.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Kevin discloses he holds exposure to most of the names discussed here (Meta, AMD, Nvidia, Intel) and says he isn't short anything — a standing bias he states directly rather than hides.</div></div>
     </div>
   </div>
 </section>
@@ -221,7 +230,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Intel (INTC)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · 2026-2027</span></b><span>Showing real pricing power amid a severe server CPU shortage; projected to double CPU sales 2026-2027.</span></div><div class="namechip"><b>ARM<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Growing from ~17-18% to a projected 40-50% of CPU TAM as the architecture behind Apple, Nvidia, Google Axion, AWS Graviton, and Microsoft Cobalt.</span></div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#93711b;">WATCHING · Low</span></b><span>ARM licensee and CPU-shift beneficiary, plus an app-store ad beneficiary — but Kevin calls the stock 'a little pricey' and doesn't own it.</span></div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Cobalt is its own ARM-based chip, part of the same architecture shift.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Intel (INTC)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · 2026-2027</span></b><span>Showing real pricing power amid a severe server CPU shortage; projected to double CPU sales 2026-2027.</span></div><div class="namechip"><b>ARM<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Growing from ~17-18% to a projected 40-50% of CPU TAM as the architecture behind Apple, Nvidia, Google Axion, AWS Graviton, and Microsoft Cobalt.</span></div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#8a6918;">WATCHING · Low</span></b><span>ARM licensee and CPU-shift beneficiary, plus an app-store ad beneficiary — but Kevin calls the stock 'a little pricey' and doesn't own it.</span></div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Cobalt is its own ARM-based chip, part of the same architecture shift.</span></div></div>
       
     </div>
   </div>
@@ -240,8 +249,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Micron (MU)<span class="stance" style="background:#93711b;">UNCERTAIN</span></b><span>HBM beneficiary of the 'stranded RAM' agentic-AI bull case, but Kevin says he's undecided on the stock.</span></div><div class="namechip"><b>SK Hynix<span class="stance" style="background:#93711b;">UNCERTAIN</span></b><span>Sold out of high-bandwidth memory; new capacity doesn't come online until 2028-2029.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Kevin is explicitly more uncertain here than on the chip names — he says he's 'a little bit more torn' on memory stocks and doesn't stake a clear position.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Micron (MU)<span class="stance" style="background:#8a6918;">UNCERTAIN</span></b><span>HBM beneficiary of the 'stranded RAM' agentic-AI bull case, but Kevin says he's undecided on the stock.</span></div><div class="namechip"><b>SK Hynix<span class="stance" style="background:#8a6918;">UNCERTAIN</span></b><span>Sold out of high-bandwidth memory; new capacity doesn't come online until 2028-2029.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Kevin is explicitly more uncertain here than on the chip names — he says he's 'a little bit more torn' on memory stocks and doesn't stake a clear position.</div></div>
     </div>
   </div>
 </section>
@@ -259,12 +268,13 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Broadcom (AVGO)<span class="stance" style="background:#93711b;">WATCHING · Medium · near-term</span></b><span>Back at the 355 level; flagged as the next name to watch, not currently owned.</span></div><div class="namechip"><b>Cerebras<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · Low</span></b><span>Small DCA position; considers it a buy under $250 and one of the two big robotics plays alongside Nvidia.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Kevin explicitly does not own Broadcom and holds only a small Cerebras position — his conviction sizing here is much lower than for Meta, AMD, or Nvidia.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Broadcom (AVGO)<span class="stance" style="background:#8a6918;">WATCHING · Medium · near-term</span></b><span>Back at the 355 level; flagged as the next name to watch, not currently owned.</span></div><div class="namechip"><b>Cerebras<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · Low</span></b><span>Small DCA position; considers it a buy under $250 and one of the two big robotics plays alongside Nvidia.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Kevin explicitly does not own Broadcom and holds only a small Cerebras position — his conviction sizing here is much lower than for Meta, AMD, or Nvidia.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

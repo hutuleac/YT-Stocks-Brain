@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="five-month-build">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -165,7 +174,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;SpaceX has said anything that takes over six months we're making ourselves.&#8221;<cite>— Brian Wang</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · end of 2027</span></b><span>Minihard sites every month or two; 10 GW target next year.</span></div><div class="namechip"><b>xAI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Colossus 1 and 2, Grok; part of the SpaceX compute plan.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Site timing and Q&amp;A details come from news reports and an unattributed Q&amp;A; Wang's schedule assumes chips arrive on time.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Site timing and Q&amp;A details come from news reports and an unattributed Q&amp;A; Wang's schedule assumes chips arrive on time.</div></div>
     </div>
   </div>
 </section>
@@ -183,8 +192,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;The factory is the product.&#8221;<cite>— Herbert, citing Elon Musk</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · end of 2027</span></b><span>Targets ~$100B run-rate end-2026; Wang models $500B by end-2027.</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Largest customer at $50-60B per GW-year.</span></div><div class="namechip"><b>Deutsche Bank<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Source of $60-61B/GW lease pricing and $54B run-rate.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Wang's model, not company guidance. SpaceX has said "5 to 10" sites, not one a month. The host asked whether Anthropic's deal may tighten given Grokbot's new reliance on Claude.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · end of 2027</span></b><span>Targets ~$100B run-rate end-2026; Wang models $500B by end-2027.</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Largest customer at $50-60B per GW-year.</span></div><div class="namechip"><b>Deutsche Bank<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Source of $60-61B/GW lease pricing and $54B run-rate.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Wang's model, not company guidance. SpaceX has said "5 to 10" sites, not one a month. The host asked whether Anthropic's deal may tighten given Grokbot's new reliance on Claude.</div></div>
     </div>
   </div>
 </section>
@@ -202,50 +211,51 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;The stock is cheap because they don't understand it.&#8221;<cite>— Adam Jonas (as relayed by Herbert)</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · 2027-2028</span></b><span>Wang targets $600-$1,000; 30x PE on 2028 EPS gives $1,119.</span></div><div class="namechip"><b>Morgan Stanley<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Adam Jonas uses 30x PE on 2028 for SpaceX.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The valuation is Wang's own scenario model, not company guidance or consensus.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · 2027-2028</span></b><span>Wang targets $600-$1,000; 30x PE on 2028 EPS gives $1,119.</span></div><div class="namechip"><b>Morgan Stanley<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Adam Jonas uses 30x PE on 2028 for SpaceX.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The valuation is Wang's own scenario model, not company guidance or consensus.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="demand-competition">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">DEMAND VS COMPETITORS</span><span class="ttag">ai-infra</span><span class="ttag">software</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Demand from agents, and why neoclouds, Amazon and Microsoft can't match the pace</h2>
+  <h2 style="border-left:4px solid #8a6918;">Demand from agents, and why neoclouds, Amazon and Microsoft can't match the pace</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Wang says agent usage and 3-10x yearly price drops expand demand, while rivals are capital- and power-constrained.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Only ~<b>1%</b> of people pay for coding agents (Ramp data); one SpaceX Grokbot lead reportedly ships ~2,000 PRs a week; Wang runs 20+ nightly agents, ~30 PRs a day.</li><li><span class="dot" style="background:#93711b;"></span>Wang assumes ~10x token growth per year, ~1,000x by 2030, with token prices falling 3-10x a year.</li><li><span class="dot" style="background:#93711b;"></span>Neoclouds (Nebius, CoreWeave, NScale) must win a 4-year contract, raise debt, then build; Wang calls their statements a "horror show."</li><li><span class="dot" style="background:#93711b;"></span>Amazon's Anthropic deal is ~<b>$2B</b> per GW-year because Amazon took a 15-20% stake; AWS AI run-rate $25B vs $54B for SpaceX per Deutsche Bank.</li><li><span class="dot" style="background:#93711b;"></span>Microsoft ~<b>$35B</b> of ~$100B Azure from OpenAI; Google ~$35B; Meta's 7 GW plan seen as 1-2 GW by 2027.</li><li><span class="dot" style="background:#93711b;"></span>Grokbot now routes to the best backend, including Claude Opus 5.5, Midjourney and Suno; Wang calls SpaceX "full stack" and indifferent to whose LLM wins.</li><li><span class="dot" style="background:#93711b;"></span>OpenAI reportedly solved dozens of hard math problems with an unreleased model; Wang sees cancer cures within a year or two.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Only ~<b>1%</b> of people pay for coding agents (Ramp data); one SpaceX Grokbot lead reportedly ships ~2,000 PRs a week; Wang runs 20+ nightly agents, ~30 PRs a day.</li><li><span class="dot" style="background:#8a6918;"></span>Wang assumes ~10x token growth per year, ~1,000x by 2030, with token prices falling 3-10x a year.</li><li><span class="dot" style="background:#8a6918;"></span>Neoclouds (Nebius, CoreWeave, NScale) must win a 4-year contract, raise debt, then build; Wang calls their statements a "horror show."</li><li><span class="dot" style="background:#8a6918;"></span>Amazon's Anthropic deal is ~<b>$2B</b> per GW-year because Amazon took a 15-20% stake; AWS AI run-rate $25B vs $54B for SpaceX per Deutsche Bank.</li><li><span class="dot" style="background:#8a6918;"></span>Microsoft ~<b>$35B</b> of ~$100B Azure from OpenAI; Google ~$35B; Meta's 7 GW plan seen as 1-2 GW by 2027.</li><li><span class="dot" style="background:#8a6918;"></span>Grokbot now routes to the best backend, including Claude Opus 5.5, Midjourney and Suno; Wang calls SpaceX "full stack" and indifferent to whose LLM wins.</li><li><span class="dot" style="background:#8a6918;"></span>OpenAI reportedly solved dozens of hard math problems with an unreleased model; Wang sees cancer cures within a year or two.</li></ul>
     </div>
     <div class="theme-side">
       
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Anthropic deal at ~$2B/GW-year for a 15-20% stake; AWS AI run-rate $25B.</span></div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Power hookup delays; ~$35B of Azure tied to OpenAI.</span></div><div class="namechip"><b>Nebius (NBIS)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Financially constrained neocloud, per Wang.</span></div><div class="namechip"><b>CoreWeave (CRWV)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Financially constrained neocloud, per Wang.</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Estimated one-third or more of its chips go to SpaceX.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Neocloud finances are Wang's characterization, not figures he cited from filings.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Neocloud finances are Wang's characterization, not figures he cited from filings.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="rubin-limits">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">RUBIN, MEMORY, POWER CEILING</span><span class="ttag">semis</span><span class="ttag">ai-infra</span><span class="ttag">energy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Rubin could triple each site's size; chips, memory and the 40 GW/year ceiling set the limit</h2>
+  <h2 style="border-left:4px solid #8a6918;">Rubin could triple each site's size; chips, memory and the 40 GW/year ceiling set the limit</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Wang expects 20+ buildable sites next year but chips for ~12, and says Rubin makes fewer sites worth far more.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>UBS estimates 678,000 Rubin-class chips in Q3 and 1.3M in Q4; Wang expects the first Rubin Minihard in Q1, worst case Q2, and Rubin Ultra later (double).</li><li><span class="dot" style="background:#93711b;"></span>Elon and Nvidia reportedly agreed SpaceX gets Rubin first; a Rubin site at 220,000 chips beats Colossus 2 in H100 equivalents.</li><li><span class="dot" style="background:#93711b;"></span>Scenario: 10 Rubin + 6 GB300 Minihards ≈ <b>23M H100-equivalents</b>, &gt;10x last week; with a haircut ~6-8x of 2026 (~2 GW) → 10+ GW next year.</li><li><span class="dot" style="background:#93711b;"></span>Memory, CPUs and chips are the remaining bottlenecks; ~2 GPUs per CPU needed for agents (Intel or Nvidia Vera).</li><li><span class="dot" style="background:#93711b;"></span>SemiAnalysis: terrestrial build tops out near 40 GW/yr (30+ sustainable to 2050); Brad Gerstner's 25 GW forecast would put SpaceX's 10 GW at ~<b>40%</b> of completed capacity.</li><li><span class="dot" style="background:#93711b;"></span>Saudi Arabia dismissed (corruption, execution); Middle East sites need drone-proofing until Iran is "totally defeated."</li><li><span class="dot" style="background:#93711b;"></span>Wang predicts more than 20 Minihards possible next year, chips for ~12, ~8 if they wait for Rubin.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>UBS estimates 678,000 Rubin-class chips in Q3 and 1.3M in Q4; Wang expects the first Rubin Minihard in Q1, worst case Q2, and Rubin Ultra later (double).</li><li><span class="dot" style="background:#8a6918;"></span>Elon and Nvidia reportedly agreed SpaceX gets Rubin first; a Rubin site at 220,000 chips beats Colossus 2 in H100 equivalents.</li><li><span class="dot" style="background:#8a6918;"></span>Scenario: 10 Rubin + 6 GB300 Minihards ≈ <b>23M H100-equivalents</b>, &gt;10x last week; with a haircut ~6-8x of 2026 (~2 GW) → 10+ GW next year.</li><li><span class="dot" style="background:#8a6918;"></span>Memory, CPUs and chips are the remaining bottlenecks; ~2 GPUs per CPU needed for agents (Intel or Nvidia Vera).</li><li><span class="dot" style="background:#8a6918;"></span>SemiAnalysis: terrestrial build tops out near 40 GW/yr (30+ sustainable to 2050); Brad Gerstner's 25 GW forecast would put SpaceX's 10 GW at ~<b>40%</b> of completed capacity.</li><li><span class="dot" style="background:#8a6918;"></span>Saudi Arabia dismissed (corruption, execution); Middle East sites need drone-proofing until Iran is "totally defeated."</li><li><span class="dot" style="background:#8a6918;"></span>Wang predicts more than 20 Minihards possible next year, chips for ~12, ~8 if they wait for Rubin.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I can see it being a complete monopoly.&#8221;<cite>— Brian Wang</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · Q1 2027</span></b><span>Rubin supply to SpaceX first, per reported announcement.</span></div><div class="namechip"><b>UBS<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Source of Rubin chip supply estimates.</span></div><div class="namechip"><b>Intel (INTC)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Possible CPU source alongside Nvidia Vera.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Host: "we'll find out in the next six months"; halving Wang's count (5-6 Minihards) is still large.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I can see it being a complete monopoly.&#8221;<cite>— Brian Wang</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · Q1 2027</span></b><span>Rubin supply to SpaceX first, per reported announcement.</span></div><div class="namechip"><b>UBS<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Source of Rubin chip supply estimates.</span></div><div class="namechip"><b>Intel (INTC)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Possible CPU source alongside Nvidia Vera.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Host: "we'll find out in the next six months"; halving Wang's count (5-6 Minihards) is still large.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

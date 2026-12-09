@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="speed-crash-not-bubble">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -165,7 +174,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I don't subscribe to the fact that when you've already had a correction... and you get good news, that you should sit there and say that this is bearish.&#8221;<cite>— Jordi Visser</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Samsung Electronics<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Preliminary profit beat estimates sharply; stock sold off anyway on leftover deleveraging, not the earnings themselves.</span></div><div class="namechip"><b>Salesforce (CRM)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Cited as the kind of 'short abundance' (software easily replicated by AI) name he's avoided while memory bears wanted to buy it on weakness.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Visser explicitly says this trade will not repeat its prior magnitude (a 5x in Micron/SK Hynix over the next five years is plausible versus the 20x seen from March last year to now) — the pace is slowing precisely because the story is no longer a secret.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Visser explicitly says this trade will not repeat its prior magnitude (a 5x in Micron/SK Hynix over the next five years is plausible versus the 20x seen from March last year to now) — the pace is slowing precisely because the story is no longer a secret.</div></div>
     </div>
   </div>
 </section>
@@ -183,26 +192,26 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;The only thing that's just like fracking is the amount of people that are saying it's just like fracking.&#8221;<cite>— Jordi Visser</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Micron (MU)<span class="stance" style="background:#93711b;">WATCHING · High · 6 months</span></b><span>Trimmed significantly in mid-May; expects to rebuild the position given tightening long-term supply guidance.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Visser flags that the fix for this bottleneck (algorithmic efficiency reducing memory needs per token) is a 'long shot' / 'Hail Mary' he doesn't expect to arrive soon enough to change the near-term supply math.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Micron (MU)<span class="stance" style="background:#8a6918;">WATCHING · High · 6 months</span></b><span>Trimmed significantly in mid-May; expects to rebuild the position given tightening long-term supply guidance.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Visser flags that the fix for this bottleneck (algorithmic efficiency reducing memory needs per token) is a 'long shot' / 'Hail Mary' he doesn't expect to arrive soon enough to change the near-term supply math.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="token-index-misread">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">WATCHING — index should trend toward zero over time, per Visser</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">The Token Expenditure Index Is Being Misread as a Bubble Gauge</h2>
+  <h2 style="border-left:4px solid #8a6918;">The Token Expenditure Index Is Being Misread as a Bubble Gauge</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>Visser says he's been asked about this index more than anything else in three weeks</b> — his position is it should be read as an adoption-cycle artifact, not a signal that AI demand is fading.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Traces the index's rise and fall: a coding-agent capability shock, then OpenClaw driving a surge of AI-native/open-source token usage, then enterprise FOMO ('token maxing') causing a step-up, then a 'bill shock' pullback as budgets got scrutinized and usage patterns normalized (including seasonal effects like school ending and summer vacations).</li><li><span class="dot" style="background:#93711b;"></span>Argues the index doesn't capture the underlying adoption still happening — illustrated by SemiAnalysis founder Dylan Patel's own firm going from a ~<b>$100K</b> AI budget in November to an ~$11M annualized run-rate today (peak week equivalent to ~$14M) for a 90-person firm.</li><li><span class="dot" style="background:#93711b;"></span>Cites Patel's point that the 'smartest model' can actually be cheaper overall for assistant-style work because it needs fewer tokens, fewer iterations, and less human correction time — cheap models fit fixed workflows, expensive models fit variable/judgment-heavy work.</li><li><span class="dot" style="background:#93711b;"></span>Backlog data from the most recent earnings season as direct evidence demand still exceeds supply: <b>$627B</b> commitment backlog for Microsoft, $462B for Google, $225B for Amazon, $638B for Oracle, with Microsoft, Google, and Meta all separately confirming demand still exceeds their build capacity.</li><li><span class="dot" style="background:#93711b;"></span>Notes Anthropic is reportedly reaching cash-flow-positive or operating-profit territory, which he reads as margins coming through as expected — undercutting the 'nobody's making money on this' bear case.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Traces the index's rise and fall: a coding-agent capability shock, then OpenClaw driving a surge of AI-native/open-source token usage, then enterprise FOMO ('token maxing') causing a step-up, then a 'bill shock' pullback as budgets got scrutinized and usage patterns normalized (including seasonal effects like school ending and summer vacations).</li><li><span class="dot" style="background:#8a6918;"></span>Argues the index doesn't capture the underlying adoption still happening — illustrated by SemiAnalysis founder Dylan Patel's own firm going from a ~<b>$100K</b> AI budget in November to an ~$11M annualized run-rate today (peak week equivalent to ~$14M) for a 90-person firm.</li><li><span class="dot" style="background:#8a6918;"></span>Cites Patel's point that the 'smartest model' can actually be cheaper overall for assistant-style work because it needs fewer tokens, fewer iterations, and less human correction time — cheap models fit fixed workflows, expensive models fit variable/judgment-heavy work.</li><li><span class="dot" style="background:#8a6918;"></span>Backlog data from the most recent earnings season as direct evidence demand still exceeds supply: <b>$627B</b> commitment backlog for Microsoft, $462B for Google, $225B for Amazon, $638B for Oracle, with Microsoft, Google, and Meta all separately confirming demand still exceeds their build capacity.</li><li><span class="dot" style="background:#8a6918;"></span>Notes Anthropic is reportedly reaching cash-flow-positive or operating-profit territory, which he reads as margins coming through as expected — undercutting the 'nobody's making money on this' bear case.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;This is not an index of making or losing money.&#8221;<cite>— Jordi Visser</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Confirmed demand continuing to exceed capacity; $627B commitment backlog cited from latest earnings.</span></div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Allocating compute under a strict ROIC framework; $462B commitment backlog cited.</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>$225B commitment backlog cited from latest earnings.</span></div><div class="namechip"><b>Oracle (ORCL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>$638B commitment backlog cited, the largest of the four hyperscalers mentioned.</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Reportedly approaching cash-flow-positive or operating-profit territory.</span></div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;This is not an index of making or losing money.&#8221;<cite>— Jordi Visser</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Confirmed demand continuing to exceed capacity; $627B commitment backlog cited from latest earnings.</span></div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Allocating compute under a strict ROIC framework; $462B commitment backlog cited.</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>$225B commitment backlog cited from latest earnings.</span></div><div class="namechip"><b>Oracle (ORCL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>$638B commitment backlog cited, the largest of the four hyperscalers mentioned.</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Reportedly approaching cash-flow-positive or operating-profit territory.</span></div></div>
       
     </div>
   </div>
@@ -221,8 +230,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;When the consumer AI interface problem is solved, token usage should explode.&#8221;<cite>— Jordi Visser</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Returned to all-time highs despite a sell-the-news dip and a 20%+ price hike tied to memory costs — read as the market pricing in consumer-agent upside.</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#93711b;">WATCHING · Medium</span></b><span>Acknowledged agentic AI progress has lagged expectations; still compute-constrained per latest earnings.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Visser is explicit this thesis requires believing in humanoids, consumer agents, and Meta's stated roadmap — he flags this directly for anyone skeptical of that broader picture.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Returned to all-time highs despite a sell-the-news dip and a 20%+ price hike tied to memory costs — read as the market pricing in consumer-agent upside.</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#8a6918;">WATCHING · Medium</span></b><span>Acknowledged agentic AI progress has lagged expectations; still compute-constrained per latest earnings.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Visser is explicit this thesis requires believing in humanoids, consumer agents, and Meta's stated roadmap — he flags this directly for anyone skeptical of that broader picture.</div></div>
     </div>
   </div>
 </section>
@@ -240,31 +249,32 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;You can no longer have no view on crypto... this will disrupt businesses, public stocks. We will have tokenization.&#8221;<cite>— Jordi Visser</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Still technically in a bear market per Visser's own charts; watching for a close above the 50-day moving average as the next confirmation level.</span></div><div class="namechip"><b>Dogecoin (DOGE)<span class="stance" style="background:#93711b;">WATCHING · Low</span></b><span>Used as his 'retail energy' gauge; still below its 20-day moving average, signaling retail isn't yet comfortable re-engaging with crypto.</span></div><div class="namechip"><b>Strategy (MSTR)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Michael Saylor sold roughly 3,500 Bitcoin; the coin closed higher than its pre-announcement level, which Visser reads as a positive-response-to-bad-news signal.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Visser explicitly separates this from a short-term trading call: Bitcoin is described as still technically in a bear market, with the 50-day moving average as his next line in the sand before he'll re-assess the 200-day.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Still technically in a bear market per Visser's own charts; watching for a close above the 50-day moving average as the next confirmation level.</span></div><div class="namechip"><b>Dogecoin (DOGE)<span class="stance" style="background:#8a6918;">WATCHING · Low</span></b><span>Used as his 'retail energy' gauge; still below its 20-day moving average, signaling retail isn't yet comfortable re-engaging with crypto.</span></div><div class="namechip"><b>Strategy (MSTR)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Michael Saylor sold roughly 3,500 Bitcoin; the coin closed higher than its pre-announcement level, which Visser reads as a positive-response-to-bad-news signal.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Visser explicitly separates this from a short-term trading call: Bitcoin is described as still technically in a bear market, with the 50-day moving average as his next line in the sand before he'll re-assess the 200-day.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="portfolio-fed-positioning">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">WATCHING — Fed decision seen as the key near-term catalyst</span><span class="ttag">finance</span><span class="ttag">macro-rates</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Portfolio and Fed Positioning: Nvidia's Early Peak, Oversold Signals, and a ~50% July Hike Call</h2>
+  <h2 style="border-left:4px solid #8a6918;">Portfolio and Fed Positioning: Nvidia's Early Peak, Oversold Signals, and a ~50% July Hike Call</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>Visser lays out his near-term tactical read</b>: technical oversold signals across his portfolio, Nvidia's leadership role in the recent peak/trough, and a specific, dated call on the Fed's July meeting.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Notes Nvidia peaked on May 14, three weeks before the broader AI infrastructure trade topped out — flags this as a leading indicator worth tracking, and highlights Nvidia (one of his 10-name concentrated basket) closing above its 20-day moving average for the first time since June 2, holding the 200-day, with a MACD buy signal at its lowest valuation in a decade.</li><li><span class="dot" style="background:#93711b;"></span>Cites Jeff deGraaf-style breadth data: nearly <b>87%</b> of S&amp;P 500 semiconductor names registered oversold on a 14-day basis, historically a strong (though not perfect) bottoming signal.</li><li><span class="dot" style="background:#93711b;"></span>States a specific, dated macro call: puts the odds of a July Fed rate hike at close to <b>50%</b>, expects it (if it happens) to be a 'one and done' 25bp move with long-term rates likely falling afterward on restored Fed credibility — bases this partly on Kevin Warsh's confirmation-hearing language and a recent ECB forum interview.</li><li><span class="dot" style="background:#93711b;"></span>Still holds Palantir in his 100-name portfolio (bought around <b>$130 </b>in Q1, roughly flat since) and continues to find its 'own your own compute/data' thesis credible despite acknowledging Palantir is 'talking its own book.'</li><li><span class="dot" style="background:#93711b;"></span>Plans to detail his concentrated 10-name basket and specific re-entry levels in a subscriber webinar the following week, framing the current pullback as a reset rather than a reason to abandon the structural bull thesis.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Notes Nvidia peaked on May 14, three weeks before the broader AI infrastructure trade topped out — flags this as a leading indicator worth tracking, and highlights Nvidia (one of his 10-name concentrated basket) closing above its 20-day moving average for the first time since June 2, holding the 200-day, with a MACD buy signal at its lowest valuation in a decade.</li><li><span class="dot" style="background:#8a6918;"></span>Cites Jeff deGraaf-style breadth data: nearly <b>87%</b> of S&amp;P 500 semiconductor names registered oversold on a 14-day basis, historically a strong (though not perfect) bottoming signal.</li><li><span class="dot" style="background:#8a6918;"></span>States a specific, dated macro call: puts the odds of a July Fed rate hike at close to <b>50%</b>, expects it (if it happens) to be a 'one and done' 25bp move with long-term rates likely falling afterward on restored Fed credibility — bases this partly on Kevin Warsh's confirmation-hearing language and a recent ECB forum interview.</li><li><span class="dot" style="background:#8a6918;"></span>Still holds Palantir in his 100-name portfolio (bought around <b>$130 </b>in Q1, roughly flat since) and continues to find its 'own your own compute/data' thesis credible despite acknowledging Palantir is 'talking its own book.'</li><li><span class="dot" style="background:#8a6918;"></span>Plans to detail his concentrated 10-name basket and specific re-entry levels in a subscriber webinar the following week, framing the current pullback as a reset rather than a reason to abandon the structural bull thesis.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I think there's a lot of things... in terms of the impact that AI is going to have on the Fed.&#8221;<cite>— Jordi Visser</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I think there's a lot of things... in terms of the impact that AI is going to have on the Fed.&#8221;<cite>— Jordi Visser</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · Medium</span></b><span>Peaked May 14, ahead of the broader AI infra trade; recently closed above its 20-day MA with a MACD buy signal at a decade-low valuation.</span></div><div class="namechip"><b>Palantir (PLTR)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Still held in the 100-name portfolio, bought around $130 in Q1, roughly flat since.</span></div><div class="namechip"><b>Silver<span class="stance" style="background:#3f6b2e;">OWNS · Low</span></b><span>Moved some Micron sale proceeds into silver; performance described as disappointing so far.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The July rate-hike call is explicitly framed as a probability (~50%), not a certainty — Visser lays out expected market behavior under both the hike and no-hike scenarios.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The July rate-hike call is explicitly framed as a probability (~50%), not a certainty — Visser lays out expected market behavior under both the hike and no-hike scenarios.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

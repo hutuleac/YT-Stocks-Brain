@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="hut8-riverbend">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -164,27 +173,27 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I came away thinking like hey this is one of the most misunderstood stocks out there. Usually that's a good sign&#8221;<cite>— Eric Jackson</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Hut 8 (HUT)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Riverbend 649-acre AI campus; non-dilutive debt financing; 'most misunderstood' stock</span></div><div class="namechip"><b>IREN (IREN), Cipher Mining (CIFR), Nebius (NBIS), CoreWeave (CRWV)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>AI-infra peers he has invested in for ~1.5 years</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Anchor tenant at Riverbend</span></div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Financial backstop on the Riverbend deal</span></div><div class="namechip"><b>Fluidstack<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Party in the Riverbend tenant structure</span></div><div class="namechip"><b>United Rentals (URI), Caterpillar (CAT)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Picks-and-shovels winners of the data-center buildout</span></div><div class="namechip"><b>Jacobs (J), Vertiv (VRT)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Engineering contractor and cooling supplier on site</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Jackson is a long-time Hut 8 investor and has been 'involved' with the company; the $15B value figure is his own calculation. The model is unproven: this is Hut's first big campus.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Hut 8 (HUT)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Riverbend 649-acre AI campus; non-dilutive debt financing; 'most misunderstood' stock</span></div><div class="namechip"><b>IREN (IREN), Cipher Mining (CIFR), Nebius (NBIS), CoreWeave (CRWV)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>AI-infra peers he has invested in for ~1.5 years</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Anchor tenant at Riverbend</span></div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Financial backstop on the Riverbend deal</span></div><div class="namechip"><b>Fluidstack<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Party in the Riverbend tenant structure</span></div><div class="namechip"><b>United Rentals (URI), Caterpillar (CAT)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Picks-and-shovels winners of the data-center buildout</span></div><div class="namechip"><b>Jacobs (J), Vertiv (VRT)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Engineering contractor and cooling supplier on site</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Jackson is a long-time Hut 8 investor and has been 'involved' with the company; the $15B value figure is his own calculation. The model is unproven: this is Hut's first big campus.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="opendoor-early">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">High conviction</span>
+    <span class="badge" style="background:#8a6918;">High conviction</span>
     <span class="theme-status">HOLDING — DOWN FROM ~$11 PEAK</span><span class="ttag">consumer</span><span class="ttag">software</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Opendoor and the SaaS sell-off: when the baby goes out with the bathwater</h2>
+  <h2 style="border-left:4px solid #8a6918;">Opendoor and the SaaS sell-off: when the baby goes out with the bathwater</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Jackson's edge is finding stocks the whole market leaned against, then surviving the wait.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Opendoor ran from ~70 cents (his entry) to almost <b>$11 </b>in a two-month run last year, near the top around September, and has struggled since.</li><li><span class="dot" style="background:#93711b;"></span>'Nothing's wrong with the stock'; he rates the CEO as hard to beat and blames the ripping 10-year yield for the sell-off.</li><li><span class="dot" style="background:#93711b;"></span>SaaS was 'supposed to be dead' this year, yet CrowdStrike is up <b>125%</b> YTD and Twilio up 100%; ZoomInfo is down a lot, so the consensus had 'a kernel of truth'.</li><li><span class="dot" style="background:#93711b;"></span>Being misunderstood is the shared trait of Carvana and Opendoor before their multi-year runs.</li><li><span class="dot" style="background:#93711b;"></span>Pompliano's counterpoint: retail investors have been right more than wrong, and Wall Street is now having to follow them.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Opendoor ran from ~70 cents (his entry) to almost <b>$11 </b>in a two-month run last year, near the top around September, and has struggled since.</li><li><span class="dot" style="background:#8a6918;"></span>'Nothing's wrong with the stock'; he rates the CEO as hard to beat and blames the ripping 10-year yield for the sell-off.</li><li><span class="dot" style="background:#8a6918;"></span>SaaS was 'supposed to be dead' this year, yet CrowdStrike is up <b>125%</b> YTD and Twilio up 100%; ZoomInfo is down a lot, so the consensus had 'a kernel of truth'.</li><li><span class="dot" style="background:#8a6918;"></span>Being misunderstood is the shared trait of Carvana and Opendoor before their multi-year runs.</li><li><span class="dot" style="background:#8a6918;"></span>Pompliano's counterpoint: retail investors have been right more than wrong, and Wall Street is now having to follow them.</li></ul>
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Opendoor (OPEN)<span class="stance" style="background:#3f6b2e;">OWNS · High · 1-3 years</span></b><span>Unfairly punished by rates; patient holders will be paid</span></div><div class="namechip"><b>Carvana (CVNA)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Template for a misunderstood multi-year runner</span></div><div class="namechip"><b>CrowdStrike (CRWD), Twilio (TWLO)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>SaaS winners despite the 'SaaS is dead' narrative</span></div><div class="namechip"><b>ZoomInfo (GTM)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>SaaS loser; the kernel of truth in the bear case</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">He publicly campaigned for Opendoor, so his read on it is not neutral; he concedes being 'too early' is his most common error.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Opendoor (OPEN)<span class="stance" style="background:#3f6b2e;">OWNS · High · 1-3 years</span></b><span>Unfairly punished by rates; patient holders will be paid</span></div><div class="namechip"><b>Carvana (CVNA)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Template for a misunderstood multi-year runner</span></div><div class="namechip"><b>CrowdStrike (CRWD), Twilio (TWLO)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>SaaS winners despite the 'SaaS is dead' narrative</span></div><div class="namechip"><b>ZoomInfo (GTM)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>SaaS loser; the kernel of truth in the bear case</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He publicly campaigned for Opendoor, so his read on it is not neutral; he concedes being 'too early' is his most common error.</div></div>
     </div>
   </div>
 </section>
@@ -210,19 +219,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="bitcoin-regime-model">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">MODEL IN 'STRESS' SINCE ~$84K</span><span class="ttag">crypto</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">A Bitcoin regime model that overrules the bull in him</h2>
+  <h2 style="border-left:4px solid #8a6918;">A Bitcoin regime model that overrules the bull in him</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Jackson's AI model classifies Bitcoin as bull, mixed or stress roughly 30 days ahead, and right now it says stress.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Models sold to <b>SRXH</b> (announced last December, closed in June); this week they announced turning it into an ETF.</li><li><span class="dot" style="background:#93711b;"></span>May 26: flipped mixed to stress at ~<b>$77K</b>; six weeks later Bitcoin hit ~$58K.</li><li><span class="dot" style="background:#93711b;"></span>August 14: back to mixed at ~<b>$62K</b>, before a run as high as ~$87K.</li><li><span class="dot" style="background:#93711b;"></span>A week before the talk, at ~<b>$84K</b>, it flipped to stress again; the human bull in him would have said 'everything's all good'.</li><li><span class="dot" style="background:#93711b;"></span>During the talk BTC was ~<b>$81.5K</b>; he joked the model might flip back to mixed tomorrow.</li><li><span class="dot" style="background:#93711b;"></span>Event Horizon, his new site, uses AI models to find where Kalshi and Polymarket are over-bullish or over-bearish: crypto prices, politics, Supreme Court rulings.</li><li><span class="dot" style="background:#93711b;"></span>Proof point: on August 12 Polymarket gave <b>3% odds</b> of Bitcoin ending August at $70K; it ended at $79K.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Models sold to <b>SRXH</b> (announced last December, closed in June); this week they announced turning it into an ETF.</li><li><span class="dot" style="background:#8a6918;"></span>May 26: flipped mixed to stress at ~<b>$77K</b>; six weeks later Bitcoin hit ~$58K.</li><li><span class="dot" style="background:#8a6918;"></span>August 14: back to mixed at ~<b>$62K</b>, before a run as high as ~$87K.</li><li><span class="dot" style="background:#8a6918;"></span>A week before the talk, at ~<b>$84K</b>, it flipped to stress again; the human bull in him would have said 'everything's all good'.</li><li><span class="dot" style="background:#8a6918;"></span>During the talk BTC was ~<b>$81.5K</b>; he joked the model might flip back to mixed tomorrow.</li><li><span class="dot" style="background:#8a6918;"></span>Event Horizon, his new site, uses AI models to find where Kalshi and Polymarket are over-bullish or over-bearish: crypto prices, politics, Supreme Court rulings.</li><li><span class="dot" style="background:#8a6918;"></span>Proof point: on August 12 Polymarket gave <b>3% odds</b> of Bitcoin ending August at $70K; it ended at $79K.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;when you get one that really works, it helps take the human emotion out of trading&#8221;<cite>— Eric Jackson</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#93711b;">UNCERTAIN · Medium · ~30 days</span></b><span>Self-described Bitcoin bull; model currently in stress regime</span></div><div class="namechip"><b>SRXH<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Bought his Bitcoin regime models; turning them into an ETF</span></div><div class="namechip"><b>Polymarket, Kalshi<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Prediction markets Event Horizon bets against when mispriced</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">He sold the model to SRXH and is promoting its ETF and his own prediction-market site; the track record cited is his own, and he says it is 'not always right'.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;when you get one that really works, it helps take the human emotion out of trading&#8221;<cite>— Eric Jackson</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#8a6918;">UNCERTAIN · Medium · ~30 days</span></b><span>Self-described Bitcoin bull; model currently in stress regime</span></div><div class="namechip"><b>SRXH<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Bought his Bitcoin regime models; turning them into an ETF</span></div><div class="namechip"><b>Polymarket, Kalshi<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Prediction markets Event Horizon bets against when mispriced</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He sold the model to SRXH and is promoting its ETF and his own prediction-market site; the track record cited is his own, and he says it is 'not always right'.</div></div>
     </div>
   </div>
 </section>
@@ -246,6 +255,7 @@ html.dark .namechip .stance{color:#fff;}
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

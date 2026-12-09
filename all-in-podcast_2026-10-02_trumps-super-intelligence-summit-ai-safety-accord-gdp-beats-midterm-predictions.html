@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="accord">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">Confirmed event</span>
@@ -164,46 +173,46 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Although this agreement was entered into voluntarily, the governance that follows from it is not voluntary.&#8221;<cite>— David Sacks</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Dario attended after a personal Trump invite and signed; Sacks: 'a good sport', not adversarial.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Signed; represented by Greg Brockman. Friedberg notes it is now declaring more precaution before releases.</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Zuckerberg co-proposed the audit/board layer; Trump praised its teacher bonuses and hospitals.</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Jensen co-proposed the controls layer; 'alarmism without solutions is unproductive'.</span></div><div class="namechip"><b>Ernst &amp; Young<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>First customer of 8090's superintelligence audit stack; Sacks expects an announcement soon.</span></div><div class="namechip"><b>8090<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Chamath's company; long-term EY partnership building audit infrastructure for superintelligence.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Sacks is the administration's AI lead and helped convene the summit, so he is grading his own work. Chamath's 8090 sells the audit infrastructure the accord now requires, and he says it can roll out to 'everybody'. Both have a stake in how this lands.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Dario attended after a personal Trump invite and signed; Sacks: 'a good sport', not adversarial.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Signed; represented by Greg Brockman. Friedberg notes it is now declaring more precaution before releases.</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Zuckerberg co-proposed the audit/board layer; Trump praised its teacher bonuses and hospitals.</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Jensen co-proposed the controls layer; 'alarmism without solutions is unproductive'.</span></div><div class="namechip"><b>Ernst &amp; Young<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>First customer of 8090's superintelligence audit stack; Sacks expects an announcement soon.</span></div><div class="namechip"><b>8090<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Chamath's company; long-term EY partnership building audit infrastructure for superintelligence.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Sacks is the administration's AI lead and helped convene the summit, so he is grading his own work. Chamath's 8090 sells the audit infrastructure the accord now requires, and he says it can roll out to 'everybody'. Both have a stake in how this lands.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="compute-security">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">FRIEDBERG PREDICTION — 12-18 MONTHS</span><span class="ttag">ai-infra</span><span class="ttag">energy</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Compute becomes national-security infrastructure, and the panel splits over what follows</h2>
+  <h2 style="border-left:4px solid #8a6918;">Compute becomes national-security infrastructure, and the panel splits over what follows</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Friedberg sees an AI cyber arms race ending in government-rationed GPUs. Sacks and Chamath read the same pressure as a reason to build more data centers.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Friedberg: 'we failed to recognize that the software came first'. These are AI wars, not robot wars. With open-weight models, local inference and <b>197 sovereign countries</b>, centralized control is 'a fool's errand'.</li><li><span class="dot" style="background:#93711b;"></span>Prediction 1: rising risk forces a <b>cyber-defense spending surge</b>. Fortune 50 CEOs in DC told him it is becoming a board-level priority, and defense has to be AI-powered, a classic arms race. He names Palo Alto Networks.</li><li><span class="dot" style="background:#93711b;"></span>Prediction 2: within 12-18 months the debate moves from <b>regulating models</b> (a new one ships every ~11 days; Google just released one that looks like the new top performer) to governments allocating GPUs, e.g. X% to financial services, Y% to defense.</li><li><span class="dot" style="background:#93711b;"></span>Jason's counter: it is a sales opportunity. Google, AWS and Crusoe sell servers to the government, and blocking a data center becomes like 'blocking tanks being built during World War II'.</li><li><span class="dot" style="background:#93711b;"></span>Sacks: power is the precursor to compute. <b>China doubles its grid every decade</b> while the US has been flat ~25 years. The US doubled its grid every decade through the 20th century, slowed in the 1970s and flatlined in the early 2000s with deindustrialization. He calls the anti-data-center push a 'witch hunt' and wants privacy laws, not bans.</li><li><span class="dot" style="background:#93711b;"></span>Chamath, via Phil Deutsch: oil barely moved during the Iran-war blockages because supply and generation shifted in real time. <b>Generating electrons</b> is the critical variable, so domestic energy moves from domestic policy to national security, as natural gas and domestic oil did after the Persian Gulf war and 9/11.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Friedberg: 'we failed to recognize that the software came first'. These are AI wars, not robot wars. With open-weight models, local inference and <b>197 sovereign countries</b>, centralized control is 'a fool's errand'.</li><li><span class="dot" style="background:#8a6918;"></span>Prediction 1: rising risk forces a <b>cyber-defense spending surge</b>. Fortune 50 CEOs in DC told him it is becoming a board-level priority, and defense has to be AI-powered, a classic arms race. He names Palo Alto Networks.</li><li><span class="dot" style="background:#8a6918;"></span>Prediction 2: within 12-18 months the debate moves from <b>regulating models</b> (a new one ships every ~11 days; Google just released one that looks like the new top performer) to governments allocating GPUs, e.g. X% to financial services, Y% to defense.</li><li><span class="dot" style="background:#8a6918;"></span>Jason's counter: it is a sales opportunity. Google, AWS and Crusoe sell servers to the government, and blocking a data center becomes like 'blocking tanks being built during World War II'.</li><li><span class="dot" style="background:#8a6918;"></span>Sacks: power is the precursor to compute. <b>China doubles its grid every decade</b> while the US has been flat ~25 years. The US doubled its grid every decade through the 20th century, slowed in the 1970s and flatlined in the early 2000s with deindustrialization. He calls the anti-data-center push a 'witch hunt' and wants privacy laws, not bans.</li><li><span class="dot" style="background:#8a6918;"></span>Chamath, via Phil Deutsch: oil barely moved during the Iran-war blockages because supply and generation shifted in real time. <b>Generating electrons</b> is the critical variable, so domestic energy moves from domestic policy to national security, as natural gas and domestic oil did after the Persian Gulf war and 9/11.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I do think we're going to end up in a world where governments are going to regulate data center access and usage.&#8221;<cite>— David Friedberg</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Palo Alto Networks (PANW)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Friedberg's example of a beneficiary as cyber-defense budgets 'go through the roof'.</span></div><div class="namechip"><b>Google (GOOGL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>New model this week, seemingly the top performer; also a candidate to sell servers to government (Jason).</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>AWS named by Jason as a seller of government compute capacity.</span></div><div class="namechip"><b>Crusoe<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Named by Jason as a neocloud that could sell capacity to government.</span></div><div class="namechip"><b>JPMorgan<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Friedberg's example of a government saying 'we're not allocating enough' compute to finance.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Friedberg's GPU-rationing call is his own prediction ('no one may like'), and Chamath openly disagrees, expecting the free-market build-out response instead. Sacks agrees with the compute-race framing but not with top-down allocation.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I do think we're going to end up in a world where governments are going to regulate data center access and usage.&#8221;<cite>— David Friedberg</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Palo Alto Networks (PANW)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Friedberg's example of a beneficiary as cyber-defense budgets 'go through the roof'.</span></div><div class="namechip"><b>Google (GOOGL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>New model this week, seemingly the top performer; also a candidate to sell servers to government (Jason).</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>AWS named by Jason as a seller of government compute capacity.</span></div><div class="namechip"><b>Crusoe<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Named by Jason as a neocloud that could sell capacity to government.</span></div><div class="namechip"><b>JPMorgan<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Friedberg's example of a government saying 'we're not allocating enough' compute to finance.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Friedberg's GPU-rationing call is his own prediction ('no one may like'), and Chamath openly disagrees, expecting the free-market build-out response instead. Sacks agrees with the compute-race framing but not with top-down allocation.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="doomer-narrative">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">PANEL VIEW — AI 'DOOMERISM' AS A MIDTERM WEAPON</span><span class="ttag">policy</span><span class="ttag">mindset</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">The real AI war is narrative: doomerism is organized, the optimists aren't</h2>
+  <h2 style="border-left:4px solid #8a6918;">The real AI war is narrative: doomerism is organized, the optimists aren't</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Chamath and Friedberg say the doomer message is a coordinated political tool. Jason argues the public's fear is real and the summit did nothing to answer it.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Chamath: at the EY offsite a 'very well-known Democratic person' told the partners in the room they would all lose their jobs. He took the stage and said the opposite: the room will earn <b>more money over the next 4-5 years</b>.</li><li><span class="dot" style="background:#93711b;"></span>Chamath: doomer talking points are 'extremely designed' and tightly scripted, giving out-of-power Democrats a way to whip up fear for the <b>midterms and 2028</b>. The pro-SI economic message is 'not nearly as well trafficked'.</li><li><span class="dot" style="background:#93711b;"></span>Jason: people still fear the bottom half of the <b>K-shaped recovery</b>. A Delta flight attendant told him she was glad to be retiring before AI took her job. He says those talking points came from Dario and from Elon ('you're not going to need a job').</li><li><span class="dot" style="background:#93711b;"></span>Jason's ask: next time, save three seats, for Sal Khan of Khan Academy, a teacher representative and a healthcare voice. Push companies on education, housing and healthcare costs, like Meta's free tool-belt training.</li><li><span class="dot" style="background:#93711b;"></span>Friedberg's analogy: like the fight against telcos gating access to Yahoo or AOL in the early internet, a faction wants <b>regulatory capture</b> of AI while the other side fights for open, toll-free models.</li><li><span class="dot" style="background:#93711b;"></span>Friedberg on markets self-regulating (citing a viral <b>Milton Friedman</b> clip): Google launched <b>SynthID</b> for AI-made proteins, watermarking both the DNA sequence and the 3D protein structure, and he says it's being broadly adopted. OpenAI is also declaring more precaution before releases.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Chamath: at the EY offsite a 'very well-known Democratic person' told the partners in the room they would all lose their jobs. He took the stage and said the opposite: the room will earn <b>more money over the next 4-5 years</b>.</li><li><span class="dot" style="background:#8a6918;"></span>Chamath: doomer talking points are 'extremely designed' and tightly scripted, giving out-of-power Democrats a way to whip up fear for the <b>midterms and 2028</b>. The pro-SI economic message is 'not nearly as well trafficked'.</li><li><span class="dot" style="background:#8a6918;"></span>Jason: people still fear the bottom half of the <b>K-shaped recovery</b>. A Delta flight attendant told him she was glad to be retiring before AI took her job. He says those talking points came from Dario and from Elon ('you're not going to need a job').</li><li><span class="dot" style="background:#8a6918;"></span>Jason's ask: next time, save three seats, for Sal Khan of Khan Academy, a teacher representative and a healthcare voice. Push companies on education, housing and healthcare costs, like Meta's free tool-belt training.</li><li><span class="dot" style="background:#8a6918;"></span>Friedberg's analogy: like the fight against telcos gating access to Yahoo or AOL in the early internet, a faction wants <b>regulatory capture</b> of AI while the other side fights for open, toll-free models.</li><li><span class="dot" style="background:#8a6918;"></span>Friedberg on markets self-regulating (citing a viral <b>Milton Friedman</b> clip): Google launched <b>SynthID</b> for AI-made proteins, watermarking both the DNA sequence and the 3D protein structure, and he says it's being broadly adopted. OpenAI is also declaring more precaution before releases.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;This is why I say we're in the AI wars. I mean, this is the actual war. There won't be a robot war.&#8221;<cite>— Chamath Palihapitiya</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;This is why I say we're in the AI wars. I mean, this is the actual war. There won't be a robot war.&#8221;<cite>— Chamath Palihapitiya</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Khan Academy<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Jason wants Sal Khan given a seat at the next summit to represent education.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Chamath won't name the Democratic speaker, and his 'more money for everyone' claim is his own read of the data. Jason's view that the public isn't reassured is the minority position on the panel.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Chamath won't name the Democratic speaker, and his 'more money for everyone' claim is his own read of the data. Jason's view that the public isn't reassured is the minority position on the panel.</div></div>
     </div>
   </div>
 </section>
@@ -222,7 +231,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;The sentiment has not caught up with the economic reality, but I think it will.&#8221;<cite>— David Sacks</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Sacks serves in the administration whose record these numbers grade. Jason's chart counters that unemployment is flat and inflation stuck in the high 3s since Trump took office, and that voters 'don't feel' GDP.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Sacks serves in the administration whose record these numbers grade. Jason's chart counters that unemployment is flat and inflation stuck in the high 3s since Trump took office, and that voters 'don't feel' GDP.</div></div>
     </div>
   </div>
 </section>
@@ -240,31 +249,32 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;There's about 95 of them that are going to say, 'Hey, we've got more than 20% impairment charge on our equity.' That's going to be a massive kind of shock.&#8221;<cite>— David Friedberg</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>FDIC<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Source of the bank balance-sheet data behind Friedberg's 95-bank impairment estimate.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The 95-bank figure is Friedberg's own estimate built with ChatGPT from reported balance sheets, not a regulator's number. Chamath leans toward Sacks' growth view once the auctions pass.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>FDIC<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Source of the bank balance-sheet data behind Friedberg's 95-bank impairment estimate.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The 95-bank figure is Friedberg's own estimate built with ChatGPT from reported balance sheets, not a regulator's number. Chamath leans toward Sacks' growth view once the auctions pass.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="midterms">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">PREDICTIONS — MIDTERMS ~1 MONTH OUT</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Midterm calls: 'blue spritz' vs Democratic sweep, then a populist 2026-28</h2>
+  <h2 style="border-left:4px solid #8a6918;">Midterm calls: 'blue spritz' vs Democratic sweep, then a populist 2026-28</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">The panel splits three-to-one: Sacks and Chamath see a narrow Democratic House with the Senate holding Republican, while Jason calls a sweep.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Jason's charts: since Trump took office unemployment is unchanged, inflation sits at 3.2-4%, and approval is net negative on immigration, trade, the economy and inflation. He says Trump lost independents and parts of the base that wanted <b>20 million deportations</b>.</li><li><span class="dot" style="background:#93711b;"></span><b>Polymarket</b>: 63% Democrats take the Senate, 93% the House, 64% sweep. The four besties will run a public prediction squad on Polymarket starting next week.</li><li><span class="dot" style="background:#93711b;"></span>Sacks admits he got 2022 wrong: he expected a red wave when Biden polled in the 30s with <b>9%</b> inflation, and got a 'red trickle'. Same mistake now, he says, so expect a 'blue spritz'.</li><li><span class="dot" style="background:#93711b;"></span>Sacks: a narrow Democratic House would be a headache for <b>Hakeem Jeffries</b>, like Kevin McCarthy and the Freedom Caucus. He says Mark Halperin is hedging his blue-tsunami call and pro-blue sentiment peaked ~2 weeks ago.</li><li><span class="dot" style="background:#93711b;"></span>Chamath: the Senate is a tossup that can stay Republican, with a slim Democratic House. The outcome hinges on whether the economic-gains message or the gas-price-plus-doomer message gets out cleaner.</li><li><span class="dot" style="background:#93711b;"></span>Friedberg: the real question is 2026-28. Will Democrats harden left while Republicans splinter into populism (the Tucker wing; the Tea Party seeded MAGA)? Populism's first derivative is still positive, with looming crises in Social Security, rates and an <b>asset tax</b>.</li><li><span class="dot" style="background:#93711b;"></span>Friedberg's math: taking 100% of all US billionaire wealth would fund one year of federal spending. The middle class holds <b>$160T of America's $183T</b> net worth, so the options are tax the middle class, cut spending massively or restructure entitlements, and all three are deeply unpopular.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Jason's charts: since Trump took office unemployment is unchanged, inflation sits at 3.2-4%, and approval is net negative on immigration, trade, the economy and inflation. He says Trump lost independents and parts of the base that wanted <b>20 million deportations</b>.</li><li><span class="dot" style="background:#8a6918;"></span><b>Polymarket</b>: 63% Democrats take the Senate, 93% the House, 64% sweep. The four besties will run a public prediction squad on Polymarket starting next week.</li><li><span class="dot" style="background:#8a6918;"></span>Sacks admits he got 2022 wrong: he expected a red wave when Biden polled in the 30s with <b>9%</b> inflation, and got a 'red trickle'. Same mistake now, he says, so expect a 'blue spritz'.</li><li><span class="dot" style="background:#8a6918;"></span>Sacks: a narrow Democratic House would be a headache for <b>Hakeem Jeffries</b>, like Kevin McCarthy and the Freedom Caucus. He says Mark Halperin is hedging his blue-tsunami call and pro-blue sentiment peaked ~2 weeks ago.</li><li><span class="dot" style="background:#8a6918;"></span>Chamath: the Senate is a tossup that can stay Republican, with a slim Democratic House. The outcome hinges on whether the economic-gains message or the gas-price-plus-doomer message gets out cleaner.</li><li><span class="dot" style="background:#8a6918;"></span>Friedberg: the real question is 2026-28. Will Democrats harden left while Republicans splinter into populism (the Tucker wing; the Tea Party seeded MAGA)? Populism's first derivative is still positive, with looming crises in Social Security, rates and an <b>asset tax</b>.</li><li><span class="dot" style="background:#8a6918;"></span>Friedberg's math: taking 100% of all US billionaire wealth would fund one year of federal spending. The middle class holds <b>$160T of America's $183T</b> net worth, so the options are tax the middle class, cut spending massively or restructure entitlements, and all three are deeply unpopular.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I don't think we're going to get a blue wave. I think we might get like a blue spritz.&#8221;<cite>— David Sacks</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I don't think we're going to get a blue wave. I think we might get like a blue spritz.&#8221;<cite>— David Sacks</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Polymarket<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Jason's first reference for midterm odds; the besties will publish their picks there.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Sacks and Chamath are administration-aligned. Jason's sweep call rests on the war and inflation ('Trump promised not to start a war. He did.').</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Sacks and Chamath are administration-aligned. Jason's sweep call rests on the war and inflation ('Trump promised not to start a war. He did.').</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

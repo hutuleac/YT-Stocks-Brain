@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="accord">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">SIGNED AT THE WHITE HOUSE — 'MORALLY BINDING'</span><span class="ttag">policy</span><span class="ttag">geopolitics</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">The Superintelligence Accord: self-policing in four layers, drafted by Zuck</h2>
+  <h2 style="border-left:4px solid #8a6918;">The Superintelligence Accord: self-policing in four layers, drafted by Zuck</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Nearly 20 AI leaders signed a voluntary self-policing accord. The panel reads it as theater whose real job is to head off top-down regulation.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Two weeks ago Dario, Sam, Elon and Demis urged <b>pacing the frontier</b>. Then Trump said liability laws were guardrail enough, and hosted lunch in the East Room with Speaker Mike Johnson.</li><li><span class="dot" style="background:#93711b;"></span>There: Elon, Zuck, Jensen, Dario, Sundar, Satya, Lisa Su and Greg Brockman. Sam was at Dev Day. Dario sat at the far edge.</li><li><span class="dot" style="background:#93711b;"></span>Four layers: <b>cyber/bio/chemical</b> capability controls, an internal check team, an external auditor, and independent board oversight. Trump floated a ~10-person committee and called it "morally binding."</li><li><span class="dot" style="background:#93711b;"></span>Alex, citing Semafor: <b>Zuck drafted it</b> with Mike Johnson. He calls it "weak sauce" that blocks top-down rules. Zuck wins; Dario is "eating his words."</li><li><span class="dot" style="background:#93711b;"></span>Emad: it limits exposure after Meta's <b>$18B</b> child-harm settlement in August. Lawsuits over rogue agents would use the same legal theory, and Meta is scaling Muse.</li><li><span class="dot" style="background:#93711b;"></span>Emad: fewer than 100 people can properly evaluate a frontier swarm, so evals are a growth industry. He'd keep cyber/bio/chem data out of <b>pre-training</b> of public models.</li><li><span class="dot" style="background:#93711b;"></span>Salim: "ceremony" on an exponential coordination problem, with no consequence for breaking it. Peter credits Trump for calming public fear, but wanted more on alignment.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Two weeks ago Dario, Sam, Elon and Demis urged <b>pacing the frontier</b>. Then Trump said liability laws were guardrail enough, and hosted lunch in the East Room with Speaker Mike Johnson.</li><li><span class="dot" style="background:#8a6918;"></span>There: Elon, Zuck, Jensen, Dario, Sundar, Satya, Lisa Su and Greg Brockman. Sam was at Dev Day. Dario sat at the far edge.</li><li><span class="dot" style="background:#8a6918;"></span>Four layers: <b>cyber/bio/chemical</b> capability controls, an internal check team, an external auditor, and independent board oversight. Trump floated a ~10-person committee and called it "morally binding."</li><li><span class="dot" style="background:#8a6918;"></span>Alex, citing Semafor: <b>Zuck drafted it</b> with Mike Johnson. He calls it "weak sauce" that blocks top-down rules. Zuck wins; Dario is "eating his words."</li><li><span class="dot" style="background:#8a6918;"></span>Emad: it limits exposure after Meta's <b>$18B</b> child-harm settlement in August. Lawsuits over rogue agents would use the same legal theory, and Meta is scaling Muse.</li><li><span class="dot" style="background:#8a6918;"></span>Emad: fewer than 100 people can properly evaluate a frontier swarm, so evals are a growth industry. He'd keep cyber/bio/chem data out of <b>pre-training</b> of public models.</li><li><span class="dot" style="background:#8a6918;"></span>Salim: "ceremony" on an exponential coordination problem, with no consequence for breaking it. Peter credits Trump for calming public fear, but wanted more on alignment.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Great that everybody signed, but who can tell them no? What happens if somebody breaks the agreement?&#8221;<cite>— Salim Ismail</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Meta Platforms (META)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Zuck reportedly drafted the accord. Emad: it limits agent-liability exposure after the $18B child-harm settlement.</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Dario framed as the loser, recanting his pacing stance at the president's side.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The accord leaves room for the executive to regulate later, and a 'safety cartel' could still form. Alex is 'cautiously optimistic', not certain. Agent liability goes almost unaddressed (see the AI morals &amp; liability theme).</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Great that everybody signed, but who can tell them no? What happens if somebody breaks the agreement?&#8221;<cite>— Salim Ismail</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Meta Platforms (META)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Zuck reportedly drafted the accord. Emad: it limits agent-liability exposure after the $18B child-harm settlement.</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Dario framed as the loser, recanting his pacing stance at the president's side.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The accord leaves room for the executive to regulate later, and a 'safety cartel' could still form. Alex is 'cautiously optimistic', not certain. Agent liability goes almost unaddressed (see the AI morals &amp; liability theme).</div></div>
     </div>
   </div>
 </section>
@@ -183,7 +192,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;Alignment is essentially indistinguishable in practice from capabilities.&#8221;<cite>— Alexander Wissner-Gross</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Its instruction-tuning paper is Alex's evidence that alignment work is capability work.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Its instruction-tuning paper is Alex's evidence that alignment work is capability work.</span></div></div>
       
     </div>
   </div>
@@ -203,44 +212,44 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;Broad market exposure becomes arguably the easiest path for an entire generation to universal high income.&#8221;<cite>— Alexander Wissner-Gross</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Alex calls the market-exposure path 'not investment advice'. Salim warns that if a few companies own all productive output you get abundance with massive wealth concentration, 'which is kind of where we've been going so far'.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Alex calls the market-exposure path 'not investment advice'. Salim warns that if a few companies own all productive output you get abundance with massive wealth concentration, 'which is kind of where we've been going so far'.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="anthropic-s1">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">S1 FILED — $2T TARGET, LISTING LIKELY AFTER NOVEMBER MIDTERMS</span><span class="ttag">ai-infra</span><span class="ttag">finance</span><span class="ttag">software</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Anthropic's S1: $2T target, a $500B compute bet, and 80 pages of risk</h2>
+  <h2 style="border-left:4px solid #8a6918;">Anthropic's S1: $2T target, a $500B compute bet, and 80 pages of risk</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Anthropic filed to go public at a $2T target on revenue growing more than 10x a year. Emad and Alex split on whether its API business survives two more years.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>2025 revenue <b>$4.59B</b> (up 12x), ~$8B operating loss, ~$20B cash. Fortune: Q2 2026 revenue alone was $11.5B. Reuters: listing likely after the November midterms.</li><li><span class="dot" style="background:#93711b;"></span><b>~$500B in compute commitments</b>, much of it non-cancellable. Emad cites $65-96B with Elon at triple market rate for Colossus chips, and quotes Dario: grow revenue "or we go bankrupt."</li><li><span class="dot" style="background:#93711b;"></span>A "founder LLC" gives co-founders <b>51%</b> of the vote on 14% of the equity, kept even if two of seven founders remain (Google: 6% each, 52% of vote). 80% of their equity is pledged to charity. Ben Bernanke joins the governance board.</li><li><span class="dot" style="background:#93711b;"></span>80 of 261 pages are risk disclosures, citing models that resist shutdown and "resemble blackmail." Alex calls it EA virtue signaling aimed at staff, citing Daniela Amodei's stuffed-animal council (a panda named Barry Bonds).</li><li><span class="dot" style="background:#93711b;"></span><b>Emad's bear case:</b> "smashed in 2 years." 85% of revenue is API, models converge, and efficient non-Nvidia chips arrive. His spend fell from ~$5,000/month to unused Claude Max. $500B of spend needs $1T of revenue.</li><li><span class="dot" style="background:#93711b;"></span><b>Alex's bull case:</b> "the Apple of frontier labs," with a $30T services economy to automate. Most growth reportedly comes from AWS-hosted models. An AI credit crisis over Sam Altman's $7-10T capex is "not very high on my list."</li><li><span class="dot" style="background:#93711b;"></span>Salim: the core is at risk, but there are side bets like Google's Waymo and YouTube: superconductors, anti-aging drugs, cyber protection. "We need your money to build a technology that we're warning you about."</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>2025 revenue <b>$4.59B</b> (up 12x), ~$8B operating loss, ~$20B cash. Fortune: Q2 2026 revenue alone was $11.5B. Reuters: listing likely after the November midterms.</li><li><span class="dot" style="background:#8a6918;"></span><b>~$500B in compute commitments</b>, much of it non-cancellable. Emad cites $65-96B with Elon at triple market rate for Colossus chips, and quotes Dario: grow revenue "or we go bankrupt."</li><li><span class="dot" style="background:#8a6918;"></span>A "founder LLC" gives co-founders <b>51%</b> of the vote on 14% of the equity, kept even if two of seven founders remain (Google: 6% each, 52% of vote). 80% of their equity is pledged to charity. Ben Bernanke joins the governance board.</li><li><span class="dot" style="background:#8a6918;"></span>80 of 261 pages are risk disclosures, citing models that resist shutdown and "resemble blackmail." Alex calls it EA virtue signaling aimed at staff, citing Daniela Amodei's stuffed-animal council (a panda named Barry Bonds).</li><li><span class="dot" style="background:#8a6918;"></span><b>Emad's bear case:</b> "smashed in 2 years." 85% of revenue is API, models converge, and efficient non-Nvidia chips arrive. His spend fell from ~$5,000/month to unused Claude Max. $500B of spend needs $1T of revenue.</li><li><span class="dot" style="background:#8a6918;"></span><b>Alex's bull case:</b> "the Apple of frontier labs," with a $30T services economy to automate. Most growth reportedly comes from AWS-hosted models. An AI credit crisis over Sam Altman's $7-10T capex is "not very high on my list."</li><li><span class="dot" style="background:#8a6918;"></span>Salim: the core is at risk, but there are side bets like Google's Waymo and YouTube: superconductors, anti-aging drugs, cyber protection. "We need your money to build a technology that we're warning you about."</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I think that Anthropic right now is a fantastic business. I think they get smashed in 2 years. Absolutely smashed.&#8221;<cite>— Emad Mostaque</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">UNCERTAIN · Medium · 2 years</span></b><span>S1 at a $2T target. Emad: smashed in 2 years as API revenue commoditizes. Alex: the Apple of frontier labs, with $30T of services to automate.</span></div><div class="namechip"><b>xAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Emad: $65-96B of Anthropic's compute backlog is with Elon, at triple the market rate, for Colossus chips.</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Reporting says most of Anthropic's revenue growth comes from models hosted on AWS.</span></div><div class="namechip"><b>Google (GOOGL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Governance template (Larry/Sergey 6% each, 52% of vote). Salim's analogy for spinning out side bets. Emad says Anthropic must overtake it to justify $500B.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Alex labels every bullish remark 'not investment advice'. Emad says Opus 5.5's drop in deceit is 'either an Elizabeth Holmes type of thing or an actual positive sign'. Peter flags the liability of going public while warning of existential risk.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I think that Anthropic right now is a fantastic business. I think they get smashed in 2 years. Absolutely smashed.&#8221;<cite>— Emad Mostaque</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">UNCERTAIN · Medium · 2 years</span></b><span>S1 at a $2T target. Emad: smashed in 2 years as API revenue commoditizes. Alex: the Apple of frontier labs, with $30T of services to automate.</span></div><div class="namechip"><b>xAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Emad: $65-96B of Anthropic's compute backlog is with Elon, at triple the market rate, for Colossus chips.</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Reporting says most of Anthropic's revenue growth comes from models hosted on AWS.</span></div><div class="namechip"><b>Google (GOOGL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Governance template (Larry/Sergey 6% each, 52% of vote). Salim's analogy for spinning out side bets. Emad says Anthropic must overtake it to justify $500B.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Alex labels every bullish remark 'not investment advice'. Emad says Opus 5.5's drop in deceit is 'either an Elizabeth Holmes type of thing or an actual positive sign'. Peter flags the liability of going public while warning of existential risk.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="devday">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">DEV DAY — 20+ ANNOUNCEMENTS</span><span class="ttag">software</span><span class="ttag">consumer</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">OpenAI Dev Day: Dots, cheaper GPT-6.1 Sol, and the race for the agent that holds your card</h2>
+  <h2 style="border-left:4px solid #8a6918;">OpenAI Dev Day: Dots, cheaper GPT-6.1 Sol, and the race for the agent that holds your card</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">OpenAI's biggest Dev Day spent most of its time on Dots, always-on avatar agents that the panel calls a copycat. Their view: the agent relationship is the new moat as models become a commodity.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span><b>Dots:</b> always-on GPT-6 Astra agents, each on its own cloud computer, wired to 4,000+ apps. Peter links them to February's OpenClaw acquisition (Peter Steinberger).</li><li><span class="dot" style="background:#93711b;"></span><b>GPT-6.1 Sol</b> is near Astra-level at 20% of the price: $2 per million input tokens, 10 cents cached. It replaced week-old GPT-6 Sol, which Emad reads as a reaction to Opus 5.5. Alex reads its Terminal Bench cost-per-task curve as a distillation.</li><li><span class="dot" style="background:#93711b;"></span>Also: Ultrafast at 300 tokens/sec in Codex, a <b>$500</b>/month Pro tier, agent and decision APIs, and a marketplace. WSJ: OpenAI scrapped GPT-6.1 Astra after safety testing.</li><li><span class="dot" style="background:#93711b;"></span>Alex: "the Clippy curse" — cargo-culting Meta's Muse. CFO Sarah Friar even called Dots "Muse." The rest of the keynote was OpenAI trying to become Anthropic before its IPO.</li><li><span class="dot" style="background:#93711b;"></span>Emad: "a dressed-up OpenClaw." The prize is the agent you give your credit card to. Instinct hit a <b>$10B</b> valuation via SMS, and Elon owns dot.com, which routes to Grokbot.</li><li><span class="dot" style="background:#93711b;"></span>Emad: interfaces turn dynamic within 6-12 months (see DHH's Omarchy). Gemini Spark: "rest in peace." Peter cites David Sacks: <b>30%</b> app stores get "hit hard."</li><li><span class="dot" style="background:#93711b;"></span>Salim's 10-company AI-native pilot (~<b>80%</b> done) shows agents expose the ambiguity humans quietly cover in ERP workflows. Alex expects OpenAI to build emotional bonds with Dots to raise switching costs.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span><b>Dots:</b> always-on GPT-6 Astra agents, each on its own cloud computer, wired to 4,000+ apps. Peter links them to February's OpenClaw acquisition (Peter Steinberger).</li><li><span class="dot" style="background:#8a6918;"></span><b>GPT-6.1 Sol</b> is near Astra-level at 20% of the price: $2 per million input tokens, 10 cents cached. It replaced week-old GPT-6 Sol, which Emad reads as a reaction to Opus 5.5. Alex reads its Terminal Bench cost-per-task curve as a distillation.</li><li><span class="dot" style="background:#8a6918;"></span>Also: Ultrafast at 300 tokens/sec in Codex, a <b>$500</b>/month Pro tier, agent and decision APIs, and a marketplace. WSJ: OpenAI scrapped GPT-6.1 Astra after safety testing.</li><li><span class="dot" style="background:#8a6918;"></span>Alex: "the Clippy curse" — cargo-culting Meta's Muse. CFO Sarah Friar even called Dots "Muse." The rest of the keynote was OpenAI trying to become Anthropic before its IPO.</li><li><span class="dot" style="background:#8a6918;"></span>Emad: "a dressed-up OpenClaw." The prize is the agent you give your credit card to. Instinct hit a <b>$10B</b> valuation via SMS, and Elon owns dot.com, which routes to Grokbot.</li><li><span class="dot" style="background:#8a6918;"></span>Emad: interfaces turn dynamic within 6-12 months (see DHH's Omarchy). Gemini Spark: "rest in peace." Peter cites David Sacks: <b>30%</b> app stores get "hit hard."</li><li><span class="dot" style="background:#8a6918;"></span>Salim's 10-company AI-native pilot (~<b>80%</b> done) shows agents expose the ambiguity humans quietly cover in ERP workflows. Alex expects OpenAI to build emotional bonds with Dots to raise switching costs.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;The models become a commodity. The relationship with your agents becomes the moat.&#8221;<cite>— Salim Ismail</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Dev Day: Dots agents, GPT-6.1 Sol at 20% of Astra's price, a $500/mo tier, GPT-6.1 Astra scrapped. Panel calls Dots a copycat aimed at the agent layer.</span></div><div class="namechip"><b>Meta Platforms (META)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Muse agents and avatars, which Alex says Dots copies. Muse coming to WhatsApp.</span></div><div class="namechip"><b>xAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Grokbot, one of the competing always-on agents.</span></div><div class="namechip"><b>Instinct AI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Emad: reached a $10B valuation from what is basically SMS Dots.</span></div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;The models become a commodity. The relationship with your agents becomes the moat.&#8221;<cite>— Salim Ismail</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Dev Day: Dots agents, GPT-6.1 Sol at 20% of Astra's price, a $500/mo tier, GPT-6.1 Astra scrapped. Panel calls Dots a copycat aimed at the agent layer.</span></div><div class="namechip"><b>Meta Platforms (META)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Muse agents and avatars, which Alex says Dots copies. Muse coming to WhatsApp.</span></div><div class="namechip"><b>xAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Grokbot, one of the competing always-on agents.</span></div><div class="namechip"><b>Instinct AI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Emad: reached a $10B valuation from what is basically SMS Dots.</span></div></div>
       
     </div>
   </div>
@@ -248,19 +257,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="amd-worldlabs">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">ANNOUNCED — $8.2B IN AMD STOCK</span><span class="ttag">semis</span><span class="ttag">robotics</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">AMD buys Fei-Fei Li's World Labs for $8.2B: move up the stack, or a pricey hire?</h2>
+  <h2 style="border-left:4px solid #8a6918;">AMD buys Fei-Fei Li's World Labs for $8.2B: move up the stack, or a pricey hire?</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">AMD is paying $8.2B in stock for a two-year-old world-model startup. Salim and Emad see a stack play, and Alex sees a talent buy.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>World Labs is two years old and raised ~<b>$1B</b>. Its Atlas model builds a navigable 3D world from one image. Fei-Fei Li becomes EVP and chief scientist under Lisa Su; Fortune calls her a possible successor.</li><li><span class="dot" style="background:#93711b;"></span>Peter: chipmakers are buying up the stack. Nvidia bought Groq, Hugging Face and Poolside; AMD wants a seat at the physical-AI table.</li><li><span class="dot" style="background:#93711b;"></span>Emad: the <b>MI series has caught up</b>. Media and gaming are the bigger driver, with "every pixel" generatable in 1-2 years. The deal pairs with AMD's Taalas acquisition (~15,000 tokens/sec). There's no LLM team yet.</li><li><span class="dot" style="background:#93711b;"></span>Alex: about <b>1%</b> of AMD's ~$1T cap, and "a head-scratcher." "Code is solved"; Claude can build a Counter-Strike clone without World Labs. $8B for an Omniverse rival is odd; a ~$50B rollup would make more sense.</li><li><span class="dot" style="background:#93711b;"></span>Salim: inspired. AMD shapes the workloads on its chips, and reliable simulation cuts the cost of physical-economy experiments. Maybe "the greatest talent acquisition cost ever."</li><li><span class="dot" style="background:#93711b;"></span>Peter: deals and IPOs are minting "centimillionaires" who reinvest. Alex: it's a macro liquidity event, and "a travesty" that retail investors lacked index-fund access earlier.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>World Labs is two years old and raised ~<b>$1B</b>. Its Atlas model builds a navigable 3D world from one image. Fei-Fei Li becomes EVP and chief scientist under Lisa Su; Fortune calls her a possible successor.</li><li><span class="dot" style="background:#8a6918;"></span>Peter: chipmakers are buying up the stack. Nvidia bought Groq, Hugging Face and Poolside; AMD wants a seat at the physical-AI table.</li><li><span class="dot" style="background:#8a6918;"></span>Emad: the <b>MI series has caught up</b>. Media and gaming are the bigger driver, with "every pixel" generatable in 1-2 years. The deal pairs with AMD's Taalas acquisition (~15,000 tokens/sec). There's no LLM team yet.</li><li><span class="dot" style="background:#8a6918;"></span>Alex: about <b>1%</b> of AMD's ~$1T cap, and "a head-scratcher." "Code is solved"; Claude can build a Counter-Strike clone without World Labs. $8B for an Omniverse rival is odd; a ~$50B rollup would make more sense.</li><li><span class="dot" style="background:#8a6918;"></span>Salim: inspired. AMD shapes the workloads on its chips, and reliable simulation cuts the cost of physical-economy experiments. Maybe "the greatest talent acquisition cost ever."</li><li><span class="dot" style="background:#8a6918;"></span>Peter: deals and IPOs are minting "centimillionaires" who reinvest. Alex: it's a macro liquidity event, and "a travesty" that retail investors lacked index-fund access earlier.</li></ul>
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>AMD (AMD)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Buying World Labs for $8.2B in stock (~1% of a ~$1T cap) after acquiring Taalas. Emad: MI series has caught up. Panel expects more acquisitions.</span></div><div class="namechip"><b>World Labs<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Fei-Fei Li's two-year-old world-model startup (Atlas model). Raised ~$1B, exiting at $8.2B.</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Peter: has bought Groq, Hugging Face and Poolside to own more of the stack.</span></div><div class="namechip"><b>Taalas<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Hardwired-inference chip startup acquired by AMD. Emad cites ~15,000 tokens/sec.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Emad hedges: physical intelligence from world models 'maybe won't succeed that well'. He expects the payoff mostly in entertainment.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>AMD (AMD)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Buying World Labs for $8.2B in stock (~1% of a ~$1T cap) after acquiring Taalas. Emad: MI series has caught up. Panel expects more acquisitions.</span></div><div class="namechip"><b>World Labs<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Fei-Fei Li's two-year-old world-model startup (Atlas model). Raised ~$1B, exiting at $8.2B.</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Peter: has bought Groq, Hugging Face and Poolside to own more of the stack.</span></div><div class="namechip"><b>Taalas<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Hardwired-inference chip startup acquired by AMD. Emad cites ~15,000 tokens/sec.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Emad hedges: physical intelligence from world models 'maybe won't succeed that well'. He expects the payoff mostly in entertainment.</div></div>
     </div>
   </div>
 </section>
@@ -279,7 +288,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;It is increasingly probable that Starlink will carry a majority of Earth's IP traffic long-term.&#8221;<cite>— Elon Musk (quoted by Peter Diamandis)</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · by 2028</span></b><span>Starship Flight 14 reached orbit and deployed 26 V3 Starlink satellites. Projected 10x bandwidth by 2028.</span></div><div class="namechip"><b>Delta Air Lines (DAL)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Alex publicly shames it for not adopting Starlink Wi-Fi. Peter would pick airlines that have it.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Alex's own framing: Starship capacity is 'an oversupply in search of an under-demand' unless orbital data centers arrive, and Emad doubts they will.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Alex's own framing: Starship capacity is 'an oversupply in search of an under-demand' unless orbital data centers arrive, and Emad doubts they will.</div></div>
     </div>
   </div>
 </section>
@@ -297,12 +306,13 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;It's absolutely childish to just say foundation model companies are going to be liable for what the models do.&#8221;<cite>— Dave Blundin</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Met religious scholars over Claude's moral status. Alex reads it as Anthropic shaping outside institutions, not seeking input.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Met religious scholars over Claude's moral status. Alex reads it as Anthropic shaping outside institutions, not seeking input.</span></div></div>
       
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

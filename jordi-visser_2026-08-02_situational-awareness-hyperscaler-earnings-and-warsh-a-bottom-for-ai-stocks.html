@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,38 +159,39 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="situational-awareness-unwind">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">WATCHING — high-probability cleansing event, not confirmed</span><span class="ttag">finance</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Situational Awareness's Forced Unwind Looks Like a Market-Cleansing Event</h2>
+  <h2 style="border-left:4px solid #8a6918;">Situational Awareness's Forced Unwind Looks Like a Market-Cleansing Event</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>Visser draws directly on his own history through LTCM, the 2007 quant unwind, and Archegos</b> to argue the forced liquidation of Leopold Aschenbrenner's Situational Awareness fund — bought out by Citadel, with Millennium also bidding — has the hallmarks of a genuine bottom, not the start of a broader crisis.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>The Goldman Sachs VIP hedge-fund-crowded-positions index (tracking the most-owned hedge fund names, data back to 2001) had its worst relative month on record versus the S&amp;P — worse than the month Lehman collapsed — with 7 of the 12 percentage points of damage occurring in just 4 trading days, the worst 4-day move on record including COVID.</li><li><span class="dot" style="background:#93711b;"></span>Banks including Goldman Sachs and JPMorgan issued volatility-triggered collateral/margin calls; Situational Awareness (reported ~<b>$45B</b> in positions, roughly half to three-quarters in a private Anthropic stake that couldn't be liquidated for cash) had to have its long/short stock book marketed by multiple prime brokers to meet those calls — Citadel ultimately bought the book, with Millennium Management also bidding.</li><li><span class="dot" style="background:#93711b;"></span>Key reassurance Visser flags: hedge fund strategies broadly were still up over <b>10%</b> for the year even after the rough stretch, and Citadel/Millennium (both up big for the year and among the best risk managers globally) absorbing the distressed book suggests decompression over time rather than a systemic credit event — he explicitly says his base case is no major follow-on crisis.</li><li><span class="dot" style="background:#93711b;"></span>Uses Bloom Energy's price action relative to Adobe as a rough proxy for what he believes was a large piece of the fund's short book, noting the position gave back a sizable chunk of its <b>80%</b>+ year-to-date gain right before the forced sale.</li><li><span class="dot" style="background:#93711b;"></span>States his own risk framework directly: he's not trying to pick the exact bottom, but multiple technical/positioning signals (crowded positions unwinding fastest on record, extreme rate-of-change resets, a panic-driven volume spike) together historically mark cleansing events rather than the start of something bigger.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>The Goldman Sachs VIP hedge-fund-crowded-positions index (tracking the most-owned hedge fund names, data back to 2001) had its worst relative month on record versus the S&amp;P — worse than the month Lehman collapsed — with 7 of the 12 percentage points of damage occurring in just 4 trading days, the worst 4-day move on record including COVID.</li><li><span class="dot" style="background:#8a6918;"></span>Banks including Goldman Sachs and JPMorgan issued volatility-triggered collateral/margin calls; Situational Awareness (reported ~<b>$45B</b> in positions, roughly half to three-quarters in a private Anthropic stake that couldn't be liquidated for cash) had to have its long/short stock book marketed by multiple prime brokers to meet those calls — Citadel ultimately bought the book, with Millennium Management also bidding.</li><li><span class="dot" style="background:#8a6918;"></span>Key reassurance Visser flags: hedge fund strategies broadly were still up over <b>10%</b> for the year even after the rough stretch, and Citadel/Millennium (both up big for the year and among the best risk managers globally) absorbing the distressed book suggests decompression over time rather than a systemic credit event — he explicitly says his base case is no major follow-on crisis.</li><li><span class="dot" style="background:#8a6918;"></span>Uses Bloom Energy's price action relative to Adobe as a rough proxy for what he believes was a large piece of the fund's short book, noting the position gave back a sizable chunk of its <b>80%</b>+ year-to-date gain right before the forced sale.</li><li><span class="dot" style="background:#8a6918;"></span>States his own risk framework directly: he's not trying to pick the exact bottom, but multiple technical/positioning signals (crowded positions unwinding fastest on record, extreme rate-of-change resets, a panic-driven volume spike) together historically mark cleansing events rather than the start of something bigger.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I do think there's a high probability that this was a cleansing event... but I'm not here to tell you everything is a guarantee. Everything I do is based on probabilities.&#8221;<cite>— Jordi Visser</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bloom Energy (BE)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Used as a rough proxy for the Situational Awareness fund's largest short position, based on its price action relative to Adobe right before the forced liquidation.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Visser explicitly says the unwind for people who genuinely need to exit is 'definitely not over' — his claim is only that the largest, most crowded piece of it likely already cleared through Citadel/Millennium absorbing the book.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I do think there's a high probability that this was a cleansing event... but I'm not here to tell you everything is a guarantee. Everything I do is based on probabilities.&#8221;<cite>— Jordi Visser</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bloom Energy (BE)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Used as a rough proxy for the Situational Awareness fund's largest short position, based on its price action relative to Adobe right before the forced liquidation.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Visser explicitly says the unwind for people who genuinely need to exit is 'definitely not over' — his claim is only that the largest, most crowded piece of it likely already cleared through Citadel/Millennium absorbing the book.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="structural-volatility-shift">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Structural critique</span>
+    <span class="badge" style="background:#8a6918;">Structural critique</span>
     <span class="theme-status">WATCHING — expects volatility to stay structurally elevated</span><span class="ttag">finance</span><span class="ttag">macro-rates</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Elevated Volatility Is a Permanent Structural Shift, Not a Temporary Spike</h2>
+  <h2 style="border-left:4px solid #8a6918;">Elevated Volatility Is a Permanent Structural Shift, Not a Temporary Spike</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>Visser argues the market has moved to a permanently higher volatility regime</b> because AI is compressing 'terminal value' visibility for every company built on code — a risk-management problem that doesn't resolve once this particular unwind passes.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Tech momentum's realized volatility jumped to levels (~108-110) far above prior highs (~70), and his equal-weighted composite of momentum/beta/quality/value factor volatility sits around 38, a level he says has been trending structurally higher for years and 'is never going away.'</li><li><span class="dot" style="background:#93711b;"></span>Revisits his 'Art of Unlearning the Fed' paper, connecting Treasury Secretary Bessent's own comments about needing forward-looking (not backward-looking academic) models: because AI compresses innovation cycles (what took 10 years now takes 1), terminal value for code-based businesses (his examples: Adobe, Salesforce) becomes much harder to estimate, which by itself produces multiple compression independent of earnings.</li><li><span class="dot" style="background:#93711b;"></span>Explains why this raises leverage risk specifically: 'ubiquitous AI risk tools create a false sense of confidence' because portfolio optimization software still relies on historical correlations and volatility that may no longer be representative — a bubble in optimization, in his framing, not a bubble in prices.</li><li><span class="dot" style="background:#93711b;"></span>Notes hedge fund leverage (per SEC Form PF data through Q3 2025) has risen broadly across equities, not just in the basis trade/fixed income — meaning the deleveraging pressure he describes is a multi-asset-class phenomenon, not isolated to one strategy type.</li><li><span class="dot" style="background:#93711b;"></span>Flags that as tokenization brings 24-hour trading, hedge funds (which operate on much shorter decision clocks than some of the assets they hold) may face new emotional/liquidity pressure from being unable to fully step away from markets, compounding the structural volatility shift further.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Tech momentum's realized volatility jumped to levels (~108-110) far above prior highs (~70), and his equal-weighted composite of momentum/beta/quality/value factor volatility sits around 38, a level he says has been trending structurally higher for years and 'is never going away.'</li><li><span class="dot" style="background:#8a6918;"></span>Revisits his 'Art of Unlearning the Fed' paper, connecting Treasury Secretary Bessent's own comments about needing forward-looking (not backward-looking academic) models: because AI compresses innovation cycles (what took 10 years now takes 1), terminal value for code-based businesses (his examples: Adobe, Salesforce) becomes much harder to estimate, which by itself produces multiple compression independent of earnings.</li><li><span class="dot" style="background:#8a6918;"></span>Explains why this raises leverage risk specifically: 'ubiquitous AI risk tools create a false sense of confidence' because portfolio optimization software still relies on historical correlations and volatility that may no longer be representative — a bubble in optimization, in his framing, not a bubble in prices.</li><li><span class="dot" style="background:#8a6918;"></span>Notes hedge fund leverage (per SEC Form PF data through Q3 2025) has risen broadly across equities, not just in the basis trade/fixed income — meaning the deleveraging pressure he describes is a multi-asset-class phenomenon, not isolated to one strategy type.</li><li><span class="dot" style="background:#8a6918;"></span>Flags that as tokenization brings 24-hour trading, hedge funds (which operate on much shorter decision clocks than some of the assets they hold) may face new emotional/liquidity pressure from being unable to fully step away from markets, compounding the structural volatility shift further.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Terminal value is gone forever. All of this stuff is happening... the market structure has changed forever because of AI. It is never going back.&#8221;<cite>— Jordi Visser</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Terminal value is gone forever. All of this stuff is happening... the market structure has changed forever because of AI. It is never going back.&#8221;<cite>— Jordi Visser</cite></div>
       
       
     </div>
@@ -203,7 +212,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;If you don't like those hyperscalers, how about we go to Amazon? ... Don't be short these things. Honestly, like, what are you doing?&#8221;<cite>— Jordi Visser</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Reiterated as supply-constrained; backlog and demand commentary used to directly rebut prior-week skepticism about its earnings.</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Said demand for compute exceeds what it has, and deliberately chose not to rent out spare capacity given expected personal-agent demand.</span></div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Azure capacity added mid-quarter was 'quickly monetized'; traded higher after earnings contrary to capex-cut expectations.</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Won't have enough AWS capacity to meet 2026 demand, likely not 2027 either; 2027 capacity already substantially reserved.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Visser acknowledges directly that there is a real risk 'if OpenAI and Anthropic go out of business,' given some backlog concentration concerns raised in prior weeks — he doesn't dismiss the risk entirely, just argues this week's specific earnings data undercuts the most common version of the bear case.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Visser acknowledges directly that there is a real risk 'if OpenAI and Anthropic go out of business,' given some backlog concentration concerns raised in prior weeks — he doesn't dismiss the risk entirely, just argues this week's specific earnings data undercuts the most common version of the bear case.</div></div>
     </div>
   </div>
 </section>
@@ -241,30 +250,31 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I'm not trying to pick the bottom of this. I'm trying to work into something where I don't think the upside is capped.&#8221;<cite>— Jordi Visser</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Micron (MU)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · High · 12 months</span></b><span>Rebuilding a small position (about 1/5th the May size); sees $800 as a reasonable, not optimal, entry toward an expected $1,500-1,600 within a year.</span></div><div class="namechip"><b>Marvell (MRVL)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · High</span></b><span>Added to this position during the selloff.</span></div><div class="namechip"><b>Applied Optoelectronics (AOI)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · Low</span></b><span>Bought a small new position this week.</span></div><div class="namechip"><b>Corning (GLW)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Fully recovered to pre-selloff levels after a $6B Meta optical-fiber deal and an Nvidia partnership announcement; one of his 10-name concentrated basket.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Visser is explicit he isn't fully convinced the absolute low is in for Micron specifically — he's starting to scale in on a risk/reward basis, not declaring victory.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Visser is explicit he isn't fully convinced the absolute low is in for Micron specifically — he's starting to scale in on a risk/reward basis, not declaring victory.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="fed-dollar-credit-watchlist">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">WATCHING — one credit-market signal flagged, not yet confirmed</span><span class="ttag">macro-rates</span><span class="ttag">geopolitics</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Fed, Dollar, and a Credit-Spread Divergence Worth Watching</h2>
+  <h2 style="border-left:4px solid #8a6918;">Fed, Dollar, and a Credit-Spread Divergence Worth Watching</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>A closing macro watchlist</b>: the Fed did exactly what was expected, but Visser flags one specific credit-market signal he's keeping an eye on even as he stays broadly bullish.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>The Fed held rates as expected under Kevin Warsh, again framed by Visser as 'reform, not hawkish' rather than a dovish-hawkish binary — ten-year rates sit near <b>4.70%</b> and August inflation-expectation prints are running close to zero.</li><li><span class="dot" style="background:#93711b;"></span>The one credit signal that has his attention: a divergence between CCC-rated (option-adjusted spread) credit and broader high-yield spreads, which he says historically tends to be a leading indicator (weak credit starts moving first, then drags the rest) — explicitly ties this to broader private-credit concerns he's been tracking since software stocks fell earlier this year, name-checking unrelated reporting on the Dodgers/Guggenheim/Mark Walter as something worth reading, without drawing a firm conclusion from it.</li><li><span class="dot" style="background:#93711b;"></span>Dollar positioning is at its most crowded short level in roughly four years even as the dollar has weakened somewhat this week, partly on Bank of Japan speculation — flags the dollar-yen range as looking unusually tightly managed over the past several months.</li><li><span class="dot" style="background:#93711b;"></span>Recommends an Ezra Klein interview with former Australian PM Kevin Rudd on China's AI strategy as valuable context for understanding China's more open-source, abundance-focused approach versus the US's capitalist one — ties this back to his own long-standing Bitcoin thesis via a Schumpeter/creative-destruction lens.</li><li><span class="dot" style="background:#93711b;"></span>Notes rising cyber-incident activity (hacks affecting OpenAI, Hugging Face, and reportedly Claude) as worth monitoring, and puts Clarity Act passage odds below <b>40%</b> — says this matters for crypto-industry entrepreneurs in the near term but not for his long-term Bitcoin thesis.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>The Fed held rates as expected under Kevin Warsh, again framed by Visser as 'reform, not hawkish' rather than a dovish-hawkish binary — ten-year rates sit near <b>4.70%</b> and August inflation-expectation prints are running close to zero.</li><li><span class="dot" style="background:#8a6918;"></span>The one credit signal that has his attention: a divergence between CCC-rated (option-adjusted spread) credit and broader high-yield spreads, which he says historically tends to be a leading indicator (weak credit starts moving first, then drags the rest) — explicitly ties this to broader private-credit concerns he's been tracking since software stocks fell earlier this year, name-checking unrelated reporting on the Dodgers/Guggenheim/Mark Walter as something worth reading, without drawing a firm conclusion from it.</li><li><span class="dot" style="background:#8a6918;"></span>Dollar positioning is at its most crowded short level in roughly four years even as the dollar has weakened somewhat this week, partly on Bank of Japan speculation — flags the dollar-yen range as looking unusually tightly managed over the past several months.</li><li><span class="dot" style="background:#8a6918;"></span>Recommends an Ezra Klein interview with former Australian PM Kevin Rudd on China's AI strategy as valuable context for understanding China's more open-source, abundance-focused approach versus the US's capitalist one — ties this back to his own long-standing Bitcoin thesis via a Schumpeter/creative-destruction lens.</li><li><span class="dot" style="background:#8a6918;"></span>Notes rising cyber-incident activity (hacks affecting OpenAI, Hugging Face, and reportedly Claude) as worth monitoring, and puts Clarity Act passage odds below <b>40%</b> — says this matters for crypto-industry entrepreneurs in the near term but not for his long-term Bitcoin thesis.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;The Fed did exactly what Wall Street was expecting. So why are the markets so vexed by Kevin Warsh again?&#8221;<cite>— Jordi Visser</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;The Fed did exactly what Wall Street was expecting. So why are the markets so vexed by Kevin Warsh again?&#8221;<cite>— Jordi Visser</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Visser is explicit the CCC/high-yield credit divergence and the Dodgers/Guggenheim private-credit reporting are things he's flagging to watch, not conclusions he's drawn — 'I don't know what it means, I just know the insurance industry fairly well.'</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Visser is explicit the CCC/high-yield credit divergence and the Dodgers/Guggenheim private-credit reporting are things he's flagging to watch, not conclusions he's drawn — 'I don't know what it means, I just know the insurance industry fairly well.'</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

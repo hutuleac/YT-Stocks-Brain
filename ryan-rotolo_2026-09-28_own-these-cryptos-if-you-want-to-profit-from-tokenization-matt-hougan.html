@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="own-the-rails">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -164,8 +173,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;If you as an investor want to benefit from tokenization, you have to own the infrastructure that makes it happen.&#8221;<cite>— Matt Hougan</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Ethereum (ETH)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>High-performance layer-1 named as a base layer for tokenization; expected to stay a primary L1.</span></div><div class="namechip"><b>Solana (SOL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Second high-performance layer-1 named as a base layer for tokenization.</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Example: a tokenized Tesla share is still just Tesla shares — the return comes from the stock.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Hougan is CIO of Bitwise, which sells crypto investment products in the very assets he recommends (including a spot Chainlink ETF).</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Ethereum (ETH)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>High-performance layer-1 named as a base layer for tokenization; expected to stay a primary L1.</span></div><div class="namechip"><b>Solana (SOL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Second high-performance layer-1 named as a base layer for tokenization.</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Example: a tokenized Tesla share is still just Tesla shares — the return comes from the stock.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Hougan is CIO of Bitwise, which sells crypto investment products in the very assets he recommends (including a spot Chainlink ETF).</div></div>
     </div>
   </div>
 </section>
@@ -183,8 +192,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;If your thesis is more real-world assets are going to come on chain, they effectively all have to flow through and interact with Chainlink.&#8221;<cite>— Matt Hougan</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Chainlink (LINK)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · 30-50 years</span></b><span>Dominant oracle (~70-80% share) bridging blockchains to real-world data; ~$6-7B valuation called small.</span></div><div class="namechip"><b>Bitwise<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Hougan's firm; launched a spot Chainlink ETF in early January 2026.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Bitwise runs one of the spot Chainlink ETFs whose inflows he cites as validation.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Chainlink (LINK)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · 30-50 years</span></b><span>Dominant oracle (~70-80% share) bridging blockchains to real-world data; ~$6-7B valuation called small.</span></div><div class="namechip"><b>Bitwise<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Hougan's firm; launched a spot Chainlink ETF in early January 2026.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Bitwise runs one of the spot Chainlink ETFs whose inflows he cites as validation.</div></div>
     </div>
   </div>
 </section>
@@ -202,7 +211,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;It is the email to the traditional snail mail for securities movement, and I think it's fait accompli that it's how all assets will move in the future.&#8221;<cite>— Matt Hougan</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>BlackRock (BLK)<span class="stance" style="background:#93711b;">CASUAL MENTION · 12 months</span></b><span>CEO says all assets go on chain; reportedly aiming to bring all its ETFs on chain within 12 months.</span></div><div class="namechip"><b>Charles Schwab (SCHW)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Example of TradFi securities-backed lending, available only to wealthier clients.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>BlackRock (BLK)<span class="stance" style="background:#8a6918;">CASUAL MENTION · 12 months</span></b><span>CEO says all assets go on chain; reportedly aiming to bring all its ETFs on chain within 12 months.</span></div><div class="namechip"><b>Charles Schwab (SCHW)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Example of TradFi securities-backed lending, available only to wealthier clients.</span></div></div>
       
     </div>
   </div>
@@ -210,38 +219,38 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="no-off-button">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Mixed — net good with real risks</span>
+    <span class="badge" style="background:#8a6918;">Mixed — net good with real risks</span>
     <span class="theme-status">RISK — CRYPTO'S FAILURE MODES MOVE INTO TRADFI</span><span class="ttag">finance</span><span class="ttag">crypto</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">No off button: 24/7 markets bring weekend crashes and leverage blowouts</h2>
+  <h2 style="border-left:4px solid #8a6918;">No off button: 24/7 markets bring weekend crashes and leverage blowouts</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">A tokenized world is better for most people, but crypto's thin-liquidity and leverage problems will show up in traditional markets too.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>No more Friday 4:00 close to Monday 9:30 open — markets trade 24/7/365 and investors "have to have systems to deal with it."</li><li><span class="dot" style="background:#93711b;"></span>Upside: after a big geopolitical event you can reposition immediately instead of waiting for the open.</li><li><span class="dot" style="background:#93711b;"></span>Downside: nights and weekends are less liquid "cuz people are asleep," so shock events trigger outsized sell-offs.</li><li><span class="dot" style="background:#93711b;"></span>More leverage builds up — useful but risky; crypto's <b>10/10</b> event is the template for leverage blowouts reaching TradFi.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>No more Friday 4:00 close to Monday 9:30 open — markets trade 24/7/365 and investors "have to have systems to deal with it."</li><li><span class="dot" style="background:#8a6918;"></span>Upside: after a big geopolitical event you can reposition immediately instead of waiting for the open.</li><li><span class="dot" style="background:#8a6918;"></span>Downside: nights and weekends are less liquid "cuz people are asleep," so shock events trigger outsized sell-offs.</li><li><span class="dot" style="background:#8a6918;"></span>More leverage builds up — useful but risky; crypto's <b>10/10</b> event is the template for leverage blowouts reaching TradFi.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Yeah, first I have to warn you that there's no off button.&#8221;<cite>— Matt Hougan</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Yeah, first I have to warn you that there's no off button.&#8221;<cite>— Matt Hougan</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Hougan says these risks will happen but gives no view on how large or how soon.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Hougan says these risks will happen but gives no view on how large or how soon.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="wall-street-capture">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">WATCH — CLARITY ACT LOBBYING</span><span class="ttag">policy</span><span class="ttag">finance</span><span class="ttag">crypto</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Wall Street validates tokenization — and lobbies to capture it</h2>
+  <h2 style="border-left:4px solid #8a6918;">Wall Street validates tokenization — and lobbies to capture it</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Institutions arriving is both validation and a regulatory-capture threat; Hougan expects concentration but a better system overall.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Validation: BlackRock, JPMorgan and major exchanges now accept that 9:30-4:00 trading and T+1 (T+2 a few years ago) are absurd in an age of instant Amazon delivery.</li><li><span class="dot" style="background:#93711b;"></span>Capture playbook he sees: tokenization only on quasi-private chains, small closed ecosystems, no lawsuit protection for DeFi builders — lobbying to "distort what the <b>Clarity Act</b> is."</li><li><span class="dot" style="background:#93711b;"></span>What to fight for: open, permissionless rails with reasonable AML/KYC limits that lower costs and improve uptime.</li><li><span class="dot" style="background:#93711b;"></span>Concentration likely: Ethereum, Solana and a few others as primary L1s; large asset managers keeping a "chokehold" on creating assets.</li><li><span class="dot" style="background:#93711b;"></span>Better, not perfect: ETFs created giants and passive distortions but cut fees from <b>1%</b> to 10 basis points — "hundreds of billions of dollars in everyone's pockets every year."</li><li><span class="dot" style="background:#93711b;"></span>Same with brokerage: <b>$200 </b>fixed commissions fell to zero at Robinhood, with payment for order flow as the catch — still a net improvement.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Validation: BlackRock, JPMorgan and major exchanges now accept that 9:30-4:00 trading and T+1 (T+2 a few years ago) are absurd in an age of instant Amazon delivery.</li><li><span class="dot" style="background:#8a6918;"></span>Capture playbook he sees: tokenization only on quasi-private chains, small closed ecosystems, no lawsuit protection for DeFi builders — lobbying to "distort what the <b>Clarity Act</b> is."</li><li><span class="dot" style="background:#8a6918;"></span>What to fight for: open, permissionless rails with reasonable AML/KYC limits that lower costs and improve uptime.</li><li><span class="dot" style="background:#8a6918;"></span>Concentration likely: Ethereum, Solana and a few others as primary L1s; large asset managers keeping a "chokehold" on creating assets.</li><li><span class="dot" style="background:#8a6918;"></span>Better, not perfect: ETFs created giants and passive distortions but cut fees from <b>1%</b> to 10 basis points — "hundreds of billions of dollars in everyone's pockets every year."</li><li><span class="dot" style="background:#8a6918;"></span>Same with brokerage: <b>$200 </b>fixed commissions fell to zero at Robinhood, with payment for order flow as the catch — still a net improvement.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Ultimately, I think the technology will win, but for sure banks are trying to capture some of that value themselves in a way that doesn't help end investors.&#8221;<cite>— Matt Hougan</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>JPMorgan (JPM)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Among the big names going "full steam ahead" on tokenization.</span></div><div class="namechip"><b>Robinhood (HOOD)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Zero-commission example: big cost win, with payment for order flow as the downside.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">His preferred outcome (open, permissionless chains) is also the one that favors the crypto assets Bitwise sells.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Ultimately, I think the technology will win, but for sure banks are trying to capture some of that value themselves in a way that doesn't help end investors.&#8221;<cite>— Matt Hougan</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>JPMorgan (JPM)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Among the big names going "full steam ahead" on tokenization.</span></div><div class="namechip"><b>Robinhood (HOOD)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Zero-commission example: big cost win, with payment for order flow as the downside.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">His preferred outcome (open, permissionless chains) is also the one that favors the crypto assets Bitwise sells.</div></div>
     </div>
   </div>
 </section>
@@ -259,12 +268,13 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;The one thing I'm sure of in that is that the market is underestimating the scale of transaction activity that will take place 10 years from now.&#8221;<cite>— Matt Hougan</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Aave (AAVE)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>DeFi lending protocol he says could be 100x larger.</span></div><div class="namechip"><b>Uniswap (UNI)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>DeFi exchange protocol he says could be 100x larger.</span></div><div class="namechip"><b>Coinbase (COIN)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>CEO Brian Armstrong publicly pushing agentic finance (host's mention).</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Aave (AAVE)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>DeFi lending protocol he says could be 100x larger.</span></div><div class="namechip"><b>Uniswap (UNI)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>DeFi exchange protocol he says could be 100x larger.</span></div><div class="namechip"><b>Coinbase (COIN)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>CEO Brian Armstrong publicly pushing agentic finance (host's mention).</span></div></div>
       
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

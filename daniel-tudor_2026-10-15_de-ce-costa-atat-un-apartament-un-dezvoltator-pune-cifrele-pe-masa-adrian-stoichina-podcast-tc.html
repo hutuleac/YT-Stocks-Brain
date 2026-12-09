@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="trust-regulation">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Policy proposal</span>
+    <span class="badge" style="background:#8a6918;">Policy proposal</span>
     <span class="theme-status">NORDIS LAW IN FORCE; COMPLETION RISK STILL OPEN</span><span class="ttag">romania</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Developers earned the distrust — regulate completion, not just ownership</h2>
+  <h2 style="border-left:4px solid #8a6918;">Developers earned the distrust — regulate completion, not just ownership</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Adrian Stoichina says the industry's image is set by its worst actors, and only rules that guarantee completion and warranty will fix it.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>If developers as a guild can take advances and not finish, or finish to low quality, <b>client distrust is justified</b> — the uncertainty is what clients really feel.</li><li><span class="dot" style="background:#93711b;"></span>Banking is the model: regulation, audits and a state deposit guarantee mean no Romanian depositor has lost money in ~20 years since 2008.</li><li><span class="dot" style="background:#93711b;"></span>The <b>Nordis law</b> settled one risk — an apartment can't be sold twice after a pre-sale contract — but not whether the project gets finished.</li><li><span class="dot" style="background:#93711b;"></span>Warranty remedies are still weak: developers carry 3 years and contractors 10 years for hidden defects under the law, with little incentive to honour them.</li><li><span class="dot" style="background:#93711b;"></span>Proposal 1: extend the Urbanism Code rule (public authorities may only hire <b>certified contractors</b>) to residential developers, since retail buyers face a financial imbalance professional office/retail buyers don't.</li><li><span class="dot" style="background:#93711b;"></span>Proposal 2: certify financial capacity before the first pre-sale contract — a bank-style project monitor confirms market-rate budget plus equity and financing covering total cost; only finished, received apartments count as assets.</li><li><span class="dot" style="background:#93711b;"></span>Copy what older European markets already do, and review the rules every year as risks show up.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>If developers as a guild can take advances and not finish, or finish to low quality, <b>client distrust is justified</b> — the uncertainty is what clients really feel.</li><li><span class="dot" style="background:#8a6918;"></span>Banking is the model: regulation, audits and a state deposit guarantee mean no Romanian depositor has lost money in ~20 years since 2008.</li><li><span class="dot" style="background:#8a6918;"></span>The <b>Nordis law</b> settled one risk — an apartment can't be sold twice after a pre-sale contract — but not whether the project gets finished.</li><li><span class="dot" style="background:#8a6918;"></span>Warranty remedies are still weak: developers carry 3 years and contractors 10 years for hidden defects under the law, with little incentive to honour them.</li><li><span class="dot" style="background:#8a6918;"></span>Proposal 1: extend the Urbanism Code rule (public authorities may only hire <b>certified contractors</b>) to residential developers, since retail buyers face a financial imbalance professional office/retail buyers don't.</li><li><span class="dot" style="background:#8a6918;"></span>Proposal 2: certify financial capacity before the first pre-sale contract — a bank-style project monitor confirms market-rate budget plus equity and financing covering total cost; only finished, received apartments count as assets.</li><li><span class="dot" style="background:#8a6918;"></span>Copy what older European markets already do, and review the rules every year as risks show up.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Daca noi ca dezvoltatori, ca breasla, putem sa luam niste avansuri si sa nu finalizam un proiect, atunci e justificat ca clientii sa nu aiba neaparat incredere ca noi vom finaliza proiectele.&#8221;<cite>— Adrian Stoichina</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nordis<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Developer whose collapse led to the law banning double-selling of apartments</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Prima Development is a client of the host's agency (The Concept), stated on air; the speaker is a developer arguing his own industry's case.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Daca noi ca dezvoltatori, ca breasla, putem sa luam niste avansuri si sa nu finalizam un proiect, atunci e justificat ca clientii sa nu aiba neaparat incredere ca noi vom finaliza proiectele.&#8221;<cite>— Adrian Stoichina</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nordis<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Developer whose collapse led to the law banning double-selling of apartments</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Prima Development is a client of the host's agency (The Concept), stated on air; the speaker is a developer arguing his own industry's case.</div></div>
     </div>
   </div>
 </section>
@@ -183,8 +192,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Prima Development<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Bucharest developer-builder; Astera, Solis and Vista projects; co-CEO is the guest</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Figures are Prima's own project economics, not an industry average; he says averages vary.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Prima Development<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Bucharest developer-builder; Astera, Solis and Vista projects; co-CEO is the guest</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Figures are Prima's own project economics, not an industry average; he says averages vary.</div></div>
     </div>
   </div>
 </section>
@@ -210,19 +219,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="land-permits">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">PERMITS 1.5-4 YEARS IN BUCHAREST</span><span class="ttag">romania</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Scarce permits, not greedy developers, keep Bucharest land expensive</h2>
+  <h2 style="border-left:4px solid #8a6918;">Scarce permits, not greedy developers, keep Bucharest land expensive</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Making a building permit routine would even out land prices and shrink the developer's time-cost margin.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Permits should take ~1 year legally; with a PUD it's 2-4 years — Prima's fastest was 1.5 years, its slowest 3.5-4 years, with capital locked in the land.</li><li><span class="dot" style="background:#93711b;"></span>Building 2.5 years instead of 3 cuts the margin needed, since part of the margin is the cost of money and land-purchase risk.</li><li><span class="dot" style="background:#93711b;"></span>Daniel Tudor pushes a land value-capture tax, citing Denmark and the UK (reversed by landowning legislators in the 1950s-60s) and a book on avoiding free-riding.</li><li><span class="dot" style="background:#93711b;"></span>Adrian: no firm view, not a public-policy expert; today individuals pay ~2-<b>3%</b> on sale value, not on the gain.</li><li><span class="dot" style="background:#93711b;"></span>His preferred lever: higher taxes on land left undeveloped in zones the city wants built, or tax breaks for owners who cede land for public use.</li><li><span class="dot" style="background:#93711b;"></span>Bucharest still has many vacant lots and former industrial platforms in the middle of the city.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Permits should take ~1 year legally; with a PUD it's 2-4 years — Prima's fastest was 1.5 years, its slowest 3.5-4 years, with capital locked in the land.</li><li><span class="dot" style="background:#8a6918;"></span>Building 2.5 years instead of 3 cuts the margin needed, since part of the margin is the cost of money and land-purchase risk.</li><li><span class="dot" style="background:#8a6918;"></span>Daniel Tudor pushes a land value-capture tax, citing Denmark and the UK (reversed by landowning legislators in the 1950s-60s) and a book on avoiding free-riding.</li><li><span class="dot" style="background:#8a6918;"></span>Adrian: no firm view, not a public-policy expert; today individuals pay ~2-<b>3%</b> on sale value, not on the gain.</li><li><span class="dot" style="background:#8a6918;"></span>His preferred lever: higher taxes on land left undeveloped in zones the city wants built, or tax breaks for owners who cede land for public use.</li><li><span class="dot" style="background:#8a6918;"></span>Bucharest still has many vacant lots and former industrial platforms in the middle of the city.</li></ul>
     </div>
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Host and guest disagree on taxing land gains; Adrian declines to take a position.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Host and guest disagree on taxing land gains; Adrian declines to take a position.</div></div>
     </div>
   </div>
 </section>
@@ -241,11 +250,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Noi nu suntem aproape de un nou 2009 astazi, cel putin nu din punct de vedere al industriei asteia.&#8221;<cite>— Adrian Stoichina</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">A developer arguing prices won't fall is talking his own book.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">A developer arguing prices won't fall is talking his own book.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

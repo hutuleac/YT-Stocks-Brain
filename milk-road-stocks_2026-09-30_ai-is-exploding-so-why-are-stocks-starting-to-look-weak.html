@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,20 +159,21 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="rates-vs-ai">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">S&amp;P / NASDAQ WITHIN ~5% OF HIGHS · SEPT 29, 2026</span><span class="ttag">macro-rates</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Good growth data is bad news: yields at 19-year highs against AI revenue growth</h2>
+  <h2 style="border-left:4px solid #8a6918;">Good growth data is bad news: yields at 19-year highs against AI revenue growth</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">The panel agrees the AI trade is strong but splits on whether yields and a narrow market force a correction.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Melvin: market closed red despite Nvidia's <b>$150B buyback</b>, Meta pushing Muse into enterprise and a SpaceX Starship milestone; the 10-year briefly hit ~5.25%, a 19-year high.</li><li><span class="dot" style="background:#93711b;"></span>Oil held above <b>$92, </b>September flash PMI hit a 5-year high, Dallas manufacturing showed higher growth and inflation, and consumer spending and the labor market held up — all raise Fed-hike risk.</li><li><span class="dot" style="background:#93711b;"></span>Fed officials said the AI buildout could cause near-term inflation (memory and laptops up ~<b>20%</b>); Melvin warns mortgage rates could approach 8% by next week.</li><li><span class="dot" style="background:#93711b;"></span>Martin is more bearish: airlines, machinery, homebuilders and the Russell 2000 keep falling, so capex alone cannot lift everything; he holds <b>20%</b> cash and may de-risk more.</li><li><span class="dot" style="background:#93711b;"></span>Kyle: sentiment indicators are fairly bearish, not euphoric, despite prices near highs; he sees a market climbing a wall of worry.</li><li><span class="dot" style="background:#93711b;"></span>Melvin argues Bessent has to bring yields down because the US must refinance almost <b>$10T</b> of debt this year and cannot do it at 7-8%; he also cites midterms as a reason policy favors a strong market.</li><li><span class="dot" style="background:#93711b;"></span>Kyle cites Elon Musk and an unnamed Fed figure expecting GDP growth to double from <b>2%</b> to 4% next year; he sees no 2022-style long bear market, only possibly a pullback.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Melvin: market closed red despite Nvidia's <b>$150B buyback</b>, Meta pushing Muse into enterprise and a SpaceX Starship milestone; the 10-year briefly hit ~5.25%, a 19-year high.</li><li><span class="dot" style="background:#8a6918;"></span>Oil held above <b>$92, </b>September flash PMI hit a 5-year high, Dallas manufacturing showed higher growth and inflation, and consumer spending and the labor market held up — all raise Fed-hike risk.</li><li><span class="dot" style="background:#8a6918;"></span>Fed officials said the AI buildout could cause near-term inflation (memory and laptops up ~<b>20%</b>); Melvin warns mortgage rates could approach 8% by next week.</li><li><span class="dot" style="background:#8a6918;"></span>Martin is more bearish: airlines, machinery, homebuilders and the Russell 2000 keep falling, so capex alone cannot lift everything; he holds <b>20%</b> cash and may de-risk more.</li><li><span class="dot" style="background:#8a6918;"></span>Kyle: sentiment indicators are fairly bearish, not euphoric, despite prices near highs; he sees a market climbing a wall of worry.</li><li><span class="dot" style="background:#8a6918;"></span>Melvin argues Bessent has to bring yields down because the US must refinance almost <b>$10T</b> of debt this year and cannot do it at 7-8%; he also cites midterms as a reason policy favors a strong market.</li><li><span class="dot" style="background:#8a6918;"></span>Kyle cites Elon Musk and an unnamed Fed figure expecting GDP growth to double from <b>2%</b> to 4% next year; he sees no 2022-style long bear market, only possibly a pullback.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I think there's absolutely no way we can have a drawn out bear market at this pace of growth, because it's not just growth of capex, it is growth of revenues.&#8221;<cite>— Kyle</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Announced a $150B buyback; stock hasn't moved on it.</span></div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I think there's absolutely no way we can have a drawn out bear market at this pace of growth, because it's not just growth of capex, it is growth of revenues.&#8221;<cite>— Kyle</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Announced a $150B buyback; stock hasn't moved on it.</span></div></div>
       
     </div>
   </div>
@@ -183,44 +192,44 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>AMD (AMD)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Last year's 6 GW OpenAI GPU deal lifted it 24%; Kyle expects more such deals.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Kyle is a co-owner of Milk Road, which sells portfolio access; he says he uses Grok's agent heavily, while Martin and Vincent have been the bearish voices on OpenAI.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>AMD (AMD)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Last year's 6 GW OpenAI GPU deal lifted it 24%; Kyle expects more such deals.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Kyle is a co-owner of Milk Road, which sells portfolio access; he says he uses Grok's agent heavily, while Martin and Vincent have been the bearish voices on OpenAI.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="frontier-risk">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">CONCENTRATION RISK IN FRONTIER LABS</span><span class="ttag">ai-infra</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Vincent and Martin's frontier-lab risk list, and Kyle's diversification rebuttal</h2>
+  <h2 style="border-left:4px solid #8a6918;">Vincent and Martin's frontier-lab risk list, and Kyle's diversification rebuttal</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">The bear case is that compute demand rests on two heavily leveraged customers, while the bull case says new buyers diversify the demand.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Vincent: Anthropic's IPO numbers (via Reuters) show ~<b>$518B</b> of planned AI infrastructure spend, ~80% committed, which took a key risk off the table that day.</li><li><span class="dot" style="background:#93711b;"></span>He flags that <b>25%</b> of Anthropic's revenue came from two customers (end-2025 data); his guess is Microsoft and Cursor, and Cursor's integration into SpaceX could move that demand.</li><li><span class="dot" style="background:#93711b;"></span>From a podcast he heard, ~<b>25%</b> of frontier AI revenue comes from venture-funded startups, which a rate-hike cycle could hit.</li><li><span class="dot" style="background:#93711b;"></span>Vincent: with 40-<b>60%</b>+ of a portfolio in frontier-linked names, taking some chips off the table makes sense.</li><li><span class="dot" style="background:#93711b;"></span>Martin cites SemiAnalysis: OpenAI and Anthropic could buy 40-<b>50%</b> of next year's new compute, so even the expectation of trouble could trigger a selloff.</li><li><span class="dot" style="background:#93711b;"></span>Kyle's rebuttal: if SpaceX/xAI and Meta take a larger share, the buyers get bigger with other revenue (rocket launches, Starlink, a multi-hundred-billion-dollar ad business); Vincent agrees diversification is good but adoption of Meta's and xAI's agents is the unknown.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Vincent: Anthropic's IPO numbers (via Reuters) show ~<b>$518B</b> of planned AI infrastructure spend, ~80% committed, which took a key risk off the table that day.</li><li><span class="dot" style="background:#8a6918;"></span>He flags that <b>25%</b> of Anthropic's revenue came from two customers (end-2025 data); his guess is Microsoft and Cursor, and Cursor's integration into SpaceX could move that demand.</li><li><span class="dot" style="background:#8a6918;"></span>From a podcast he heard, ~<b>25%</b> of frontier AI revenue comes from venture-funded startups, which a rate-hike cycle could hit.</li><li><span class="dot" style="background:#8a6918;"></span>Vincent: with 40-<b>60%</b>+ of a portfolio in frontier-linked names, taking some chips off the table makes sense.</li><li><span class="dot" style="background:#8a6918;"></span>Martin cites SemiAnalysis: OpenAI and Anthropic could buy 40-<b>50%</b> of next year's new compute, so even the expectation of trouble could trigger a selloff.</li><li><span class="dot" style="background:#8a6918;"></span>Kyle's rebuttal: if SpaceX/xAI and Meta take a larger share, the buyers get bigger with other revenue (rocket launches, Starlink, a multi-hundred-billion-dollar ad business); Vincent agrees diversification is good but adoption of Meta's and xAI's agents is the unknown.</li></ul>
     </div>
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Vincent and Martin hold large AI allocations themselves; their warnings are partly portfolio-sizing advice.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Vincent and Martin hold large AI allocations themselves; their warnings are partly portfolio-sizing advice.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="agents-vs-saas">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">SOFTWARE DROPPED 3-4% ON META ENTERPRISE LAUNCH</span><span class="ttag">software</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Agents versus SaaS: round-two selloff or buy the dip?</h2>
+  <h2 style="border-left:4px solid #8a6918;">Agents versus SaaS: round-two selloff or buy the dip?</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Melvin expects another software selloff as labs go after enterprise; Kyle and Vincent say agents will use existing software and SaaS survives.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Meta launched its enterprise platform and Muse push earlier that week; software stocks dropped 3-<b>4%</b> the day before, echoing the earlier selloff when Anthropic went after legal and financial services.</li><li><span class="dot" style="background:#93711b;"></span>Melvin: seat-based models break when agents use Salesforce or ServiceNow on a person's behalf; he expects some names to be decimated again.</li><li><span class="dot" style="background:#93711b;"></span>Kyle: more agents means more businesses and more SaaS needed; Salesforce's Agentforce is its fastest-growing product, built on usage, and Grok's bot now runs inside Slack.</li><li><span class="dot" style="background:#93711b;"></span>Kyle adds the labs must build on the application layer rather than just resell tokens; the risk is that OpenAI or Anthropic rebuild SaaS tools in-house.</li><li><span class="dot" style="background:#93711b;"></span>Martin's near-term worry: the market will group all software together and sell it, as earlier this year, and many stocks are still down 50-<b>60%</b> even among the good ones.</li><li><span class="dot" style="background:#93711b;"></span>Vincent: agents are rational and the world is compute constrained, so they will use legacy software rather than rebuild it; he would buy the dip, and billions of agents will use existing tools.</li><li><span class="dot" style="background:#93711b;"></span>Martin and Vincent argue Salesforce and ServiceNow are embedded data companies the labs cannot easily displace; Kyle counters that Claude and OpenAI are also integrated everywhere.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Meta launched its enterprise platform and Muse push earlier that week; software stocks dropped 3-<b>4%</b> the day before, echoing the earlier selloff when Anthropic went after legal and financial services.</li><li><span class="dot" style="background:#8a6918;"></span>Melvin: seat-based models break when agents use Salesforce or ServiceNow on a person's behalf; he expects some names to be decimated again.</li><li><span class="dot" style="background:#8a6918;"></span>Kyle: more agents means more businesses and more SaaS needed; Salesforce's Agentforce is its fastest-growing product, built on usage, and Grok's bot now runs inside Slack.</li><li><span class="dot" style="background:#8a6918;"></span>Kyle adds the labs must build on the application layer rather than just resell tokens; the risk is that OpenAI or Anthropic rebuild SaaS tools in-house.</li><li><span class="dot" style="background:#8a6918;"></span>Martin's near-term worry: the market will group all software together and sell it, as earlier this year, and many stocks are still down 50-<b>60%</b> even among the good ones.</li><li><span class="dot" style="background:#8a6918;"></span>Vincent: agents are rational and the world is compute constrained, so they will use legacy software rather than rebuild it; he would buy the dip, and billions of agents will use existing tools.</li><li><span class="dot" style="background:#8a6918;"></span>Martin and Vincent argue Salesforce and ServiceNow are embedded data companies the labs cannot easily displace; Kyle counters that Claude and OpenAI are also integrated everywhere.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;SAS is not dead by any means. I think we need more SAS as a result of using agents.&#8221;<cite>— Kyle</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;SAS is not dead by any means. I think we need more SAS as a result of using agents.&#8221;<cite>— Kyle</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Salesforce (CRM)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Agentforce is its fastest-growing product; agents run inside Slack.</span></div><div class="namechip"><b>ServiceNow (NOW)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Embedded workflow data company; exposed to the SaaS sentiment.</span></div></div>
       
     </div>
@@ -240,8 +249,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · long-term</span></b><span>Kyle's top long-term moat: infrastructure, space compute, Terafab; Anthropic deal up to $84B.</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Muse and enterprise push, distribution and trust; stock up ~45% in two weeks.</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · long-term</span></b><span>Kyle says SpaceX and Tesla are set up for the long term.</span></div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#93711b;">UNCERTAIN · Low</span></b><span>At all-time highs but Siri seen as weak; could still ship agents.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Melvin owns Meta; Kyle says Grok is built into his Tesla and he uses it daily, which colors his SpaceX/xAI enthusiasm.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · long-term</span></b><span>Kyle's top long-term moat: infrastructure, space compute, Terafab; Anthropic deal up to $84B.</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Muse and enterprise push, distribution and trust; stock up ~45% in two weeks.</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · long-term</span></b><span>Kyle says SpaceX and Tesla are set up for the long term.</span></div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#8a6918;">UNCERTAIN · Low</span></b><span>At all-time highs but Siri seen as weak; could still ship agents.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Melvin owns Meta; Kyle says Grok is built into his Tesla and he uses it daily, which colors his SpaceX/xAI enthusiasm.</div></div>
     </div>
   </div>
 </section>
@@ -259,12 +268,13 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Micron (MU)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · near-term (earnings)</span></b><span>Reports Wednesday; Melvin expects a blowout, stock reaction a coin toss.</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>$150B buyback of ~$250B over 18 months used as a buyback-impact reference.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Melvin published a Micron note on the Milk Road Pro platform with his estimate, so his forecast is also a product call.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Micron (MU)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · near-term (earnings)</span></b><span>Reports Wednesday; Melvin expects a blowout, stock reaction a coin toss.</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>$150B buyback of ~$250B over 18 months used as a buyback-impact reference.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Melvin published a Micron note on the Milk Road Pro platform with his estimate, so his forecast is also a product call.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

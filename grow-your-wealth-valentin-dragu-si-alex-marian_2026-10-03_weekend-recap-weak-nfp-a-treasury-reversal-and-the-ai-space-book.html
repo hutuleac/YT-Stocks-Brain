@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="nfp-rally">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Constructive, not euphoric</span>
+    <span class="badge" style="background:#8a6918;">Constructive, not euphoric</span>
     <span class="theme-status">FRIDAY OCT 2 SESSION</span><span class="ttag">macro-rates</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">A weak NFP gave the Fed a pause, but the rally is narrow</h2>
+  <h2 style="border-left:4px solid #8a6918;">A weak NFP gave the Fed a pause, but the rally is narrow</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Cooling without recession is the Goldilocks setup, yet only the index, not the market, confirmed it.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>NFP: <b>29,000</b> jobs vs ~84-90k consensus and 133k in August; July/August revisions cut another ~60k. Unemployment 4.2%, wages +0.1% m/m and 3.0% y/y, participation 61.8%, claims 197k.</li><li><span class="dot" style="background:#93711b;"></span>Closes: S&amp;P 500 7,722.72 (+<b>0.73%</b>), Nasdaq Composite 27,190.86 (+1.19%), Dow 51,176.96 (+0.49%), Russell 2000 2,832.90 (+0.9%); VIX ~15.3 (-6%).</li><li><span class="dot" style="background:#93711b;"></span>Chain he lays out: weaker NFP, less wage pressure, lower hike odds, lower short yields, lower discount rate, so growth and AI outperform. Hike probability ~17-<b>20%</b> from &gt;60% a week before.</li><li><span class="dot" style="background:#93711b;"></span>Limit: payrolls at zero or negative, unemployment 4.4-<b>4.5%</b> and a weakening consumer would end the 'bad news is good news' regime. He describes the labor market as 'low hire, low fire'.</li><li><span class="dot" style="background:#93711b;"></span>Breadth: NYSE advancers/decliners ~1.6:1, Nasdaq ~1.4:1, NYSE volume ~7% above one-month average. But only ~6% of Nasdaq-100 hit highs and Nasdaq had <b>290</b> lows vs 136 highs.</li><li><span class="dot" style="background:#93711b;"></span>For a healthy Q4 he wants three things together: Nasdaq at new highs, expanding new highs, and a rising share of stocks above key moving averages.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>NFP: <b>29,000</b> jobs vs ~84-90k consensus and 133k in August; July/August revisions cut another ~60k. Unemployment 4.2%, wages +0.1% m/m and 3.0% y/y, participation 61.8%, claims 197k.</li><li><span class="dot" style="background:#8a6918;"></span>Closes: S&amp;P 500 7,722.72 (+<b>0.73%</b>), Nasdaq Composite 27,190.86 (+1.19%), Dow 51,176.96 (+0.49%), Russell 2000 2,832.90 (+0.9%); VIX ~15.3 (-6%).</li><li><span class="dot" style="background:#8a6918;"></span>Chain he lays out: weaker NFP, less wage pressure, lower hike odds, lower short yields, lower discount rate, so growth and AI outperform. Hike probability ~17-<b>20%</b> from &gt;60% a week before.</li><li><span class="dot" style="background:#8a6918;"></span>Limit: payrolls at zero or negative, unemployment 4.4-<b>4.5%</b> and a weakening consumer would end the 'bad news is good news' regime. He describes the labor market as 'low hire, low fire'.</li><li><span class="dot" style="background:#8a6918;"></span>Breadth: NYSE advancers/decliners ~1.6:1, Nasdaq ~1.4:1, NYSE volume ~7% above one-month average. But only ~6% of Nasdaq-100 hit highs and Nasdaq had <b>290</b> lows vs 136 highs.</li><li><span class="dot" style="background:#8a6918;"></span>For a healthy Q4 he wants three things together: Nasdaq at new highs, expanding new highs, and a rising share of stocks above key moving averages.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Fed risk a scazut. Duration risk nu a disparut.&#8221;<cite>— Valentin Dragu</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Fed risk a scazut. Duration risk nu a disparut.&#8221;<cite>— Valentin Dragu</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Valentin runs the paid GYW community and holds most names he discusses (see the portfolio themes); the levels are his own working framework.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Valentin runs the paid GYW community and holds most names he discusses (see the portfolio themes); the levels are his own working framework.</div></div>
     </div>
   </div>
 </section>
@@ -203,26 +212,26 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Broadcom (AVGO)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Held; rotated in from AppLovin; defended $346-350, watching $360-365.</span></div><div class="namechip"><b>AppLovin (APP)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Rotated out; fell nine straight sessions on the Unity ad-data ruling.</span></div><div class="namechip"><b>AMD<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; World Labs and Helios/MI455X orders; profit-taking planned after the run.</span></div><div class="namechip"><b>Nebius (NBIS)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; $247-250 breakout test.</span></div><div class="namechip"><b>IREN<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; $40-42 support.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Valentin owns AVGO, AMD, NBIS and IREN and says AVGO is one of GYW's main AI exposures.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Valentin owns AVGO, AMD, NBIS and IREN and says AVGO is one of GYW's main AI exposures.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="platforms-fintech">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Holding</span>
+    <span class="badge" style="background:#8a6918;">Holding</span>
     <span class="theme-status">META, PLTR, SOFI, HOOD</span><span class="ttag">software</span><span class="ttag">finance</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Meta, Palantir, SoFi and Robinhood: macro helps, execution decides</h2>
+  <h2 style="border-left:4px solid #8a6918;">Meta, Palantir, SoFi and Robinhood: macro helps, execution decides</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Lower Fed risk helps valuations; each name still has a stated proof point.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span><b>Meta</b>: extending into enterprise AI, a different market with longer sales cycles and rivals (Microsoft, Google, Amazon, Palantir). Support $700-715, resistance $750, then $775-780.</li><li><span class="dot" style="background:#93711b;"></span><b>Palantir</b>: valuation discipline mandatory; support $182-185, resistance $194-195.</li><li><span class="dot" style="background:#93711b;"></span><b>SoFi</b>: lower cost of capital helps, but 29k jobs and 3% wages hint at slower consumer revenue. He watches credit quality and delinquencies; support $15.50-16.</li><li><span class="dot" style="background:#93711b;"></span><b>Robinhood</b>: Robinhood Agents, weekend trading on select stocks, perpetual futures, event products; 150,000+ agentic-trading accounts calling the platform tools ~30M times a day. Q3 report on Oct 27. Support $112-116, resistance $120-122.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span><b>Meta</b>: extending into enterprise AI, a different market with longer sales cycles and rivals (Microsoft, Google, Amazon, Palantir). Support $700-715, resistance $750, then $775-780.</li><li><span class="dot" style="background:#8a6918;"></span><b>Palantir</b>: valuation discipline mandatory; support $182-185, resistance $194-195.</li><li><span class="dot" style="background:#8a6918;"></span><b>SoFi</b>: lower cost of capital helps, but 29k jobs and 3% wages hint at slower consumer revenue. He watches credit quality and delinquencies; support $15.50-16.</li><li><span class="dot" style="background:#8a6918;"></span><b>Robinhood</b>: Robinhood Agents, weekend trading on select stocks, perpetual futures, event products; 150,000+ agentic-trading accounts calling the platform tools ~30M times a day. Q3 report on Oct 27. Support $112-116, resistance $120-122.</li></ul>
     </div>
     <div class="theme-side">
       
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Enterprise AI expansion; funds capex internally.</span></div><div class="namechip"><b>Palantir (PLTR)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Strong enterprise/government AI, valuation-sensitive.</span></div><div class="namechip"><b>SoFi (SOFI)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Cost-of-capital relief vs consumer-credit risk.</span></div><div class="namechip"><b>Robinhood (HOOD)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Agents, weekend trading, perpetuals; Q3 report Oct 27.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Valentin holds these names.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Valentin holds these names.</div></div>
     </div>
   </div>
 </section>
@@ -241,7 +250,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Nu am ezitat, nu am asteptat un pret mai bun, nu am facut calcule de o ora. Am apasat butonul.&#8221;<cite>— Valentin Dragu</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX (SPCX)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · High · within 2 years</span></b><span>Bought 100 + 28 shares; Falcon cash flow plus Starship optionality.</span></div><div class="namechip"><b>Rocket Lab (RKLB)<span class="stance" style="background:#3f6b2e;">OWNS · High · within 2 years</span></b><span>Held; Synspective backlog.</span></div><div class="namechip"><b>AST SpaceMobile (ASTS)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · High · within 2 years</span></b><span>Bought 10 shares on GYW500.</span></div><div class="namechip"><b>Ondas (ONDS)<span class="stance" style="background:#3f6b2e;">OWNS · Medium · within 2 years</span></b><span>Held; dilution is the key variable.</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; Q3 deliveries beat, margins unknown.</span></div><div class="namechip"><b>Centrus Energy (LEU)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; HALEU thesis, weak trend.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Valentin bought SPCX, PL and ASTS the day before and owns the other names here; his horizon view is a profit on SPCX, RKLB, ASTS and ONDS 'no more than the next 2 years'.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Valentin bought SPCX, PL and ASTS the day before and owns the other names here; his horizon view is a profit on SPCX, RKLB, ASTS and ONDS 'no more than the next 2 years'.</div></div>
     </div>
   </div>
 </section>
@@ -260,11 +269,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;Cash-ul nu este bearish. Cash-ul este optionalitate fara presiune.&#8221;<cite>— Valentin Dragu</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The 'follow Davos/Bilderberg' idea is a personal heuristic stated without sourcing.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The 'follow Davos/Bilderberg' idea is a personal heuristic stated without sourcing.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

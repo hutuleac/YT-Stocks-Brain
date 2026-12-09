@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="anthropic-s1">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">Confirmed event</span>
@@ -164,46 +173,46 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;AI is a money printing machine. And the person with the biggest one is Anthropic.&#8221;<cite>— Jason Calacanis</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic (ANT)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · IPO week of Nov 16, 2026</span></b><span>S-1 filed; $16.3B H1 revenue, $1.6B adjusted operating profit, IPO targeted Nov 16 at $1.5-2T</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Holder of Anthropic convertible notes whose re-marking drove the paper loss</span></div><div class="namechip"><b>SpaceX (SPCX)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>June IPO record that Anthropic's raise would likely top</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>In a compute-securing race with Anthropic</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">John Nay is unsure of the exact &gt;$10M customer count ('200, 250 or something like that'); the Q3 figure is Jason's read of the filing, framed as an estimate.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic (ANT)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · IPO week of Nov 16, 2026</span></b><span>S-1 filed; $16.3B H1 revenue, $1.6B adjusted operating profit, IPO targeted Nov 16 at $1.5-2T</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Holder of Anthropic convertible notes whose re-marking drove the paper loss</span></div><div class="namechip"><b>SpaceX (SPCX)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>June IPO record that Anthropic's raise would likely top</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>In a compute-securing race with Anthropic</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">John Nay is unsure of the exact &gt;$10M customer count ('200, 250 or something like that'); the Q3 figure is Jason's read of the filing, framed as an estimate.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="data-access-gap">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">PANEL SPLIT — MODELS READY VS MODELS NOT YET THERE</span><span class="ttag">software</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">The adoption gap is data access, not model capability</h2>
+  <h2 style="border-left:4px solid #8a6918;">The adoption gap is data access, not model capability</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Andy Berman argues the models are already capable enough for most work and enterprises are simply not wiring them to their data; John Nay thinks agent-run workflows still need more intelligence.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Gallup (earlier this year): <b>12%</b> of employed US adults use AI nearly daily; updated chart shows 50% have touched it, 30% frequent, 15% daily — Jason had guessed 20-30% of knowledge workers.</li><li><span class="dot" style="background:#93711b;"></span>Andy: outside the Valley, companies are '2-<b>3%</b>' of where they should be; most of the Fortune 1000 hasn't connected an LLM to tools; real tool calling only arrived 'at Christmas last year'.</li><li><span class="dot" style="background:#93711b;"></span>Most people still use AI 'to proofread their email and clean up Word documents'.</li><li><span class="dot" style="background:#93711b;"></span>John: as a copilot we've likely hit a plateau on needed intelligence; restructuring workflows around parallel agents needs more, and 'we're not even quite there yet'.</li><li><span class="dot" style="background:#93711b;"></span>Andy disagrees: tool calling and agentic capability are there — few companies allow agents in prod or give access to data; the Fortune 500 unlock is connecting Snowflake / Databricks warehouses with per-user permissions.</li><li><span class="dot" style="background:#93711b;"></span><b>Self-driving companies</b>: a fleet of possibly millions of agents working toward a goal — Andy puts it 2 to 10 years out.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Gallup (earlier this year): <b>12%</b> of employed US adults use AI nearly daily; updated chart shows 50% have touched it, 30% frequent, 15% daily — Jason had guessed 20-30% of knowledge workers.</li><li><span class="dot" style="background:#8a6918;"></span>Andy: outside the Valley, companies are '2-<b>3%</b>' of where they should be; most of the Fortune 1000 hasn't connected an LLM to tools; real tool calling only arrived 'at Christmas last year'.</li><li><span class="dot" style="background:#8a6918;"></span>Most people still use AI 'to proofread their email and clean up Word documents'.</li><li><span class="dot" style="background:#8a6918;"></span>John: as a copilot we've likely hit a plateau on needed intelligence; restructuring workflows around parallel agents needs more, and 'we're not even quite there yet'.</li><li><span class="dot" style="background:#8a6918;"></span>Andy disagrees: tool calling and agentic capability are there — few companies allow agents in prod or give access to data; the Fortune 500 unlock is connecting Snowflake / Databricks warehouses with per-user permissions.</li><li><span class="dot" style="background:#8a6918;"></span><b>Self-driving companies</b>: a fleet of possibly millions of agents working toward a goal — Andy puts it 2 to 10 years out.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;An LLM without access to the right tools and resources, and specifically the data sources, which most companies will not give access to today, is almost useless.&#8221;<cite>— Andy Berman</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>RunLayer<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Andy Berman's enterprise AI control layer: permissions, runtime security, spend tracking for agents/MCP</span></div><div class="namechip"><b>Snowflake (SNOW)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Enterprise data warehouse Andy says must be wired to LLMs for real ROI</span></div><div class="namechip"><b>Databricks<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Named alongside Snowflake as the warehouse layer to connect</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Andy runs RunLayer, which sells the enterprise control layer for connecting agents and MCP servers to company data — his 'data is the blocker' thesis is also his product pitch.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;An LLM without access to the right tools and resources, and specifically the data sources, which most companies will not give access to today, is almost useless.&#8221;<cite>— Andy Berman</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>RunLayer<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Andy Berman's enterprise AI control layer: permissions, runtime security, spend tracking for agents/MCP</span></div><div class="namechip"><b>Snowflake (SNOW)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Enterprise data warehouse Andy says must be wired to LLMs for real ROI</span></div><div class="namechip"><b>Databricks<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Named alongside Snowflake as the warehouse layer to connect</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Andy runs RunLayer, which sells the enterprise control layer for connecting agents and MCP servers to company data — his 'data is the blocker' thesis is also his product pitch.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="token-economics">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Open question</span>
+    <span class="badge" style="background:#8a6918;">Open question</span>
     <span class="theme-status">FALLING TOKEN PRICES · BUSINESSES DOWNSHIFTING MODELS</span><span class="ttag">ai-infra</span><span class="ttag">software</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Cheaper tokens, downshifted models and the search for a post-token business model</h2>
+  <h2 style="border-left:4px solid #8a6918;">Cheaper tokens, downshifted models and the search for a post-token business model</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">If even token-maxing firms steer staff to the third-best model, the labs' revenue may have to come from bundling or outcome-based pricing rather than raw token spend.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Andy's rule since 2023: 'assume the token prices will always go down' — Fable, Astra, Opus and Sol 6.1 are 'good enough for almost every workflow'.</li><li><span class="dot" style="background:#93711b;"></span>Jason never uses Fable; '5.5' is perfect most of the time, and his CFO tells staff in Slack to switch to a cheaper model — 'the third best model at a venture capital firm where everybody's token maxing'.</li><li><span class="dot" style="background:#93711b;"></span>Agents will raise token use ('100x tokens?') — Andy: sub-agents and downscoping help; Q2's large token bills came without ROI because the data wasn't connected.</li><li><span class="dot" style="background:#93711b;"></span>John's open question: will labs move to <b>outcome-based pricing</b> (a Sierra-style per-conversation model) or build their own businesses, e.g. a biotech, that don't depend on tokens?</li><li><span class="dot" style="background:#93711b;"></span>Jason: labs bundle like Microsoft — +<b>$5 </b>or +$10/user is a shrug for a small firm, but 'they could probably extract $50 a month from real designers'.</li><li><span class="dot" style="background:#93711b;"></span>Claude now spans design, motion and a Notion-like suite; Lon: the more work lives there, the harder to leave — Andy: 'it becomes the G Suite we always wanted'.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Andy's rule since 2023: 'assume the token prices will always go down' — Fable, Astra, Opus and Sol 6.1 are 'good enough for almost every workflow'.</li><li><span class="dot" style="background:#8a6918;"></span>Jason never uses Fable; '5.5' is perfect most of the time, and his CFO tells staff in Slack to switch to a cheaper model — 'the third best model at a venture capital firm where everybody's token maxing'.</li><li><span class="dot" style="background:#8a6918;"></span>Agents will raise token use ('100x tokens?') — Andy: sub-agents and downscoping help; Q2's large token bills came without ROI because the data wasn't connected.</li><li><span class="dot" style="background:#8a6918;"></span>John's open question: will labs move to <b>outcome-based pricing</b> (a Sierra-style per-conversation model) or build their own businesses, e.g. a biotech, that don't depend on tokens?</li><li><span class="dot" style="background:#8a6918;"></span>Jason: labs bundle like Microsoft — +<b>$5 </b>or +$10/user is a shrug for a small firm, but 'they could probably extract $50 a month from real designers'.</li><li><span class="dot" style="background:#8a6918;"></span>Claude now spans design, motion and a Notion-like suite; Lon: the more work lives there, the harder to leave — Andy: 'it becomes the G Suite we always wanted'.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I guess tokens and charging on a token usage with tiers like they do is the new bundling.&#8221;<cite>— Jason Calacanis</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Sierra<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Example of per-outcome (per-conversation) pricing John suggests labs could adopt</span></div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Historic bundling model Jason compares Anthropic's product strategy to</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Jason's counterpoint to lock-in: 'AI could be the ultimate export tool' — a rival could offer one button to pull everything out.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I guess tokens and charging on a token usage with tiers like they do is the new bundling.&#8221;<cite>— Jason Calacanis</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Sierra<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Example of per-outcome (per-conversation) pricing John suggests labs could adopt</span></div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Historic bundling model Jason compares Anthropic's product strategy to</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Jason's counterpoint to lock-in: 'AI could be the ultimate export tool' — a rival could offer one button to pull everything out.</div></div>
     </div>
   </div>
 </section>
@@ -221,26 +230,26 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I think we're going to see the utilization of these products by non-technical people go like 10x in the next year or so.&#8221;<cite>— Jason Calacanis</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Google (GOOGL)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Jason: Gemini is great but under-pushed; agentic desktop app clunky</span></div><div class="namechip"><b>Perplexity<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Comet browser 'hasn't really advanced' to the open agent browser Jason wants</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The 'unhinged browser' explicitly means ignoring sites' terms of service; Jason accepts the account-ban risk, and Andy notes legal entities that enable ToS breaks may carry liability.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Google (GOOGL)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Jason: Gemini is great but under-pushed; agentic desktop app clunky</span></div><div class="namechip"><b>Perplexity<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Comet browser 'hasn't really advanced' to the open agent browser Jason wants</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The 'unhinged browser' explicitly means ignoring sites' terms of service; Jason accepts the account-ban risk, and Andy notes legal entities that enable ToS breaks may carry liability.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="jobs-junior-pipeline">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">MICROSOFT BUYOUT OFFER · FEWER, STRONGER JUNIORS</span><span class="ttag">career</span><span class="ttag">software</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Microsoft's 60,000-person buyout and the shrinking junior pipeline</h2>
+  <h2 style="border-left:4px solid #8a6918;">Microsoft's 60,000-person buyout and the shrinking junior pipeline</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Jason reads Microsoft's buyout as 'superintelligence stasis' — flat headcount, soaring output — and the panel debates whether junior roles survive.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Microsoft offered a buyout to 60,000 employees — roughly one in five of ~240,000 (Lon: more than a quarter of its global workforce); Jason expects ~<b>10%</b> to take it, others say 5-20%.</li><li><span class="dot" style="background:#93711b;"></span>Revenue per Microsoft employee went from ~$900,000 five years ago to close to <b>$2M</b>.</li><li><span class="dot" style="background:#93711b;"></span>Jason: tools improve 2-3x a year; 'even if they just get <b>50%</b> better every year' it's like 50% more staff — so companies stay the same size.</li><li><span class="dot" style="background:#93711b;"></span>Jason's new law firm (one of the larger venture firms) pitched '20,000 skills that we've built in Claude' for cap financings.</li><li><span class="dot" style="background:#93711b;"></span>John: associate work is being automated, so associates move up to strategy — running deal simulations with agents; Norm still hires entry-level people out of law school.</li><li><span class="dot" style="background:#93711b;"></span>Andy: high-income knowledge work will hire <b>a fourth</b> of the juniors it used to, with the bar rising from top 10% to top 1% and verbal communication the differentiator.</li><li><span class="dot" style="background:#93711b;"></span>Jason's worry: Goldman-style hazing and the Katzenberg 'come in Saturday' memo built the pipeline — fill that bridge with meat proxies and it collapses.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Microsoft offered a buyout to 60,000 employees — roughly one in five of ~240,000 (Lon: more than a quarter of its global workforce); Jason expects ~<b>10%</b> to take it, others say 5-20%.</li><li><span class="dot" style="background:#8a6918;"></span>Revenue per Microsoft employee went from ~$900,000 five years ago to close to <b>$2M</b>.</li><li><span class="dot" style="background:#8a6918;"></span>Jason: tools improve 2-3x a year; 'even if they just get <b>50%</b> better every year' it's like 50% more staff — so companies stay the same size.</li><li><span class="dot" style="background:#8a6918;"></span>Jason's new law firm (one of the larger venture firms) pitched '20,000 skills that we've built in Claude' for cap financings.</li><li><span class="dot" style="background:#8a6918;"></span>John: associate work is being automated, so associates move up to strategy — running deal simulations with agents; Norm still hires entry-level people out of law school.</li><li><span class="dot" style="background:#8a6918;"></span>Andy: high-income knowledge work will hire <b>a fourth</b> of the juniors it used to, with the bar rising from top 10% to top 1% and verbal communication the differentiator.</li><li><span class="dot" style="background:#8a6918;"></span>Jason's worry: Goldman-style hazing and the Katzenberg 'come in Saturday' memo built the pipeline — fill that bridge with meat proxies and it collapses.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I don't think these are exactly AI layoffs. I think these are super intelligence stasis&#8221;<cite>— Jason Calacanis</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Buyout offered to 60,000 staff; revenue per employee near $2M</span></div><div class="namechip"><b>Norm AI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>John Nay's compliance/legal agent company with affiliated AI-native firm Norm Law; still hiring out of law school</span></div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I don't think these are exactly AI layoffs. I think these are super intelligence stasis&#8221;<cite>— Jason Calacanis</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Buyout offered to 60,000 staff; revenue per employee near $2M</span></div><div class="namechip"><b>Norm AI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>John Nay's compliance/legal agent company with affiliated AI-native firm Norm Law; still hiring out of law school</span></div></div>
       
     </div>
   </div>
@@ -278,8 +287,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;everybody is just kind of turning a blind eye to this performative AI slop degree.&#8221;<cite>— Jason Calacanis</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Alpha School<span class="stance" style="background:#93711b;">UNCERTAIN · Low</span></b><span>AI-led private school; NYT data shows strong scores but missed 2x growth target</span></div><div class="namechip"><b>New York Times (NYT)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Reviewed Alpha School's internal data</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Jason concedes his kids are 'in a unique situation since their dad's an angel investor' — the fund-their-businesses alternative isn't general advice. Alpha School did not respond to the Times.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Alpha School<span class="stance" style="background:#8a6918;">UNCERTAIN · Low</span></b><span>AI-led private school; NYT data shows strong scores but missed 2x growth target</span></div><div class="namechip"><b>New York Times (NYT)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Reviewed Alpha School's internal data</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Jason concedes his kids are 'in a unique situation since their dad's an angel investor' — the fund-their-businesses alternative isn't general advice. Alpha School did not respond to the Times.</div></div>
     </div>
   </div>
 </section>
@@ -297,12 +306,13 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;what has Open Source become for the last five years? It's become a way to ship products for AWS.&#8221;<cite>— Andy Berman</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Reddit (RDDT)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Host of the r/opensource AI ban and the r/TrueOpenSource split</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Reddit (RDDT)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Host of the r/opensource AI ban and the r/TrueOpenSource split</span></div></div>
       
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

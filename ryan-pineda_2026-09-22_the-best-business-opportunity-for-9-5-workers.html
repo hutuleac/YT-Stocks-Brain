@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="water-arbitrage">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">Personal story</span>
@@ -165,7 +174,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;It's not about water, right? It's about the margin, the economics of the model.&#8221;<cite>— Parker Smith</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Parker sells the program that teaches this model; the figures are his own business's.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Parker sells the program that teaches this model; the figures are his own business's.</div></div>
     </div>
   </div>
 </section>
@@ -191,19 +200,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="business-side">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Framework</span>
+    <span class="badge" style="background:#8a6918;">Framework</span>
     <span class="theme-status">150+ CLIENTS — HOME SERVICE EXPERTS</span><span class="ttag">career</span><span class="ttag">robotics</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">The business side of blue-collar is the real gap</h2>
+  <h2 style="border-left:4px solid #8a6918;">The business side of blue-collar is the real gap</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Accounting, marketing, sales and hiring skills from a 9-5 transfer directly. What stalls people is picking a market and a service, so Home Service Experts sells the infrastructure and takes a share of revenue.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>The three usual paths each fail: start from zero (too daunting); <b>buy an SMB</b> (good deals are gone, LoopNet and BizBuySell show the same listings, six months of diligence ends in key-man risk); or franchise (territory, branding and pricing restrictions).</li><li><span class="dot" style="background:#93711b;"></span>Brian is the live example: talking to an AC company asking <b>$5M</b> with seller financing. Parker calls the "buy from a retiring boomer" advice (Codie Sanchez) not flawed but unrealistic.</li><li><span class="dot" style="background:#93711b;"></span>Parker's path: ~<b>$10,000 </b>to start plus ~$5,000 of ad spend, "$20,000 tops", then a 30-day ramp, market analysis and a defined wedge. Going solo it can be ~$1,000 (a 50% deposit buys the equipment); $30,000-50,000 is plenty to target $250k net in 12 months.</li><li><span class="dot" style="background:#93711b;"></span>He says clients with full-time jobs do <b>$100,000 a month</b> at 35% margins (~$350,000+ EBITDA a year).</li><li><span class="dot" style="background:#93711b;"></span>Each niche gets dedicated training; the top-performing ad from his own businesses goes to every client's Meta account that week.</li><li><span class="dot" style="background:#93711b;"></span><b>Why now</b>: an aging population of service providers is phasing out with far fewer young replacements. A 500-review moat locks in the area before the landscape shifts.</li><li><span class="dot" style="background:#93711b;"></span>AI risk is low: Parker says we are "decades away" from a robot electrician or crawl-space trenching. Cleaning goes first, and affluent buyers will then pay extra for humans.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>The three usual paths each fail: start from zero (too daunting); <b>buy an SMB</b> (good deals are gone, LoopNet and BizBuySell show the same listings, six months of diligence ends in key-man risk); or franchise (territory, branding and pricing restrictions).</li><li><span class="dot" style="background:#8a6918;"></span>Brian is the live example: talking to an AC company asking <b>$5M</b> with seller financing. Parker calls the "buy from a retiring boomer" advice (Codie Sanchez) not flawed but unrealistic.</li><li><span class="dot" style="background:#8a6918;"></span>Parker's path: ~<b>$10,000 </b>to start plus ~$5,000 of ad spend, "$20,000 tops", then a 30-day ramp, market analysis and a defined wedge. Going solo it can be ~$1,000 (a 50% deposit buys the equipment); $30,000-50,000 is plenty to target $250k net in 12 months.</li><li><span class="dot" style="background:#8a6918;"></span>He says clients with full-time jobs do <b>$100,000 a month</b> at 35% margins (~$350,000+ EBITDA a year).</li><li><span class="dot" style="background:#8a6918;"></span>Each niche gets dedicated training; the top-performing ad from his own businesses goes to every client's Meta account that week.</li><li><span class="dot" style="background:#8a6918;"></span><b>Why now</b>: an aging population of service providers is phasing out with far fewer young replacements. A 500-review moat locks in the area before the landscape shifts.</li><li><span class="dot" style="background:#8a6918;"></span>AI risk is low: Parker says we are "decades away" from a robot electrician or crawl-space trenching. Cleaning goes first, and affluent buyers will then pay extra for humans.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;When we have people jump into a new trade, we say the trade is the least important part.&#8221;<cite>— Parker Smith</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;When we have people jump into a new trade, we say the trade is the least important part.&#8221;<cite>— Parker Smith</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>A1 Garage Doors<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Tommy Mello's garage-door company, sold at a reported $2B; the episode's proof that niche home services scale</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Parker runs Home Service Experts and pitches it at the end of the episode; the client results are his own claims.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Parker runs Home Service Experts and pitches it at the end of the episode; the client results are his own claims.</div></div>
     </div>
   </div>
 </section>
@@ -241,7 +250,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;You can only lean on your brand so long before your your quality and reputation catches up to you.&#8221;<cite>— Ryan Pineda</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nike (NKE)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · High</span></b><span>Riding brand while product quality slips; DTC push backfired</span></div><div class="namechip"><b>McDonald's (MCD)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Ryan: brand over product; Brian disagrees</span></div><div class="namechip"><b>Lululemon (LULU)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Named as a better product than Nike, worth $100 a shirt</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Brand analogy: cheaper and better, passed the legacy carmakers</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Ryan says he was making a reel on this, and invites Nike to hit him up. The S&amp;P 100 and -80% figures are as stated on the show.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Ryan says he was making a reel on this, and invites Nike to hit him up. The S&amp;P 100 and -80% figures are as stated on the show.</div></div>
     </div>
   </div>
 </section>
@@ -260,7 +269,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;There's a way to become a billionaire working 9 to5. There's absolutely a way. I just haven't figured it out yet.&#8221;<cite>— Ryan Pineda</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">M19 is Ryan's own company and is advertised in the episode.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">M19 is Ryan's own company and is advertised in the episode.</div></div>
     </div>
   </div>
 </section>
@@ -284,6 +293,7 @@ html.dark .namechip .stance{color:#fff;}
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

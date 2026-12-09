@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,40 +159,41 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="compute-centralization">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">High-conviction forecast</span>
+    <span class="badge" style="background:#8a6918;">High-conviction forecast</span>
     <span class="theme-status">PROJECTED — 40-50% of world compute by 2027</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Two labs are on pace to control most of the world's usable compute — and effectively its labor supply</h2>
+  <h2 style="border-left:4px solid #8a6918;">Two labs are on pace to control most of the world's usable compute — and effectively its labor supply</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>Dylan's headline number: OpenAI and Anthropic could be absorbing 40-50% of the world's incremental compute next year, and up to 100 gigawatts combined by the end of 2028 — which he calls his own upper bound.</b></p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Early this year both labs were adding roughly 2 gigawatts each; by year-end both are above 5, and the two together already account for roughly a third of all incremental compute added in 2026.</li><li><span class="dot" style="background:#93711b;"></span>World compute in gigawatts roughly doubles every year, but frontier-lab compute has been tripling every year (2 GW early 2026 → ~6 by year end → ~18 by end-2027 → ~54 by end-2028 on the raw trend line, before Dylan caps it).</li><li><span class="dot" style="background:#93711b;"></span>Newer chips (GB300s, TPUv7s, Trainium 3) deliver 3-5x more performance per watt than the prior generation, so each new gigawatt is worth several times an old one — compounding the labs' effective share even faster than raw watts suggest.</li><li><span class="dot" style="background:#93711b;"></span>Effective AI "population" at the frontier labs (compute-per-unit-of-capability) is growing roughly 10x year over year even without recursive self-improvement <b>(RSI)</b>; Dylan expects that could hit 100x-1000x/year once RSI kicks in.</li><li><span class="dot" style="background:#93711b;"></span>Illustrative trajectory Dylan sketches: OpenAI going from ~10 million AI-labor equivalents this year to ~100 million next year to a billion the year after — within the decade a single lab's effective AI workforce could exceed the number of people on Earth.</li><li><span class="dot" style="background:#93711b;"></span>A recent public spat: investor Gavin Baker said Dario Amodei believes only one AI company will ultimately exist; Sholto Douglas and Amodei publicly pushed back on that characterization.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Early this year both labs were adding roughly 2 gigawatts each; by year-end both are above 5, and the two together already account for roughly a third of all incremental compute added in 2026.</li><li><span class="dot" style="background:#8a6918;"></span>World compute in gigawatts roughly doubles every year, but frontier-lab compute has been tripling every year (2 GW early 2026 → ~6 by year end → ~18 by end-2027 → ~54 by end-2028 on the raw trend line, before Dylan caps it).</li><li><span class="dot" style="background:#8a6918;"></span>Newer chips (GB300s, TPUv7s, Trainium 3) deliver 3-5x more performance per watt than the prior generation, so each new gigawatt is worth several times an old one — compounding the labs' effective share even faster than raw watts suggest.</li><li><span class="dot" style="background:#8a6918;"></span>Effective AI "population" at the frontier labs (compute-per-unit-of-capability) is growing roughly 10x year over year even without recursive self-improvement <b>(RSI)</b>; Dylan expects that could hit 100x-1000x/year once RSI kicks in.</li><li><span class="dot" style="background:#8a6918;"></span>Illustrative trajectory Dylan sketches: OpenAI going from ~10 million AI-labor equivalents this year to ~100 million next year to a billion the year after — within the decade a single lab's effective AI workforce could exceed the number of people on Earth.</li><li><span class="dot" style="background:#8a6918;"></span>A recent public spat: investor Gavin Baker said Dario Amodei believes only one AI company will ultimately exist; Sholto Douglas and Amodei publicly pushed back on that characterization.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Most of the world is misaligned basically because like most of the world's minds are there.&#8221;<cite>— Dylan Patel</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Most of the world is misaligned basically because like most of the world's minds are there.&#8221;<cite>— Dylan Patel</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI</b><span>Now over 5 gigawatts of compute; building its own chips and data centers to keep pace with demand.</span></div><div class="namechip"><b>Anthropic</b><span>Also over 5 gigawatts; turned profitable in Q2 2026 and is the faster grower of the two on Dylan's numbers.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Dylan is explicit that the 100-gigawatt/2028 figure is his own bullish upper bound ("that's the like I'm so bullish"), not a base case — it assumes nothing slows the labs down.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Dylan is explicit that the 100-gigawatt/2028 figure is his own bullish upper bound ("that's the like I'm so bullish"), not a base case — it assumes nothing slows the labs down.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="revenue-per-megawatt">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Confirmed trend, contrarian forward call</span>
+    <span class="badge" style="background:#8a6918;">Confirmed trend, contrarian forward call</span>
     <span class="theme-status">IN PROGRESS — margins turned positive in 2026</span><span class="ttag">ai-infra</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Lab economics just flipped from burning cash to minting it — and Dylan thinks they'll keep more of the upside for themselves</h2>
+  <h2 style="border-left:4px solid #8a6918;">Lab economics just flipped from burning cash to minting it — and Dylan thinks they'll keep more of the upside for themselves</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>Compute costs ~$10-15M/megawatt, but Anthropic is now generating up to $50M/megawatt of revenue from it — and Dylan expects labs to route more of that gain into their own R&amp;D rather than selling more inference to customers.</b></p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>A year ago, serving GPT-4 on Nvidia Hopper GPUs generated negative gross margin for OpenAI; today serving GPT-5.6 or Anthropic's Opus 5/Fable 5 generates well above the <b>$10</b>-15M/megawatt base cost — as high as $50M/megawatt for Anthropic.</li><li><span class="dot" style="background:#93711b;"></span>Dylan's forecast: revenue per megawatt could reach 50M+ by end of 2027, and "70, 80 million a megawatt, blended across the company" if the labs keep releasing their best models — potentially <b>$100M</b>+/megawatt without regulatory restriction.</li><li><span class="dot" style="background:#93711b;"></span>His non-consensus call: as monetization per megawatt rises, labs will allocate a shrinking share of compute to inference and a growing share to internal training/R&amp;D, because internal use now generates more value than external inference revenue.</li><li><span class="dot" style="background:#93711b;"></span>He says this is already happening — Anthropic's compute has grown every month this year, but its ARR growth has plateaued, which Dylan reads as marginal megawatts shifting toward R&amp;D rather than more customer-facing inference.</li><li><span class="dot" style="background:#93711b;"></span>Historical split has been roughly <b>60%</b> training / 40% inference, with training itself breaking down further into ~50% research, ~10% development; an actual Mythos-scale pre-training run uses well under 200 megawatts at peak, over about two months.</li><li><span class="dot" style="background:#93711b;"></span>The main brake on this trajectory is regulation, not economics: OpenAI reportedly paused training for two weeks, Anthropic withheld its safety assessment for "Model 2" (widely believed to be the next Mythos), and OpenAI's presumed next model ("Astro") isn't even widely deployed internally.</li><li><span class="dot" style="background:#93711b;"></span>Dylan expects a leading lab to keep its best model roughly six months ahead internally versus what's released externally, for both safety and competitive reasons — a gap he says compounds if underlying progress accelerates.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>A year ago, serving GPT-4 on Nvidia Hopper GPUs generated negative gross margin for OpenAI; today serving GPT-5.6 or Anthropic's Opus 5/Fable 5 generates well above the <b>$10</b>-15M/megawatt base cost — as high as $50M/megawatt for Anthropic.</li><li><span class="dot" style="background:#8a6918;"></span>Dylan's forecast: revenue per megawatt could reach 50M+ by end of 2027, and "70, 80 million a megawatt, blended across the company" if the labs keep releasing their best models — potentially <b>$100M</b>+/megawatt without regulatory restriction.</li><li><span class="dot" style="background:#8a6918;"></span>His non-consensus call: as monetization per megawatt rises, labs will allocate a shrinking share of compute to inference and a growing share to internal training/R&amp;D, because internal use now generates more value than external inference revenue.</li><li><span class="dot" style="background:#8a6918;"></span>He says this is already happening — Anthropic's compute has grown every month this year, but its ARR growth has plateaued, which Dylan reads as marginal megawatts shifting toward R&amp;D rather than more customer-facing inference.</li><li><span class="dot" style="background:#8a6918;"></span>Historical split has been roughly <b>60%</b> training / 40% inference, with training itself breaking down further into ~50% research, ~10% development; an actual Mythos-scale pre-training run uses well under 200 megawatts at peak, over about two months.</li><li><span class="dot" style="background:#8a6918;"></span>The main brake on this trajectory is regulation, not economics: OpenAI reportedly paused training for two weeks, Anthropic withheld its safety assessment for "Model 2" (widely believed to be the next Mythos), and OpenAI's presumed next model ("Astro") isn't even widely deployed internally.</li><li><span class="dot" style="background:#8a6918;"></span>Dylan expects a leading lab to keep its best model roughly six months ahead internally versus what's released externally, for both safety and competitive reasons — a gap he says compounds if underlying progress accelerates.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Do you still allocate 40% to inference and generate all this profit... or do you go build AGI?&#8221;<cite>— Dylan Patel</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Do you still allocate 40% to inference and generate all this profit... or do you go build AGI?&#8221;<cite>— Dylan Patel</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">This inference-to-training reallocation call is explicitly framed by Dylan as going against the standard market belief that most compute will keep flowing to inference.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">This inference-to-training reallocation call is explicitly framed by Dylan as going against the standard market belief that most compute will keep flowing to inference.</div></div>
     </div>
   </div>
 </section>
@@ -210,19 +219,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="spacex-meta-pricing">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Live market data point</span>
+    <span class="badge" style="background:#8a6918;">Live market data point</span>
     <span class="theme-status">ACCELERATING — new price floor being set</span><span class="ttag">ai-infra</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">SpaceX and Meta are hoarding compute and becoming the market's de facto #3 supplier</h2>
+  <h2 style="border-left:4px solid #8a6918;">SpaceX and Meta are hoarding compute and becoming the market's de facto #3 supplier</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>SpaceX sold compute to Anthropic and Google at ~$40B a gigawatt — roughly double the prior norm — by building without a locked-in customer and using its balance sheet as leverage.</b></p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Companies with strong balance sheets (Meta, Microsoft, Amazon, SpaceX) can build compute speculatively, without a signed customer, then negotiate from strength once it's built — most other providers must line up a customer and financing before building.</li><li><span class="dot" style="background:#93711b;"></span>SpaceX and Meta are the clearest examples of this: they can recoup their entire capex on a compute sale in about a year by selling to Anthropic or OpenAI at <b>$25</b>-40B+/gigawatt instead of renting it out at the prior ~$13-15M/megawatt baseline.</li><li><span class="dot" style="background:#93711b;"></span>This makes Meta and SpaceX the plausible #3 compute player in the ecosystem — not through their own AI labs, but through their optionality to sell hoarded compute to whichever lab is paying the most.</li><li><span class="dot" style="background:#93711b;"></span>Dylan's own forward call: most compute will still transact at sub-<b>$20B</b>/gigawatt through the end of next year, even though the SpaceX-Google/Anthropic deals already cleared meaningfully above that.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Companies with strong balance sheets (Meta, Microsoft, Amazon, SpaceX) can build compute speculatively, without a signed customer, then negotiate from strength once it's built — most other providers must line up a customer and financing before building.</li><li><span class="dot" style="background:#8a6918;"></span>SpaceX and Meta are the clearest examples of this: they can recoup their entire capex on a compute sale in about a year by selling to Anthropic or OpenAI at <b>$25</b>-40B+/gigawatt instead of renting it out at the prior ~$13-15M/megawatt baseline.</li><li><span class="dot" style="background:#8a6918;"></span>This makes Meta and SpaceX the plausible #3 compute player in the ecosystem — not through their own AI labs, but through their optionality to sell hoarded compute to whichever lab is paying the most.</li><li><span class="dot" style="background:#8a6918;"></span>Dylan's own forward call: most compute will still transact at sub-<b>$20B</b>/gigawatt through the end of next year, even though the SpaceX-Google/Anthropic deals already cleared meaningfully above that.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I think most compute will still continue to transact at sub-$20 billion a gigawatt — even at the end of next year.&#8221;<cite>— Dylan Patel</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I think most compute will still continue to transact at sub-$20 billion a gigawatt — even at the end of next year.&#8221;<cite>— Dylan Patel</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX</b><span>Sold compute to Anthropic and Google at ~$40B/gigawatt, recouping its capex in roughly a year; increasingly building compute speculatively to sell to the highest bidder.</span></div><div class="namechip"><b>Meta (META)</b><span>Also hoarding compute and weighing internal use vs. reselling to labs at a premium; Dylan calls its ~$1.5T market cap too low given that optionality.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Dylan frames the $40B/gigawatt SpaceX deal as possibly a "short-term thing," which sits in tension with his own sub-$20B baseline prediction for the broader market.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Dylan frames the $40B/gigawatt SpaceX deal as possibly a "short-term thing," which sits in tension with his own sub-$20B baseline prediction for the broader market.</div></div>
     </div>
   </div>
 </section>
@@ -241,7 +250,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;Every country that is not involved in the production of AI defaults. Every stock that is not an AI stock is like worth basically zero.&#8221;<cite>— Dylan Patel</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Amazon (AMZN)</b><span>Named among hyperscalers expected to need hundreds of billions in debt issuance to fund capex through 2029.</span></div><div class="namechip"><b>Microsoft (MSFT)</b><span>Cited as the hyperscaler that hasn't yet needed heavy debt issuance but "will be there soon," per Dylan.</span></div><div class="namechip"><b>Alphabet (GOOGL)</b><span>Already redirecting buyback capacity toward compute infrastructure instead of shareholder returns.</span></div><div class="namechip"><b>Broadcom (AVGO)</b><span>Named alongside Nvidia and the memory makers as a possible funder of downstream capex given the cash it's generating.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Dylan repeatedly flags the specific interest-rate figures as "vibing a number" rather than a modeled forecast — directionally confident, not precise.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Dylan repeatedly flags the specific interest-rate figures as "vibing a number" rather than a modeled forecast — directionally confident, not precise.</div></div>
     </div>
   </div>
 </section>
@@ -260,11 +269,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;If there's anything China's really good at, it's scaling manufacturing really, really quickly.&#8221;<cite>— Dylan Patel</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SMIC (0981.HK)</b><span>China's leading domestic foundry, expected to ramp production meaningfully starting 2027-28.</span></div><div class="namechip"><b>CXMT</b><span>Chinese domestic memory maker expected to add capacity alongside SMIC later this decade.</span></div><div class="namechip"><b>ByteDance (Seed)</b><span>ByteDance's AI research team, cited as the one Chinese lab with meaningfully more compute than its domestic peers.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Dylan repeatedly caveats these China figures as highly sensitive to unresolved policy questions — whether the US passes further export-control legislation (the "MATCH Act") and how fast China's domestic tool-making actually scales.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Dylan repeatedly caveats these China figures as highly sensitive to unresolved policy questions — whether the US passes further export-control legislation (the "MATCH Act") and how fast China's domestic tool-making actually scales.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

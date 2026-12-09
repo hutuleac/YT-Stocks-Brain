@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="compute-insatiable">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -172,19 +181,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="google-brain-drain">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">TALENT FLIGHT RISK — MULTIPLE AT STAKE</span><span class="ttag">ai-infra</span><span class="ttag">career</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Google's Capital-Allocator Pivot and the AI Talent Exodus</h2>
+  <h2 style="border-left:4px solid #8a6918;">Google's Capital-Allocator Pivot and the AI Talent Exodus</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>Google may be choosing to become the infrastructure landlord of AI rather than win the frontier-model race, and its top researchers are reading the signal.</b></p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>The All-In Podcast's 'Google's AI Brain Drain' episode frames Google's reorganization as a capital-allocation shift; David Sacks calls it a 'two-horse race' and argues AI infrastructure may be a cleaner business than model development.</li><li><span class="dot" style="background:#93711b;"></span>Like Meta and SpaceX, Google appears to be selling spare compute rather than burning all of it on model training, as investors push back on negative free cash flow.</li><li><span class="dot" style="background:#93711b;"></span>Jeff Dean and Demis Hassabis are both flagged as flight risks; Hassabis reportedly wants to leave but is staying for now, with some predicting he could depart within a year — Visser: 'if talent's leaving, multiples compress, plain and simple.'</li><li><span class="dot" style="background:#93711b;"></span>Brad Gersner, in a separate talk referenced this week, said Nvidia has hit financing limits (hence the outside financing vehicles) and that Frontier Labs are willing to pay 4-5x market pricing to secure scarce compute — a lending relationship Visser calls explicitly circular, since Nvidia is financing the same buyers who then spend it on Nvidia chips.</li><li><span class="dot" style="background:#93711b;"></span>The Moonshots podcast ran two relevant episodes this week — one with Imad Mostaque, one with a researcher named Kush — whose framing (credited via Alex): 'those who can't compete on frontier models go toward compute,' which is what Meta, xAI and Google have all done.</li><li><span class="dot" style="background:#93711b;"></span>Per Kush, Google's talent brand has deteriorated: MIT-cohort young builders no longer see Google as the dream destination, favoring OpenAI, Anthropic, xAI and other Frontier Labs instead.</li><li><span class="dot" style="background:#93711b;"></span>Google has committed roughly <b>$200B</b> in capex this year to compute infrastructure, with a documented ~30% ROIC and tax advantages via accelerated depreciation — a near-certain return, versus tens of billions with high variance and no guaranteed return for frontier model development.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>The All-In Podcast's 'Google's AI Brain Drain' episode frames Google's reorganization as a capital-allocation shift; David Sacks calls it a 'two-horse race' and argues AI infrastructure may be a cleaner business than model development.</li><li><span class="dot" style="background:#8a6918;"></span>Like Meta and SpaceX, Google appears to be selling spare compute rather than burning all of it on model training, as investors push back on negative free cash flow.</li><li><span class="dot" style="background:#8a6918;"></span>Jeff Dean and Demis Hassabis are both flagged as flight risks; Hassabis reportedly wants to leave but is staying for now, with some predicting he could depart within a year — Visser: 'if talent's leaving, multiples compress, plain and simple.'</li><li><span class="dot" style="background:#8a6918;"></span>Brad Gersner, in a separate talk referenced this week, said Nvidia has hit financing limits (hence the outside financing vehicles) and that Frontier Labs are willing to pay 4-5x market pricing to secure scarce compute — a lending relationship Visser calls explicitly circular, since Nvidia is financing the same buyers who then spend it on Nvidia chips.</li><li><span class="dot" style="background:#8a6918;"></span>The Moonshots podcast ran two relevant episodes this week — one with Imad Mostaque, one with a researcher named Kush — whose framing (credited via Alex): 'those who can't compete on frontier models go toward compute,' which is what Meta, xAI and Google have all done.</li><li><span class="dot" style="background:#8a6918;"></span>Per Kush, Google's talent brand has deteriorated: MIT-cohort young builders no longer see Google as the dream destination, favoring OpenAI, Anthropic, xAI and other Frontier Labs instead.</li><li><span class="dot" style="background:#8a6918;"></span>Google has committed roughly <b>$200B</b> in capex this year to compute infrastructure, with a documented ~30% ROIC and tax advantages via accelerated depreciation — a near-certain return, versus tens of billions with high variance and no guaranteed return for frontier model development.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;The rational endgame ... is the large company as capital allocator and infrastructure landlord to an ecosystem of mission-driven vehicles it partly owns.&#8221;<cite>— Jordi Visser</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;The rational endgame ... is the large company as capital allocator and infrastructure landlord to an ecosystem of mission-driven vehicles it partly owns.&#8221;<cite>— Jordi Visser</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Alphabet (GOOGL)</b><span>Reading a capital-allocation pivot; ~$200B capex commitment this year with a documented ~30% ROIC.</span></div><div class="namechip"><b>Meta (META)</b><span>Cited alongside Google and SpaceX as selling spare compute rather than burning it all on training.</span></div><div class="namechip"><b>Nvidia (NVDA)</b><span>Financing buyers of its own chips, which Visser calls a circular lending relationship.</span></div><div class="namechip"><b>OpenAI</b><span>Named as a Frontier Lab now favored over Google by young AI talent.</span></div><div class="namechip"><b>Anthropic</b><span>Named as a Frontier Lab now favored over Google by young AI talent.</span></div><div class="namechip"><b>xAI</b><span>Named as a Frontier Lab now favored over Google by young AI talent, and among those going toward compute rather than the frontier-model race.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Talent departures and Google settling into an infrastructure-landlord role are trends Visser is reading into recent signals, not confirmed outcomes — he frames the multiple-compression risk as live, not certain.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Talent departures and Google settling into an infrastructure-landlord role are trends Visser is reading into recent signals, not confirmed outcomes — he frames the multiple-compression risk as live, not certain.</div></div>
     </div>
   </div>
 </section>
@@ -203,7 +212,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX</b><span>Guided 6-8GW+ of new data center capacity in 2027 alone; 80% earmarked for space-based Terrabase data centers.</span></div><div class="namechip"><b>Nvidia (NVDA)</b><span>Exclusive Vera Rubin GPU supplier for SpaceX's in-orbit data centers.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Visser says the scale Musk described 'sounds impossible' even to him — he says he believes it, not that it's confirmed.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Visser says the scale Musk described 'sounds impossible' even to him — he says he believes it, not that it's confirmed.</div></div>
     </div>
   </div>
 </section>
@@ -229,42 +238,43 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="crypto-financial-rails">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">High conviction, still emerging</span>
+    <span class="badge" style="background:#8a6918;">High conviction, still emerging</span>
     <span class="theme-status">NEWEST THESIS — STAKED ON PUBLICLY</span><span class="ttag">crypto</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Crypto Becomes the Next Compute Constraint: Financial Guardrails for AI Agents</h2>
+  <h2 style="border-left:4px solid #8a6918;">Crypto Becomes the Next Compute Constraint: Financial Guardrails for AI Agents</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>Visser's next structural call: once physical compute constraints ease, the bottleneck shifts to financial infrastructure — stablecoins, tokenization, and crypto rails built for AI agents.</b></p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>His stated new highest-conviction call: 'the next constraint is not physical, it's financial — the guardrails, consumer agents, the settlement, it's stablecoins, it's tokenization' — he says if he's proven wrong within a year, this will be why.</li><li><span class="dot" style="background:#93711b;"></span>Figure reported earnings this week: consumer loan marketplace volume of <b>$4.3B</b>, up 132% YoY, with its tokenized on-chain marketplace ('Figure Connect') expected to approach 70% of volume.</li><li><span class="dot" style="background:#93711b;"></span>He discussed Figure at length with Anthony Pompliano on Pompliano's podcast this week, which he recommends watching.</li><li><span class="dot" style="background:#93711b;"></span>Stablecoin card spending volume surged another <b>16%</b> this week; a US bank regulator opened national charters to Bitcoin and crypto firms, while the SEC is moving ahead even as Congress stalls on the Clarity Act — he expects a volume explosion regardless of whether that bill passes.</li><li><span class="dot" style="background:#93711b;"></span>He's building his own roughly 45-name crypto 'ecosystem' index across about 10 verticals (4-5 names each), tracked against Bitcoin performance.</li><li><span class="dot" style="background:#93711b;"></span>He cites Elon Musk (via Cloudflare's forecast) that bot traffic will exceed human traffic by roughly 1,000x within five years, tying AI-agent growth directly to the need for agent-native payment rails.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>His stated new highest-conviction call: 'the next constraint is not physical, it's financial — the guardrails, consumer agents, the settlement, it's stablecoins, it's tokenization' — he says if he's proven wrong within a year, this will be why.</li><li><span class="dot" style="background:#8a6918;"></span>Figure reported earnings this week: consumer loan marketplace volume of <b>$4.3B</b>, up 132% YoY, with its tokenized on-chain marketplace ('Figure Connect') expected to approach 70% of volume.</li><li><span class="dot" style="background:#8a6918;"></span>He discussed Figure at length with Anthony Pompliano on Pompliano's podcast this week, which he recommends watching.</li><li><span class="dot" style="background:#8a6918;"></span>Stablecoin card spending volume surged another <b>16%</b> this week; a US bank regulator opened national charters to Bitcoin and crypto firms, while the SEC is moving ahead even as Congress stalls on the Clarity Act — he expects a volume explosion regardless of whether that bill passes.</li><li><span class="dot" style="background:#8a6918;"></span>He's building his own roughly 45-name crypto 'ecosystem' index across about 10 verticals (4-5 names each), tracked against Bitcoin performance.</li><li><span class="dot" style="background:#8a6918;"></span>He cites Elon Musk (via Cloudflare's forecast) that bot traffic will exceed human traffic by roughly 1,000x within five years, tying AI-agent growth directly to the need for agent-native payment rails.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Bitcoin is a representation of the S&amp;P 500 of the future.&#8221;<cite>— Jordi Visser</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Bitcoin is a representation of the S&amp;P 500 of the future.&#8221;<cite>— Jordi Visser</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Framed by Visser as 'the S&amp;P 500 of the future'; anchor of his new ~45-name crypto ecosystem index.</span></div><div class="namechip"><b>Figure</b><span>Reported $4.3B in consumer loan marketplace volume this week, up 132% YoY, with Figure Connect nearing 70% of volume.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Visser explicitly stakes his own credibility on this being his newest and least-tested thesis, rather than presenting it as settled.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Visser explicitly stakes his own credibility on this being his newest and least-tested thesis, rather than presenting it as settled.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="macro-debasement">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">WEAK LABOR + STICKY FED — GOLD/SILVER MOVED, BITCOIN HASN'T</span><span class="ttag">macro-rates</span><span class="ttag">crypto</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">The Debasement Trade: Weak Labor Data, a Contested Fed, and Gold/Silver/Bitcoin</h2>
+  <h2 style="border-left:4px solid #8a6918;">The Debasement Trade: Weak Labor Data, a Contested Fed, and Gold/Silver/Bitcoin</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>A Louis Gave note on the yen intervention crystallized Visser's macro view: labor and inflation data both argue against Fed hikes, and gold, silver, and eventually Bitcoin are where the mispricing sits.</b></p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Gavekal's Louis Gave published a piece the same week — an unusually broad release for him, matching Visser's own Substack timing — connecting the yen intervention to AI, US/Japan debt, and a 'compute dollar' potentially reshaping, not destroying, dollar dominance in place of the petrodollar.</li><li><span class="dot" style="background:#93711b;"></span>Kevin Warsh reportedly lost credibility around the yen-intervention week, per commentary Visser cites, and is set to speak at Jackson Hole; Bill Dudley reported Warsh floated dropping the PCE index as the Fed's primary inflation gauge as soon as January.</li><li><span class="dot" style="background:#93711b;"></span>Rate-cut odds have moved to roughly <b>31%</b> priced for a September cut and 80% for a BOJ move, down from roughly 50/50 before the last payrolls report — yet long-term yields still haven't fallen, and Bank of America is still calling for three more hikes this year.</li><li><span class="dot" style="background:#93711b;"></span>Broader inflation gauges (Atlanta sticky CPI core <b>2.5%</b>, CPI core 2.6%, Dallas trimmed mean ~2.2-2.4%, Cleveland 2.7%) sit well below the PCE core reading the Fed anchors to, which Visser calls the outlier.</li><li><span class="dot" style="background:#93711b;"></span>Labor data is weak across the board: the 6-month rate of change in aggregate weekly payrolls (hours + wages + hires) is at its lowest since 2012; labor force participation is declining; hourly earnings growth dropped to <b>3.2%</b>; job growth ex-healthcare and leisure is thin.</li><li><span class="dot" style="background:#93711b;"></span>His read: buy the 'debasement trade' — gold, silver, and Bitcoin; gold and silver have already moved to reflect this, Bitcoin has not moved yet.</li><li><span class="dot" style="background:#93711b;"></span>China added 20 tons of gold in July, its largest monthly purchase since October 2023, and is also adding gold reserves via Hong Kong; the Bank of Korea resumed gold buying after a 13-year pause.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Gavekal's Louis Gave published a piece the same week — an unusually broad release for him, matching Visser's own Substack timing — connecting the yen intervention to AI, US/Japan debt, and a 'compute dollar' potentially reshaping, not destroying, dollar dominance in place of the petrodollar.</li><li><span class="dot" style="background:#8a6918;"></span>Kevin Warsh reportedly lost credibility around the yen-intervention week, per commentary Visser cites, and is set to speak at Jackson Hole; Bill Dudley reported Warsh floated dropping the PCE index as the Fed's primary inflation gauge as soon as January.</li><li><span class="dot" style="background:#8a6918;"></span>Rate-cut odds have moved to roughly <b>31%</b> priced for a September cut and 80% for a BOJ move, down from roughly 50/50 before the last payrolls report — yet long-term yields still haven't fallen, and Bank of America is still calling for three more hikes this year.</li><li><span class="dot" style="background:#8a6918;"></span>Broader inflation gauges (Atlanta sticky CPI core <b>2.5%</b>, CPI core 2.6%, Dallas trimmed mean ~2.2-2.4%, Cleveland 2.7%) sit well below the PCE core reading the Fed anchors to, which Visser calls the outlier.</li><li><span class="dot" style="background:#8a6918;"></span>Labor data is weak across the board: the 6-month rate of change in aggregate weekly payrolls (hours + wages + hires) is at its lowest since 2012; labor force participation is declining; hourly earnings growth dropped to <b>3.2%</b>; job growth ex-healthcare and leisure is thin.</li><li><span class="dot" style="background:#8a6918;"></span>His read: buy the 'debasement trade' — gold, silver, and Bitcoin; gold and silver have already moved to reflect this, Bitcoin has not moved yet.</li><li><span class="dot" style="background:#8a6918;"></span>China added 20 tons of gold in July, its largest monthly purchase since October 2023, and is also adding gold reserves via Hong Kong; the Bank of Korea resumed gold buying after a 13-year pause.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;AI and stable coins could reshape rather than simply destroy dollar dominance.&#8221;<cite>— Louis Gave, via Visser's summary</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;AI and stable coins could reshape rather than simply destroy dollar dominance.&#8221;<cite>— Louis Gave, via Visser's summary</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Part of the 'debasement trade'; hasn't moved yet despite gold and silver already re-rating.</span></div><div class="namechip"><b>Gold<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Already moved as part of the debasement trade; China added 20 tons in July, its largest monthly purchase since October 2023.</span></div><div class="namechip"><b>Silver<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Already moved as part of the debasement trade, alongside gold.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Visser is relaying Gave's framing and his own charts here — the rate-path and PCE-methodology claims aren't independently sourced beyond that in this video.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Visser is relaying Gave's framing and his own charts here — the rate-path and PCE-methodology claims aren't independently sourced beyond that in this video.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

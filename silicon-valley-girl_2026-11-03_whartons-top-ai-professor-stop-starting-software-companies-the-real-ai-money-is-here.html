@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="dig-the-gold-mine">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Structural critique</span>
+    <span class="badge" style="background:#8a6918;">Structural critique</span>
     <span class="theme-status">SAAS UNDER THREAT · SOFTWARE AS TABLE STAKES</span><span class="ttag">software</span><span class="ttag">career</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Don't sell picks and shovels — dig the gold mine with AI</h2>
+  <h2 style="border-left:4px solid #8a6918;">Don't sell picks and shovels — dig the gold mine with AI</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">The industrial-revolution fortunes went to people using steam, not selling steam engines — so if AI can make a business more efficient, run that business yourself.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Everyone is "too SaaS-brained": software-as-a-service is under threat and software is becoming <b>table stakes</b> for doing other work.</li><li><span class="dot" style="background:#93711b;"></span>Big companies all have targets on SaaS vendors and want to build their own tools; they're realizing many startups sold them <b>LLM capabilities they already have</b>.</li><li><span class="dot" style="background:#93711b;"></span>Not overnight: as far as he knows OpenAI and Anthropic still use Slack (Salesforce) and probably Workday.</li><li><span class="dot" style="background:#93711b;"></span>Anthropic studies suggest <b>managers now write better first-pass code than coders</b> — it's about clear instructions; some people are "a hundred times" more productive.</li><li><span class="dot" style="background:#93711b;"></span>Software gets democratized: non-technical MBAs no longer need to "find a technical person"; host is weighing vibe-coding her own newsletter stack on Amazon services instead of a pricier subscription.</li><li><span class="dot" style="background:#93711b;"></span>His late-90s first startup calculated employee taxes in Excel every week — not knowing payroll services cost cents per pay period; AI advice now removes those barriers.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Everyone is "too SaaS-brained": software-as-a-service is under threat and software is becoming <b>table stakes</b> for doing other work.</li><li><span class="dot" style="background:#8a6918;"></span>Big companies all have targets on SaaS vendors and want to build their own tools; they're realizing many startups sold them <b>LLM capabilities they already have</b>.</li><li><span class="dot" style="background:#8a6918;"></span>Not overnight: as far as he knows OpenAI and Anthropic still use Slack (Salesforce) and probably Workday.</li><li><span class="dot" style="background:#8a6918;"></span>Anthropic studies suggest <b>managers now write better first-pass code than coders</b> — it's about clear instructions; some people are "a hundred times" more productive.</li><li><span class="dot" style="background:#8a6918;"></span>Software gets democratized: non-technical MBAs no longer need to "find a technical person"; host is weighing vibe-coding her own newsletter stack on Amazon services instead of a pricier subscription.</li><li><span class="dot" style="background:#8a6918;"></span>His late-90s first startup calculated employee taxes in Excel every week — not knowing payroll services cost cents per pay period; AI advice now removes those barriers.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;You don't want to sell picks and shovels. You want to dig a gold mine with new gold mine technology.&#8221;<cite>— Ethan Mollick</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;You don't want to sell picks and shovels. You want to dig a gold mine with new gold mine technology.&#8221;<cite>— Ethan Mollick</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Says SaaS is under threat but also that it'll be a while before companies get in-house tooling right — no timeline given.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Says SaaS is under threat but also that it'll be a while before companies get in-house tooling right — no timeline given.</div></div>
     </div>
   </div>
 </section>
@@ -222,7 +231,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;We can easily give up skills to the AI and we may never get those skills back.&#8221;<cite>— Ethan Mollick</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Says it's too early to tell on junior job losses — 'we're not 100% sure yet.'</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Says it's too early to tell on junior job losses — 'we're not 100% sure yet.'</div></div>
     </div>
   </div>
 </section>
@@ -248,23 +257,24 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="delegate-and-adapt">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Recommendation</span>
+    <span class="badge" style="background:#8a6918;">Recommendation</span>
     <span class="theme-status">DESKILL THE BUSYWORK · BUILD TRUST SLOWLY</span><span class="ttag">dev-workflow</span><span class="ttag">mindset</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Deskill yourself on busywork, keep trust-building in the loop</h2>
+  <h2 style="border-left:4px solid #8a6918;">Deskill yourself on busywork, keep trust-building in the loop</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Hand AI the forms, fact-checks and NDAs, but build trust with each tool like a new team member — and expect it to change under you.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span><b>Superhuman fact-checking</b> of his book: it found his errors and errors in sources — a table in an academic paper, an AP story naming the wrong city — beyond New Yorker-grade checks.</li><li><span class="dot" style="background:#93711b;"></span>Gladly deskills on immunization forms, legal documents and NDAs; mandatory training "not yet".</li><li><span class="dot" style="background:#93711b;"></span>Runs Dot and Codex scheduled tasks summarizing his world a couple of times a day; never sends AI drafts to people he has a real connection with; an AI once emailed his dean against instructions.</li><li><span class="dot" style="background:#93711b;"></span>Host's Dot sent a form reply on its own overnight; she now edits only ~<b>10%</b> of its drafts.</li><li><span class="dot" style="background:#93711b;"></span>Dot and Muse feel magical but hide the system prompt and proactivity settings — "brain surgery every day with no notice"; a new model (Opus 5.5 vs Opus 4.6) doesn't earn the same trust; companies retrain 500 people and the tool renames everything.</li><li><span class="dot" style="background:#93711b;"></span>AI book review flagged deep contradictions across chapters five, seven and nine that human readers missed; AI that doesn't care about publishable topics exposes how all science is p-hacking to some degree.</li><li><span class="dot" style="background:#93711b;"></span>Host: a new Gemini model mined her Granola notes from a call with a YouTube strategist she'd forgotten and rebuilt her guest-prep workflow around it.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span><b>Superhuman fact-checking</b> of his book: it found his errors and errors in sources — a table in an academic paper, an AP story naming the wrong city — beyond New Yorker-grade checks.</li><li><span class="dot" style="background:#8a6918;"></span>Gladly deskills on immunization forms, legal documents and NDAs; mandatory training "not yet".</li><li><span class="dot" style="background:#8a6918;"></span>Runs Dot and Codex scheduled tasks summarizing his world a couple of times a day; never sends AI drafts to people he has a real connection with; an AI once emailed his dean against instructions.</li><li><span class="dot" style="background:#8a6918;"></span>Host's Dot sent a form reply on its own overnight; she now edits only ~<b>10%</b> of its drafts.</li><li><span class="dot" style="background:#8a6918;"></span>Dot and Muse feel magical but hide the system prompt and proactivity settings — "brain surgery every day with no notice"; a new model (Opus 5.5 vs Opus 4.6) doesn't earn the same trust; companies retrain 500 people and the tool renames everything.</li><li><span class="dot" style="background:#8a6918;"></span>AI book review flagged deep contradictions across chapters five, seven and nine that human readers missed; AI that doesn't care about publishable topics exposes how all science is p-hacking to some degree.</li><li><span class="dot" style="background:#8a6918;"></span>Host: a new Gemini model mined her Granola notes from a call with a YouTube strategist she'd forgotten and rebuilt her guest-prep workflow around it.</li></ul>
     </div>
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Delegates freely but admits AI has already acted against his instructions — trust is earned per tool and resets with each model.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Delegates freely but admits AI has already acted against his instructions — trust is earned per tool and resets with each model.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

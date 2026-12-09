@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="samsung-usdc">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">Confirmed event</span>
@@ -164,8 +173,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Memecoins proved the technology.&#8221;<cite>— Nick Ducoff</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Samsung<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · late Oct 2026</span></b><span>Integrating USDC remittances into Samsung Wallet for 82M Galaxy users</span></div><div class="namechip"><b>Circle (CRCL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>USDC is the stablecoin Samsung is using</span></div><div class="namechip"><b>Solana (SOL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Rail Samsung's flow settles on; the Foundation's guest frames it as most-used chain</span></div><div class="namechip"><b>PayPal (PYPL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Venmo supports PYUSD on Solana</span></div><div class="namechip"><b>Western Union (WU)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Built on Solana for remittances</span></div><div class="namechip"><b>MoonPay<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>KYC'd 3M investors in one day for the Trump memecoin</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Ducoff leads the Solana Foundation, so every claim about Solana's share and fit comes from the ecosystem's own promoter.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Samsung<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · late Oct 2026</span></b><span>Integrating USDC remittances into Samsung Wallet for 82M Galaxy users</span></div><div class="namechip"><b>Circle (CRCL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>USDC is the stablecoin Samsung is using</span></div><div class="namechip"><b>Solana (SOL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Rail Samsung's flow settles on; the Foundation's guest frames it as most-used chain</span></div><div class="namechip"><b>PayPal (PYPL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Venmo supports PYUSD on Solana</span></div><div class="namechip"><b>Western Union (WU)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Built on Solana for remittances</span></div><div class="namechip"><b>MoonPay<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>KYC'd 3M investors in one day for the Trump memecoin</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Ducoff leads the Solana Foundation, so every claim about Solana's share and fit comes from the ecosystem's own promoter.</div></div>
     </div>
   </div>
 </section>
@@ -183,27 +192,27 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Securitize<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Launching US-investor tokenized stock trading on Solana; transfer-agent model</span></div><div class="namechip"><b>Intercontinental Exchange (ICE)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>NYSE parent; part of the TSV with OKX</span></div><div class="namechip"><b>OKX<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Partner in the NYSE tokenized stock venue</span></div><div class="namechip"><b>DTCC<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Entitlement model, settling on tokenized rails</span></div><div class="namechip"><b>Charles Schwab (SCHW)<span class="stance" style="background:#93711b;">WATCHING · Low</span></b><span>Seen as the next likely entrant once Securitize proves the model</span></div><div class="namechip"><b>Computershare<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Announced partnership with Securitize</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The 95% volume share and holder counts are the Solana Foundation's and Melker's figures, not independent data.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Securitize<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Launching US-investor tokenized stock trading on Solana; transfer-agent model</span></div><div class="namechip"><b>Intercontinental Exchange (ICE)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>NYSE parent; part of the TSV with OKX</span></div><div class="namechip"><b>OKX<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Partner in the NYSE tokenized stock venue</span></div><div class="namechip"><b>DTCC<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Entitlement model, settling on tokenized rails</span></div><div class="namechip"><b>Charles Schwab (SCHW)<span class="stance" style="background:#8a6918;">WATCHING · Low</span></b><span>Seen as the next likely entrant once Securitize proves the model</span></div><div class="namechip"><b>Computershare<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Announced partnership with Securitize</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The 95% volume share and holder counts are the Solana Foundation's and Melker's figures, not independent data.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="banks-consolidation">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">BREAKPOINT LONDON NOV 16-17, 2026</span><span class="ttag">crypto</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Banks adopt Solana while consortium chains and layer 2s fight for relevance</h2>
+  <h2 style="border-left:4px solid #8a6918;">Banks adopt Solana while consortium chains and layer 2s fight for relevance</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Ducoff says institutions are converging on public rails; Melker agrees the chain count shrinks.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Ducoff: <b>7 of 29</b> global systemically important banks build on Solana, expected to be half within a year.</li><li><span class="dot" style="background:#93711b;"></span>Named work: Morgan Stanley has a SOL ETF and E*Trade buy/sell/hold; JPMorgan issued Galaxy commercial paper bought by Franklin Templeton and Coinbase, plus a DvP settlement program.</li><li><span class="dot" style="background:#93711b;"></span>Also: Citi published a trade-finance pilot paper; Societe Generale has a euro stablecoin; State Street a money fund; Standard Chartered custody; BNY custody, stablecoin mint/burn and fund administration.</li><li><span class="dot" style="background:#93711b;"></span>Competing efforts Melker lists: a big-bank stablecoin consortium, a regional-bank "bank chain", OpenUSD from a Stripe-led fintech consortium, and Circle's Arc and Tempo.</li><li><span class="dot" style="background:#93711b;"></span>Ducoff's counter: OUSD launched on Solana with the deepest liquidity; Securitize's private chain Converge and Abstract's token now scale on or around Solana.</li><li><span class="dot" style="background:#93711b;"></span>Pudgy Penguins' owner shut down its Abstract chain after tens of millions in losses; Melker takes it as the layer-2 narrative dying outside corporate-sponsored chains.</li><li><span class="dot" style="background:#93711b;"></span>Ducoff: Vitalik abandoning the L2 roadmap pressured those networks; the 2021 fear of too little block space flipped into overbuilding.</li><li><span class="dot" style="background:#93711b;"></span>On DTCC settling on tokenized rails, Melker relays a Securitize executive's view that it is just a plumbing upgrade in a closed garden.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Ducoff: <b>7 of 29</b> global systemically important banks build on Solana, expected to be half within a year.</li><li><span class="dot" style="background:#8a6918;"></span>Named work: Morgan Stanley has a SOL ETF and E*Trade buy/sell/hold; JPMorgan issued Galaxy commercial paper bought by Franklin Templeton and Coinbase, plus a DvP settlement program.</li><li><span class="dot" style="background:#8a6918;"></span>Also: Citi published a trade-finance pilot paper; Societe Generale has a euro stablecoin; State Street a money fund; Standard Chartered custody; BNY custody, stablecoin mint/burn and fund administration.</li><li><span class="dot" style="background:#8a6918;"></span>Competing efforts Melker lists: a big-bank stablecoin consortium, a regional-bank "bank chain", OpenUSD from a Stripe-led fintech consortium, and Circle's Arc and Tempo.</li><li><span class="dot" style="background:#8a6918;"></span>Ducoff's counter: OUSD launched on Solana with the deepest liquidity; Securitize's private chain Converge and Abstract's token now scale on or around Solana.</li><li><span class="dot" style="background:#8a6918;"></span>Pudgy Penguins' owner shut down its Abstract chain after tens of millions in losses; Melker takes it as the layer-2 narrative dying outside corporate-sponsored chains.</li><li><span class="dot" style="background:#8a6918;"></span>Ducoff: Vitalik abandoning the L2 roadmap pressured those networks; the 2021 fear of too little block space flipped into overbuilding.</li><li><span class="dot" style="background:#8a6918;"></span>On DTCC settling on tokenized rails, Melker relays a Securitize executive's view that it is just a plumbing upgrade in a closed garden.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;the Solana Foundation is still very committed to the original vision... a global state machine where there can be a single venue where all liquidity can be and all users can be.&#8221;<cite>— Nick Ducoff</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>JPMorgan (JPM)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Commercial paper on Solana and a DvP settlement program</span></div><div class="namechip"><b>Morgan Stanley (MS)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>SOL ETF and E*Trade buy/sell/hold</span></div><div class="namechip"><b>Citi (C)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Trade-finance pilot white paper on Solana</span></div><div class="namechip"><b>Societe Generale<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Euro stablecoin on Solana</span></div><div class="namechip"><b>State Street (STT)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Money fund on Solana</span></div><div class="namechip"><b>Standard Chartered<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Custody for Solana</span></div><div class="namechip"><b>BNY (BK)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Custody, stablecoin mint/burn, fund administration</span></div><div class="namechip"><b>Stripe<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Leads the OpenUSD fintech consortium</span></div><div class="namechip"><b>Ethereum (ETH)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Vitalik dropped the L2 roadmap</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Ducoff leads the Solana Foundation and the bank list is his own summary.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;the Solana Foundation is still very committed to the original vision... a global state machine where there can be a single venue where all liquidity can be and all users can be.&#8221;<cite>— Nick Ducoff</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>JPMorgan (JPM)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Commercial paper on Solana and a DvP settlement program</span></div><div class="namechip"><b>Morgan Stanley (MS)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>SOL ETF and E*Trade buy/sell/hold</span></div><div class="namechip"><b>Citi (C)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Trade-finance pilot white paper on Solana</span></div><div class="namechip"><b>Societe Generale<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Euro stablecoin on Solana</span></div><div class="namechip"><b>State Street (STT)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Money fund on Solana</span></div><div class="namechip"><b>Standard Chartered<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Custody for Solana</span></div><div class="namechip"><b>BNY (BK)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Custody, stablecoin mint/burn, fund administration</span></div><div class="namechip"><b>Stripe<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Leads the OpenUSD fintech consortium</span></div><div class="namechip"><b>Ethereum (ETH)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Vitalik dropped the L2 roadmap</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Ducoff leads the Solana Foundation and the bank list is his own summary.</div></div>
     </div>
   </div>
 </section>
@@ -221,12 +230,13 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Nothing's better marketing than higher prices.&#8221;<cite>— Scott Melker</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · High</span></b><span>Retest of ~$82K; 50 MA near $77K</span></div><div class="namechip"><b>Solana (SOL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Ducoff: Solana ETPs launched in the US last November; Bitwise product has over $1B AUM</span></div><div class="namechip"><b>Bitwise<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Solana ETP with over $1B AUM, gathered in a bear market</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Melker declares himself a Bitcoin buyer; Ducoff's "bear market since January" framing comes from a Solana promoter.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · High</span></b><span>Retest of ~$82K; 50 MA near $77K</span></div><div class="namechip"><b>Solana (SOL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Ducoff: Solana ETPs launched in the US last November; Bitwise product has over $1B AUM</span></div><div class="namechip"><b>Bitwise<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Solana ETP with over $1B AUM, gathered in a bear market</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Melker declares himself a Bitcoin buyer; Ducoff's "bear market since January" framing comes from a Solana promoter.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

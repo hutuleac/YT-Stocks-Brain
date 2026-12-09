@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="artist-colony">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">Management philosophy</span>
@@ -184,7 +193,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;The cost is not just what you paid for the token. It's what portion of your IP did you have to transfer to get the token.&#8221;<cite>— Alex Karp</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Palantir (PLTR)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Foundry, ontology, FDEs and sovereign-AI architecture; Maven and anti-terror work across Europe, Ukraine and Israel</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Karp is Palantir's CEO and co-founder selling this exact platform; the "only one at scale" claim is his own.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Karp is Palantir's CEO and co-founder selling this exact platform; the "only one at scale" claim is his own.</div></div>
     </div>
   </div>
 </section>
@@ -210,42 +219,43 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="wealth-politics">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contrarian</span>
+    <span class="badge" style="background:#8a6918;">Contrarian</span>
     <span class="theme-status">HIS "PRIMARY RISK TO AMERICA"</span><span class="ttag">policy</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">AI wealth concentration is the political elephant — and a wealth tax is the wrong answer</h2>
+  <h2 style="border-left:4px solid #8a6918;">AI wealth concentration is the political elephant — and a wealth tax is the wrong answer</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Karp says AI is a wealth-creation machine voters won't accept, but a wealth tax would crush startups and build a surveillance state.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>"Me being 20 times wealthier than I am now is a societal problem" — "everybody else's wealth goes up <b>4%</b> a year" isn't explainable to Western voters.</li><li><span class="dot" style="background:#93711b;"></span>Claims one of the world's largest fan bases and anti-fan bases (fans ~10x larger): "one of the most popular CEOs in the world."</li><li><span class="dot" style="background:#93711b;"></span>Wealth tax would kill the startups that compete with incumbents like him and eventually reach anyone with a <b>$1M net worth</b>.</li><li><span class="dot" style="background:#93711b;"></span>Valuing net worth in real time needs a product that watches every asset and gift — "our products probably could do that" — overriding First and Fourth Amendment protections; he won't be involved.</li><li><span class="dot" style="background:#93711b;"></span>Public benefit corporations won't work: he respects Dario and talks to him a lot, but they couldn't agree on what public benefit means.</li><li><span class="dot" style="background:#93711b;"></span>Giving it all away no longer works politically because past philanthropy funded causes most Americans see as "loony or destructive"; the only proven fix for poverty is education.</li><li><span class="dot" style="background:#93711b;"></span>Migration analogy: he has told German leaders for 10 years that ignoring it transfers power to extremists — "the second derivative I'm right about."</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>"Me being 20 times wealthier than I am now is a societal problem" — "everybody else's wealth goes up <b>4%</b> a year" isn't explainable to Western voters.</li><li><span class="dot" style="background:#8a6918;"></span>Claims one of the world's largest fan bases and anti-fan bases (fans ~10x larger): "one of the most popular CEOs in the world."</li><li><span class="dot" style="background:#8a6918;"></span>Wealth tax would kill the startups that compete with incumbents like him and eventually reach anyone with a <b>$1M net worth</b>.</li><li><span class="dot" style="background:#8a6918;"></span>Valuing net worth in real time needs a product that watches every asset and gift — "our products probably could do that" — overriding First and Fourth Amendment protections; he won't be involved.</li><li><span class="dot" style="background:#8a6918;"></span>Public benefit corporations won't work: he respects Dario and talks to him a lot, but they couldn't agree on what public benefit means.</li><li><span class="dot" style="background:#8a6918;"></span>Giving it all away no longer works politically because past philanthropy funded causes most Americans see as "loony or destructive"; the only proven fix for poverty is education.</li><li><span class="dot" style="background:#8a6918;"></span>Migration analogy: he has told German leaders for 10 years that ignoring it transfers power to extremists — "the second derivative I'm right about."</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Once you tax me, everybody is going to be taxed at some point with a net worth of a million dollars.&#8221;<cite>— Alex Karp</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Once you tax me, everybody is going to be taxed at some point with a net worth of a million dollars.&#8221;<cite>— Alex Karp</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Karp is a billionaire arguing against a wealth tax he would pay. He leaves the substantive fix open ("very hard to find a solution").</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Karp is a billionaire arguing against a wealth tax he would pay. He leaves the substantive fix open ("very hard to find a solution").</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="us-china-race">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">US LEAD ~6 MONTHS</span><span class="ttag">geopolitics</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">US vs China AI race: a six-month lead, and Europe has to pick a stack</h2>
+  <h2 style="border-left:4px solid #8a6918;">US vs China AI race: a six-month lead, and Europe has to pick a stack</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Karp says whoever wins the tech battle wins the world, and only the US and China (plus Israel, marginally) are in it.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>US lead is "like six months"; China's ability to refactor models for less compute, undercut pricing and distill "is not going to disappear".</li><li><span class="dot" style="background:#93711b;"></span>The caricatures are breaking: China's response has been creative, while the US has several scale players including Palantir.</li><li><span class="dot" style="background:#93711b;"></span>US edge is creativity, China's is scale — neither absolute; every day the US lurches "100 days ahead" of everyone except China.</li><li><span class="dot" style="background:#93711b;"></span>Full stack (chips, software, integration, applications, IP-preserving installs, sovereign versions) exists only in the US and China; Europe will have to buy one, which he says he's "apoplectic" about.</li><li><span class="dot" style="background:#93711b;"></span>History lens: Japan imported culture from China until ~600 AD, then pulled ahead on low corruption and embracing science, as Deng Xiaoping later did; military superiority bred overconfidence in Japan and Germany.</li><li><span class="dot" style="background:#93711b;"></span>AI safety framing in the US fails because it's never put in the competitive frame — "we have to win this in the military" and civilian contexts.</li><li><span class="dot" style="background:#93711b;"></span>Host flagged ~<b>$150B</b> of US AI data centers blocked by local groups; Karp's answer: the primary risk is political.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>US lead is "like six months"; China's ability to refactor models for less compute, undercut pricing and distill "is not going to disappear".</li><li><span class="dot" style="background:#8a6918;"></span>The caricatures are breaking: China's response has been creative, while the US has several scale players including Palantir.</li><li><span class="dot" style="background:#8a6918;"></span>US edge is creativity, China's is scale — neither absolute; every day the US lurches "100 days ahead" of everyone except China.</li><li><span class="dot" style="background:#8a6918;"></span>Full stack (chips, software, integration, applications, IP-preserving installs, sovereign versions) exists only in the US and China; Europe will have to buy one, which he says he's "apoplectic" about.</li><li><span class="dot" style="background:#8a6918;"></span>History lens: Japan imported culture from China until ~600 AD, then pulled ahead on low corruption and embracing science, as Deng Xiaoping later did; military superiority bred overconfidence in Japan and Germany.</li><li><span class="dot" style="background:#8a6918;"></span>AI safety framing in the US fails because it's never put in the competitive frame — "we have to win this in the military" and civilian contexts.</li><li><span class="dot" style="background:#8a6918;"></span>Host flagged ~<b>$150B</b> of US AI data centers blocked by local groups; Karp's answer: the primary risk is political.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;The people who won the tech battles won the world.&#8221;<cite>— Alex Karp</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;The people who won the tech battles won the world.&#8221;<cite>— Alex Karp</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">He describes himself as "on our side completely" while practicing Chen Tai Chi for 13-14 years and admiring Chinese culture.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He describes himself as "on our side completely" while practicing Chen Tai Chi for 13-14 years and admiring Chinese culture.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

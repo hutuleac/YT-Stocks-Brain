@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="haber-scorecard">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">Track record</span>
@@ -165,26 +174,26 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The AGI scorecard is Haber grading himself; the unreleased models are things he and the host have heard about, not used.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The AGI scorecard is Haber grading himself; the unreleased models are things he and the host have heard about, not used.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="routers-over-llms">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">NEW HABER LAW — "BYE-BYE LLMS"</span><span class="ttag">software</span><span class="ttag">dev-workflow</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Routers and local models beat paying the frontier labs</h2>
+  <h2 style="border-left:4px solid #8a6918;">Routers and local models beat paying the frontier labs</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Haber expects a router layer that sends each task to the cheapest capable model to replace the single-LLM approach, and wants the labs to pay their users.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>His "JEV" idea: a selector reads the question and routes it to whatever solves it fastest; don't spend a thousand tokens on a Nobel laureate to do an addition your local CPU does in a millisecond.</li><li><span class="dot" style="background:#93711b;"></span>Anthropic already runs this as projects: one LLM boss, sub-bosses under it, and doers below.</li><li><span class="dot" style="background:#93711b;"></span>His workflow: a local, offline model he upgrades periodically, plus model arbitrage, sending A's answer to B and B's to A. He says they "work much harder because they feel checked".</li><li><span class="dot" style="background:#93711b;"></span>He recommends a local model behind a router for <b>99%</b> of uses; frontier models create an addiction (he once lost five hours to them until 5 a.m.).</li><li><span class="dot" style="background:#93711b;"></span>Users polish the models with every correction, so by fairness the labs should pay users, not charge them; that is a stopgap for recursive self-improvement, already the present.</li><li><span class="dot" style="background:#93711b;"></span>Costs fall roughly tenfold a year, thanks partly to Chinese distillation of Western models (Fable, Mythos), which he credits rather than condemns.</li><li><span class="dot" style="background:#93711b;"></span>Idea: a free Romanian national model ("Henri Coanda"), distilled from the best models and run by the Academy of Sciences.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>His "JEV" idea: a selector reads the question and routes it to whatever solves it fastest; don't spend a thousand tokens on a Nobel laureate to do an addition your local CPU does in a millisecond.</li><li><span class="dot" style="background:#8a6918;"></span>Anthropic already runs this as projects: one LLM boss, sub-bosses under it, and doers below.</li><li><span class="dot" style="background:#8a6918;"></span>His workflow: a local, offline model he upgrades periodically, plus model arbitrage, sending A's answer to B and B's to A. He says they "work much harder because they feel checked".</li><li><span class="dot" style="background:#8a6918;"></span>He recommends a local model behind a router for <b>99%</b> of uses; frontier models create an addiction (he once lost five hours to them until 5 a.m.).</li><li><span class="dot" style="background:#8a6918;"></span>Users polish the models with every correction, so by fairness the labs should pay users, not charge them; that is a stopgap for recursive self-improvement, already the present.</li><li><span class="dot" style="background:#8a6918;"></span>Costs fall roughly tenfold a year, thanks partly to Chinese distillation of Western models (Fable, Mythos), which he credits rather than condemns.</li><li><span class="dot" style="background:#8a6918;"></span>Idea: a free Romanian national model ("Henri Coanda"), distilled from the best models and run by the Academy of Sciences.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Anthropic, atat Anthropic cat si OpenAI, pune in record aici, o sa dea faliment sau o sa fie cumparate de cineva&#8221;<cite>— George Haber</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Anthropic, atat Anthropic cat si OpenAI, pune in record aici, o sa dea faliment sau o sa fie cumparate de cineva&#8221;<cite>— George Haber</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium · about a year</span></b><span>Will go bankrupt or be bought, he says; acts like a monopolist</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium · about a year</span></b><span>Same bankrupt-or-bought call as Anthropic</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The bankruptcy-or-buyout call comes with no timeline or numbers beyond "a year from now" pricing.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The bankruptcy-or-buyout call comes with no timeline or numbers beyond "a year from now" pricing.</div></div>
     </div>
   </div>
 </section>
@@ -202,27 +211,27 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;Apropo, stiam ca Nvidia o sa creasca de o mie de ori. Mi-era absolut clar.&#8221;<cite>— George Haber</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Knew it would grow a thousandfold; couldn't buy it because of the rivalry</span></div><div class="namechip"><b>GigaPixel<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Haber's GPU company that lost the Xbox deal</span></div><div class="namechip"><b>3dfx<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Bought GigaPixel; its IP later went to Nvidia</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">His own account of a rivalry he lost; Nvidia's side isn't given.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Knew it would grow a thousandfold; couldn't buy it because of the rivalry</span></div><div class="namechip"><b>GigaPixel<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Haber's GPU company that lost the Xbox deal</span></div><div class="namechip"><b>3dfx<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Bought GigaPixel; its IP later went to Nvidia</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">His own account of a rivalry he lost; Nvidia's side isn't given.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="zenaios-hospitals">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Founder pitch</span>
+    <span class="badge" style="background:#8a6918;">Founder pitch</span>
     <span class="theme-status">3 HOSPITALS LIVE, 10 MORE QUEUED</span><span class="ttag">health</span><span class="ttag">romania</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">ZenAIos: 10x cheaper Romanian hospitals with existing tech</h2>
+  <h2 style="border-left:4px solid #8a6918;">ZenAIos: 10x cheaper Romanian hospitals with existing tech</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Haber says gluing existing hospital data to local AI can make care 10x cheaper and 100x more pleasant without inventing anything, and politics is the bottleneck.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Pledge, made 3-4 years ago at an Aspen Institute event with Mircea Geoana and repeated here: hospitals 10x cheaper, 100x more pleasant, lives 5-<b>10%</b> longer, "shoot me" if not.</li><li><span class="dot" style="background:#93711b;"></span>Today's waste: 10 to 50 hospital software systems that don't talk to each other, records on paper, ER monitors that beep and get unplugged instead of messaging a doctor; he found doctors billed as working 100 hours a day.</li><li><span class="dot" style="background:#93711b;"></span>Target flow: the doctor arrives with full history, AI validates or widens the diagnosis, and the system checks operating-room, surgeon, nurse and drug availability before you wait an hour on a hallway gurney.</li><li><span class="dot" style="background:#93711b;"></span>Ministry and insurance house see data live; in the next pandemic they could block only the affected villages instead of locking down everyone.</li><li><span class="dot" style="background:#93711b;"></span>GDPR "dies at the first broken finger", but ZenAIos still pseudonymizes patient names, which he calls one more line of code.</li><li><span class="dot" style="background:#93711b;"></span>Status: three hospitals now, ten more once debugged; ministers promise and don't deliver, and vendors selling software for tens or hundreds of thousands of dollars resist.</li><li><span class="dot" style="background:#93711b;"></span>AI health is already free: any phone holds a family doctor at least as good, ChatGPT and Claude compete on HealthBench, and ~<b>99%</b> of doctors use AI, just not his yet. Sergiu Pasca, whom he expects to win a Nobel, advises ZenAIos.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Pledge, made 3-4 years ago at an Aspen Institute event with Mircea Geoana and repeated here: hospitals 10x cheaper, 100x more pleasant, lives 5-<b>10%</b> longer, "shoot me" if not.</li><li><span class="dot" style="background:#8a6918;"></span>Today's waste: 10 to 50 hospital software systems that don't talk to each other, records on paper, ER monitors that beep and get unplugged instead of messaging a doctor; he found doctors billed as working 100 hours a day.</li><li><span class="dot" style="background:#8a6918;"></span>Target flow: the doctor arrives with full history, AI validates or widens the diagnosis, and the system checks operating-room, surgeon, nurse and drug availability before you wait an hour on a hallway gurney.</li><li><span class="dot" style="background:#8a6918;"></span>Ministry and insurance house see data live; in the next pandemic they could block only the affected villages instead of locking down everyone.</li><li><span class="dot" style="background:#8a6918;"></span>GDPR "dies at the first broken finger", but ZenAIos still pseudonymizes patient names, which he calls one more line of code.</li><li><span class="dot" style="background:#8a6918;"></span>Status: three hospitals now, ten more once debugged; ministers promise and don't deliver, and vendors selling software for tens or hundreds of thousands of dollars resist.</li><li><span class="dot" style="background:#8a6918;"></span>AI health is already free: any phone holds a family doctor at least as good, ChatGPT and Claude compete on HealthBench, and ~<b>99%</b> of doctors use AI, just not his yet. Sergiu Pasca, whom he expects to win a Nobel, advises ZenAIos.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;ZenAIos o sa faca sistemul medical de 10 ori mai eficient, mai ieftin si de 100 de ori mai placut, si daca nu, impuscati-ma!&#8221;<cite>— George Haber</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;ZenAIos o sa faca sistemul medical de 10 ori mai eficient, mai ieftin si de 100 de ori mai placut, si daca nu, impuscati-ma!&#8221;<cite>— George Haber</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>ZenAIos<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Haber's AI hospital OS in Romania; 3 hospitals live</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Haber founded ZenAIos; every number in this theme is his own pitch.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Haber founded ZenAIos; every number in this theme is his own pitch.</div></div>
     </div>
   </div>
 </section>
@@ -259,8 +268,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;Deci China este sistemul absolut perfect.&#8221;<cite>— George Haber</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Manus<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Bought by Meta; founders stuck in China</span></div><div class="namechip"><b>Dacia<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Logan and Sandero production moved to Morocco and Turkey</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Buhnici challenges the China praise on the show; Haber concedes value creation still happens in the US.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Manus<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Bought by Meta; founders stuck in China</span></div><div class="namechip"><b>Dacia<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Logan and Sandero production moved to Morocco and Turkey</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Buhnici challenges the China praise on the show; Haber concedes value creation still happens in the US.</div></div>
     </div>
   </div>
 </section>
@@ -279,11 +288,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Si sunt mare increzator in SpaceX, care cred ca este mult prea ieftin in momentul actual si va fi singura companie care va ajunge la sute de trilioane de dolari&#8221;<cite>— George Haber</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX (SPCX)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Far too cheap; only company that could reach hundreds of trillions</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Self-driving taxis will remove the need for personal cars</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Framed as "not financial advice"; no position or entry point disclosed.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Framed as "not financial advice"; no position or entry point disclosed.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

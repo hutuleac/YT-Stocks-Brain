@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="btc-cycle-bottom">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">BTC ~$81.5K · 50-WEEK MA ~$77.2K</span><span class="ttag">crypto</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Bitcoin is near its four-year-cycle bottom — buy-the-range, not the tick</h2>
+  <h2 style="border-left:4px solid #8a6918;">Bitcoin is near its four-year-cycle bottom — buy-the-range, not the tick</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Bimnet sees a new cycle to fresh all-time highs ahead, whether the fill is $82K or $75K.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Weak since failing near <b>$86.7K</b>; dipped to almost $80K, rallied to $83.5K, now ~$81.5K. Bimnet: 'squarely in the stack sats time period'.</li><li><span class="dot" style="background:#93711b;"></span>Four-year-cycle thesis: 12 months after the prior all-time high, the low is close — the gap between <b>$82K</b>, $75K or $70K is 'a little meaningless' long term.</li><li><span class="dot" style="background:#93711b;"></span>Tactically: open interest is <b>low</b> and alts have had a healthy flush; lower prices remain possible and $80K may be tested again.</li><li><span class="dot" style="background:#93711b;"></span>Bull/bear line: the 50-week moving average at <b>$77,195</b>, still falling as last October-November's high weeks roll off.</li><li><span class="dot" style="background:#93711b;"></span>Long-dormant (5+ year) holders have been distributing; Bimnet thinks a low-basis OG whale wanted to sell in 2026 and, if not yet, should wait for 2027-28.</li><li><span class="dot" style="background:#93711b;"></span>Rails headlines: a BNY-Citadel transaction, <b>Citi</b> partnering with Coinbase on stablecoins across 70 countries, a NYSE tokenized-stock settlement — 'the crypto rails are here to stay'.</li><li><span class="dot" style="background:#93711b;"></span>Alex Thorn: Bitcoin holds up better than alts because 'it just had its bear market'; the S&amp;P is still well ahead of it this year.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Weak since failing near <b>$86.7K</b>; dipped to almost $80K, rallied to $83.5K, now ~$81.5K. Bimnet: 'squarely in the stack sats time period'.</li><li><span class="dot" style="background:#8a6918;"></span>Four-year-cycle thesis: 12 months after the prior all-time high, the low is close — the gap between <b>$82K</b>, $75K or $70K is 'a little meaningless' long term.</li><li><span class="dot" style="background:#8a6918;"></span>Tactically: open interest is <b>low</b> and alts have had a healthy flush; lower prices remain possible and $80K may be tested again.</li><li><span class="dot" style="background:#8a6918;"></span>Bull/bear line: the 50-week moving average at <b>$77,195</b>, still falling as last October-November's high weeks roll off.</li><li><span class="dot" style="background:#8a6918;"></span>Long-dormant (5+ year) holders have been distributing; Bimnet thinks a low-basis OG whale wanted to sell in 2026 and, if not yet, should wait for 2027-28.</li><li><span class="dot" style="background:#8a6918;"></span>Rails headlines: a BNY-Citadel transaction, <b>Citi</b> partnering with Coinbase on stablecoins across 70 countries, a NYSE tokenized-stock settlement — 'the crypto rails are here to stay'.</li><li><span class="dot" style="background:#8a6918;"></span>Alex Thorn: Bitcoin holds up better than alts because 'it just had its bear market'; the S&amp;P is still well ahead of it this year.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I feel more confident than ever that, you know, we're entering a new cycle where you will hit um, you know, fresh all-time highs uh, in the coming years.&#8221;<cite>— Bimnet, Galaxy Trading</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · coming years</span></b><span>Near cycle bottom; fresh highs in coming years per Bimnet</span></div><div class="namechip"><b>Citi (C), Coinbase (COIN)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Stablecoin partnership across 70 countries</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Galaxy is a crypto trading firm and facilitated the 80,000 BTC OG sale it tracks; the four-year cycle is Bimnet's own framework, not a consensus.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I feel more confident than ever that, you know, we're entering a new cycle where you will hit um, you know, fresh all-time highs uh, in the coming years.&#8221;<cite>— Bimnet, Galaxy Trading</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · coming years</span></b><span>Near cycle bottom; fresh highs in coming years per Bimnet</span></div><div class="namechip"><b>Citi (C), Coinbase (COIN)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Stablecoin partnership across 70 countries</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Galaxy is a crypto trading firm and facilitated the 80,000 BTC OG sale it tracks; the four-year cycle is Bimnet's own framework, not a consensus.</div></div>
     </div>
   </div>
 </section>
@@ -183,8 +192,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;I don't think this Fed wants to be hiking uh but they're not going to be credible if they don't.&#8221;<cite>— Bimnet, Galaxy Trading</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Broadcom (AVGO)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>CEO flagged capital as the AI bottleneck</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Recorded on a single down day; Bimnet himself lists catalysts that could take markets higher.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Broadcom (AVGO)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>CEO flagged capital as the AI bottleneck</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Recorded on a single down day; Bimnet himself lists catalysts that could take markets higher.</div></div>
     </div>
   </div>
 </section>
@@ -203,7 +212,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I have an asymmetric bet in my head that is based not on the next two years, the next three years, but it's based on what I think will be happening to all fiat assets relative to something that has no fundamentals.&#8221;<cite>— Jordi Visser</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">OWNS · High · 5 years</span></b><span>Jordi's 'most asymmetric bet'; large personal position</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Jordi says he has 'a lot of money on that bet' — a large personal Bitcoin position behind his bull case.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Jordi says he has 'a lot of money on that bet' — a large personal Bitcoin position behind his bull case.</div></div>
     </div>
   </div>
 </section>
@@ -221,27 +230,27 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I don't meet wealthy people who go, I wish I could settle a wire in seconds. They don't care.&#8221;<cite>— Jordi Visser</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>JPMorgan (JPM)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>$107B net interest income since 2022 — the spread crypto compresses</span></div><div class="namechip"><b>Hyperliquid (HYPE)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>24/7 venue; Druckenmiller bought in</span></div><div class="namechip"><b>Stripe<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Offers businesses yield on cash</span></div><div class="namechip"><b>Bank of America (BAC)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Fraud-related Treasury fine; stock -8%</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Galaxy, the host, runs a crypto trading and tokenization business that benefits from this thesis.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>JPMorgan (JPM)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>$107B net interest income since 2022 — the spread crypto compresses</span></div><div class="namechip"><b>Hyperliquid (HYPE)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>24/7 venue; Druckenmiller bought in</span></div><div class="namechip"><b>Stripe<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Offers businesses yield on cash</span></div><div class="namechip"><b>Bank of America (BAC)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Fraud-related Treasury fine; stock -8%</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Galaxy, the host, runs a crypto trading and tokenization business that benefits from this thesis.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="ai-concentration">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contrarian</span>
+    <span class="badge" style="background:#8a6918;">Contrarian</span>
     <span class="theme-status">JORDI VISSER · NOT A BUBBLE</span><span class="ttag">ai-infra</span><span class="ttag">macro-rates</span><span class="ttag">semis</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">AI isn't a bubble — it's a concentration that rates are making brutal</h2>
+  <h2 style="border-left:4px solid #8a6918;">AI isn't a bubble — it's a concentration that rates are making brutal</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">No valuation, credit or supply bubble exists, but higher yields crush the zombie companies and the debt-dependent parts of the buildout.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Three bubble types: valuation (dot-com), credit/fraud (housing), oversupply. Nvidia at <b>15x earnings</b> vs Cisco's 100x; no fraudulent lending; compute demand still exceeds supply.</li><li><span class="dot" style="background:#93711b;"></span>Adoption gap: ~<b>5%</b> of office workers use agents vs ~50% in coding and engineering — demand for compute keeps growing as Muse and others spread.</li><li><span class="dot" style="background:#93711b;"></span>Losers outnumber winners: homebuilders 'get screwed' as AI buildout crowds out borrowers; ZIRP-era zombies that issued 30-50 year debt suffer as rates rise.</li><li><span class="dot" style="background:#93711b;"></span>First stress: the <b>Neoclouds</b>, since data centers are a financing, memory and chip-cost business; Google, Meta, Anthropic and OpenAI 'don't care'. Broadcom and Intel said capital is now the bottleneck.</li><li><span class="dot" style="background:#93711b;"></span>AI debt is ~5-<b>6%</b> of the buildout; hyperscaler debt is tiny next to equity, and there's an asset side (compute, long-term contracts).</li><li><span class="dot" style="background:#93711b;"></span>A <b>20%</b> S&amp;P correction is possible — there were ones in 2018, COVID, 2022 and 2025's tariffs, plus a 10% dip in February — but that isn't a bubble.</li><li><span class="dot" style="background:#93711b;"></span>Memory stocks 'are going to be very important'; Korea is the overnight AI trade — US AI names gap on KOSPI moves and then barely move.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Three bubble types: valuation (dot-com), credit/fraud (housing), oversupply. Nvidia at <b>15x earnings</b> vs Cisco's 100x; no fraudulent lending; compute demand still exceeds supply.</li><li><span class="dot" style="background:#8a6918;"></span>Adoption gap: ~<b>5%</b> of office workers use agents vs ~50% in coding and engineering — demand for compute keeps growing as Muse and others spread.</li><li><span class="dot" style="background:#8a6918;"></span>Losers outnumber winners: homebuilders 'get screwed' as AI buildout crowds out borrowers; ZIRP-era zombies that issued 30-50 year debt suffer as rates rise.</li><li><span class="dot" style="background:#8a6918;"></span>First stress: the <b>Neoclouds</b>, since data centers are a financing, memory and chip-cost business; Google, Meta, Anthropic and OpenAI 'don't care'. Broadcom and Intel said capital is now the bottleneck.</li><li><span class="dot" style="background:#8a6918;"></span>AI debt is ~5-<b>6%</b> of the buildout; hyperscaler debt is tiny next to equity, and there's an asset side (compute, long-term contracts).</li><li><span class="dot" style="background:#8a6918;"></span>A <b>20%</b> S&amp;P correction is possible — there were ones in 2018, COVID, 2022 and 2025's tariffs, plus a 10% dip in February — but that isn't a bubble.</li><li><span class="dot" style="background:#8a6918;"></span>Memory stocks 'are going to be very important'; Korea is the overnight AI trade — US AI names gap on KOSPI moves and then barely move.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;The impact that rates are having is not creating a bubble. It's creating a concentration where there are so many losers and so few winners.&#8221;<cite>— Jordi Visser</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>~15x earnings — no valuation bubble</span></div><div class="namechip"><b>Cisco (CSCO)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Dot-com comparison at 100x</span></div><div class="namechip"><b>Meta (META), Google<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Balance sheets strong; rates don't matter to them</span></div><div class="namechip"><b>Intel (INTC)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Said capital, not chips, is the bottleneck</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Host Alex Thorn notes Galaxy is itself in the data center business — the financing side Jordi flags as the weak link.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;The impact that rates are having is not creating a bubble. It's creating a concentration where there are so many losers and so few winners.&#8221;<cite>— Jordi Visser</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>~15x earnings — no valuation bubble</span></div><div class="namechip"><b>Cisco (CSCO)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Dot-com comparison at 100x</span></div><div class="namechip"><b>Meta (META), Google<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Balance sheets strong; rates don't matter to them</span></div><div class="namechip"><b>Intel (INTC)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Said capital, not chips, is the bottleneck</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Host Alex Thorn notes Galaxy is itself in the data center business — the financing side Jordi flags as the weak link.</div></div>
     </div>
   </div>
 </section>
@@ -259,12 +268,13 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Once it goes greed will kick in.&#8221;<cite>— Jordi Visser</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>McDonald's (MCD)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Out-innovated, hit by GLP-1s; asks franchisees for $1M</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>ARR shocked to the upside</span></div><div class="namechip"><b>UnitedHealth (UNH)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Slow-moving AI adopter</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">A 10-year structural view; Jordi still calls Bitcoin 'the best digital store of value' while rejecting the digital-gold correlation story.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>McDonald's (MCD)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Out-innovated, hit by GLP-1s; asks franchisees for $1M</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>ARR shocked to the upside</span></div><div class="namechip"><b>UnitedHealth (UNH)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Slow-moving AI adopter</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">A 10-year structural view; Jordi still calls Bitcoin 'the best digital store of value' while rejecting the digital-gold correlation story.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

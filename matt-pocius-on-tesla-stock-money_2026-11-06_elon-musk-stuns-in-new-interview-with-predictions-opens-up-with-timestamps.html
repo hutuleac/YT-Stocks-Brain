@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="terafab">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -164,8 +173,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;it's terrifyingly large.&#8221;<cite>— Elon Musk</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>TSMC (TSM)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Building fabs in Arizona; Taiwan does heavy lifting on production</span></div><div class="namechip"><b>Samsung<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Operating Texas fabs, including one dedicated to Tesla's AI5/AI6</span></div><div class="namechip"><b>Micron (MU)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Named as doing a great job on memory</span></div><div class="namechip"><b>Intel (INTC)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Its CEO is said to have an interest in Terafab; Musk spent 4.5 hours with Oregon engineers</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Musk is the principal and the one selling the plan; scale, cost and timeline figures are his own and he describes the plan as one that 'will succeed at least to some degree'.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>TSMC (TSM)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Building fabs in Arizona; Taiwan does heavy lifting on production</span></div><div class="namechip"><b>Samsung<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Operating Texas fabs, including one dedicated to Tesla's AI5/AI6</span></div><div class="namechip"><b>Micron (MU)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Named as doing a great job on memory</span></div><div class="namechip"><b>Intel (INTC)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Its CEO is said to have an interest in Terafab; Musk spent 4.5 hours with Oregon engineers</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Musk is the principal and the one selling the plan; scale, cost and timeline figures are his own and he describes the plan as one that 'will succeed at least to some degree'.</div></div>
     </div>
   </div>
 </section>
@@ -183,8 +192,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;so I aspire to be Jose&#8221;<cite>— Elon Musk</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · Dec 2026 / Dec 2027</span></b><span>Builds and rents data centers; revenue run-rate climbing to $100B+</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Named as one of the two best hardware companies outside China</span></div><div class="namechip"><b>xAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Grok is the in-house workload for SpaceX compute</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Musk separates a promise from a guess on the revenue figures: 'this is not a promise. This is just what I think will occur.' He also sells the compute and owns the company being valued.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · Dec 2026 / Dec 2027</span></b><span>Builds and rents data centers; revenue run-rate climbing to $100B+</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Named as one of the two best hardware companies outside China</span></div><div class="namechip"><b>xAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Grok is the in-house workload for SpaceX compute</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Musk separates a promise from a guess on the revenue figures: 'this is not a promise. This is just what I think will occur.' He also sells the compute and owns the company being valued.</div></div>
     </div>
   </div>
 </section>
@@ -203,7 +212,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;our economy will seem quaint&#8221;<cite>— Elon Musk</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Presented explicitly as a guess; he also sells the robots in question.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Presented explicitly as a guess; he also sells the robots in question.</div></div>
     </div>
   </div>
 </section>
@@ -221,8 +230,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Success success is not always guaranteed, but excitement certainly is.&#8221;<cite>— Elon Musk</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · Q3 2027</span></b><span>Co-designed Star Mind computers; its GPU is already flying on a SpaceX satellite</span></div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Google TPU on a recently launched satellite is working in space</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Dates are Musk's own and he says he is sometimes optimistic on time frames, aiming his predictions at the 50th percentile.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · Q3 2027</span></b><span>Co-designed Star Mind computers; its GPU is already flying on a SpaceX satellite</span></div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Google TPU on a recently launched satellite is working in space</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Dates are Musk's own and he says he is sometimes optimistic on time frames, aiming his predictions at the 50th percentile.</div></div>
     </div>
   </div>
 </section>
@@ -240,31 +249,32 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Cloudflare (NET)<span class="stance" style="background:#93711b;">CASUAL MENTION · 5 years</span></b><span>Cited for agentic traffic already exceeding human traffic and a 1,000x forecast</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The $14-15T valuation and $10-per-unit illustration are the interviewer's and Musk's own framing, not external estimates.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Cloudflare (NET)<span class="stance" style="background:#8a6918;">CASUAL MENTION · 5 years</span></b><span>Cited for agentic traffic already exceeding human traffic and a 1,000x forecast</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The $14-15T valuation and $10-per-unit illustration are the interviewer's and Musk's own framing, not external estimates.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="builder-culture-china">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">CULTURE, OPENAI HISTORY, CHINA</span><span class="ttag">geopolitics</span><span class="ttag">career</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Hands-on building culture, a grudge with OpenAI, and the case that China wins on power</h2>
+  <h2 style="border-left:4px solid #8a6918;">Hands-on building culture, a grudge with OpenAI, and the case that China wins on power</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Musk argues speed comes from leaders who do manual work and decide on the spot, and that China's electricity is the real competitive gap.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Interviewer anecdotes: a Ford production head said a change there needed six approvals while at Tesla he walks upstairs; Musk lives in an Airstream next to a power plant of <b>over 1 GW</b>, headed to 1.5-2 GW built in about a year versus five.</li><li><span class="dot" style="background:#93711b;"></span>He walks the Memphis site several times a day and has pulled power cables, done fiber and switches, and worked on power-plant software; 'there is no upstairs'.</li><li><span class="dot" style="background:#93711b;"></span>OpenAI: he says he started it as an open-source nonprofit and it is now closed and for profit, 'polar opposite'; he says Anthropic was founded by seven people who left because they didn't trust Sam Altman.</li><li><span class="dot" style="background:#93711b;"></span>Memphis: popular locally, with wages sometimes twice the prevailing level; he says data-center unpopularity is strongest where there are none.</li><li><span class="dot" style="background:#93711b;"></span>China: Tesla won 100% ownership (usual cap 49%); Model Y is China's bestselling EV; China has roughly <b>3x</b> US power heading to 4x and adds hundreds of GW a year, though he thinks 300 GW is high.</li><li><span class="dot" style="background:#93711b;"></span>To outproduce China he says a terawatt a year of compute in space is needed; he wants to be remembered for a significant contribution to the furtherance of civilization.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Interviewer anecdotes: a Ford production head said a change there needed six approvals while at Tesla he walks upstairs; Musk lives in an Airstream next to a power plant of <b>over 1 GW</b>, headed to 1.5-2 GW built in about a year versus five.</li><li><span class="dot" style="background:#8a6918;"></span>He walks the Memphis site several times a day and has pulled power cables, done fiber and switches, and worked on power-plant software; 'there is no upstairs'.</li><li><span class="dot" style="background:#8a6918;"></span>OpenAI: he says he started it as an open-source nonprofit and it is now closed and for profit, 'polar opposite'; he says Anthropic was founded by seven people who left because they didn't trust Sam Altman.</li><li><span class="dot" style="background:#8a6918;"></span>Memphis: popular locally, with wages sometimes twice the prevailing level; he says data-center unpopularity is strongest where there are none.</li><li><span class="dot" style="background:#8a6918;"></span>China: Tesla won 100% ownership (usual cap 49%); Model Y is China's bestselling EV; China has roughly <b>3x</b> US power heading to 4x and adds hundreds of GW a year, though he thinks 300 GW is high.</li><li><span class="dot" style="background:#8a6918;"></span>To outproduce China he says a terawatt a year of compute in space is needed; he wants to be remembered for a significant contribution to the furtherance of civilization.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I think the only way to be competitive with China is to take take the intelligence to space.&#8221;<cite>— Elon Musk</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · High</span></b><span>Musk's view: started as nonprofit, now closed and for profit</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Described as an offshoot founded by seven who left OpenAI</span></div><div class="namechip"><b>Ford<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Contrast case: six levels to approve a change</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">OpenAI and Anthropic history is Musk's account; he is a party to the dispute and a competitor through xAI.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I think the only way to be competitive with China is to take take the intelligence to space.&#8221;<cite>— Elon Musk</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · High</span></b><span>Musk's view: started as nonprofit, now closed and for profit</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Described as an offshoot founded by seven who left OpenAI</span></div><div class="namechip"><b>Ford<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Contrast case: six levels to approve a change</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">OpenAI and Anthropic history is Musk's account; he is a party to the dispute and a competitor through xAI.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

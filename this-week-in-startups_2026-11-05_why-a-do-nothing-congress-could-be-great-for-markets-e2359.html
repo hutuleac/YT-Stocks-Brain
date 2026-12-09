@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="divided-government">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">ELECTION NIGHT, NOV 3-4 2026</span><span class="ttag">policy</span><span class="ttag">ai-infra</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">A divided Congress: data-center backlash vs. fewer shocks and a closing M&amp;A window</h2>
+  <h2 style="border-left:4px solid #8a6918;">A divided Congress: data-center backlash vs. fewer shocks and a closing M&amp;A window</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Gridlock lowers policy uncertainty, but the election turned data centers into a political target and may shorten the window for big tech deals.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Host: Democrats took the House and Senate; Texas swung blue; markets rallied 2-<b>4%</b> instead of correcting on hopes the war and oil chaos fade.</li><li><span class="dot" style="background:#93711b;"></span>Wallach: long-term rates have moved on <b>uncertainty and fiscal unsustainability</b>, not AI borrowing crowding out; split government means no new war or tariff chaos.</li><li><span class="dot" style="background:#93711b;"></span>An NBC exit poll found <b>56%</b> of voters called AI and data centers a crucial or major factor; Democrats spent more than <b>$100 million</b> on ads tying Republicans to Big Tech and data centers.</li><li><span class="dot" style="background:#93711b;"></span>Gold: data-center siting becomes a state issue, but <b>power is still short</b> (she cites Elon Musk saying the US runs out of power in 2026), which favors nuclear and lower-power chip startups.</li><li><span class="dot" style="background:#93711b;"></span>Tunguz: HSR/FTC reviews run about 18 months, so big deals need to close <b>before June or July 2027</b>; a Marvell acquisition's long pole is Chinese, not US, approval; EU posture on M&amp;A is unchanged.</li><li><span class="dot" style="background:#93711b;"></span>Wallach frames the deeper driver as an intergenerational split: the Social Security Trust Fund is insolvent in <b>2032</b>, equity owners benefit from Uber, Tesla, SpaceX and data centers, and young workers do not.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Host: Democrats took the House and Senate; Texas swung blue; markets rallied 2-<b>4%</b> instead of correcting on hopes the war and oil chaos fade.</li><li><span class="dot" style="background:#8a6918;"></span>Wallach: long-term rates have moved on <b>uncertainty and fiscal unsustainability</b>, not AI borrowing crowding out; split government means no new war or tariff chaos.</li><li><span class="dot" style="background:#8a6918;"></span>An NBC exit poll found <b>56%</b> of voters called AI and data centers a crucial or major factor; Democrats spent more than <b>$100 million</b> on ads tying Republicans to Big Tech and data centers.</li><li><span class="dot" style="background:#8a6918;"></span>Gold: data-center siting becomes a state issue, but <b>power is still short</b> (she cites Elon Musk saying the US runs out of power in 2026), which favors nuclear and lower-power chip startups.</li><li><span class="dot" style="background:#8a6918;"></span>Tunguz: HSR/FTC reviews run about 18 months, so big deals need to close <b>before June or July 2027</b>; a Marvell acquisition's long pole is Chinese, not US, approval; EU posture on M&amp;A is unchanged.</li><li><span class="dot" style="background:#8a6918;"></span>Wallach frames the deeper driver as an intergenerational split: the Social Security Trust Fund is insolvent in <b>2032</b>, equity owners benefit from Uber, Tesla, SpaceX and data centers, and young workers do not.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;divided government, even if it means sclerosis, even if it means that nothing gets done in DC, what it does mean is that nothing crazy's likely to happen&#8221;<cite>— D.A. Wallach</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Marvell (MRVL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Acquirer in a large pending deal whose approval bottleneck Tunguz says is China.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Host Jason Calacanis is a Polymarket partner and holds a significant Uber stake, which colors his election and autonomy commentary.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;divided government, even if it means sclerosis, even if it means that nothing gets done in DC, what it does mean is that nothing crazy's likely to happen&#8221;<cite>— D.A. Wallach</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Marvell (MRVL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Acquirer in a large pending deal whose approval bottleneck Tunguz says is China.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Host Jason Calacanis is a Polymarket partner and holds a significant Uber stake, which colors his election and autonomy commentary.</div></div>
     </div>
   </div>
 </section>
@@ -183,46 +192,46 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I think being anti-AI will become increasingly uh a losing position as consumers get huge value from it&#8221;<cite>— D.A. Wallach</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Waymo<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Panel uses it as the safety and consumer-value case for AVs; Calacanis says his syndicate could not get an allocation.</span></div><div class="namechip"><b>Zipline<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Drone delivery company Calacanis says he is an investor in.</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Zuckerberg's tool belt training program and data-center PR cited as the one attempt to reverse the narrative.</span></div><div class="namechip"><b>Uber (UBER)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Calacanis says he holds a significant portion of his original investment and bought $1M of Uber and Tesla on the market drop.</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · Medium</span></b><span>Panel members praise FSD; Calacanis says he bought $1M of Uber and Tesla near the bottom.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Calacanis is an investor in Zipline and a long-time Uber holder, and the $2 million value figure is his own estimate.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Waymo<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Panel uses it as the safety and consumer-value case for AVs; Calacanis says his syndicate could not get an allocation.</span></div><div class="namechip"><b>Zipline<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Drone delivery company Calacanis says he is an investor in.</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Zuckerberg's tool belt training program and data-center PR cited as the one attempt to reverse the narrative.</span></div><div class="namechip"><b>Uber (UBER)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Calacanis says he holds a significant portion of his original investment and bought $1M of Uber and Tesla on the market drop.</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · Medium</span></b><span>Panel members praise FSD; Calacanis says he bought $1M of Uber and Tesla near the bottom.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Calacanis is an investor in Zipline and a long-time Uber holder, and the $2 million value figure is his own estimate.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="ai-rationing">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">2027 SUPPLY CRUNCH VIEW</span><span class="ttag">ai-infra</span><span class="ttag">semis</span><span class="ttag">software</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Tunguz: compute gets rationed in 2027, which revives the app layer and local inference</h2>
+  <h2 style="border-left:4px solid #8a6918;">Tunguz: compute gets rationed in 2027, which revives the app layer and local inference</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Cheap all-you-can-eat AI is a temporary state; GPU prices are rising and supply is finite, so users will buy AI by capacity and speed.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Blackwell-class GPU hourly cost rose about <b>120%</b>, from roughly $5 to $13, in six months, per Tunguz.</li><li><span class="dot" style="background:#93711b;"></span>Next year about <b>81 GW</b> of supply, roughly <b>60%</b> of it for model training; he cites Google's data-center head on intelligence per watt doubling yearly and a 400x cost reduction, yet demand grows faster than 200% a year.</li><li><span class="dot" style="background:#93711b;"></span>He expects AI to be bought like bandwidth (volume and speed) and a resurgence of the <b>app layer</b>, since bespoke vibe-coded apps become too expensive.</li><li><span class="dot" style="background:#93711b;"></span>Calacanis counters that Canva cut <b>22%</b> of its staff to AI and that software will become free; he ordered a <b>$12,000 Mac Studio</b> for local models and would spend $20k per employee.</li><li><span class="dot" style="background:#93711b;"></span>Tunguz backs local inference: Theory invests in Ollama (about <b>10 million</b> users) and a Stanford study says <b>90%</b> of non-coder AI work can run on a local model.</li><li><span class="dot" style="background:#93711b;"></span>Gold: companies now ask what AI costs to deploy at scale; Calacanis says he is still hiring 10-14 roles, because automation does not remove hands-on work.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Blackwell-class GPU hourly cost rose about <b>120%</b>, from roughly $5 to $13, in six months, per Tunguz.</li><li><span class="dot" style="background:#8a6918;"></span>Next year about <b>81 GW</b> of supply, roughly <b>60%</b> of it for model training; he cites Google's data-center head on intelligence per watt doubling yearly and a 400x cost reduction, yet demand grows faster than 200% a year.</li><li><span class="dot" style="background:#8a6918;"></span>He expects AI to be bought like bandwidth (volume and speed) and a resurgence of the <b>app layer</b>, since bespoke vibe-coded apps become too expensive.</li><li><span class="dot" style="background:#8a6918;"></span>Calacanis counters that Canva cut <b>22%</b> of its staff to AI and that software will become free; he ordered a <b>$12,000 Mac Studio</b> for local models and would spend $20k per employee.</li><li><span class="dot" style="background:#8a6918;"></span>Tunguz backs local inference: Theory invests in Ollama (about <b>10 million</b> users) and a Stanford study says <b>90%</b> of non-coder AI work can run on a local model.</li><li><span class="dot" style="background:#8a6918;"></span>Gold: companies now ask what AI costs to deploy at scale; Calacanis says he is still hiring 10-14 roles, because automation does not remove hands-on work.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;we will start to buy AI the way that we buy internet&#8221;<cite>— Tomasz Tunguz</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;we will start to buy AI the way that we buy internet&#8221;<cite>— Tomasz Tunguz</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Ollama<span class="stance" style="background:#3f6b2e;">OWNS · Medium · 2027</span></b><span>Local-inference company with about 10 million users; Tunguz says his firm is an investor.</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Tunguz: bookings plateau because GPUs sit idle without electricity; Vera Rubin chips are twice as productive.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Tunguz's firm Theory Ventures invests in Ollama, which benefits from the local-inference thesis he argues.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Tunguz's firm Theory Ventures invests in Ollama, which benefits from the local-inference thesis he argues.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="ai-margins">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">WHO KEEPS THE PROFIT</span><span class="ttag">ai-infra</span><span class="ttag">semis</span><span class="ttag">software</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Are 80% gross margins across the AI stack sustainable?</h2>
+  <h2 style="border-left:4px solid #8a6918;">Are 80% gross margins across the AI stack sustainable?</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Wallach questions monopoly-style margins at every layer; Tunguz argues they are healthy and temporary pressure is already visible.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Wallach asks whether the <b>everyone wins thesis</b> (memory makers, Nvidia, neoclouds, frontier labs) can hold when firms earn around <b>80%</b> gross margin and capitalism should compete them down.</li><li><span class="dot" style="background:#93711b;"></span>Tunguz: the Anthropic S-1 shows about <b>81-82%</b> gross margin vs about 71% for public software, while a price war (OpenAI cut prices 50%, then 80%) and open models 80-85% cheaper push the other way.</li><li><span class="dot" style="background:#93711b;"></span>Labs have <b>41 days</b> before a rival releases a new model, versus a 17-year drug patent, so they need fat margins to fund the next one.</li><li><span class="dot" style="background:#93711b;"></span>Wallach: Micron trades at about 4.5x forward earnings and Hynix about 2.8x, so why not put retirement funds in Micron; Tunguz still passes on hardware stocks because idle GPUs cap Nvidia bookings.</li><li><span class="dot" style="background:#93711b;"></span>AWS, largely commodity compute, runs a <b>35-36%</b> operating margin, and he argues competition does not zero out margins (Coke vs. Pepsi).</li><li><span class="dot" style="background:#93711b;"></span>Wallach: someone must assemble ASML machines, which makes hardware the most durable business; Calacanis says SpaceX's Colossus 2 is four times Colossus 1 and key talent is shifting to 'Elon web services'.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Wallach asks whether the <b>everyone wins thesis</b> (memory makers, Nvidia, neoclouds, frontier labs) can hold when firms earn around <b>80%</b> gross margin and capitalism should compete them down.</li><li><span class="dot" style="background:#8a6918;"></span>Tunguz: the Anthropic S-1 shows about <b>81-82%</b> gross margin vs about 71% for public software, while a price war (OpenAI cut prices 50%, then 80%) and open models 80-85% cheaper push the other way.</li><li><span class="dot" style="background:#8a6918;"></span>Labs have <b>41 days</b> before a rival releases a new model, versus a 17-year drug patent, so they need fat margins to fund the next one.</li><li><span class="dot" style="background:#8a6918;"></span>Wallach: Micron trades at about 4.5x forward earnings and Hynix about 2.8x, so why not put retirement funds in Micron; Tunguz still passes on hardware stocks because idle GPUs cap Nvidia bookings.</li><li><span class="dot" style="background:#8a6918;"></span>AWS, largely commodity compute, runs a <b>35-36%</b> operating margin, and he argues competition does not zero out margins (Coke vs. Pepsi).</li><li><span class="dot" style="background:#8a6918;"></span>Wallach: someone must assemble ASML machines, which makes hardware the most durable business; Calacanis says SpaceX's Colossus 2 is four times Colossus 1 and key talent is shifting to 'Elon web services'.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;If I'm a state-of-the-art AI lab, I have 41 days&#8221;<cite>— Tomasz Tunguz</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Micron (MU)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Cited at about 4.5x forward PE as the cheap leg of the AI memory trade.</span></div><div class="namechip"><b>SK Hynix<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Cited at about 2.8x forward PE.</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>S-1 gross margin of 81-82% is the panel's reference point for lab economics.</span></div><div class="namechip"><b>SpaceX<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Colossus 2 data center, four times the size of Colossus 1, per Calacanis.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Wallach and Calacanis frame Micron as cheap but state no position; Tunguz's reasons to avoid hardware stocks are his own thesis, not a dated call.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;If I'm a state-of-the-art AI lab, I have 41 days&#8221;<cite>— Tomasz Tunguz</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Micron (MU)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Cited at about 4.5x forward PE as the cheap leg of the AI memory trade.</span></div><div class="namechip"><b>SK Hynix<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Cited at about 2.8x forward PE.</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>S-1 gross margin of 81-82% is the panel's reference point for lab economics.</span></div><div class="namechip"><b>SpaceX<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Colossus 2 data center, four times the size of Colossus 1, per Calacanis.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Wallach and Calacanis frame Micron as cheap but state no position; Tunguz's reasons to avoid hardware stocks are his own thesis, not a dated call.</div></div>
     </div>
   </div>
 </section>
@@ -240,50 +249,51 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Sequoia Capital<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Unifying early and growth under Doug Leone; Tunguz calls the move smart.</span></div><div class="namechip"><b>Andreessen Horowitz<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Its speedrun accelerator is described as aggressive, with 10-12% ownership via super pro rata.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Calacanis was Sequoia's first scout and says he has feelings about the shutdown.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Sequoia Capital<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Unifying early and growth under Doug Leone; Tunguz calls the move smart.</span></div><div class="namechip"><b>Andreessen Horowitz<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Its speedrun accelerator is described as aggressive, with 10-12% ownership via super pro rata.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Calacanis was Sequoia's first scout and says he has feelings about the shutdown.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="allicorns-secondaries">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">VENTURE STRUCTURE</span><span class="ttag">finance</span><span class="ttag">software</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Allicorns skip rounds while secondaries and uncapped SAFEs fill the middle</h2>
+  <h2 style="border-left:4px solid #8a6918;">Allicorns skip rounds while secondaries and uncapped SAFEs fill the middle</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Two-to-three-person AI-native companies reach profitability without venture money, forcing funds to enter very early, very late or as small agile networks.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Calacanis defines an <b>allicorn</b>: a company that reaches $10-100k monthly revenue with two or three people and flies over funding rounds; at about <b>$500k</b> revenue he calls it venture ready.</li><li><span class="dot" style="background:#93711b;"></span>He argues founders may self-fund and keep a rainy-day reserve to be the acquirer in a pullback, which pushes VCs to enter early or late like a crossover hedge fund.</li><li><span class="dot" style="background:#93711b;"></span>Wallach: the best AI-native companies will be capital efficient and fund themselves through social networks, and a <b>$10 billion</b> fund cannot deliver outlier returns; he thinks small, networked funds win the allicorn class.</li><li><span class="dot" style="background:#93711b;"></span>Tunguz says Theory is about 3 years old, has raised just under <b>$800 million</b>, backs about 10 companies per fund and uses forward-deployed go-to-market staff.</li><li><span class="dot" style="background:#93711b;"></span>Gold sees founders offering <b>uncapped SAFEs at 10-15% discounts</b> days after a round closes; Tunguz refuses deals without pro rata and information rights.</li><li><span class="dot" style="background:#93711b;"></span>Calacanis added late-stage allocations (Zipline, Vast, Atoms) for his syndicate, wanting <b>$250k to $2 million</b> checks; Waymo was too oversubscribed.</li><li><span class="dot" style="background:#93711b;"></span>Wallach calls secondary-market SPV brokers <b>freelance investment banking</b> that earns fees and leaves public investors the drags.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Calacanis defines an <b>allicorn</b>: a company that reaches $10-100k monthly revenue with two or three people and flies over funding rounds; at about <b>$500k</b> revenue he calls it venture ready.</li><li><span class="dot" style="background:#8a6918;"></span>He argues founders may self-fund and keep a rainy-day reserve to be the acquirer in a pullback, which pushes VCs to enter early or late like a crossover hedge fund.</li><li><span class="dot" style="background:#8a6918;"></span>Wallach: the best AI-native companies will be capital efficient and fund themselves through social networks, and a <b>$10 billion</b> fund cannot deliver outlier returns; he thinks small, networked funds win the allicorn class.</li><li><span class="dot" style="background:#8a6918;"></span>Tunguz says Theory is about 3 years old, has raised just under <b>$800 million</b>, backs about 10 companies per fund and uses forward-deployed go-to-market staff.</li><li><span class="dot" style="background:#8a6918;"></span>Gold sees founders offering <b>uncapped SAFEs at 10-15% discounts</b> days after a round closes; Tunguz refuses deals without pro rata and information rights.</li><li><span class="dot" style="background:#8a6918;"></span>Calacanis added late-stage allocations (Zipline, Vast, Atoms) for his syndicate, wanting <b>$250k to $2 million</b> checks; Waymo was too oversubscribed.</li><li><span class="dot" style="background:#8a6918;"></span>Wallach calls secondary-market SPV brokers <b>freelance investment banking</b> that earns fees and leaves public investors the drags.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Many of the companies I'm seeing right now don't want to raise money&#8221;<cite>— Jason Calacanis</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Many of the companies I'm seeing right now don't want to raise money&#8221;<cite>— Jason Calacanis</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Vast<span class="stance" style="background:#3f6b2e;">OWNS · Low</span></b><span>Space-station company in the host's late-stage syndicate allocations.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Calacanis runs a syndicate, an accelerator and a podcast business, and previously said the next unicorns are allicorns.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Calacanis runs a syndicate, an accelerator and a podcast business, and previously said the next unicorns are allicorns.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="private-access">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">MARKET STRUCTURE DEBATE</span><span class="ttag">finance</span><span class="ttag">crypto</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Open private markets to savers, or let perps and tokenized assets route around them</h2>
+  <h2 style="border-left:4px solid #8a6918;">Open private markets to savers, or let perps and tokenized assets route around them</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">The panel agrees retail should reach growth earlier, but splits between going public earlier, loosening accredited-investor rules, or on-chain derivatives that may supersede both.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Wallach wants companies public earlier; he blames dual share classes and cheap founder-friendly private capital, and calls private-equity-in-401(k) pushes a fee grab after ETFs commoditized active management.</li><li><span class="dot" style="background:#93711b;"></span>Calacanis wants to <b>scrap the accredited-investor rule</b>, raised it with the head of the SEC, and has considered launching an offshore fund; Gold notes a qualified-purchaser bar for public raises.</li><li><span class="dot" style="background:#93711b;"></span>Tunguz: a 10-year-old IPO cost <b>$25 million</b> on $100 million revenue vs $500-600k for a private deal; the Jobs Act raised shareholder limits, and global private credit is about <b>$4 trillion</b>.</li><li><span class="dot" style="background:#93711b;"></span>He says tokenized assets are the fastest-growing technology market and <b>Hyperliquid</b> offers perps on private-company valuations; Anthropic shows price discovery weeks before an IPO.</li><li><span class="dot" style="background:#93711b;"></span>Derivatives usually trade 5-10x the underlying volume, so he thinks perps could improve private price discovery; a Kalshi/Hyperliquid screen shows nearly <b>7x</b> leverage, while a Korean index product offers <b>11.8x</b>.</li><li><span class="dot" style="background:#93711b;"></span>Wallach cites Charlie Munger (the world runs on envy) to explain retail appetite for 3x levered ETFs on Hynix.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Wallach wants companies public earlier; he blames dual share classes and cheap founder-friendly private capital, and calls private-equity-in-401(k) pushes a fee grab after ETFs commoditized active management.</li><li><span class="dot" style="background:#8a6918;"></span>Calacanis wants to <b>scrap the accredited-investor rule</b>, raised it with the head of the SEC, and has considered launching an offshore fund; Gold notes a qualified-purchaser bar for public raises.</li><li><span class="dot" style="background:#8a6918;"></span>Tunguz: a 10-year-old IPO cost <b>$25 million</b> on $100 million revenue vs $500-600k for a private deal; the Jobs Act raised shareholder limits, and global private credit is about <b>$4 trillion</b>.</li><li><span class="dot" style="background:#8a6918;"></span>He says tokenized assets are the fastest-growing technology market and <b>Hyperliquid</b> offers perps on private-company valuations; Anthropic shows price discovery weeks before an IPO.</li><li><span class="dot" style="background:#8a6918;"></span>Derivatives usually trade 5-10x the underlying volume, so he thinks perps could improve private price discovery; a Kalshi/Hyperliquid screen shows nearly <b>7x</b> leverage, while a Korean index product offers <b>11.8x</b>.</li><li><span class="dot" style="background:#8a6918;"></span>Wallach cites Charlie Munger (the world runs on envy) to explain retail appetite for 3x levered ETFs on Hynix.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Sequoia doesn't need a $10 billion fund. Let your great winners go public&#8221;<cite>— D.A. Wallach</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Hyperliquid<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>On-chain perps platform presented as a way to bet on private-company valuations.</span></div><div class="namechip"><b>Kalshi<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Perpetuals and prediction-market screen shown on air, with leverage sliders.</span></div><div class="namechip"><b>Polymarket<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Host's partner; the prediction markets were right on the election.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Calacanis mentions Zipline, Vast and Atoms as syndicate deals; the host's Polymarket partnership and the guests' own funds are context for their market-structure views.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Sequoia doesn't need a $10 billion fund. Let your great winners go public&#8221;<cite>— D.A. Wallach</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Hyperliquid<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>On-chain perps platform presented as a way to bet on private-company valuations.</span></div><div class="namechip"><b>Kalshi<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Perpetuals and prediction-market screen shown on air, with leverage sliders.</span></div><div class="namechip"><b>Polymarket<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Host's partner; the prediction markets were right on the election.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Calacanis mentions Zipline, Vast and Atoms as syndicate deals; the host's Polymarket partnership and the guests' own funds are context for their market-structure views.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

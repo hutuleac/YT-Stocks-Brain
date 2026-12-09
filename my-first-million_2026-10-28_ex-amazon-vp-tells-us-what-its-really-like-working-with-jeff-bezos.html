@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,19 +159,20 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="bezos-flaws">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Cautionary tale</span>
+    <span class="badge" style="background:#8a6918;">Cautionary tale</span>
     <span class="theme-status">A 360 REVIEW OF BEZOS</span><span class="ttag">mindset</span><span class="ttag">career</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Bezos's weaknesses: all critique, sharp edges, and being right too often</h2>
+  <h2 style="border-left:4px solid #8a6918;">Bezos's weaknesses: all critique, sharp edges, and being right too often</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Bezos was usually right, but he rarely praised, could be cutting, and his track record made him deaf to the Fire Phone warnings.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Feedback was three fixes and "get moving"; after an hour of critique he once walked out, turned back — "Oh, yeah, but good job" — as if ticking off a coach's note.</li><li><span class="dot" style="background:#93711b;"></span>He won the right battles on Kindle and on Prime's two-day-to-one-day shipping, which made challenging him harder.</li><li><span class="dot" style="background:#93711b;"></span>Everyone told him the <b>Fire Phone</b> wasn't good — "like trying to tell a new father that baby is butt ugly"; it cost ~$170M in hardware write-offs alone.</li><li><span class="dot" style="background:#93711b;"></span>Infamous put-down: "Is the A team for this project available, because this is clearly the B team."</li><li><span class="dot" style="background:#93711b;"></span>A customer price-snapping app was framed by media as Amazon spying on small-town stores; Bezos raged "How could we be so stupid?" — mostly at himself.</li><li><span class="dot" style="background:#93711b;"></span>When CFO Tom Szkutak warned about cash, Bezos replied: "How much is that, Tom? I might want to spend it."</li><li><span class="dot" style="background:#93711b;"></span>Evans says Bezos seems to have "changed radically" since leaving Amazon.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Feedback was three fixes and "get moving"; after an hour of critique he once walked out, turned back — "Oh, yeah, but good job" — as if ticking off a coach's note.</li><li><span class="dot" style="background:#8a6918;"></span>He won the right battles on Kindle and on Prime's two-day-to-one-day shipping, which made challenging him harder.</li><li><span class="dot" style="background:#8a6918;"></span>Everyone told him the <b>Fire Phone</b> wasn't good — "like trying to tell a new father that baby is butt ugly"; it cost ~$170M in hardware write-offs alone.</li><li><span class="dot" style="background:#8a6918;"></span>Infamous put-down: "Is the A team for this project available, because this is clearly the B team."</li><li><span class="dot" style="background:#8a6918;"></span>A customer price-snapping app was framed by media as Amazon spying on small-town stores; Bezos raged "How could we be so stupid?" — mostly at himself.</li><li><span class="dot" style="background:#8a6918;"></span>When CFO Tom Szkutak warned about cash, Bezos replied: "How much is that, Tom? I might want to spend it."</li><li><span class="dot" style="background:#8a6918;"></span>Evans says Bezos seems to have "changed radically" since leaving Amazon.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Jeff fell into the flaw of every great man, which I think is having been right a lot.&#8221;<cite>— Ethan Evans</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Jeff fell into the flaw of every great man, which I think is having been right a lot.&#8221;<cite>— Ethan Evans</cite></div>
       
       
     </div>
@@ -191,17 +200,17 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="amazon-culture">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Principle</span>
+    <span class="badge" style="background:#8a6918;">Principle</span>
     <span class="theme-status">10-YEAR VIEW, 24-HOUR CLOCK</span><span class="ttag">career</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Strategically patient, tactically impatient — and the euphemisms for a sweatshop</h2>
+  <h2 style="border-left:4px solid #8a6918;">Strategically patient, tactically impatient — and the euphemisms for a sweatshop</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Big bets take decades, so every quarter has to squeeze out maximum progress, which Amazon dressed in softer language.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Rockets and Prime (two-day to one-day to same-day) take years, but a five-year project is just <b>20 quarters</b> — none can be wasted.</li><li><span class="dot" style="background:#93711b;"></span>"Work-life harmony," not balance; "we work long, hard and smart — two out of three don't count."</li><li><span class="dot" style="background:#93711b;"></span>"Your career will have seasons" meant: if you want to see your kids, maybe not now — or put them to bed at 6 and work 8 to midnight.</li><li><span class="dot" style="background:#93711b;"></span>"Amazon is a place where high performers go to feel bad about themselves."</li><li><span class="dot" style="background:#93711b;"></span>~300 VPs and only about a dozen SVPs; Evans stack-ranked himself a "middle VP."</li><li><span class="dot" style="background:#93711b;"></span>He told Shaan he was a "round peg in a square hole" — too real for a corporate machine — but credits Shaan's 10-year plans.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Rockets and Prime (two-day to one-day to same-day) take years, but a five-year project is just <b>20 quarters</b> — none can be wasted.</li><li><span class="dot" style="background:#8a6918;"></span>"Work-life harmony," not balance; "we work long, hard and smart — two out of three don't count."</li><li><span class="dot" style="background:#8a6918;"></span>"Your career will have seasons" meant: if you want to see your kids, maybe not now — or put them to bed at 6 and work 8 to midnight.</li><li><span class="dot" style="background:#8a6918;"></span>"Amazon is a place where high performers go to feel bad about themselves."</li><li><span class="dot" style="background:#8a6918;"></span>~300 VPs and only about a dozen SVPs; Evans stack-ranked himself a "middle VP."</li><li><span class="dot" style="background:#8a6918;"></span>He told Shaan he was a "round peg in a square hole" — too real for a corporate machine — but credits Shaan's 10-year plans.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;We work long hard and smart. Two out of three don't count.&#8221;<cite>— Jeff Bezos (as recalled by Ethan Evans)</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;We work long hard and smart. Two out of three don't count.&#8221;<cite>— Jeff Bezos (as recalled by Ethan Evans)</cite></div>
       
       
     </div>
@@ -240,7 +249,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Prometheus<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Bezos's new company building an 'artificial general engineer' for real-world making</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Prometheus<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Bezos's new company building an 'artificial general engineer' for real-world making</span></div></div>
       
     </div>
   </div>
@@ -248,18 +257,18 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="twitch-wealth">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Cautionary tale</span>
+    <span class="badge" style="background:#8a6918;">Cautionary tale</span>
     <span class="theme-status">AMAZON STOCK +9,082% IN HIS TENURE</span><span class="ttag">career</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Twitch's vesting cliff, $1B burned, and how wealth disconnects people</h2>
+  <h2 style="border-left:4px solid #8a6918;">Twitch's vesting cliff, $1B burned, and how wealth disconnects people</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Amazon's stock run made Twitch engineers rich then unretainable, while executives drifted out of touch with ordinary customers.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Twitch sold for <b>$970M</b>; Amazon stock 5x'd during the earnout, so ~$200-250K engineers vested ~$2M a year — and left at the cliff.</li><li><span class="dot" style="background:#93711b;"></span>Twitch burned over <b>$1B</b> in its first five years, submitting "profitable in three years" every year until Andy Jassy lost patience; one leader asked why Amazon couldn't just pay.</li><li><span class="dot" style="background:#93711b;"></span>Amazon stock rose <b>9,082%</b> from Evans's first day to his last (joined 2005, at 35, living paycheck to paycheck); held to today he guesses $40-50M.</li><li><span class="dot" style="background:#93711b;"></span>Selling stock early made every diaper a <b>$1,000 </b>diaper — Guy Kawasaki's $5M Porsche.</li><li><span class="dot" style="background:#93711b;"></span>Out of touch: an exec wanted to prioritize whole-home Sonos automation; Sam compares rich comedians losing their material.</li><li><span class="dot" style="background:#93711b;"></span>Bezos got walled off: a reporter reaching his office led to badge gates, a panic-button guard with a SWAT team on call, and Jassy's restricted elevator; he stopped playing broomball at company picnics.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Twitch sold for <b>$970M</b>; Amazon stock 5x'd during the earnout, so ~$200-250K engineers vested ~$2M a year — and left at the cliff.</li><li><span class="dot" style="background:#8a6918;"></span>Twitch burned over <b>$1B</b> in its first five years, submitting "profitable in three years" every year until Andy Jassy lost patience; one leader asked why Amazon couldn't just pay.</li><li><span class="dot" style="background:#8a6918;"></span>Amazon stock rose <b>9,082%</b> from Evans's first day to his last (joined 2005, at 35, living paycheck to paycheck); held to today he guesses $40-50M.</li><li><span class="dot" style="background:#8a6918;"></span>Selling stock early made every diaper a <b>$1,000 </b>diaper — Guy Kawasaki's $5M Porsche.</li><li><span class="dot" style="background:#8a6918;"></span>Out of touch: an exec wanted to prioritize whole-home Sonos automation; Sam compares rich comedians losing their material.</li><li><span class="dot" style="background:#8a6918;"></span>Bezos got walled off: a reporter reaching his office led to badge gates, a panic-button guard with a SWAT team on call, and Jassy's restricted elevator; he stopped playing broomball at company picnics.</li></ul>
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>stock +9,082% over Evans's ~20 years; bought Twitch for $970M</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>stock +9,082% over Evans's ~20 years; bought Twitch for $970M</span></div></div>
       
     </div>
   </div>
@@ -279,11 +288,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I didn't know the scale went to 12.&#8221;<cite>— Ethan Evans</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Evans now sells executive coaching, and Sam jokes about "sign up for my coaching program."</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Evans now sells executive coaching, and Sam jokes about "sign up for my coaching program."</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

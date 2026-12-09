@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="vayner-agency-model">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">Framework</span>
@@ -165,7 +174,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;a production company that happens to do creative media and strategy&#8221;<cite>— Gary Vaynerchuk</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Revenue and client claims are Gary's own, from an interview on his own businesses.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Revenue and client claims are Gary's own, from an interview on his own businesses.</div></div>
     </div>
   </div>
 </section>
@@ -203,24 +212,24 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Do not compromise this audience.&#8221;<cite>— Gary Vaynerchuk</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Gary holds equity in many ventures he discusses and says his public speech is deliberately separate from them.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Gary holds equity in many ventures he discusses and says his public speech is deliberately separate from them.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="people-detachment">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Personal story</span>
+    <span class="badge" style="background:#8a6918;">Personal story</span>
     <span class="theme-status">FAMILY HIRES · CANDOR GAP · DETACHMENT</span><span class="ttag">career</span><span class="ttag">mindset</span><span class="ttag">relationships</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Hiring family, firing badly, and staying detached from the outcome</h2>
+  <h2 style="border-left:4px solid #8a6918;">Hiring family, firing badly, and staying detached from the outcome</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Gary's team runs on long relationships and speed, his admitted weakness is candor, and his stability comes from a self that isn't his career.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Hiring: mostly family-like longtime partners (Brandon Warrick, 36 years; Sid, 12 years; AJ at Vayner Sports; Andy and John Troutman at VeeFriends); the reason is <b>speed</b>, not loyalty, because they know how he works. About 150 people have been with him 10+ years and Vayner has 2,000+ employees.</li><li><span class="dot" style="background:#93711b;"></span>His self-described kryptonite is lack of candor; he struggles to give negative feedback because his father gave it harshly, and he has improved over time.</li><li><span class="dot" style="background:#93711b;"></span>He sets people free and springboards them (Babin, D-Rock, Caleb Ralston left and started companies) "I don't want to keep people, I want to build people".</li><li><span class="dot" style="background:#93711b;"></span>He has built exits: Resi (nine-figure, to American Express, co-founded with Ben Leventhal) and Empathy Wines (to Constellation Brands within 18 months, with Nate Schroeder and John Troutman).</li><li><span class="dot" style="background:#93711b;"></span>He took no salary near <b>$200K</b> a year until well into his 40s; the business is not there to fund toys, and he over-hires to avoid short-staffed moments.</li><li><span class="dot" style="background:#93711b;"></span>His day is firefighting and 15-minute meetings across time zones; his calm comes from not fearing it falls apart and from identity not tied to his career: "the sport of business".</li><li><span class="dot" style="background:#93711b;"></span>The host and teammates say he is the same off camera as on; he says people adored in public are often zeros in real life.</li><li><span class="dot" style="background:#93711b;"></span>At 34 he restarted from zero after building his father's wine business; he and AJ got free office space for two years because they had so little money.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Hiring: mostly family-like longtime partners (Brandon Warrick, 36 years; Sid, 12 years; AJ at Vayner Sports; Andy and John Troutman at VeeFriends); the reason is <b>speed</b>, not loyalty, because they know how he works. About 150 people have been with him 10+ years and Vayner has 2,000+ employees.</li><li><span class="dot" style="background:#8a6918;"></span>His self-described kryptonite is lack of candor; he struggles to give negative feedback because his father gave it harshly, and he has improved over time.</li><li><span class="dot" style="background:#8a6918;"></span>He sets people free and springboards them (Babin, D-Rock, Caleb Ralston left and started companies) "I don't want to keep people, I want to build people".</li><li><span class="dot" style="background:#8a6918;"></span>He has built exits: Resi (nine-figure, to American Express, co-founded with Ben Leventhal) and Empathy Wines (to Constellation Brands within 18 months, with Nate Schroeder and John Troutman).</li><li><span class="dot" style="background:#8a6918;"></span>He took no salary near <b>$200K</b> a year until well into his 40s; the business is not there to fund toys, and he over-hires to avoid short-staffed moments.</li><li><span class="dot" style="background:#8a6918;"></span>His day is firefighting and 15-minute meetings across time zones; his calm comes from not fearing it falls apart and from identity not tied to his career: "the sport of business".</li><li><span class="dot" style="background:#8a6918;"></span>The host and teammates say he is the same off camera as on; he says people adored in public are often zeros in real life.</li><li><span class="dot" style="background:#8a6918;"></span>At 34 he restarted from zero after building his father's wine business; he and AJ got free office space for two years because they had so little money.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I just don't think my identity has anything to do with my professional career.&#8221;<cite>— Gary Vaynerchuk</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I just don't think my identity has anything to do with my professional career.&#8221;<cite>— Gary Vaynerchuk</cite></div>
       
       
     </div>
@@ -229,19 +238,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="portfolio-bets">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Personal story</span>
+    <span class="badge" style="background:#8a6918;">Personal story</span>
     <span class="theme-status">SPORTS · TV · RESTAURANTS · VEEFRIENDS</span><span class="ttag">career</span><span class="ttag">consumer</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Beyond the agency: sports, TV, restaurants and VeeFriends as a 20-year IP play</h2>
+  <h2 style="border-left:4px solid #8a6918;">Beyond the agency: sports, TV, restaurants and VeeFriends as a 20-year IP play</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Each venture follows the same pattern, a rough first five years and then a tipping point, with VeeFriends the biggest swing.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Pickleball: he bought a team for <b>$500K</b> and says teams now sell for $20M; he also owns Big League Whiffle's New York Green Apples (first World Series winners) and says alternative leagues are high risk, high reward, best grown slowly because leagues fail by raising and burning money.</li><li><span class="dot" style="background:#93711b;"></span>Vayner Sports (run by AJ) took about five lean years then tipped: Sauce Gardner, Aidan Hutchinson, Kirk Cousins, <b>$200M</b> baseball deals, the seventh pick, six kids going in the top 50 of the NFL draft and a shot at CJ Carr; it is now one of the largest independent sports agencies in under 10 years and the one company he could sell or joint-venture. Tip: always ask for whitelisting on athlete deals.</li><li><span class="dot" style="background:#93711b;"></span>Vayner Watt (with Eric Watenber, as captioned, and Matt Higgins of RSE Ventures): a TV production company with a Jets show on Amazon, a Kevin Bacon history show and many shows next year; deals vary (sell outright, produce for a fee, co-produce, back-end).</li><li><span class="dot" style="background:#93711b;"></span>VCR Group (restaurants; David Roditz as captioned, Chef Capon, Chef Connor): Flyfish, Capon's Chop House (his Hillstone-style concept) and Capon's Burgers, which he says could be a billion-dollar company.</li><li><span class="dot" style="background:#93711b;"></span>VeeFriends: 286 characters, aiming for Disney, Pokemon-scale (worth $100B+) IP over <b>20 years</b>, six kids' books next year, comics already in Hollywood option talks; NFT-era backlash is the dot-com parallel, and series 2 buyers got trading cards that now "rip".</li><li><span class="dot" style="background:#93711b;"></span>Early investments: Facebook, Twitter, Venmo, Snapchat, Liquid Death, Uber (passed at angel, entered soon after); he passed on Airbnb after an email asking him to invest.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Pickleball: he bought a team for <b>$500K</b> and says teams now sell for $20M; he also owns Big League Whiffle's New York Green Apples (first World Series winners) and says alternative leagues are high risk, high reward, best grown slowly because leagues fail by raising and burning money.</li><li><span class="dot" style="background:#8a6918;"></span>Vayner Sports (run by AJ) took about five lean years then tipped: Sauce Gardner, Aidan Hutchinson, Kirk Cousins, <b>$200M</b> baseball deals, the seventh pick, six kids going in the top 50 of the NFL draft and a shot at CJ Carr; it is now one of the largest independent sports agencies in under 10 years and the one company he could sell or joint-venture. Tip: always ask for whitelisting on athlete deals.</li><li><span class="dot" style="background:#8a6918;"></span>Vayner Watt (with Eric Watenber, as captioned, and Matt Higgins of RSE Ventures): a TV production company with a Jets show on Amazon, a Kevin Bacon history show and many shows next year; deals vary (sell outright, produce for a fee, co-produce, back-end).</li><li><span class="dot" style="background:#8a6918;"></span>VCR Group (restaurants; David Roditz as captioned, Chef Capon, Chef Connor): Flyfish, Capon's Chop House (his Hillstone-style concept) and Capon's Burgers, which he says could be a billion-dollar company.</li><li><span class="dot" style="background:#8a6918;"></span>VeeFriends: 286 characters, aiming for Disney, Pokemon-scale (worth $100B+) IP over <b>20 years</b>, six kids' books next year, comics already in Hollywood option talks; NFT-era backlash is the dot-com parallel, and series 2 buyers got trading cards that now "rip".</li><li><span class="dot" style="background:#8a6918;"></span>Early investments: Facebook, Twitter, Venmo, Snapchat, Liquid Death, Uber (passed at angel, entered soon after); he passed on Airbnb after an email asking him to invest.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I'm building a collectible and storytelling IP.&#8221;<cite>— Gary Vaynerchuk</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I'm building a collectible and storytelling IP.&#8221;<cite>— Gary Vaynerchuk</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Gary has equity or ownership in every venture here (pickleball, whiffle ball, Vayner Sports, Vayner Watt, VCR, VeeFriends), and says his public talk is separate from those interests.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Gary has equity or ownership in every venture here (pickleball, whiffle ball, Vayner Sports, Vayner Watt, VCR, VeeFriends), and says his public talk is separate from those interests.</div></div>
     </div>
   </div>
 </section>
@@ -260,11 +269,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;Now there's unlimited real estate.&#8221;<cite>— Gary Vaynerchuk</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The $1 trillion China live-shopping figure is Gary's stated claim.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The $1 trillion China live-shopping figure is Gary's stated claim.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="jobs-bet">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -165,26 +174,26 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I just don't think will happen at least in the kind of 10 20 year time frames&#8221;<cite>— James Manyika</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Speaker's employer; Gemini app ~1B monthly users, AI Mode ~1B</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">He runs research at Google, a company selling the technology whose labor impact he is assessing; he also says this 'will not be the forever picture'.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He runs research at Google, a company selling the technology whose labor impact he is assessing; he also says this 'will not be the forever picture'.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="shallow-adoption">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">ATLAS STUDY — ONGOING</span><span class="ttag">career</span><span class="ttag">software</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Adoption is wide but shallow — and wages, not headcount, are the open question</h2>
+  <h2 style="border-left:4px solid #8a6918;">Adoption is wide but shallow — and wages, not headcount, are the open question</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">AI reaches about a fifth of a typical job's tasks, mostly as a helper; whether productivity gains reach paychecks can go either way.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Atlas study covered Gemini app, Gemini API and AI Mode activity — close to 2 billion people; 21% = share of the <b>median job's</b> tasks where AI is used, usually assistive, not completing the task.</li><li><span class="dot" style="background:#93711b;"></span>Bottlenecks: the tech is 'jagged' (output needs checking), multi-step tasks exceed it, and workflows haven't been rebuilt around it; complement beats full automation in most tasks.</li><li><span class="dot" style="background:#93711b;"></span>Exposure is not a verdict: radiologists and bank tellers (ATMs, 1970s predictions) were 'most exposed' and both grew — demand elasticity.</li><li><span class="dot" style="background:#93711b;"></span>Wage risk: if AI takes the high-value slice of your work, what's left is worth less; wages have lagged output for ~40 years and AI could worsen that structural gap.</li><li><span class="dot" style="background:#93711b;"></span>Advice: keep evolving your value-add (judgment, expertise, checking, framing questions) and <b>advocate for yourself</b> when your output rises.</li><li><span class="dot" style="background:#93711b;"></span>Watching for new firm types and work: independent contractors serving many firms, people overseeing agents, agent orchestration, new evaluations — usually only nameable in hindsight.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Atlas study covered Gemini app, Gemini API and AI Mode activity — close to 2 billion people; 21% = share of the <b>median job's</b> tasks where AI is used, usually assistive, not completing the task.</li><li><span class="dot" style="background:#8a6918;"></span>Bottlenecks: the tech is 'jagged' (output needs checking), multi-step tasks exceed it, and workflows haven't been rebuilt around it; complement beats full automation in most tasks.</li><li><span class="dot" style="background:#8a6918;"></span>Exposure is not a verdict: radiologists and bank tellers (ATMs, 1970s predictions) were 'most exposed' and both grew — demand elasticity.</li><li><span class="dot" style="background:#8a6918;"></span>Wage risk: if AI takes the high-value slice of your work, what's left is worth less; wages have lagged output for ~40 years and AI could worsen that structural gap.</li><li><span class="dot" style="background:#8a6918;"></span>Advice: keep evolving your value-add (judgment, expertise, checking, framing questions) and <b>advocate for yourself</b> when your output rises.</li><li><span class="dot" style="background:#8a6918;"></span>Watching for new firm types and work: independent contractors serving many firms, people overseeing agents, agent orchestration, new evaluations — usually only nameable in hindsight.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;the idea of using exposure as a predictor of the worst outcomes I just think is plain wrong&#8221;<cite>— James Manyika</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;the idea of using exposure as a predictor of the worst outcomes I just think is plain wrong&#8221;<cite>— James Manyika</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Waymo<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Driverless cars as the only real robotics advance so far</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">He names three things that could change the picture: agents handling much longer tasks (some at 16 hours, but narrow), jaggedness shrinking (e.g. visual reasoning and counting), and robotics catching up — roughly 60% of world work is physical; Waymo ('AI on wheels') is the only real robotics advance so far.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He names three things that could change the picture: agents handling much longer tasks (some at 16 hours, but narrow), jaggedness shrinking (e.g. visual reasoning and counting), and robotics catching up — roughly 60% of world work is physical; Waymo ('AI on wheels') is the only real robotics advance so far.</div></div>
     </div>
   </div>
 </section>
@@ -203,7 +212,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;AI is an invention for making inventions&#8221;<cite>— James Manyika</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Google DeepMind<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · 10 years</span></b><span>AlphaFold, AlphaGenome, GNoME, C2S-Scale</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">He won't put a timeline on scientific breakthroughs ('easy to make engineering predictions'), and flags bio and chemistry misuse risk from the same tools.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He won't put a timeline on scientific breakthroughs ('easy to make engineering predictions'), and flags bio and chemistry misuse risk from the same tools.</div></div>
     </div>
   </div>
 </section>
@@ -229,23 +238,24 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="agi-pacing">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">OPEN QUESTION</span><span class="ttag">policy</span><span class="ttag">geopolitics</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">AGI depends on your definition; the risk is capability outrunning safety — and interconnection</h2>
+  <h2 style="border-left:4px solid #8a6918;">AGI depends on your definition; the risk is capability outrunning safety — and interconnection</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Manyika neither backs a slowdown nor dismisses it: capability and safety work must move in tandem.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>AGI is a spectrum: the 1956 Dartmouth definition or Shane Legg's (~2001) human-level general capability is arguably close; Demis Hassabis's fuller scientific bar is much further.</li><li><span class="dot" style="background:#93711b;"></span>Recursive self-improvement may speed progress, but he thinks more breakthroughs are needed.</li><li><span class="dot" style="background:#93711b;"></span>Safety concerns: alignment, control, 'serial depth opacity' — making sure chain-of-thought shows all the reasoning; agents setting harmful sub-goals under benign goals.</li><li><span class="dot" style="background:#93711b;"></span><b>Underrated risk:</b> AI wired into grids and other systems, evaluated model-by-model rather than system-wide; AGI may emerge from a collection of agents, not one model.</li><li><span class="dot" style="background:#93711b;"></span>UN High-Level Advisory Body: Global South members added 'missed use' as a risk — failing to deploy AI where health/education access is lacking (uneven across 3,000 US counties too).</li><li><span class="dot" style="background:#93711b;"></span>Global benefit (host's question: if US firms are taxed, what about a user in Brazil?): attitudes are more positive outside the US; the gaps are access to models and compute, electricity, connectivity, and 'language as infrastructure'.</li><li><span class="dot" style="background:#93711b;"></span>Language moonshot: 300 languages now, target 1,000 (~7,000 spoken); some languages have over 100 dialects.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>AGI is a spectrum: the 1956 Dartmouth definition or Shane Legg's (~2001) human-level general capability is arguably close; Demis Hassabis's fuller scientific bar is much further.</li><li><span class="dot" style="background:#8a6918;"></span>Recursive self-improvement may speed progress, but he thinks more breakthroughs are needed.</li><li><span class="dot" style="background:#8a6918;"></span>Safety concerns: alignment, control, 'serial depth opacity' — making sure chain-of-thought shows all the reasoning; agents setting harmful sub-goals under benign goals.</li><li><span class="dot" style="background:#8a6918;"></span><b>Underrated risk:</b> AI wired into grids and other systems, evaluated model-by-model rather than system-wide; AGI may emerge from a collection of agents, not one model.</li><li><span class="dot" style="background:#8a6918;"></span>UN High-Level Advisory Body: Global South members added 'missed use' as a risk — failing to deploy AI where health/education access is lacking (uneven across 3,000 US counties too).</li><li><span class="dot" style="background:#8a6918;"></span>Global benefit (host's question: if US firms are taxed, what about a user in Brazil?): attitudes are more positive outside the US; the gaps are access to models and compute, electricity, connectivity, and 'language as infrastructure'.</li><li><span class="dot" style="background:#8a6918;"></span>Language moonshot: 300 languages now, target 1,000 (~7,000 spoken); some languages have over 100 dialects.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;we shouldn't let the advances in AI capability and performance outrun our ability to control build this technology safely&#8221;<cite>— James Manyika</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;we shouldn't let the advances in AI capability and performance outrun our ability to control build this technology safely&#8221;<cite>— James Manyika</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Asked whether capabilities are already outrunning safety, he answered only 'we should make sure that doesn't happen'. He and Hassabis recently set up a DeepMind institute on what it means to be human in an age of AGI.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Asked whether capabilities are already outrunning safety, he answered only 'we should make sure that doesn't happen'. He and Hassabis recently set up a DeepMind institute on what it means to be human in an age of AGI.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

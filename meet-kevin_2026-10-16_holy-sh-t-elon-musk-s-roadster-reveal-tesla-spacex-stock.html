@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="roadster-demo">
   <div class="theme-badgerow">
     <span class="badge" style="background:#65695f;">Speculative</span>
@@ -164,27 +173,27 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;I don't see how they're going to get the sound capable of not destroying your eardrums.&#8221;<cite>— Kevin Paffrath</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#93711b;">UNCERTAIN · Medium · 2028-2029</span></b><span>Roadster reveal; Kevin calls it fantastic tech but likely a test-track product for the foreseeable future</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Production date is Tesla's own target; Kevin himself expects it to slip.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#8a6918;">UNCERTAIN · Medium · 2028-2029</span></b><span>Roadster reveal; Kevin calls it fantastic tech but likely a test-track product for the foreseeable future</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Production date is Tesla's own target; Kevin himself expects it to slip.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="merger-marketing">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">MERGER ODDS UP; KEVIN STILL SKEPTICAL ON TIMING</span><span class="ttag">finance</span><span class="ttag">space</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">The Roadster is a pitch for a Tesla–SpaceX merger</h2>
+  <h2 style="border-left:4px solid #8a6918;">The Roadster is a pitch for a Tesla–SpaceX merger</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Kevin reads the event as branding for combining Tesla and SpaceX, but thinks a deal only happens if one stock breaks away from the other.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>On <b>August 14</b> he called it a marketing pitch for how SpaceX and Tesla combine technologies; the event opened with "what we could do with a collaboration between Tesla and SpaceX."</li><li><span class="dot" style="background:#93711b;"></span>Sells a vision of small vehicles landing on Mars or the Moon — hence the Back to the Future theme throughout.</li><li><span class="dot" style="background:#93711b;"></span>Kalshi odds of a merger before May 1, 2027 rose from ~<b>40%</b> to ~55% just before the event, on ~$1.5M traded; he suspects someone with inside information.</li><li><span class="dot" style="background:#93711b;"></span>Scenario 1 — prices stable: merger delayed (too expensive, too much dilution).</li><li><span class="dot" style="background:#93711b;"></span>Scenario 2 — Tesla spikes (e.g. to $600) and SpaceX pays a premium (e.g. $800): Elon's stock comp unlocks at the <b>acquisition price</b>, not the trading price.</li><li><span class="dot" style="background:#93711b;"></span>Scenario 3 — Tesla tanks while SpaceX holds: SpaceX buys Tesla cheaply. Either way it ends up inside SpaceX, where Elon holds ~<b>77%</b> of voting shares.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>On <b>August 14</b> he called it a marketing pitch for how SpaceX and Tesla combine technologies; the event opened with "what we could do with a collaboration between Tesla and SpaceX."</li><li><span class="dot" style="background:#8a6918;"></span>Sells a vision of small vehicles landing on Mars or the Moon — hence the Back to the Future theme throughout.</li><li><span class="dot" style="background:#8a6918;"></span>Kalshi odds of a merger before May 1, 2027 rose from ~<b>40%</b> to ~55% just before the event, on ~$1.5M traded; he suspects someone with inside information.</li><li><span class="dot" style="background:#8a6918;"></span>Scenario 1 — prices stable: merger delayed (too expensive, too much dilution).</li><li><span class="dot" style="background:#8a6918;"></span>Scenario 2 — Tesla spikes (e.g. to $600) and SpaceX pays a premium (e.g. $800): Elon's stock comp unlocks at the <b>acquisition price</b>, not the trading price.</li><li><span class="dot" style="background:#8a6918;"></span>Scenario 3 — Tesla tanks while SpaceX holds: SpaceX buys Tesla cheaply. Either way it ends up inside SpaceX, where Elon holds ~<b>77%</b> of voting shares.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Whether you're buying Tesla or you're buying SpaceX, ultimately I think you should know you're really just buying Elon Inc.&#8221;<cite>— Kevin Paffrath</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Kalshi<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Prediction market whose merger odds moved before the event; sponsor of Kevin's company</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Kevin discloses that his company is sponsored by Kalshi, the betting market whose odds he cites here.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Whether you're buying Tesla or you're buying SpaceX, ultimately I think you should know you're really just buying Elon Inc.&#8221;<cite>— Kevin Paffrath</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Kalshi<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Prediction market whose merger odds moved before the event; sponsor of Kevin's company</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Kevin discloses that his company is sponsored by Kalshi, the betting market whose odds he cites here.</div></div>
     </div>
   </div>
 </section>
@@ -202,31 +211,32 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;So, an H100 right now is going up in value. It's four-year-old technology.&#8221;<cite>— Kevin Paffrath</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX (SPCX)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Owns; added ~Sept 11 at ~$132-135 on the H100-appreciation thesis</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Valuation could fall as open-weight models close the gap</span></div><div class="namechip"><b>Embraer (ERJ)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Phenom 300E jets in a supply crunch, values rising</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Kevin owns SpaceX and added recently, so he's talking his own position.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX (SPCX)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Owns; added ~Sept 11 at ~$132-135 on the H100-appreciation thesis</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Valuation could fall as open-weight models close the gap</span></div><div class="namechip"><b>Embraer (ERJ)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Phenom 300E jets in a supply crunch, values rising</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Kevin owns SpaceX and added recently, so he's talking his own position.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="elon-inc-catalysts">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Mixed</span>
+    <span class="badge" style="background:#8a6918;">Mixed</span>
     <span class="theme-status">NEXT CATALYST: CYBERCAB VALIDATION SPEED</span><span class="ttag">robotics</span><span class="ttag">ai-infra</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Elon Inc needs money for the AI buildout — and Cybercab speed is the next Tesla tell</h2>
+  <h2 style="border-left:4px solid #8a6918;">Elon Inc needs money for the AI buildout — and Cybercab speed is the next Tesla tell</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">The merger's real payoff is easier financing for the AI buildout, while Tesla's stock hinges on how fast Cybercab clears new cities.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>SpaceX needs to raise about <b>$400B</b> for AI; a $40B raise with Broadcom plus Oracle raising ~$100B the same week already sank the market.</li><li><span class="dot" style="background:#93711b;"></span>A combined Tesla–SpaceX likely makes liquidity for the AI buildout easier — Grok, agentic services on X, Macrohard and <b>Terafab</b>, which he calls a joint SpaceX–Tesla project.</li><li><span class="dot" style="background:#93711b;"></span>Cybercab validation in Florida, Seattle and Houston: the faster each goes from start to completion, the better for Tesla stock.</li><li><span class="dot" style="background:#93711b;"></span>Elon's wins, per Kevin: self-driving and Starlink are best in the world, reusable boosters everyone copies, 800 MHz spectrum bought for direct-to-cell service.</li><li><span class="dot" style="background:#93711b;"></span>X is paying creators <b>$5,000</b> to post 15 videos in 30 days — Kevin reads it as X coming for YouTube (a community note says the program is selective).</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>SpaceX needs to raise about <b>$400B</b> for AI; a $40B raise with Broadcom plus Oracle raising ~$100B the same week already sank the market.</li><li><span class="dot" style="background:#8a6918;"></span>A combined Tesla–SpaceX likely makes liquidity for the AI buildout easier — Grok, agentic services on X, Macrohard and <b>Terafab</b>, which he calls a joint SpaceX–Tesla project.</li><li><span class="dot" style="background:#8a6918;"></span>Cybercab validation in Florida, Seattle and Houston: the faster each goes from start to completion, the better for Tesla stock.</li><li><span class="dot" style="background:#8a6918;"></span>Elon's wins, per Kevin: self-driving and Starlink are best in the world, reusable boosters everyone copies, 800 MHz spectrum bought for direct-to-cell service.</li><li><span class="dot" style="background:#8a6918;"></span>X is paying creators <b>$5,000</b> to post 15 videos in 30 days — Kevin reads it as X coming for YouTube (a community note says the program is selective).</li></ul>
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Oracle (ORCL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>~$100B raise cited as a market drag</span></div><div class="namechip"><b>Broadcom (AVGO)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Party to SpaceX's $40B raise</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Oracle (ORCL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>~$100B raise cited as a market drag</span></div><div class="namechip"><b>Broadcom (AVGO)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Party to SpaceX's $40B raise</span></div></div>
       
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

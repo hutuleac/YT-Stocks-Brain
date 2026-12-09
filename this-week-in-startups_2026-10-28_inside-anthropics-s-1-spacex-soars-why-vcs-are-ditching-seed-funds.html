@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="anthropic-s1">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">Confirmed event</span>
@@ -164,26 +173,26 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I think I'm still a believer in Anthropic, probably at one and a half trillion, not at two or two and a half trillion.&#8221;<cite>— Dave McClure</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · IPO week of Nov 16</span></b><span>S-1 filed; $16.3B H1 revenue, Q2 operating profit; IPO targeted at $1.5-2T</span></div><div class="namechip"><b>Replit<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>switched its default model from Anthropic to OpenAI</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Ben Black's PowerLaw Corp holds OpenAI, a direct competitor; McClure's view leans on his partner's own teardown.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · IPO week of Nov 16</span></b><span>S-1 filed; $16.3B H1 revenue, Q2 operating profit; IPO targeted at $1.5-2T</span></div><div class="namechip"><b>Replit<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>switched its default model from Anthropic to OpenAI</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Ben Black's PowerLaw Corp holds OpenAI, a direct competitor; McClure's view leans on his partner's own teardown.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="adoption-gap">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">0.1% OF OPEX · 900% NRR</span><span class="ttag">ai-infra</span><span class="ttag">software</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Is intelligence the new cigarettes? The 0.1% spend gap</h2>
+  <h2 style="border-left:4px solid #8a6918;">Is intelligence the new cigarettes? The 0.1% spend gap</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Customers spend about a tenth of a percent of opex on AI; Anthropic reads that as headroom, while Wallach sees a usefulness question.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Calacanis: formed in 2021, revenue from 2023, now profitable — "the greatest business created by humans"; ~<b>$100B</b> a year would be a quarter of Alphabet's or Apple's ~$400B and a third of Microsoft's ~$350B, from one product sold two ways (subscription and tokens).</li><li><span class="dot" style="background:#93711b;"></span>Wallach: the best stock of the last century was <b>Altria</b>/Philip Morris — huge margins, addictive, no churn, a billion cigarettes a day; AI engineers taking up smoking to signal AI will cure cancer reads to him as "a very toppy signal".</li><li><span class="dot" style="background:#93711b;"></span>S-1: customers spend ~<b>0.1%</b> of opex on AI. Wallach: if cost were the barrier they'd already spend 0.5-1%, which complicates the Jevons-paradox story; he thinks it is mostly utility.</li><li><span class="dot" style="background:#93711b;"></span>McClure: top companies spend ~<b>2%</b> and tens to hundreds of millions on tokens; the question is whether AI just eats the SaaS budget or adds to it.</li><li><span class="dot" style="background:#93711b;"></span>Calacanis: a "meat sack constraint" — Uber burned its token budget in Q1 and put ~30,000 staff on OpenAI; Microsoft's buyout offer to 60,000 (one in four employees) is the roadmap. Andy Berman of RunLayer (This Week in AI): companies haven't wired AI to their data and systems; cyber fears hold them back.</li><li><span class="dot" style="background:#93711b;"></span>Black: <b>900% net revenue retention</b> (same cohort, same three months a year apart); hard part is pricing durability as models age and buyers route to cheaper open models through OpenRouter. Aaron Batalion (ex-CTO LivingSocial): new revenue lines from science breakthroughs aren't measured yet.</li><li><span class="dot" style="background:#93711b;"></span>McClure's analogy: early innings, like teenagers talking about sex — everyone says they're doing it; most still use AI like Google prompts.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Calacanis: formed in 2021, revenue from 2023, now profitable — "the greatest business created by humans"; ~<b>$100B</b> a year would be a quarter of Alphabet's or Apple's ~$400B and a third of Microsoft's ~$350B, from one product sold two ways (subscription and tokens).</li><li><span class="dot" style="background:#8a6918;"></span>Wallach: the best stock of the last century was <b>Altria</b>/Philip Morris — huge margins, addictive, no churn, a billion cigarettes a day; AI engineers taking up smoking to signal AI will cure cancer reads to him as "a very toppy signal".</li><li><span class="dot" style="background:#8a6918;"></span>S-1: customers spend ~<b>0.1%</b> of opex on AI. Wallach: if cost were the barrier they'd already spend 0.5-1%, which complicates the Jevons-paradox story; he thinks it is mostly utility.</li><li><span class="dot" style="background:#8a6918;"></span>McClure: top companies spend ~<b>2%</b> and tens to hundreds of millions on tokens; the question is whether AI just eats the SaaS budget or adds to it.</li><li><span class="dot" style="background:#8a6918;"></span>Calacanis: a "meat sack constraint" — Uber burned its token budget in Q1 and put ~30,000 staff on OpenAI; Microsoft's buyout offer to 60,000 (one in four employees) is the roadmap. Andy Berman of RunLayer (This Week in AI): companies haven't wired AI to their data and systems; cyber fears hold them back.</li><li><span class="dot" style="background:#8a6918;"></span>Black: <b>900% net revenue retention</b> (same cohort, same three months a year apart); hard part is pricing durability as models age and buyers route to cheaper open models through OpenRouter. Aaron Batalion (ex-CTO LivingSocial): new revenue lines from science breakthroughs aren't measured yet.</li><li><span class="dot" style="background:#8a6918;"></span>McClure's analogy: early innings, like teenagers talking about sex — everyone says they're doing it; most still use AI like Google prompts.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;So I think the fundamental question for Anthropic and all the players in this market is basically is intelligence, the new cigarettes, right?&#8221;<cite>— DA Wallach</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Altria (MO)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Wallach's benchmark for the best stock of the past century</span></div><div class="namechip"><b>Uber (UBER)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>burned its Q1 token budget; ~30,000 staff on OpenAI</span></div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>buyout offered to 60,000 employees, cited as the adoption roadmap</span></div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;So I think the fundamental question for Anthropic and all the players in this market is basically is intelligence, the new cigarettes, right?&#8221;<cite>— DA Wallach</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Altria (MO)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Wallach's benchmark for the best stock of the past century</span></div><div class="namechip"><b>Uber (UBER)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>burned its Q1 token budget; ~30,000 staff on OpenAI</span></div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>buyout offered to 60,000 employees, cited as the adoption roadmap</span></div></div>
       
     </div>
   </div>
@@ -191,19 +200,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="consumer-subs">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">OPENAI 50M PAID SUBS</span><span class="ttag">consumer</span><span class="ttag">software</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Consumer AI subscriptions, Apple's wait, and why Canva lost its momentum</h2>
+  <h2 style="border-left:4px solid #8a6918;">Consumer AI subscriptions, Apple's wait, and why Canva lost its momentum</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Distribution owners can wait, while companies that lose momentum get re-marked fast in the secondary market.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>OpenAI reportedly has 50M paid subscribers out of ~900M weekly users (~<b>6%</b>); Microsoft 365 has ~110M subscribers and $10B+ in estimated consumer revenue; Anthropic's count is undisclosed.</li><li><span class="dot" style="background:#93711b;"></span>Subscription run-rate chart: Anthropic ~<b>$65B</b> (if all subscription), OpenAI $50B, Netflix $49B, Salesforce $40B, Adobe $27B (seen as at risk), Spotify strong.</li><li><span class="dot" style="background:#93711b;"></span>Wallach: Apple and Google haven't reached steady state; mobile is theirs to lose, and Apple can wait, preload a good-enough model, or buy one "for <b>$10 billion</b>"; no iPhone successor yet (Sam Altman's device, Meta glasses).</li><li><span class="dot" style="background:#93711b;"></span>Wallach hasn't given any AI access to his email — "that's the test"; he wants AI mostly local, with ~<b>99%</b> of consumer use doable on the iPhone within a few years.</li><li><span class="dot" style="background:#93711b;"></span>McClure: by usage the top consumer AI platforms are OpenAI, Google Gemini, then <b>Canva</b>; Canva's growth slowed from 35% to 20% amid Claude Design fears, and its secondary price fell ~25% (Black) to ~30% (Wallach).</li><li><span class="dot" style="background:#93711b;"></span>Black would put a college fund entirely into OpenAI and Anthropic over Figma or Canva — "perception of loss of momentum is everything"; those two "are not going to change the world anymore".</li><li><span class="dot" style="background:#93711b;"></span>Wallach (a Canva holder) disagrees on Figma: network effects and designers who trained on it for a decade; shorting Anthropic's IPO ("Jim Chanos or whoever") would leave "egg on their face".</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>OpenAI reportedly has 50M paid subscribers out of ~900M weekly users (~<b>6%</b>); Microsoft 365 has ~110M subscribers and $10B+ in estimated consumer revenue; Anthropic's count is undisclosed.</li><li><span class="dot" style="background:#8a6918;"></span>Subscription run-rate chart: Anthropic ~<b>$65B</b> (if all subscription), OpenAI $50B, Netflix $49B, Salesforce $40B, Adobe $27B (seen as at risk), Spotify strong.</li><li><span class="dot" style="background:#8a6918;"></span>Wallach: Apple and Google haven't reached steady state; mobile is theirs to lose, and Apple can wait, preload a good-enough model, or buy one "for <b>$10 billion</b>"; no iPhone successor yet (Sam Altman's device, Meta glasses).</li><li><span class="dot" style="background:#8a6918;"></span>Wallach hasn't given any AI access to his email — "that's the test"; he wants AI mostly local, with ~<b>99%</b> of consumer use doable on the iPhone within a few years.</li><li><span class="dot" style="background:#8a6918;"></span>McClure: by usage the top consumer AI platforms are OpenAI, Google Gemini, then <b>Canva</b>; Canva's growth slowed from 35% to 20% amid Claude Design fears, and its secondary price fell ~25% (Black) to ~30% (Wallach).</li><li><span class="dot" style="background:#8a6918;"></span>Black would put a college fund entirely into OpenAI and Anthropic over Figma or Canva — "perception of loss of momentum is everything"; those two "are not going to change the world anymore".</li><li><span class="dot" style="background:#8a6918;"></span>Wallach (a Canva holder) disagrees on Figma: network effects and designers who trained on it for a decade; shorting Anthropic's IPO ("Jim Chanos or whoever") would leave "egg on their face".</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;The minute in this world, perception of loss of momentum is everything.&#8221;<cite>— Ben Black</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>~50M paid subscribers; Black would go all in alongside Anthropic</span></div><div class="namechip"><b>Canva<span class="stance" style="background:#3f6b2e;">OWNS · Low</span></b><span>growth 35% to 20%; secondary price down ~25-30%; Wallach holds it</span></div><div class="namechip"><b>Figma (FIG)<span class="stance" style="background:#93711b;">UNCERTAIN · Low</span></b><span>Black avoids; Wallach credits network effects among designers</span></div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low · a few years</span></b><span>Wallach: distribution means it can wait, preload or buy</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Wallach discloses he holds Canva; Black's fund holds OpenAI.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;The minute in this world, perception of loss of momentum is everything.&#8221;<cite>— Ben Black</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>~50M paid subscribers; Black would go all in alongside Anthropic</span></div><div class="namechip"><b>Canva<span class="stance" style="background:#3f6b2e;">OWNS · Low</span></b><span>growth 35% to 20%; secondary price down ~25-30%; Wallach holds it</span></div><div class="namechip"><b>Figma (FIG)<span class="stance" style="background:#8a6918;">UNCERTAIN · Low</span></b><span>Black avoids; Wallach credits network effects among designers</span></div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low · a few years</span></b><span>Wallach: distribution means it can wait, preload or buy</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Wallach discloses he holds Canva; Black's fund holds OpenAI.</div></div>
     </div>
   </div>
 </section>
@@ -221,7 +230,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;This will end with normal business. It will probably end with Microsoft and Google being much bigger.&#8221;<cite>— DA Wallach</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Oracle (ORCL)<span class="stance" style="background:#93711b;">UNCERTAIN · Low</span></b><span>~$400B capex called the riskiest hand in American capitalism</span></div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low · long term</span></b><span>Wallach expects Google to end up much bigger</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Oracle (ORCL)<span class="stance" style="background:#8a6918;">UNCERTAIN · Low</span></b><span>~$400B capex called the riskiest hand in American capitalism</span></div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low · long term</span></b><span>Wallach expects Google to end up much bigger</span></div></div>
       
     </div>
   </div>
@@ -229,19 +238,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="compute-payback">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">SPACEX PAYBACK &lt; 12 MONTHS</span><span class="ttag">ai-infra</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Compute payback: SpaceX and the hyperscalers are fine, the neoclouds are the risk</h2>
+  <h2 style="border-left:4px solid #8a6918;">Compute payback: SpaceX and the hyperscalers are fine, the neoclouds are the risk</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">The panel trusts the hyperscalers' math but not leveraged neoclouds whose cost of capital and timing are out of their control.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>McClure: SpaceX Q3 shows compute payback under 12 months, with Elon aiming for six; Chamath's analysis puts other neoclouds at two to three years or worse.</li><li><span class="dot" style="background:#93711b;"></span>McClure: AWS-linked notes subsidized Anthropic's compute, so true compute cost is still unclear; chip depreciation over 4-6 years may not hold for neoclouds.</li><li><span class="dot" style="background:#93711b;"></span>Calacanis: servers live 7-10 years, moving from frontline to inference, storage and background jobs; only the human cost of pulling them limits it.</li><li><span class="dot" style="background:#93711b;"></span>Wallach: hyperscalers borrow at <b>6-7%</b> and earn 10-14%, so it is rational; the lab-cloud-chip loop works as one organism, but the question is whether customers feed it — watch who supplies the revenue, likely via investment banks. Failure mode: a dark-fiber overhang with no buyers.</li><li><span class="dot" style="background:#93711b;"></span>Black's PowerLaw Corp (NASDAQ: PWRL, closed-end fund): top holdings SpaceX, OpenAI and <b>Kalshi</b>; selling down SpaceX bought in early 2025 for about a <b>3x</b>.</li><li><span class="dot" style="background:#93711b;"></span>Black: avoided all neoclouds — cost of capital and build timelines out of their control, plus Jensen's favor; missed CoreWeave; "these guys were all Bitcoin miners two years ago." CoreWeave bonds are under pressure.</li><li><span class="dot" style="background:#93711b;"></span>Calacanis: a loan to a neocloud is still backed by data centers, chips and memory — better collateral than speculative crypto.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>McClure: SpaceX Q3 shows compute payback under 12 months, with Elon aiming for six; Chamath's analysis puts other neoclouds at two to three years or worse.</li><li><span class="dot" style="background:#8a6918;"></span>McClure: AWS-linked notes subsidized Anthropic's compute, so true compute cost is still unclear; chip depreciation over 4-6 years may not hold for neoclouds.</li><li><span class="dot" style="background:#8a6918;"></span>Calacanis: servers live 7-10 years, moving from frontline to inference, storage and background jobs; only the human cost of pulling them limits it.</li><li><span class="dot" style="background:#8a6918;"></span>Wallach: hyperscalers borrow at <b>6-7%</b> and earn 10-14%, so it is rational; the lab-cloud-chip loop works as one organism, but the question is whether customers feed it — watch who supplies the revenue, likely via investment banks. Failure mode: a dark-fiber overhang with no buyers.</li><li><span class="dot" style="background:#8a6918;"></span>Black's PowerLaw Corp (NASDAQ: PWRL, closed-end fund): top holdings SpaceX, OpenAI and <b>Kalshi</b>; selling down SpaceX bought in early 2025 for about a <b>3x</b>.</li><li><span class="dot" style="background:#8a6918;"></span>Black: avoided all neoclouds — cost of capital and build timelines out of their control, plus Jensen's favor; missed CoreWeave; "these guys were all Bitcoin miners two years ago." CoreWeave bonds are under pressure.</li><li><span class="dot" style="background:#8a6918;"></span>Calacanis: a loan to a neocloud is still backed by data centers, chips and memory — better collateral than speculative crypto.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;They can get money at 6% or 7%. And if they can earn 10% to 14% returns on it, it's a great financial decision.&#8221;<cite>— DA Wallach</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;They can get money at 6% or 7%. And if they can earn 10% to 14% returns on it, it's a great financial decision.&#8221;<cite>— DA Wallach</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX (SPCX)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>compute payback under 12 months; PowerLaw up ~3x and selling down</span></div><div class="namechip"><b>CoreWeave (CRWV)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>bonds under pressure; Black avoided neoclouds and missed it</span></div><div class="namechip"><b>PowerLaw Corp (PWRL)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Black's closed-end fund of late-stage private companies</span></div><div class="namechip"><b>Kalshi<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>top-three holding in PowerLaw Corp</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Black's fund is selling SpaceX and holds OpenAI and Kalshi.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Black's fund is selling SpaceX and holds OpenAI and Kalshi.</div></div>
     </div>
   </div>
 </section>
@@ -259,12 +268,13 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;Bitcoin will never break its all-time highs again.&#8221;<cite>— Jason Calacanis</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Calacanis: no new all-time highs, but still a long-term holder</span></div><div class="namechip"><b>Gold<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>down over six months; the debasement benchmark</span></div><div class="namechip"><b>Robinhood (HOOD)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>tokenizing real-world assets</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Calacanis says the post is both trolling and belief, and he still holds millions in Bitcoin.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Calacanis: no new all-time highs, but still a long-term holder</span></div><div class="namechip"><b>Gold<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>down over six months; the debasement benchmark</span></div><div class="namechip"><b>Robinhood (HOOD)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>tokenizing real-world assets</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Calacanis says the post is both trolling and belief, and he still holds millions in Bitcoin.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

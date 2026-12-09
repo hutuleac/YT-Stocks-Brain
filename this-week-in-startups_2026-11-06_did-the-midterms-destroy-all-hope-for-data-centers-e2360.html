@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="datacenter-vote">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">MIDTERMS, NOV 3-4 2026</span><span class="ttag">ai-infra</span><span class="ttag">policy</span><span class="ttag">macro-rates</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Voters restrict data centers; Calacanis says the sell-off is a buying chance</h2>
+  <h2 style="border-left:4px solid #8a6918;">Voters restrict data centers; Calacanis says the sell-off is a buying chance</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Local bans and a Texas governor-elect's pause hit the data-center trade, but Calacanis expects a deal where builders pay their way.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Lon Harris: Democrats won both chambers, many on slowing AI and data centers; <b>over a dozen Ohio towns</b> voted to halt or restrict development, with similar bans in Kansas, Florida and California.</li><li><span class="dot" style="background:#93711b;"></span>Texas' governor-elect campaigned on pausing construction until new regulation (per the Wall Street Journal); Texas, Georgia and Ohio hold <b>40%+</b> of planned capacity.</li><li><span class="dot" style="background:#93711b;"></span>By Wednesday senior OpenAI leaders were discussing whether to reset next year's capacity expectations; Bloomberg says Microsoft is souring on neoclouds such as nscale and Iren.</li><li><span class="dot" style="background:#93711b;"></span>Calacanis: tech fell <b>5-6%</b> in a day after a rally the morning after the vote, and he says a slowed AI trade could mean a two-to-four-year recession that is blamed on Democrats.</li><li><span class="dot" style="background:#93711b;"></span>He cites Gavin Baker: Texas laws for data centers delivering in 2028-29 would require taxes, no power-price increase, no water impact, union labor and a seat for Texans; Calacanis calls it a reasonable middle ground.</li><li><span class="dot" style="background:#93711b;"></span>He says it is a good moment to nibble on Nvidia, Amazon, Uber, Tesla and SpaceX, and notes he predicted this post-election peace on the Aug 31 episode (E2332).</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Lon Harris: Democrats won both chambers, many on slowing AI and data centers; <b>over a dozen Ohio towns</b> voted to halt or restrict development, with similar bans in Kansas, Florida and California.</li><li><span class="dot" style="background:#8a6918;"></span>Texas' governor-elect campaigned on pausing construction until new regulation (per the Wall Street Journal); Texas, Georgia and Ohio hold <b>40%+</b> of planned capacity.</li><li><span class="dot" style="background:#8a6918;"></span>By Wednesday senior OpenAI leaders were discussing whether to reset next year's capacity expectations; Bloomberg says Microsoft is souring on neoclouds such as nscale and Iren.</li><li><span class="dot" style="background:#8a6918;"></span>Calacanis: tech fell <b>5-6%</b> in a day after a rally the morning after the vote, and he says a slowed AI trade could mean a two-to-four-year recession that is blamed on Democrats.</li><li><span class="dot" style="background:#8a6918;"></span>He cites Gavin Baker: Texas laws for data centers delivering in 2028-29 would require taxes, no power-price increase, no water impact, union labor and a seat for Texans; Calacanis calls it a reasonable middle ground.</li><li><span class="dot" style="background:#8a6918;"></span>He says it is a good moment to nibble on Nvidia, Amazon, Uber, Tesla and SpaceX, and notes he predicted this post-election peace on the Aug 31 episode (E2332).</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I think today's chaos in the markets is overblown&#8221;<cite>— Jason Calacanis</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Named among stocks to nibble on after the dip.</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Named among stocks to nibble on after the dip.</span></div><div class="namechip"><b>Uber (UBER)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Named among stocks to nibble on after the dip.</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Named among stocks to nibble on after the dip.</span></div><div class="namechip"><b>SpaceX<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Named among assets to nibble on after the dip.</span></div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Bloomberg: souring on neoclouds.</span></div><div class="namechip"><b>IREN (IREN)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Named as a neocloud Microsoft is cooling on.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Calacanis frames his buy call as non-investment advice; Harris says he picked up discounts that day.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I think today's chaos in the markets is overblown&#8221;<cite>— Jason Calacanis</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Named among stocks to nibble on after the dip.</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Named among stocks to nibble on after the dip.</span></div><div class="namechip"><b>Uber (UBER)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Named among stocks to nibble on after the dip.</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Named among stocks to nibble on after the dip.</span></div><div class="namechip"><b>SpaceX<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Named among assets to nibble on after the dip.</span></div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Bloomberg: souring on neoclouds.</span></div><div class="namechip"><b>IREN (IREN)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Named as a neocloud Microsoft is cooling on.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Calacanis frames his buy call as non-investment advice; Harris says he picked up discounts that day.</div></div>
     </div>
   </div>
 </section>
@@ -184,7 +193,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;I think the Democrats are not socialist lunatics in large part&#8221;<cite>— Jason Calacanis</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Calacanis presents this as his own record and is the one grading it; he says he declined pressure to join the administration.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Calacanis presents this as his own record and is the one grading it; he says he declined pressure to join the administration.</div></div>
     </div>
   </div>
 </section>
@@ -202,44 +211,44 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Published community commitments and a policy blueprint on Nov 5.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Calacanis, an investor in AI, is arguing the industry's case; OpenAI's commitments apply only to centers it owns and operates.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Published community commitments and a policy blueprint on Nov 5.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Calacanis, an investor in AI, is arguing the industry's case; OpenAI's commitments apply only to centers it owns and operates.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="ai-copyright">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">ANTHROPIC / AP, NOV 2026</span><span class="ttag">policy</span><span class="ttag">software</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Anthropic's first licensing deal exposes the unsettled AI copyright map</h2>
+  <h2 style="border-left:4px solid #8a6918;">Anthropic's first licensing deal exposes the unsettled AI copyright map</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Anthropic signed with the Associated Press for election coverage; Calacanis lays out four copyright exposures and says two are still open.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Adweek: Anthropic's first publisher deal, with the <b>AP</b> for election coverage, signed just before the midterms; terms undisclosed; OpenAI has more than a dozen (Axel Springer, News Corp, The Atlantic).</li><li><span class="dot" style="background:#93711b;"></span>Calacanis' four issues: using stolen content (Anthropic's <b>billion-dollar</b> pirated-books settlement), breaking terms of service (OpenAI, Greg Brockman's paywall comment), training on content, and outputting others' IP.</li><li><span class="dot" style="background:#93711b;"></span>He says the first two are cleaned up, training is murky but will go to content companies, and that real-time use of news is <b>not fair use</b>.</li><li><span class="dot" style="background:#93711b;"></span>His fix: give <b>3%</b> of revenue (about $3 billion a year at a $100 billion run rate) to content owners; Substack would pass 90% through to writers.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Adweek: Anthropic's first publisher deal, with the <b>AP</b> for election coverage, signed just before the midterms; terms undisclosed; OpenAI has more than a dozen (Axel Springer, News Corp, The Atlantic).</li><li><span class="dot" style="background:#8a6918;"></span>Calacanis' four issues: using stolen content (Anthropic's <b>billion-dollar</b> pirated-books settlement), breaking terms of service (OpenAI, Greg Brockman's paywall comment), training on content, and outputting others' IP.</li><li><span class="dot" style="background:#8a6918;"></span>He says the first two are cleaned up, training is murky but will go to content companies, and that real-time use of news is <b>not fair use</b>.</li><li><span class="dot" style="background:#8a6918;"></span>His fix: give <b>3%</b> of revenue (about $3 billion a year at a $100 billion run rate) to content owners; Substack would pass 90% through to writers.</li></ul>
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>First licensing deal with the AP; IPO timing is raised as a motive.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">These are Calacanis' own legal views as an investor and publisher, not court rulings; the OpenAI vs. New York Times case is pending.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>First licensing deal with the AP; IPO timing is raised as a motive.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">These are Calacanis' own legal views as an investor and publisher, not court rulings; the OpenAI vs. New York Times case is pending.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="token-budgets">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">BLOOMBERG, NOV 2026</span><span class="ttag">ai-infra</span><span class="ttag">software</span><span class="ttag">consumer</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Apple cuts engineer AI spend caps; Calacanis sees corporate seats rising to $100-300 a month</h2>
+  <h2 style="border-left:4px solid #8a6918;">Apple cuts engineer AI spend caps; Calacanis sees corporate seats rising to $100-300 a month</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Apple lowered engineers' daily AI budget from $300 to $200, and the host reads that as proof the all-you-can-eat plan era is ending.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Bloomberg: Apple cut its daily AI spend cap for engineering teams from <b>$300 to $200</b> in October, with some going to <b>$100</b> and a $25 limit weighed outside engineering.</li><li><span class="dot" style="background:#93711b;"></span>Calacanis' team pays about <b>$40 a month</b> per head, burning perhaps $2,000 a year in tokens; he expects the minimum corporate price to rise to $100-300 a month ($3-5k a year).</li><li><span class="dot" style="background:#93711b;"></span>He says Apple will come in last but best, with the best local hardware (and a possible <b>$20,000 </b>Mac Studio for everyone), and that Nvidia and Windows with Microsoft are working on the same.</li><li><span class="dot" style="background:#93711b;"></span>Harris agrees a model-agnostic Apple platform makes sense, and they price a top-spec Apple desktop at <b>$14,549</b>.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Bloomberg: Apple cut its daily AI spend cap for engineering teams from <b>$300 to $200</b> in October, with some going to <b>$100</b> and a $25 limit weighed outside engineering.</li><li><span class="dot" style="background:#8a6918;"></span>Calacanis' team pays about <b>$40 a month</b> per head, burning perhaps $2,000 a year in tokens; he expects the minimum corporate price to rise to $100-300 a month ($3-5k a year).</li><li><span class="dot" style="background:#8a6918;"></span>He says Apple will come in last but best, with the best local hardware (and a possible <b>$20,000 </b>Mac Studio for everyone), and that Nvidia and Windows with Microsoft are working on the same.</li><li><span class="dot" style="background:#8a6918;"></span>Harris agrees a model-agnostic Apple platform makes sense, and they price a top-spec Apple desktop at <b>$14,549</b>.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Come in last but best&#8221;<cite>— Jason Calacanis</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Come in last but best&#8221;<cite>— Jason Calacanis</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Cutting AI spend caps; Calacanis says it may win late with local hardware.</span></div></div>
       
     </div>
@@ -260,11 +269,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Calacanis says he has used margin loans himself, including to buy a ranch.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Calacanis says he has used margin loans himself, including to buy a ranch.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

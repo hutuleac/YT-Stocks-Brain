@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="midterms-ai">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">POST-MIDTERMS · RECORDED THURSDAY</span><span class="ttag">ai-infra</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">The blue wave slows the AI buildout and sharpens the backlash against it</h2>
+  <h2 style="border-left:4px solid #8a6918;">The blue wave slows the AI buildout and sharpens the backlash against it</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Visser sees no hit to compute demand but expects heavier state regulation, more government involvement and margin pressure on data centres.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Democrats were favoured; the surprise was the extent, especially <b>Texas</b>.</li><li><span class="dot" style="background:#93711b;"></span>Projects already under construction get finished; a new Texas governor will slow new ones by making builders pay for water and electricity, a margin cost.</li><li><span class="dot" style="background:#93711b;"></span>A possible data-centre moratorium puts doubt on 2028.</li><li><span class="dot" style="background:#93711b;"></span>"AI is hated in this country": affordability and wealth distribution got attached to AI at the polls.</li><li><span class="dot" style="background:#93711b;"></span>Government is more involved than a year ago (Intel, OpenAI, Anthropic) and won't allow a single AI winner; cyber risk is now extreme (the Binance hack cited).</li><li><span class="dot" style="background:#93711b;"></span>Microsoft offering buyouts to <b>27%</b> of employees is, to Visser, a warning sign of a "dystopian" period.</li><li><span class="dot" style="background:#93711b;"></span>Extremists are winning on both sides; from a <b>6%</b> deficit neither big spending nor austerity works, so he sides with Lyn Alden's "nothing stops this train".</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Democrats were favoured; the surprise was the extent, especially <b>Texas</b>.</li><li><span class="dot" style="background:#8a6918;"></span>Projects already under construction get finished; a new Texas governor will slow new ones by making builders pay for water and electricity, a margin cost.</li><li><span class="dot" style="background:#8a6918;"></span>A possible data-centre moratorium puts doubt on 2028.</li><li><span class="dot" style="background:#8a6918;"></span>"AI is hated in this country": affordability and wealth distribution got attached to AI at the polls.</li><li><span class="dot" style="background:#8a6918;"></span>Government is more involved than a year ago (Intel, OpenAI, Anthropic) and won't allow a single AI winner; cyber risk is now extreme (the Binance hack cited).</li><li><span class="dot" style="background:#8a6918;"></span>Microsoft offering buyouts to <b>27%</b> of employees is, to Visser, a warning sign of a "dystopian" period.</li><li><span class="dot" style="background:#8a6918;"></span>Extremists are winning on both sides; from a <b>6%</b> deficit neither big spending nor austerity works, so he sides with Lyn Alden's "nothing stops this train".</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;progress is moving faster than humans can handle it. And those humans are government.&#8221;<cite>— Jordi Visser</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Buyouts offered to 27% of staff.</span></div><div class="namechip"><b>Binance<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Hack cited as a cyber risk for every business.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Visser runs an AI-heavy portfolio and sells research (22V Research); his read on AI headwinds comes from a book that is currently losing money.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;progress is moving faster than humans can handle it. And those humans are government.&#8221;<cite>— Jordi Visser</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Buyouts offered to 27% of staff.</span></div><div class="namechip"><b>Binance<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Hack cited as a cyber risk for every business.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Visser runs an AI-heavy portfolio and sells research (22V Research); his read on AI headwinds comes from a book that is currently losing money.</div></div>
     </div>
   </div>
 </section>
@@ -183,7 +192,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;everything in the S&amp;P 500 is basically 492 are bonds. Eight of them are call options which is exactly what I believe.&#8221;<cite>— Jordi Visser</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX (SPCX)<span class="stance" style="background:#93711b;">UNCERTAIN · Low</span></b><span>A true call option but maybe the biggest government target.</span></div><div class="namechip"><b>Nebius (NBIS)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium · 2-3 years</span></b><span>Priced like a bond, can't 10x.</span></div><div class="namechip"><b>CoreWeave (CRWV)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium · 2-3 years</span></b><span>Priced like a bond; debt issues flagged.</span></div><div class="namechip"><b>Ford (F)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low · decade</span></b><span>AI loser, sub-S&amp;P returns.</span></div><div class="namechip"><b>General Motors (GM)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low · decade</span></b><span>AI loser, sub-S&amp;P returns.</span></div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Racing to AGI regardless of cost.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX (SPCX)<span class="stance" style="background:#8a6918;">UNCERTAIN · Low</span></b><span>A true call option but maybe the biggest government target.</span></div><div class="namechip"><b>Nebius (NBIS)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium · 2-3 years</span></b><span>Priced like a bond, can't 10x.</span></div><div class="namechip"><b>CoreWeave (CRWV)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium · 2-3 years</span></b><span>Priced like a bond; debt issues flagged.</span></div><div class="namechip"><b>Ford (F)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low · decade</span></b><span>AI loser, sub-S&amp;P returns.</span></div><div class="namechip"><b>General Motors (GM)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low · decade</span></b><span>AI loser, sub-S&amp;P returns.</span></div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Racing to AGI regardless of cost.</span></div></div>
       
     </div>
   </div>
@@ -202,8 +211,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;the peak of hedge fund leverage has passed. We will never ever ever again be as levered as we were in dollar terms overall.&#8221;<cite>— Jordi Visser</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Marvell (MRVL)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; dislikes the big acquisition.</span></div><div class="namechip"><b>Situational Awareness<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Leopold's levered fund, reportedly in trouble again.</span></div><div class="namechip"><b>Micron (MU)<span class="stance" style="background:#93711b;">UNCERTAIN · Low</span></b><span>P/E about 3, multiple won't recover to 10.</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Near single-digit P/E; multiple compression.</span></div><div class="namechip"><b>Intel (INTC)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Helped trigger the leg down.</span></div><div class="namechip"><b>Qualcomm (QCOM)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Autos and phones, lacks data-centre upside.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The fund closures are rumours; Visser says from his hedge-fund days you never know what's true.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Marvell (MRVL)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; dislikes the big acquisition.</span></div><div class="namechip"><b>Situational Awareness<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Leopold's levered fund, reportedly in trouble again.</span></div><div class="namechip"><b>Micron (MU)<span class="stance" style="background:#8a6918;">UNCERTAIN · Low</span></b><span>P/E about 3, multiple won't recover to 10.</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Near single-digit P/E; multiple compression.</span></div><div class="namechip"><b>Intel (INTC)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Helped trigger the leg down.</span></div><div class="namechip"><b>Qualcomm (QCOM)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Autos and phones, lacks data-centre upside.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The fund closures are rumours; Visser says from his hedge-fund days you never know what's true.</div></div>
     </div>
   </div>
 </section>
@@ -221,7 +230,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · 3 years</span></b><span>Growth asset without stock hurdles; liquidity turning.</span></div><div class="namechip"><b>Gold<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Bouncing; correlated with Bitcoin.</span></div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>~40 P/E, immune to AI, a haven.</span></div><div class="namechip"><b>Berkshire Hathaway (BRK.B)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Haven at all-time highs.</span></div><div class="namechip"><b>Eli Lilly (LLY)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>At all-time highs; his biggest AI trade is doing well.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · 3 years</span></b><span>Growth asset without stock hurdles; liquidity turning.</span></div><div class="namechip"><b>Gold<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Bouncing; correlated with Bitcoin.</span></div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>~40 P/E, immune to AI, a haven.</span></div><div class="namechip"><b>Berkshire Hathaway (BRK.B)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Haven at all-time highs.</span></div><div class="namechip"><b>Eli Lilly (LLY)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>At all-time highs; his biggest AI trade is doing well.</span></div></div>
       
     </div>
   </div>
@@ -229,14 +238,14 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="oil-iran">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Speculative</span>
+    <span class="badge" style="background:#8a6918;">Speculative</span>
     <span class="theme-status">IRAN TALKS SIGNAL</span><span class="ttag">energy</span><span class="ttag">geopolitics</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Iran blinked first, and the oil spike may be done</h2>
+  <h2 style="border-left:4px solid #8a6918;">Iran blinked first, and the oil spike may be done</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">For the first time Iran signalled readiness to talk; with Vance breaking from Trump, Visser sees less chance of oil moving higher.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Brent fell <b>$20 </b>in three days right before the election, after Khamenei okayed talks; earlier drops came from Trump deal promises that never landed.</li><li><span class="dot" style="background:#93711b;"></span>JD Vance said the war cost the election, diverging from Trump with 2028 in view.</li><li><span class="dot" style="background:#93711b;"></span>Iran lost the strait, faces a US blockade, and bypass pipelines are 1.75-2.75 years out, so now is its best time to negotiate.</li><li><span class="dot" style="background:#93711b;"></span>Even when the strait was truly shut, oil never reached the levels people expected.</li><li><span class="dot" style="background:#93711b;"></span>Raymond James chart: Trump's approval tracked gas prices almost exactly; Pompliano notes young men swung back to blue.</li><li><span class="dot" style="background:#93711b;"></span>Visser has no oil position.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Brent fell <b>$20 </b>in three days right before the election, after Khamenei okayed talks; earlier drops came from Trump deal promises that never landed.</li><li><span class="dot" style="background:#8a6918;"></span>JD Vance said the war cost the election, diverging from Trump with 2028 in view.</li><li><span class="dot" style="background:#8a6918;"></span>Iran lost the strait, faces a US blockade, and bypass pipelines are 1.75-2.75 years out, so now is its best time to negotiate.</li><li><span class="dot" style="background:#8a6918;"></span>Even when the strait was truly shut, oil never reached the levels people expected.</li><li><span class="dot" style="background:#8a6918;"></span>Raymond James chart: Trump's approval tracked gas prices almost exactly; Pompliano notes young men swung back to blue.</li><li><span class="dot" style="background:#8a6918;"></span>Visser has no oil position.</li></ul>
     </div>
     <div class="theme-side">
       
@@ -265,6 +274,7 @@ html.dark .namechip .stance{color:#fff;}
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

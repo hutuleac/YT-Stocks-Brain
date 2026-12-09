@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="power-shortfall-basket">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -164,7 +173,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;They're making multi-decade commitments to secure power for a technology some investors are convinced is a passing bubble. So someone is spectacularly wrong here&#8221;<cite>— Chris Camillo</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Vertiv (VRT)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Revenue +61%, orders doubled, stock +16% on earnings</span></div><div class="namechip"><b>GE Vernova (GEV)<span class="stance" style="background:#93711b;">WATCHING · Low</span></b><span>$29B orders, $197B backlog, sold out to 2032; Jordan trades it</span></div><div class="namechip"><b>Constellation (CEG)<span class="stance" style="background:#3f6b2e;">OWNS · Medium · next 5 years</span></b><span>Nuclear-heavy PPAs with hyperscalers; Jordan owns about as much as Bloom</span></div><div class="namechip"><b>Vistra (VST)<span class="stance" style="background:#3f6b2e;">OWNS · Medium · 2027</span></b><span>Gas utility diversifying into nuclear; ~20-30% 2027 earnings growth; Jordan owns</span></div><div class="namechip"><b>Morgan Stanley (MS)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Source of the 38 GW shortfall estimate</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Signing long-term PPAs with power producers</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Vertiv (VRT)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Revenue +61%, orders doubled, stock +16% on earnings</span></div><div class="namechip"><b>GE Vernova (GEV)<span class="stance" style="background:#8a6918;">WATCHING · Low</span></b><span>$29B orders, $197B backlog, sold out to 2032; Jordan trades it</span></div><div class="namechip"><b>Constellation (CEG)<span class="stance" style="background:#3f6b2e;">OWNS · Medium · next 5 years</span></b><span>Nuclear-heavy PPAs with hyperscalers; Jordan owns about as much as Bloom</span></div><div class="namechip"><b>Vistra (VST)<span class="stance" style="background:#3f6b2e;">OWNS · Medium · 2027</span></b><span>Gas utility diversifying into nuclear; ~20-30% 2027 earnings growth; Jordan owns</span></div><div class="namechip"><b>Morgan Stanley (MS)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Source of the 38 GW shortfall estimate</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Signing long-term PPAs with power producers</span></div></div>
       
     </div>
   </div>
@@ -184,25 +193,25 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I think bloom is probably the biggest winner here&#8221;<cite>— Chris Camillo</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bloom Energy (BE)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · High · next 5 years</span></b><span>On-site fuel-cell power for data centers; Chris adding, Dave and Jordan also own</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">All three hosts hold Bloom, and Chris is actively adding — the bull case comes from owners.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">All three hosts hold Bloom, and Chris is actively adding — the bull case comes from owners.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="ai-is-fake-narrative">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Strong opinion</span>
+    <span class="badge" style="background:#8a6918;">Strong opinion</span>
     <span class="theme-status">BEARISH CONTENT OUT-ENGAGES BULLISH ~10X</span><span class="ttag">ai-infra</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">The 'AI is fake' narrative and the misinformation trade</h2>
+  <h2 style="border-left:4px solid #8a6918;">The 'AI is fake' narrative and the misinformation trade</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Chris argues the bubble crowd confuses circular financing and slow enterprise adoption with fake demand, and that uncorrected viral stories make short-term trading irrational.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Trigger: a viral Jon Stewart clip with Ed Zitron arguing AI demand is circular, fabricated revenue; Chris says the bear 'bar moves every 60 to 90 days'.</li><li><span class="dot" style="background:#93711b;"></span>Chris: 'finance by its nature is circular' — the test is whether end-user value exceeds spend, and that isn't supposed to happen on day one.</li><li><span class="dot" style="background:#93711b;"></span>CRM analogy: firms spent up to two years onboarding Salesforce and another year before staff used it right — AI adoption is 'a multi-decade journey'.</li><li><span class="dot" style="background:#93711b;"></span>Jordan: companies use AI in silos that mirror today's org chart; restructuring around it will be slow but inevitable.</li><li><span class="dot" style="background:#93711b;"></span>Jordan cites a TikTok stock creator whose bearish videos got ~<b>10x</b> the engagement of bullish ones.</li><li><span class="dot" style="background:#93711b;"></span>Misinformation examples: Anthropic's '<b>$80B</b> loss' was a mark-up of notes issued to Amazon; Google took a non-cash write-down on its SpaceX stake this quarter — Chris: '95%' never see the correction.</li><li><span class="dot" style="background:#93711b;"></span>Chris still takes AI doom seriously: a 'meaningful tail risk' it could kill us all.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Trigger: a viral Jon Stewart clip with Ed Zitron arguing AI demand is circular, fabricated revenue; Chris says the bear 'bar moves every 60 to 90 days'.</li><li><span class="dot" style="background:#8a6918;"></span>Chris: 'finance by its nature is circular' — the test is whether end-user value exceeds spend, and that isn't supposed to happen on day one.</li><li><span class="dot" style="background:#8a6918;"></span>CRM analogy: firms spent up to two years onboarding Salesforce and another year before staff used it right — AI adoption is 'a multi-decade journey'.</li><li><span class="dot" style="background:#8a6918;"></span>Jordan: companies use AI in silos that mirror today's org chart; restructuring around it will be slow but inevitable.</li><li><span class="dot" style="background:#8a6918;"></span>Jordan cites a TikTok stock creator whose bearish videos got ~<b>10x</b> the engagement of bullish ones.</li><li><span class="dot" style="background:#8a6918;"></span>Misinformation examples: Anthropic's '<b>$80B</b> loss' was a mark-up of notes issued to Amazon; Google took a non-cash write-down on its SpaceX stake this quarter — Chris: '95%' never see the correction.</li><li><span class="dot" style="background:#8a6918;"></span>Chris still takes AI doom seriously: a 'meaningful tail risk' it could kill us all.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;this ed zitron guy might be the most wrong person in 30 years of watching the market&#8221;<cite>— Chris Camillo</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>S-1 '$80B loss' cited as a misread non-cash note re-mark</span></div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;this ed zitron guy might be the most wrong person in 30 years of watching the market&#8221;<cite>— Chris Camillo</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>S-1 '$80B loss' cited as a misread non-cash note re-mark</span></div></div>
       
     </div>
   </div>
@@ -240,8 +249,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I don't have cold feet on my Amazon thesis&#8221;<cite>— Chris Camillo</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#3f6b2e;">OWNS · High · long term</span></b><span>Chris's largest conviction; levered long, buys any capex sell-off</span></div><div class="namechip"><b>Shopify (SHOP)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Praised by Elon for welcoming shopping bots</span></div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Down after its report — example of capex punishment</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Chris discloses a levered long plus earnings options in Amazon going into the print.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#3f6b2e;">OWNS · High · long term</span></b><span>Chris's largest conviction; levered long, buys any capex sell-off</span></div><div class="namechip"><b>Shopify (SHOP)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Praised by Elon for welcoming shopping bots</span></div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Down after its report — example of capex punishment</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Chris discloses a levered long plus earnings options in Amazon going into the print.</div></div>
     </div>
   </div>
 </section>
@@ -259,8 +268,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I could make a case that those deals should be billions.&#8221;<cite>— Chris Camillo</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Reddit (RDDT)<span class="stance" style="background:#3f6b2e;">OWNS · Medium · 2027</span></b><span>Traffic hit by AI answers; data-licensing renewals could reprice massively</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Pays ~$70M for Reddit data</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Renewal timing is muddled on air: Chris says the deals end Q2-Q4 2027, while the cited signing dates imply Feb and May 2026 expiries. Chris discloses an unlevered long.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Reddit (RDDT)<span class="stance" style="background:#3f6b2e;">OWNS · Medium · 2027</span></b><span>Traffic hit by AI answers; data-licensing renewals could reprice massively</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Pays ~$70M for Reddit data</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Renewal timing is muddled on air: Chris says the deals end Q2-Q4 2027, while the cited signing dates imply Feb and May 2026 expiries. Chris discloses an unlevered long.</div></div>
     </div>
   </div>
 </section>
@@ -284,6 +293,7 @@ html.dark .namechip .stance{color:#fff;}
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

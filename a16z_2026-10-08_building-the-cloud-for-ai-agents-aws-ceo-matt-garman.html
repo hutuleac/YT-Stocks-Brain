@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="capex-capacity">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -164,27 +173,27 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;It turns out there's never one constraint, there's always just the latest constraint.&#8221;<cite>— Matt Garman</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · next decade</span></b><span>AWS parent; Garman is AWS CEO, citing ~$220B 2026 capex and 37% growth</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · High · next couple of years</span></b><span>AWS announced it is buying 2 million Nvidia GPUs over the next couple of years</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Named among large frontier-lab customers AWS invests in</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Named among large frontier-lab customers; workloads migrating to Bedrock</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Named as a large AWS customer alongside the frontier labs</span></div><div class="namechip"><b>Salesforce (CRM), JPMorgan (JPM)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Large enterprise customers needing fewer GPUs or accelerators, sometimes Trainium, sometimes Nvidia</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Garman runs the business whose capex and demand he is describing; the 'no bubble' view comes from the seller of the capacity.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · next decade</span></b><span>AWS parent; Garman is AWS CEO, citing ~$220B 2026 capex and 37% growth</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · High · next couple of years</span></b><span>AWS announced it is buying 2 million Nvidia GPUs over the next couple of years</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Named among large frontier-lab customers AWS invests in</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Named among large frontier-lab customers; workloads migrating to Bedrock</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Named as a large AWS customer alongside the frontier labs</span></div><div class="namechip"><b>Salesforce (CRM), JPMorgan (JPM)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Large enterprise customers needing fewer GPUs or accelerators, sometimes Trainium, sometimes Nvidia</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Garman runs the business whose capex and demand he is describing; the 'no bubble' view comes from the seller of the capacity.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="supply-chain-datacenters">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">SUPPLY CONSTRAINTS ROTATE</span><span class="ttag">ai-infra</span><span class="ttag">energy</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Rotating supply constraints and the data-center legitimacy problem</h2>
+  <h2 style="border-left:4px solid #8a6918;">Rotating supply constraints and the data-center legitimacy problem</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Every month a different input binds, and Garman says the industry has under-explained why data centers benefit communities.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>He read <i>The Goal</i> in undergrad: when one bottleneck clears, another appears. Power now, then memory, TSMC capacity, HBM, networking, connectors, disk drives, SSDs.</li><li><span class="dot" style="background:#93711b;"></span>AWS tracks tens to hundreds of thousands of components and began mapping four to five tiers down the supply chain about a decade ago, after the Thailand floods caused a disk-drive crisis.</li><li><span class="dot" style="background:#93711b;"></span>Location matters: power can exist in Indonesia but not Germany, so capacity is not fully fungible; construction labor is at a premium.</li><li><span class="dot" style="background:#93711b;"></span>Garman says data centers mostly use free-air cooling and very little water, and AWS is among the largest renewable buyers each year.</li><li><span class="dot" style="background:#93711b;"></span>He cites a county where residents pay <b>$5,000 </b>a year less in taxes because of an AWS site, and says the industry needs to say so, as it would about Netflix.</li><li><span class="dot" style="background:#93711b;"></span>A few bad operators who ignore regulations cause angst for everyone, and he wants good citizens highlighted.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>He read <i>The Goal</i> in undergrad: when one bottleneck clears, another appears. Power now, then memory, TSMC capacity, HBM, networking, connectors, disk drives, SSDs.</li><li><span class="dot" style="background:#8a6918;"></span>AWS tracks tens to hundreds of thousands of components and began mapping four to five tiers down the supply chain about a decade ago, after the Thailand floods caused a disk-drive crisis.</li><li><span class="dot" style="background:#8a6918;"></span>Location matters: power can exist in Indonesia but not Germany, so capacity is not fully fungible; construction labor is at a premium.</li><li><span class="dot" style="background:#8a6918;"></span>Garman says data centers mostly use free-air cooling and very little water, and AWS is among the largest renewable buyers each year.</li><li><span class="dot" style="background:#8a6918;"></span>He cites a county where residents pay <b>$5,000 </b>a year less in taxes because of an AWS site, and says the industry needs to say so, as it would about Netflix.</li><li><span class="dot" style="background:#8a6918;"></span>A few bad operators who ignore regulations cause angst for everyone, and he wants good citizens highlighted.</li></ul>
     </div>
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The community-benefit claims come from an operator of those sites.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The community-benefit claims come from an operator of those sites.</div></div>
     </div>
   </div>
 </section>
@@ -203,7 +212,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Performance and cost-performance claims are AWS's own about its own silicon.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Performance and cost-performance claims are AWS's own about its own silicon.</div></div>
     </div>
   </div>
 </section>
@@ -229,23 +238,24 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="enterprise-agents-trust">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Structural critique</span>
+    <span class="badge" style="background:#8a6918;">Structural critique</span>
     <span class="theme-status">TRUST AND EVALS ARE THE GATE</span><span class="ttag">software</span><span class="ttag">dev-workflow</span><span class="ttag">career</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Enterprise agents are mostly human-in-the-loop, held back by trust and evals</h2>
+  <h2 style="border-left:4px solid #8a6918;">Enterprise agents are mostly human-in-the-loop, held back by trust and evals</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Garman says customers get value from simple agents but won't go autonomous until guardrails, permissions and evals exist.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Most enterprise agents are simple and non-autonomous; advice is to redesign work, not have an agent repeat Bob's steps 1-5, since agents can try 50 things in parallel.</li><li><span class="dot" style="background:#93711b;"></span>Nervousness about an agent deleting a production database is, he says, holding enterprises back, maybe appropriately.</li><li><span class="dot" style="background:#93711b;"></span>Evals, labeled data, production measurement and drift are problems he says nobody has solved well.</li><li><span class="dot" style="background:#93711b;"></span>AWS forward-deployed engineers run about 45 days, teach customers to build evals and label data, then leave so no one is stuck paying consultants.</li><li><span class="dot" style="background:#93711b;"></span>Data stays in the customer's VPC on Bedrock and model providers never see prompts; Garman says Bedrock growth is exploding.</li><li><span class="dot" style="background:#93711b;"></span>Customers post-train open-weights models on proprietary data mostly in SageMaker, and AWS is ramping open-weights support.</li><li><span class="dot" style="background:#93711b;"></span>A security service called Continuum (as captioned) uses powerful models to find and prioritize vulnerabilities; security will need to run at machine speed.</li><li><span class="dot" style="background:#93711b;"></span>Internally, Amazon Quick went to every employee, HR and finance teams build agents, and 'frontier teams' have agents write all code; pods shrink from 10 people to 3-4.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Most enterprise agents are simple and non-autonomous; advice is to redesign work, not have an agent repeat Bob's steps 1-5, since agents can try 50 things in parallel.</li><li><span class="dot" style="background:#8a6918;"></span>Nervousness about an agent deleting a production database is, he says, holding enterprises back, maybe appropriately.</li><li><span class="dot" style="background:#8a6918;"></span>Evals, labeled data, production measurement and drift are problems he says nobody has solved well.</li><li><span class="dot" style="background:#8a6918;"></span>AWS forward-deployed engineers run about 45 days, teach customers to build evals and label data, then leave so no one is stuck paying consultants.</li><li><span class="dot" style="background:#8a6918;"></span>Data stays in the customer's VPC on Bedrock and model providers never see prompts; Garman says Bedrock growth is exploding.</li><li><span class="dot" style="background:#8a6918;"></span>Customers post-train open-weights models on proprietary data mostly in SageMaker, and AWS is ramping open-weights support.</li><li><span class="dot" style="background:#8a6918;"></span>A security service called Continuum (as captioned) uses powerful models to find and prioritize vulnerabilities; security will need to run at machine speed.</li><li><span class="dot" style="background:#8a6918;"></span>Internally, Amazon Quick went to every employee, HR and finance teams build agents, and 'frontier teams' have agents write all code; pods shrink from 10 people to 3-4.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;We want to train our customers to be able to do this themselves... they don't want to be beholden to an external workforce for the next five years.&#8221;<cite>— Matt Garman</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;We want to train our customers to be able to do this themselves... they don't want to be beholden to an external workforce for the next five years.&#8221;<cite>— Matt Garman</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">AWS sells Bedrock, SageMaker, Quick and the forward-deployed services it recommends here.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">AWS sells Bedrock, SageMaker, Quick and the forward-deployed services it recommends here.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

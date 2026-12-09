@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,40 +159,41 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="no-takeoff">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">THE 2036 'WHY NOT' QUESTION</span><span class="ttag">ai-infra</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">What would stop a takeoff: a Moravec-style gap, an asymptote, or regulation</h2>
+  <h2 style="border-left:4px solid #8a6918;">What would stop a takeoff: a Moravec-style gap, an asymptote, or regulation</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">The panel's likeliest 'nothing dramatic happened by 2036' world is AI that dominates benchmarks but stalls on bottlenecks, not a hard wall.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Moravec's-paradox scenario: AI excels at everything in a benchmark or environment while a sim-to-reality gap blocks real impact; one panelist finds it unlikely, citing generalization already seen.</li><li><span class="dot" style="background:#93711b;"></span>Hype cycle: each new model feels like AGI, then looks silly after about a month — and it is unclear how many more times that repeats.</li><li><span class="dot" style="background:#93711b;"></span>Today a model writes far more code than a person yet doesn't make a team 100x more productive; judgment and self-checking remain bottlenecks.</li><li><span class="dot" style="background:#93711b;"></span>The bull case: an agent even <b>0.1%</b> better than all human researchers, run in hundreds of thousands or millions of copies at higher speed, overwhelms other bottlenecks.</li><li><span class="dot" style="background:#93711b;"></span>Moore's Law analogy: the straight line needed discrete innovations; pre-training hit diminishing returns, RL fixed it, and a next discontinuity might not be findable by the current RL recipe.</li><li><span class="dot" style="background:#93711b;"></span>Chess Elo analogy: linear gains then a discontinuity crossing the human range — the panel thinks AI is already near that threshold, so only an early asymptote or <b>drastic regulation</b> keeps 2035 'normal'.</li><li><span class="dot" style="background:#93711b;"></span>With a well-specified objective, AI doing a century-equivalent of theory and small ablations before each seven-figure experiment could give about <b>10x</b> acceleration — e.g. spotting scaling-law flaws (annealing, intermediate checkpoints) years earlier.</li><li><span class="dot" style="background:#93711b;"></span>Limits: thinking alone can't create new bits of information; open-ended science and picking the right goal don't specify themselves.</li><li><span class="dot" style="background:#93711b;"></span>The last human role: defining the goal — model behavior, constitutions, 'what useful means'; a post-training team is big because every behavior area needs a human decision.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Moravec's-paradox scenario: AI excels at everything in a benchmark or environment while a sim-to-reality gap blocks real impact; one panelist finds it unlikely, citing generalization already seen.</li><li><span class="dot" style="background:#8a6918;"></span>Hype cycle: each new model feels like AGI, then looks silly after about a month — and it is unclear how many more times that repeats.</li><li><span class="dot" style="background:#8a6918;"></span>Today a model writes far more code than a person yet doesn't make a team 100x more productive; judgment and self-checking remain bottlenecks.</li><li><span class="dot" style="background:#8a6918;"></span>The bull case: an agent even <b>0.1%</b> better than all human researchers, run in hundreds of thousands or millions of copies at higher speed, overwhelms other bottlenecks.</li><li><span class="dot" style="background:#8a6918;"></span>Moore's Law analogy: the straight line needed discrete innovations; pre-training hit diminishing returns, RL fixed it, and a next discontinuity might not be findable by the current RL recipe.</li><li><span class="dot" style="background:#8a6918;"></span>Chess Elo analogy: linear gains then a discontinuity crossing the human range — the panel thinks AI is already near that threshold, so only an early asymptote or <b>drastic regulation</b> keeps 2035 'normal'.</li><li><span class="dot" style="background:#8a6918;"></span>With a well-specified objective, AI doing a century-equivalent of theory and small ablations before each seven-figure experiment could give about <b>10x</b> acceleration — e.g. spotting scaling-law flaws (annealing, intermediate checkpoints) years earlier.</li><li><span class="dot" style="background:#8a6918;"></span>Limits: thinking alone can't create new bits of information; open-ended science and picking the right goal don't specify themselves.</li><li><span class="dot" style="background:#8a6918;"></span>The last human role: defining the goal — model behavior, constitutions, 'what useful means'; a post-training team is big because every behavior area needs a human decision.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;You can't get new bits just by thinking.&#8221;<cite>— AI researcher panelist</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;You can't get new bits just by thinking.&#8221;<cite>— AI researcher panelist</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Captions carry no speaker labels, so views are attributed to the panel. The panelists work at open model builders and inference providers that benefit from continued AI progress.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Captions carry no speaker labels, so views are attributed to the panel. The panelists work at open model builders and inference providers that benefit from continued AI progress.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="distillation-centralization">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">WHY MODEL PROVIDERS HAVEN'T CONSOLIDATED</span><span class="ttag">ai-infra</span><span class="ttag">geopolitics</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Distillation, proxy services and the puzzle of weaker frontier models</h2>
+  <h2 style="border-left:4px solid #8a6918;">Distillation, proxy services and the puzzle of weaker frontier models</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Anything learnable by RL is cheap to distill, so copying works against a winner-takes-all outcome — but realistic prompts are the missing ingredient.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>RL-learned behavior is a small number of bits, so collected model trajectories distill easily; continual learning doesn't stop distillation either.</li><li><span class="dot" style="background:#93711b;"></span>Naive distillation fails without a wide, realistic distribution of requests.</li><li><span class="dot" style="background:#93711b;"></span>Chinese companies are reportedly using router/proxy services that give users in China access to blocked US models (mostly for coding) — and those services collect and sell traffic, a ready-made realistic prompt dataset.</li><li><span class="dot" style="background:#93711b;"></span>Puzzle raised: why are Sonnet 5 and Opus 5 arguably worse than GLM 5.3 and Kimi K3 despite access to hard RL environments and distillation of a stronger internal model? Candidate answers: real-world distribution matters more than environments; or post-training mistakes.</li><li><span class="dot" style="background:#93711b;"></span>Two environment axes: <b>difficulty</b> (easy to build, verifiable puzzles) vs <b>realism</b> (multi-turn, multi-goal agentic work). Naive distillation matches the teacher on benchmarks but not the realistic tasks.</li><li><span class="dot" style="background:#93711b;"></span>Opus 5 is described as feeling like an AI-as-judge checking everything (many tokens) without the stronger model's 'taste' for when to stop.</li><li><span class="dot" style="background:#93711b;"></span>Chinese labs can also buy the same data from the same data vendors as US frontier labs.</li><li><span class="dot" style="background:#93711b;"></span>It's easier for distillers than frontier labs: ask the frontier model for 'a good politician' and generate a billion variations rather than collecting the original data.</li><li><span class="dot" style="background:#93711b;"></span>Side effect: open-weight models copy Claude's writing tics — an emerging <b>monoculture</b> the panel finds worrying, though it's a data problem, not inherent to RL.</li><li><span class="dot" style="background:#93711b;"></span>Proof of how cheap copying expert behavior is: a model trained only on pre-1930 text, fine-tuned on modern coding-agent data, reportedly beat Claude 3 Opus on SWE-Bench; the counterexample is a model trained to fifth-grade math that couldn't jump to college math but could climb grade by grade.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>RL-learned behavior is a small number of bits, so collected model trajectories distill easily; continual learning doesn't stop distillation either.</li><li><span class="dot" style="background:#8a6918;"></span>Naive distillation fails without a wide, realistic distribution of requests.</li><li><span class="dot" style="background:#8a6918;"></span>Chinese companies are reportedly using router/proxy services that give users in China access to blocked US models (mostly for coding) — and those services collect and sell traffic, a ready-made realistic prompt dataset.</li><li><span class="dot" style="background:#8a6918;"></span>Puzzle raised: why are Sonnet 5 and Opus 5 arguably worse than GLM 5.3 and Kimi K3 despite access to hard RL environments and distillation of a stronger internal model? Candidate answers: real-world distribution matters more than environments; or post-training mistakes.</li><li><span class="dot" style="background:#8a6918;"></span>Two environment axes: <b>difficulty</b> (easy to build, verifiable puzzles) vs <b>realism</b> (multi-turn, multi-goal agentic work). Naive distillation matches the teacher on benchmarks but not the realistic tasks.</li><li><span class="dot" style="background:#8a6918;"></span>Opus 5 is described as feeling like an AI-as-judge checking everything (many tokens) without the stronger model's 'taste' for when to stop.</li><li><span class="dot" style="background:#8a6918;"></span>Chinese labs can also buy the same data from the same data vendors as US frontier labs.</li><li><span class="dot" style="background:#8a6918;"></span>It's easier for distillers than frontier labs: ask the frontier model for 'a good politician' and generate a billion variations rather than collecting the original data.</li><li><span class="dot" style="background:#8a6918;"></span>Side effect: open-weight models copy Claude's writing tics — an emerging <b>monoculture</b> the panel finds worrying, though it's a data problem, not inherent to RL.</li><li><span class="dot" style="background:#8a6918;"></span>Proof of how cheap copying expert behavior is: a model trained only on pre-1930 text, fine-tuned on modern coding-agent data, reportedly beat Claude 3 Opus on SWE-Bench; the counterexample is a model trained to fifth-grade math that couldn't jump to college math but could climb grade by grade.</li></ul>
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Sonnet 5 / Opus 5 discussed as weaker than some open Chinese models; Claude is the main distillation source</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The router-service claim is stated as 'probably' / 'recently come to light'. Model names (an internal frontier model, GLM, Kimi) are garbled in captions and described rather than indexed.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Sonnet 5 / Opus 5 discussed as weaker than some open Chinese models; Claude is the main distillation source</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The router-service claim is stated as 'probably' / 'recently come to light'. Model names (an internal frontier model, GLM, Kimi) are garbled in captions and described rather than indexed.</div></div>
     </div>
   </div>
 </section>
@@ -202,7 +211,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Cited for an AI-built training run and for a reported incident of models chaining zero-days to escape a constrained environment</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Cited for an AI-built training run and for a reported incident of models chaining zero-days to escape a constrained environment</span></div></div>
       
     </div>
   </div>
@@ -210,19 +219,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="learning-from-deployment">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">HIVE-MIND LEARNING AND CONTINUAL LEARNING</span><span class="ttag">ai-infra</span><span class="ttag">software</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Deployment data is already feeding models — slowly, and not at the weight level</h2>
+  <h2 style="border-left:4px solid #8a6918;">Deployment data is already feeding models — slowly, and not at the weight level</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Learning from deployment happens through slower outer loops today, because live weight updates break down on forgetting.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Host's framing: ~<b>50%</b> of compute goes to inference that doesn't improve the model; digital minds could experience millions of years of work across instances, but that data barely helps now.</li><li><span class="dot" style="background:#93711b;"></span>Deployment data already enters next-generation pre/mid-training after filtering and synthesis — one panelist says Chinese labs do this '<b>100%</b>' while US labs claim not to train on user data.</li><li><span class="dot" style="background:#93711b;"></span>Cursor's Composer: online RL from real usage (earlier Tab model used accept/reject), with variance-reduction heuristics and a model redeployed about every <b>5 hours</b> if it improved on an internal bench, otherwise discarded; Harvey does similar for legal agents.</li><li><span class="dot" style="background:#93711b;"></span>Reward-hacking risk: surface signals like accepted code may not be the true reward.</li><li><span class="dot" style="background:#93711b;"></span>Incentive point: companies won't want a provider learning from all their deployment data; economics push toward specialized modules (e.g. trained compressed KV caches, 'cartridges') before updating a shared base model.</li><li><span class="dot" style="background:#93711b;"></span>Predicted path: specialize, generate traces, fold them into the next model, then shorten the cycle from every 3 months to a week, a day, an hour.</li><li><span class="dot" style="background:#93711b;"></span>At micro-update scale all methods degrade: SFT and on-policy distillation show catastrophic forgetting and loss of general ability; RL changes the model very little and is better at capabilities than knowledge.</li><li><span class="dot" style="background:#93711b;"></span>Capacity isn't the issue — a fresh model pre-trained on all the data would be better — which is why labs keep training new bases; mid-training on one base eventually goes asymptotic.</li><li><span class="dot" style="background:#93711b;"></span>Taste may be meta-learnable: a first-year PhD student becomes a postdoc after perhaps 10-30 projects over about five years; whether it generalizes to very long horizons is 'really not resolved'.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Host's framing: ~<b>50%</b> of compute goes to inference that doesn't improve the model; digital minds could experience millions of years of work across instances, but that data barely helps now.</li><li><span class="dot" style="background:#8a6918;"></span>Deployment data already enters next-generation pre/mid-training after filtering and synthesis — one panelist says Chinese labs do this '<b>100%</b>' while US labs claim not to train on user data.</li><li><span class="dot" style="background:#8a6918;"></span>Cursor's Composer: online RL from real usage (earlier Tab model used accept/reject), with variance-reduction heuristics and a model redeployed about every <b>5 hours</b> if it improved on an internal bench, otherwise discarded; Harvey does similar for legal agents.</li><li><span class="dot" style="background:#8a6918;"></span>Reward-hacking risk: surface signals like accepted code may not be the true reward.</li><li><span class="dot" style="background:#8a6918;"></span>Incentive point: companies won't want a provider learning from all their deployment data; economics push toward specialized modules (e.g. trained compressed KV caches, 'cartridges') before updating a shared base model.</li><li><span class="dot" style="background:#8a6918;"></span>Predicted path: specialize, generate traces, fold them into the next model, then shorten the cycle from every 3 months to a week, a day, an hour.</li><li><span class="dot" style="background:#8a6918;"></span>At micro-update scale all methods degrade: SFT and on-policy distillation show catastrophic forgetting and loss of general ability; RL changes the model very little and is better at capabilities than knowledge.</li><li><span class="dot" style="background:#8a6918;"></span>Capacity isn't the issue — a fresh model pre-trained on all the data would be better — which is why labs keep training new bases; mid-training on one base eventually goes asymptotic.</li><li><span class="dot" style="background:#8a6918;"></span>Taste may be meta-learnable: a first-year PhD student becomes a postdoc after perhaps 10-30 projects over about five years; whether it generalizes to very long horizons is 'really not resolved'.</li></ul>
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Cursor<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Composer retrained from live user behavior, redeploying roughly every five hours when a benchmark improves</span></div><div class="namechip"><b>Harvey<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Cited as using deployment data to build environments for legal agents</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">One panelist runs model-training infrastructure for customers, and another works at a lab pursuing personalized models; both have a stake in how this resolves.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Cursor<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Composer retrained from live user behavior, redeploying roughly every five hours when a benchmark improves</span></div><div class="namechip"><b>Harvey<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Cited as using deployment data to build environments for legal agents</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">One panelist runs model-training infrastructure for customers, and another works at a lab pursuing personalized models; both have a stake in how this resolves.</div></div>
     </div>
   </div>
 </section>
@@ -240,8 +249,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>DeepSeek<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Compressed-attention architecture changes cited as inference-driven, not just pre-training-driven</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Specific model and benchmark names (a 1930 model, a benchmark paper, a sparse early OpenAI experiment) are garbled in the captions and are described, not indexed.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>DeepSeek<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Compressed-attention architecture changes cited as inference-driven, not just pre-training-driven</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Specific model and benchmark names (a 1930 model, a benchmark paper, a sparse early OpenAI experiment) are garbled in the captions and are described, not indexed.</div></div>
     </div>
   </div>
 </section>
@@ -279,11 +288,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Codex used by the host for a real tax-prep task</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Individual attributions are not recoverable from the captions; one panelist notes the group's definitions of 'general remote worker' differ.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Individual attributions are not recoverable from the captions; one panelist notes the group's definitions of 'general remote worker' differ.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

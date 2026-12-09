@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,19 +159,20 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="the-train">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">High conviction</span>
+    <span class="badge" style="background:#8a6918;">High conviction</span>
     <span class="theme-status">FISCAL DOMINANCE IS LOCKED IN</span><span class="ttag">macro-rates</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Nothing stops the US deficit train, so the debt default comes through purchasing power</h2>
+  <h2 style="border-left:4px solid #8a6918;">Nothing stops the US deficit train, so the debt default comes through purchasing power</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Polarization, demographics and interest expense make the deficit hard to stop, and the Fed's inflation tools lose potency.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>"The train" is US fiscal deficits (a Breaking Bad reference): political polarization blocks change, and entitlements assume each generation is bigger than the last.</li><li><span class="dot" style="background:#93711b;"></span>40 years of falling rates offset rising debt; now debt is over <b>100%</b> of GDP, rates bounced off zero, and interest expense is a major deficit component.</li><li><span class="dot" style="background:#93711b;"></span>Fiscal dominance: with deficits near <b>7%</b> of GDP, higher rates blow out the deficit more than they slow bank lending, so the 1970s-style rate cure works only mixed.</li><li><span class="dot" style="background:#93711b;"></span>Levers that help at the margin: getting oil flowing, trimming parts of the deficit.</li><li><span class="dot" style="background:#93711b;"></span>An over-indebted country that controls its currency defaults via purchasing power, not nominally, so some inflation is inevitable.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>"The train" is US fiscal deficits (a Breaking Bad reference): political polarization blocks change, and entitlements assume each generation is bigger than the last.</li><li><span class="dot" style="background:#8a6918;"></span>40 years of falling rates offset rising debt; now debt is over <b>100%</b> of GDP, rates bounced off zero, and interest expense is a major deficit component.</li><li><span class="dot" style="background:#8a6918;"></span>Fiscal dominance: with deficits near <b>7%</b> of GDP, higher rates blow out the deficit more than they slow bank lending, so the 1970s-style rate cure works only mixed.</li><li><span class="dot" style="background:#8a6918;"></span>Levers that help at the margin: getting oil flowing, trimming parts of the deficit.</li><li><span class="dot" style="background:#8a6918;"></span>An over-indebted country that controls its currency defaults via purchasing power, not nominally, so some inflation is inevitable.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Nothing stops those trains.&#8221;<cite>— Lyn Alden</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Nothing stops those trains.&#8221;<cite>— Lyn Alden</cite></div>
       
       
     </div>
@@ -191,14 +200,14 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="fed-backstop">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Conditional</span>
+    <span class="badge" style="background:#8a6918;">Conditional</span>
     <span class="theme-status">BOND MARKET LIQUIDITY</span><span class="ttag">macro-rates</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">The Fed steps in on acute illiquidity, not on higher yields</h2>
+  <h2 style="border-left:4px solid #8a6918;">The Fed steps in on acute illiquidity, not on higher yields</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">The bond market is volatile but orderly; a disorder event forces the Fed to buy, even with inflation above target.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Today yields are up but liquidity is fine and the market is still made.</li><li><span class="dot" style="background:#93711b;"></span>Precedents: Bank of England emergency temporary QE during the 2022 UK gilt crisis; March 2020 off-the-run Treasuries broke and the Fed bought hundreds of billions, then trillions.</li><li><span class="dot" style="background:#93711b;"></span>Softer tools: standing liquidity facilities, easing bank regulation so banks hold more Treasuries, or direct buying (narratively hard with inflation above target).</li><li><span class="dot" style="background:#93711b;"></span>Hallmark of late fiscal dominance: the Fed growing its balance sheet despite above-target inflation.</li><li><span class="dot" style="background:#93711b;"></span>Even while raising rates the Fed is mildly expanding its balance sheet (not buying the long end) to keep bank reserves ample after liquidity problems late last year.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Today yields are up but liquidity is fine and the market is still made.</li><li><span class="dot" style="background:#8a6918;"></span>Precedents: Bank of England emergency temporary QE during the 2022 UK gilt crisis; March 2020 off-the-run Treasuries broke and the Fed bought hundreds of billions, then trillions.</li><li><span class="dot" style="background:#8a6918;"></span>Softer tools: standing liquidity facilities, easing bank regulation so banks hold more Treasuries, or direct buying (narratively hard with inflation above target).</li><li><span class="dot" style="background:#8a6918;"></span>Hallmark of late fiscal dominance: the Fed growing its balance sheet despite above-target inflation.</li><li><span class="dot" style="background:#8a6918;"></span>Even while raising rates the Fed is mildly expanding its balance sheet (not buying the long end) to keep bank reserves ample after liquidity problems late last year.</li></ul>
     </div>
     <div class="theme-side">
       
@@ -222,21 +231,21 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;You still want to own the highest quality scarce things and obviously Bitcoin is among the best.&#8221;<cite>— Lyn Alden</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">OWNS · High · long term</span></b><span>Holder; counter-cyclical, less crowded risk-on asset versus AI stocks.</span></div><div class="namechip"><b>Gold<span class="stance" style="background:#3f6b2e;">OWNS · Medium · long term</span></b><span>Holder; $4,000 reasonable, needs consolidation after the run.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Alden runs Lyn Alden Investment Strategy and says she is a holder of both gold and Bitcoin.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Alden runs Lyn Alden Investment Strategy and says she is a holder of both gold and Bitcoin.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="stablecoins-yen">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Recommendation</span>
+    <span class="badge" style="background:#8a6918;">Recommendation</span>
     <span class="theme-status">STABLECOINS AND JAPAN</span><span class="ttag">crypto</span><span class="ttag">macro-rates</span><span class="ttag">geopolitics</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Stablecoins are marginal dollar demand; Japan and the US can defend the yen for years</h2>
+  <h2 style="border-left:4px solid #8a6918;">Stablecoins are marginal dollar demand; Japan and the US can defend the yen for years</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Both are macro-scale but not game-changing next to $2 trillion of annual deficits.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Stablecoins create some new dollar demand (reaching places physical dollars or banks can't, cross-border payments, small business balances), but strengthening of the dollar is marginal.</li><li><span class="dot" style="background:#93711b;"></span>She cites a roughly year-old <b>Citi</b> report projecting stablecoins through 2030 with bull, base and bear cases; potential demand in the hundreds of billions, only part of it new.</li><li><span class="dot" style="background:#93711b;"></span>Yen: Scott Bessent has an edge; the question is how big. Japan holds well over <b>$1 trillion</b> in reserves, plus its giant pension system as a "nuclear option" to repatriate foreign assets.</li><li><span class="dot" style="background:#93711b;"></span>Japan has a very positive net international investment position and a current account surplus of dividends and interest.</li><li><span class="dot" style="background:#93711b;"></span>Intervention playbook: jolt leveraged yen shorts when weakening turns disorderly, repeatable for years; so don't aggressively trade against it.</li><li><span class="dot" style="background:#93711b;"></span>Her stance: long Japanese assets that are not the yen (corporations are structurally short the yen); yen is a consolidation with firepower to micromanage it.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Stablecoins create some new dollar demand (reaching places physical dollars or banks can't, cross-border payments, small business balances), but strengthening of the dollar is marginal.</li><li><span class="dot" style="background:#8a6918;"></span>She cites a roughly year-old <b>Citi</b> report projecting stablecoins through 2030 with bull, base and bear cases; potential demand in the hundreds of billions, only part of it new.</li><li><span class="dot" style="background:#8a6918;"></span>Yen: Scott Bessent has an edge; the question is how big. Japan holds well over <b>$1 trillion</b> in reserves, plus its giant pension system as a "nuclear option" to repatriate foreign assets.</li><li><span class="dot" style="background:#8a6918;"></span>Japan has a very positive net international investment position and a current account surplus of dividends and interest.</li><li><span class="dot" style="background:#8a6918;"></span>Intervention playbook: jolt leveraged yen shorts when weakening turns disorderly, repeatable for years; so don't aggressively trade against it.</li><li><span class="dot" style="background:#8a6918;"></span>Her stance: long Japanese assets that are not the yen (corporations are structurally short the yen); yen is a consolidation with firepower to micromanage it.</li></ul>
     </div>
     <div class="theme-side">
       
@@ -246,6 +255,7 @@ html.dark .namechip .stance{color:#fff;}
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

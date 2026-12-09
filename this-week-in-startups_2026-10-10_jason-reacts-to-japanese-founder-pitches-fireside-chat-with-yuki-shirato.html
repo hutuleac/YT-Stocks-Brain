@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="japan-startup-culture">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">Recommendation</span>
@@ -165,7 +174,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;When you go to the Tonkatu place and you watch them work, they care like a founder cares about their startup.&#8221;<cite>— Jason Calacanis</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Techstars<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Accelerator whose Tokyo program Yuki runs; 12 companies a year, 6 Japanese and 6 foreign.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Jason's Founder University runs in Japan with JETRO (which powers the event); he calls it a feeder for Techstars and Yuki's Techstars has invested in some of the pitching companies.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Jason's Founder University runs in Japan with JETRO (which powers the event); he calls it a feeder for Techstars and Yuki's Techstars has invested in some of the pitching companies.</div></div>
     </div>
   </div>
 </section>
@@ -191,19 +200,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="pitch-feedback">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Framework</span>
+    <span class="badge" style="background:#8a6918;">Framework</span>
     <span class="theme-status">LIVE PITCH FEEDBACK</span><span class="ttag">finance</span><span class="ttag">software</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Jason's pitch critique: bottom-up TAM, paid pilots, painkiller not vitamin</h2>
+  <h2 style="border-left:4px solid #8a6918;">Jason's pitch critique: bottom-up TAM, paid pilots, painkiller not vitamin</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Known-problem startups need a business case and a sharper wedge; novel-problem startups get more investor patience.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span><b>Seeker</b> (indoor positioning from phone camera, centimeter accuracy, live at Hong Kong Airport after two weeks): claimed a $31B indoor-navigation TAM and 1,800 venues for $500M revenue.</li><li><span class="dot" style="background:#93711b;"></span>Jason: top-down TAM is disliked; build bottom-up. CNN, Forbes and CES are soft metrics; lead with a customer. Investors won't back "save the world" stories without a business.</li><li><span class="dot" style="background:#93711b;"></span>Seeker's real business is data (visitor flow, dwell time, luxury-store purchase) from inbounds like amusement parks; he told them to do outbound with 10-20 prospects.</li><li><span class="dot" style="background:#93711b;"></span>Known idea maze: Density IO (Jason's firm invested 10 years ago) counts people with sensors; some video startups also exist.</li><li><span class="dot" style="background:#93711b;"></span>"Vitamin vs painkiller": skip a vitamin for a week and not notice; skip a painkiller with a twisted ankle and know in six hours.</li><li><span class="dot" style="background:#93711b;"></span>Known problems need a good solution and plan; novel ideas like Arabat get more breathing room from investors.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span><b>Seeker</b> (indoor positioning from phone camera, centimeter accuracy, live at Hong Kong Airport after two weeks): claimed a $31B indoor-navigation TAM and 1,800 venues for $500M revenue.</li><li><span class="dot" style="background:#8a6918;"></span>Jason: top-down TAM is disliked; build bottom-up. CNN, Forbes and CES are soft metrics; lead with a customer. Investors won't back "save the world" stories without a business.</li><li><span class="dot" style="background:#8a6918;"></span>Seeker's real business is data (visitor flow, dwell time, luxury-store purchase) from inbounds like amusement parks; he told them to do outbound with 10-20 prospects.</li><li><span class="dot" style="background:#8a6918;"></span>Known idea maze: Density IO (Jason's firm invested 10 years ago) counts people with sensors; some video startups also exist.</li><li><span class="dot" style="background:#8a6918;"></span>"Vitamin vs painkiller": skip a vitamin for a week and not notice; skip a painkiller with a twisted ankle and know in six hours.</li><li><span class="dot" style="background:#8a6918;"></span>Known problems need a good solution and plan; novel ideas like Arabat get more breathing room from investors.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Right now it feels like a vitamin.&#8221;<cite>— Jason Calacanis</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Right now it feels like a vitamin.&#8221;<cite>— Jason Calacanis</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Density<span class="stance" style="background:#3f6b2e;">OWNS</span></b><span>Sensor-based people counting for offices; Jason's firm has been an investor for 10 years.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Jason says investors often won't be this candid because there's no upside in it; he sometimes gets "I sold for a billion" emails from those he passed on.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Jason says investors often won't be this candid because there's no upside in it; he sometimes gets "I sold for a billion" emails from those he passed on.</div></div>
     </div>
   </div>
 </section>
@@ -221,27 +230,27 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Money doesn't grow on trees. Critical materials do, like simple oranges.&#8221;<cite>— Arabat founder</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Tauden<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Japanese company testing Arabat's process, interested in licensing or a joint venture.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Yuki says Arabat is one of Techstars Tokyo's invested companies; the 60/50/2x figures are company claims.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Tauden<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Japanese company testing Arabat's process, interested in licensing or a joint venture.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Yuki says Arabat is one of Techstars Tokyo's invested companies; the 60/50/2x figures are company claims.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="ip-anime-ai">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">JAPANESE IP x AI</span><span class="ttag">software</span><span class="ttag">consumer</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">AI tools for Japanese anime and 3D character IP</h2>
+  <h2 style="border-left:4px solid #8a6918;">AI tools for Japanese anime and 3D character IP</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Two startups sell AI to cut the cost of anime, manga and 3D characters, and Jason sees an ecosystem play on top.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span><b>AssetHub:</b> 3D AI agent for IP characters; a week per character down to under a day; <b>$290K ARR</b>, forward-deployed engineering first, then software and licensing.</li><li><span class="dot" style="background:#93711b;"></span>AssetHub sizes the market at about <b>$30B</b> (30K artists x $80K = $25B plus ~$6B IP revenue share) and targets $100M by 2034; a co-founder previously co-founded Gaudi, which raised $70M.</li><li><span class="dot" style="background:#93711b;"></span>~<b>$500M</b> of pirated IP content in Roblox cited as the opening; idea of a ~20% revenue share to IP holders.</li><li><span class="dot" style="background:#93711b;"></span><b>Japan Media:</b> manga-to-anime AI platform, $400K revenue in four months last year, $1.8M forecast this year with $200K booked, 330,000 Japanese titles licensed.</li><li><span class="dot" style="background:#93711b;"></span>Over <b>10%</b> of manga and anime creators leave the industry each year; Japan supplies only 7% of anime demand; claims 10x faster at one-fifth the cost.</li><li><span class="dot" style="background:#93711b;"></span>Jason: "come for the tool, stay for the marketplace"; Seedance users are making unauthorized Marvel shorts and Disney+ should host a shorts creator.</li><li><span class="dot" style="background:#93711b;"></span>Jason compared the pushback to Disney artists' original criticism of Pixar and CGI.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span><b>AssetHub:</b> 3D AI agent for IP characters; a week per character down to under a day; <b>$290K ARR</b>, forward-deployed engineering first, then software and licensing.</li><li><span class="dot" style="background:#8a6918;"></span>AssetHub sizes the market at about <b>$30B</b> (30K artists x $80K = $25B plus ~$6B IP revenue share) and targets $100M by 2034; a co-founder previously co-founded Gaudi, which raised $70M.</li><li><span class="dot" style="background:#8a6918;"></span>~<b>$500M</b> of pirated IP content in Roblox cited as the opening; idea of a ~20% revenue share to IP holders.</li><li><span class="dot" style="background:#8a6918;"></span><b>Japan Media:</b> manga-to-anime AI platform, $400K revenue in four months last year, $1.8M forecast this year with $200K booked, 330,000 Japanese titles licensed.</li><li><span class="dot" style="background:#8a6918;"></span>Over <b>10%</b> of manga and anime creators leave the industry each year; Japan supplies only 7% of anime demand; claims 10x faster at one-fifth the cost.</li><li><span class="dot" style="background:#8a6918;"></span>Jason: "come for the tool, stay for the marketplace"; Seedance users are making unauthorized Marvel shorts and Disney+ should host a shorts creator.</li><li><span class="dot" style="background:#8a6918;"></span>Jason compared the pushback to Disney artists' original criticism of Pixar and CGI.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Come for the tool, stay for the marketplace.&#8221;<cite>— Jason Calacanis</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Come for the tool, stay for the marketplace.&#8221;<cite>— Jason Calacanis</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Japan Media was a Techstars company (Yuki disclosed it); Yuki picked it, Jason said it needs to drop its old business and simplify.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Japan Media was a Techstars company (Yuki disclosed it); Yuki picked it, Jason said it needs to drop its old business and simplify.</div></div>
     </div>
   </div>
 </section>
@@ -259,12 +268,13 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bending Spoons<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Italian company buying old digital assets and shrinking staff with AI to make them profitable.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Jason warns Complens-style SaaS risks customers asking Claude to build their own version; Yuki angel-invested in cultivated meat before and calls its regulation hard and industry weak.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bending Spoons<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Italian company buying old digital assets and shrinking staff with AI to make them profitable.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Jason warns Complens-style SaaS risks customers asking Claude to build their own version; Yuki angel-invested in cultivated meat before and calls its regulation hard and industry weak.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

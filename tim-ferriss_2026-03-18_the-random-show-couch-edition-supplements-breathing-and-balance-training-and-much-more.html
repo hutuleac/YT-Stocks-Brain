@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="meditation-vagus">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Counterintuitive take</span>
+    <span class="badge" style="background:#8a6918;">Counterintuitive take</span>
     <span class="theme-status">TIM'S HYPOTHESIS — NOT YET TESTED IN A LIT SEARCH</span><span class="ttag">mindset</span><span class="ttag">health</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Meditation as twice-daily vagus nerve stimulation</h2>
+  <h2 style="border-left:4px solid #8a6918;">Meditation as twice-daily vagus nerve stimulation</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Tim thinks sitting still and breathing rhythmically twice a day may work by stimulating the vagus nerve, and that a simple concentration cue beats open monitoring for an obsessive mind.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Retreat at <b>Mountain Cloud Zen Center</b>, Santa Fe, with Zen masters Henry Shukman (The Way app) and Valerie; sits capped at ~25 minutes, questions allowed between sits.</li><li><span class="dot" style="background:#93711b;"></span>Labeling thoughts "radio" or "video" turned stressful for Tim's OCD; Henry's swap to <b>"just be still"</b> for two sits calmed everything. He now favors 10-20 minutes twice a day with that cue.</li><li><span class="dot" style="background:#93711b;"></span>The payoff came later: 3-5 days of calm, unrushed attention back in Austin, after feeling frustrated during the retreat itself.</li><li><span class="dot" style="background:#93711b;"></span>Kevin Tracey's work: implants on the vagus nerve (two cables of ~100,000 fibers each) treat <b>rheumatoid arthritis</b>, FDA-approved, via the inflammatory reflex that damps cytokine storms.</li><li><span class="dot" style="background:#93711b;"></span>A stimulation lasts <b>roughly 12 hours</b>, so twice a day is full coverage; a professor friend on the 10% Happier app lost debilitating aches within 1-2 weeks of twice-daily meditation.</li><li><span class="dot" style="background:#93711b;"></span>Tim's bet: specific breathing patterns repeated morning and night for 10-20 minutes will show benefits for <b>chronic pain</b>.</li><li><span class="dot" style="background:#93711b;"></span>Michael Levin (Tufts) recommended for bioelectric medicine, which Tim calls "the next frontier" for replacing pills with electricity.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Retreat at <b>Mountain Cloud Zen Center</b>, Santa Fe, with Zen masters Henry Shukman (The Way app) and Valerie; sits capped at ~25 minutes, questions allowed between sits.</li><li><span class="dot" style="background:#8a6918;"></span>Labeling thoughts "radio" or "video" turned stressful for Tim's OCD; Henry's swap to <b>"just be still"</b> for two sits calmed everything. He now favors 10-20 minutes twice a day with that cue.</li><li><span class="dot" style="background:#8a6918;"></span>The payoff came later: 3-5 days of calm, unrushed attention back in Austin, after feeling frustrated during the retreat itself.</li><li><span class="dot" style="background:#8a6918;"></span>Kevin Tracey's work: implants on the vagus nerve (two cables of ~100,000 fibers each) treat <b>rheumatoid arthritis</b>, FDA-approved, via the inflammatory reflex that damps cytokine storms.</li><li><span class="dot" style="background:#8a6918;"></span>A stimulation lasts <b>roughly 12 hours</b>, so twice a day is full coverage; a professor friend on the 10% Happier app lost debilitating aches within 1-2 weeks of twice-daily meditation.</li><li><span class="dot" style="background:#8a6918;"></span>Tim's bet: specific breathing patterns repeated morning and night for 10-20 minutes will show benefits for <b>chronic pain</b>.</li><li><span class="dot" style="background:#8a6918;"></span>Michael Levin (Tufts) recommended for bioelectric medicine, which Tim calls "the next frontier" for replacing pills with electricity.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Just be still. That's it. That is the focus.&#8221;<cite>— Henry Shukman, as relayed by Tim Ferriss</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Just be still. That's it. That is the focus.&#8221;<cite>— Henry Shukman, as relayed by Tim Ferriss</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Tim discloses he is involved with The Way, Henry Shukman's app.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Tim discloses he is involved with The Way, Henry Shukman's app.</div></div>
     </div>
   </div>
 </section>
@@ -184,7 +193,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Kevin notes NeuroPod has clearly paid for its own studies; he says he is not an investor in HeartMath.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Kevin notes NeuroPod has clearly paid for its own studies; he says he is not an investor in HeartMath.</div></div>
     </div>
   </div>
 </section>
@@ -210,19 +219,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="bertolotti">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Personal story</span>
+    <span class="badge" style="background:#8a6918;">Personal story</span>
     <span class="theme-status">CAUTIOUSLY OPTIMISTIC — ~5 DAYS IN</span><span class="ttag">health</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Six years of back pain, possibly explained by Bertolotti's syndrome</h2>
+  <h2 style="border-left:4px solid #8a6918;">Six years of back pain, possibly explained by Bertolotti's syndrome</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">A specialist who has seen hundreds of cases matched Tim's imaging to the exact spot he always pointed at, and a diagnostic nerve block made the pain disappear.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span><b>Bertolotti's syndrome</b>: a transitional L5 segment forms a painful pseudo joint; most specialists see one or two cases in a career.</li><li><span class="dot" style="background:#93711b;"></span>Test before treatment: a nerve block (lidocaine, prolocaine, Kenalog cortisone), then do everything that usually hurts. <b>3 days, zero pain</b>.</li><li><span class="dot" style="background:#93711b;"></span>Earlier specialists dismissed his pinpointing as referred pain; Tim calls it the first relief in <b>6 years</b>.</li><li><span class="dot" style="background:#93711b;"></span>Next step if it holds: <b>radiofrequency ablation</b> to silence those nerves for 1-1.5 years, enough time to reprogram the brain's pain patterning.</li><li><span class="dot" style="background:#93711b;"></span>John Sarno's approach helps many people, but Tim finds "it's all in your head" infuriating as a blanket rule.</li><li><span class="dot" style="background:#93711b;"></span>Separately: surgery on his forearm extensors (tennis elbow), 20-plus years overdue, has him back to rock climbing.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span><b>Bertolotti's syndrome</b>: a transitional L5 segment forms a painful pseudo joint; most specialists see one or two cases in a career.</li><li><span class="dot" style="background:#8a6918;"></span>Test before treatment: a nerve block (lidocaine, prolocaine, Kenalog cortisone), then do everything that usually hurts. <b>3 days, zero pain</b>.</li><li><span class="dot" style="background:#8a6918;"></span>Earlier specialists dismissed his pinpointing as referred pain; Tim calls it the first relief in <b>6 years</b>.</li><li><span class="dot" style="background:#8a6918;"></span>Next step if it holds: <b>radiofrequency ablation</b> to silence those nerves for 1-1.5 years, enough time to reprogram the brain's pain patterning.</li><li><span class="dot" style="background:#8a6918;"></span>John Sarno's approach helps many people, but Tim finds "it's all in your head" infuriating as a blanket rule.</li><li><span class="dot" style="background:#8a6918;"></span>Separately: surgery on his forearm extensors (tennis elbow), 20-plus years overdue, has him back to rock climbing.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;If I took a ball-peen hammer and smashed one of your vertebrae, that would be in your head?&#8221;<cite>— Tim Ferriss</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;If I took a ball-peen hammer and smashed one of your vertebrae, that would be in your head?&#8221;<cite>— Tim Ferriss</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Tim says it applies to a very small fraction of listeners, and the cortisone alone may explain the relief.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Tim says it applies to a very small fraction of listeners, and the cortisone alone may explain the relief.</div></div>
     </div>
   </div>
 </section>
@@ -241,49 +250,50 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;just because it's a supplement doesn't make it safe folks&#8221;<cite>— Tim Ferriss</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Tim labels his own account "bro science with citations" and tells listeners to go to Gonzalez-Lima's research, not his summary.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Tim labels his own account "bro science with citations" and tells listeners to go to Gonzalez-Lima's research, not his summary.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="supplement-stacks">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Recommendation</span>
+    <span class="badge" style="background:#8a6918;">Recommendation</span>
     <span class="theme-status">PERSONAL STACKS — JURY OUT ON UROLITHIN A</span><span class="ttag">health</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">What stays in the stack: vitamin D, omega-3, creatine, urolithin A</h2>
+  <h2 style="border-left:4px solid #8a6918;">What stays in the stack: vitamin D, omega-3, creatine, urolithin A</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Both keep a short core stack, and urolithin A is the newest addition, cheap to justify on mechanism but expensive to dose.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Ketone esters like Delta G that bind BHB to <b>1,3-butanediol</b> gave mice something like fatty liver disease in early animal data; Tim says treat it like moonshine and caps himself at 15 g, not 30 g, which spikes his anxiety.</li><li><span class="dot" style="background:#93711b;"></span><b>Urolithin A</b>: Rhonda Patrick was bearish ~2 years ago, but new research and a Boston biotech review put it on Tim's list; he takes 500 mg, most studies use 1,000 mg.</li><li><span class="dot" style="background:#93711b;"></span>Timeline's MitoPure runs <b>$125</b> for 60 capsules; Pure Encapsulations ($80) buys MitoPure but needs eight capsules a day for 1,000 mg. It's a postbiotic from pomegranates and walnuts, with variable gut conversion.</li><li><span class="dot" style="background:#93711b;"></span>Kevin's longest-running: <b>vitamin D</b> (chronically low), CocoaVia for vascular health, a quality omega-3.</li><li><span class="dot" style="background:#93711b;"></span>Tim: omega-3 mostly from canned sardines and mackerel, B vitamins (poor methylator), vitamin D despite doubting a planet-wide deficiency, and prescription lipid drugs including Repatha.</li><li><span class="dot" style="background:#93711b;"></span>Creatine dose by day: 5 g baseline, 10 g when lifting, <b>20-30 g</b> on heavy travel to offset sleep deprivation.</li><li><span class="dot" style="background:#93711b;"></span>Never stack double espresso, 10 g creatine and <b>MCT oil</b> before a flight, per Tim's airport-parking disaster story.</li><li><span class="dot" style="background:#93711b;"></span>Kevin's injection tip: let the alcohol swab dry fully and bring the pen to room temperature, or it hurts and takes five times longer.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Ketone esters like Delta G that bind BHB to <b>1,3-butanediol</b> gave mice something like fatty liver disease in early animal data; Tim says treat it like moonshine and caps himself at 15 g, not 30 g, which spikes his anxiety.</li><li><span class="dot" style="background:#8a6918;"></span><b>Urolithin A</b>: Rhonda Patrick was bearish ~2 years ago, but new research and a Boston biotech review put it on Tim's list; he takes 500 mg, most studies use 1,000 mg.</li><li><span class="dot" style="background:#8a6918;"></span>Timeline's MitoPure runs <b>$125</b> for 60 capsules; Pure Encapsulations ($80) buys MitoPure but needs eight capsules a day for 1,000 mg. It's a postbiotic from pomegranates and walnuts, with variable gut conversion.</li><li><span class="dot" style="background:#8a6918;"></span>Kevin's longest-running: <b>vitamin D</b> (chronically low), CocoaVia for vascular health, a quality omega-3.</li><li><span class="dot" style="background:#8a6918;"></span>Tim: omega-3 mostly from canned sardines and mackerel, B vitamins (poor methylator), vitamin D despite doubting a planet-wide deficiency, and prescription lipid drugs including Repatha.</li><li><span class="dot" style="background:#8a6918;"></span>Creatine dose by day: 5 g baseline, 10 g when lifting, <b>20-30 g</b> on heavy travel to offset sleep deprivation.</li><li><span class="dot" style="background:#8a6918;"></span>Never stack double espresso, 10 g creatine and <b>MCT oil</b> before a flight, per Tim's airport-parking disaster story.</li><li><span class="dot" style="background:#8a6918;"></span>Kevin's injection tip: let the alcohol swab dry fully and bring the pen to room temperature, or it hurts and takes five times longer.</li></ul>
     </div>
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Tim stresses his prescriptions follow his family history of cardiovascular disease and shouldn't be copied.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Tim stresses his prescriptions follow his family history of cardiovascular disease and shouldn't be copied.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="lactate-bfr">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Framework</span>
+    <span class="badge" style="background:#8a6918;">Framework</span>
     <span class="theme-status">TIM EXPERIMENTING WHILE TRAVELING</span><span class="ttag">health</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Lactate as a cognitive lever: 4x4 intervals, high-rep sets, BFR cuffs</h2>
+  <h2 style="border-left:4px solid #8a6918;">Lactate as a cognitive lever: 4x4 intervals, high-rep sets, BFR cuffs</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">If lactate drives the brain benefits of hard intervals, Tim can chase it in a hotel gym with high reps or blood flow restriction.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Dr. Tommy Wood's <b>Norwegian 4x4</b>: 4 minutes near max heart rate, 3 off, four rounds. Three times a week for 6 months reportedly shows benefits for <b>5 years</b>.</li><li><span class="dot" style="background:#93711b;"></span>Tommy told Tim <b>lactate</b>, not VO2 max, seems a big driver of the neuroanatomical and vascular changes; Kevin adds Klotho, which Tim says is one piece.</li><li><span class="dot" style="background:#93711b;"></span>Hotel bikes wreck Tim's knees, so he does 20-rep slow squats or very high-rep leg presses: about 5 minutes of lactate.</li><li><span class="dot" style="background:#93711b;"></span>It's heart-rate based, so the unfit can do it; Tim's legs give out before his heart rate gets there, which he ties to his mitochondria. He uses a Morpheus chest strap; NormaTec boots for recovery.</li><li><span class="dot" style="background:#93711b;"></span>Joint-friendly lifting: slow tempo, <b>5-10 seconds</b> up and down, forcing lighter weights and no momentum.</li><li><span class="dot" style="background:#93711b;"></span><b>Kaatsu C4</b> cuffs ($1,259; cheaper brands exist): hammer curls drop from 40 lbs to ~20 lbs, and Tim's push-ups fell from 25 to 5 per set. He picked the C4 partly to avoid yet another app ("along the Bill Burr lines").</li><li><span class="dot" style="background:#93711b;"></span>Dominic D'Agostino did a 500-lb deadlift for 10 reps after a 7-day fast.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Dr. Tommy Wood's <b>Norwegian 4x4</b>: 4 minutes near max heart rate, 3 off, four rounds. Three times a week for 6 months reportedly shows benefits for <b>5 years</b>.</li><li><span class="dot" style="background:#8a6918;"></span>Tommy told Tim <b>lactate</b>, not VO2 max, seems a big driver of the neuroanatomical and vascular changes; Kevin adds Klotho, which Tim says is one piece.</li><li><span class="dot" style="background:#8a6918;"></span>Hotel bikes wreck Tim's knees, so he does 20-rep slow squats or very high-rep leg presses: about 5 minutes of lactate.</li><li><span class="dot" style="background:#8a6918;"></span>It's heart-rate based, so the unfit can do it; Tim's legs give out before his heart rate gets there, which he ties to his mitochondria. He uses a Morpheus chest strap; NormaTec boots for recovery.</li><li><span class="dot" style="background:#8a6918;"></span>Joint-friendly lifting: slow tempo, <b>5-10 seconds</b> up and down, forcing lighter weights and no momentum.</li><li><span class="dot" style="background:#8a6918;"></span><b>Kaatsu C4</b> cuffs ($1,259; cheaper brands exist): hammer curls drop from 40 lbs to ~20 lbs, and Tim's push-ups fell from 25 to 5 per set. He picked the C4 partly to avoid yet another app ("along the Bill Burr lines").</li><li><span class="dot" style="background:#8a6918;"></span>Dominic D'Agostino did a 500-lb deadlift for 10 reps after a 7-day fast.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;If you're not a competitive powerlifter, consider moving slowly.&#8221;<cite>— Tim Ferriss</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;If you're not a competitive powerlifter, consider moving slowly.&#8221;<cite>— Tim Ferriss</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Tim says many open questions remain on the lactate theory.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Tim says many open questions remain on the lactate theory.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

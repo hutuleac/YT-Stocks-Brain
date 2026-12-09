@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="government-nomination">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">LIVE, CONSULTATIONS AT COTROCENI · 5 OCT 2026</span><span class="ttag">romania</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">A new prime-minister nomination arrives after months of an interim government</h2>
+  <h2 style="border-left:4px solid #8a6918;">A new prime-minister nomination arrives after months of an interim government</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Nicusor Dan says this is the last attempt before early elections; the hosts expect Sorin Grindeanu but see any government struggling in Parliament.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Dan's consultations were running live; Grindeanu or Nazare were the names floated, while <b>Victor Ponta</b> said he knew only of two nominations: Grindeanu and himself.</li><li><span class="dot" style="background:#93711b;"></span><b>Ilie Bolojan</b> reportedly yielded, agreeing to vote a government he is not part of to unblock the situation.</li><li><span class="dot" style="background:#93711b;"></span>George's labeled speculation: US pressure explains Bolojan's move, citing Marco Rubio telling NBC that Kimberly Guilfoyle (caption garbled) is Trump's emissary; he says he would like to be proven wrong.</li><li><span class="dot" style="background:#93711b;"></span>Breaking news during the show: a possible surprise "skittle", career diplomat <b>Luca Niculescu</b>, as a feint before the real nomination; UDMR said it will not govern with PSD.</li><li><span class="dot" style="background:#93711b;"></span>AUR: Simion said he votes no government until Calin Georgescu is released; Petru Ciorpaiu said he did not know Simion would skip Cotroceni; Lulea was confirmed out of AUR.</li><li><span class="dot" style="background:#93711b;"></span>Grindeanu said he has no more red lines, after months of red lines; hosts note Romania had a full government for 4 months of 2026, then an interim one for five months and counting.</li><li><span class="dot" style="background:#93711b;"></span>Digi24 debate clip (Daniel Zamfir and others talking over each other) is used as a metaphor for the coalition; the hosts note the national team plays Sweden that night.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Dan's consultations were running live; Grindeanu or Nazare were the names floated, while <b>Victor Ponta</b> said he knew only of two nominations: Grindeanu and himself.</li><li><span class="dot" style="background:#8a6918;"></span><b>Ilie Bolojan</b> reportedly yielded, agreeing to vote a government he is not part of to unblock the situation.</li><li><span class="dot" style="background:#8a6918;"></span>George's labeled speculation: US pressure explains Bolojan's move, citing Marco Rubio telling NBC that Kimberly Guilfoyle (caption garbled) is Trump's emissary; he says he would like to be proven wrong.</li><li><span class="dot" style="background:#8a6918;"></span>Breaking news during the show: a possible surprise "skittle", career diplomat <b>Luca Niculescu</b>, as a feint before the real nomination; UDMR said it will not govern with PSD.</li><li><span class="dot" style="background:#8a6918;"></span>AUR: Simion said he votes no government until Calin Georgescu is released; Petru Ciorpaiu said he did not know Simion would skip Cotroceni; Lulea was confirmed out of AUR.</li><li><span class="dot" style="background:#8a6918;"></span>Grindeanu said he has no more red lines, after months of red lines; hosts note Romania had a full government for 4 months of 2026, then an interim one for five months and counting.</li><li><span class="dot" style="background:#8a6918;"></span>Digi24 debate clip (Daniel Zamfir and others talking over each other) is used as a metaphor for the coalition; the hosts note the national team plays Sweden that night.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Anticipatele nu sunt o sperietoare. Ar trebui sa fie o realitate. Doar ca nu avem curaj sa o facem.&#8221;<cite>— George Buhnici</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Anticipatele nu sunt o sperietoare. Ar trebui sa fie o realitate. Doar ca nu avem curaj sa o facem.&#8221;<cite>— George Buhnici</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">George flags his own Cotroceni scene as conspiracy speculation, not confirmed; the nomination itself had not been announced when the segments were taped.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">George flags his own Cotroceni scene as conspiracy speculation, not confirmed; the nomination itself had not been announced when the segments were taped.</div></div>
     </div>
   </div>
 </section>
@@ -184,26 +193,26 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;Cursul realist despre care vorbesc oamenii din piata este mai aproape de 55 decat de 535.&#8221;<cite>— Andrei</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Hosts and commenters disagree on whether Romania "escaped" junk; they also separate the exchange-rate story from the inflation story.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Hosts and commenters disagree on whether Romania "escaped" junk; they also separate the exchange-rate story from the inflation story.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="bond-selloff">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">WHO IS THE IMPOSTOR?</span><span class="ttag">macro-rates</span><span class="ttag">finance</span><span class="ttag">geopolitics</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Bond yields spike while Nasdaq prints record highs: something has to give</h2>
+  <h2 style="border-left:4px solid #8a6918;">Bond yields spike while Nasdaq prints record highs: something has to give</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Normally inversely correlated assets are all rising together; Andrei expects dominoes to fall by early 2027 at the latest.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>5 October 2026: Nasdaq at an all-time high, S&amp;P near one, bond yields at levels not seen since the early 2000s, dollar rising, crypto strong.</li><li><span class="dot" style="background:#93711b;"></span>France 10-year yield up almost a full point from 3.7% in early July to <b>4.86%</b>, equal to the rise from September 2022 to July 2026 over four years.</li><li><span class="dot" style="background:#93711b;"></span>Fed raised rates; US yields climbing despite Trump's weekly assurances about Iran; Scott Bessent's "house on fire" with no firefighters.</li><li><span class="dot" style="background:#93711b;"></span>Milkshake theory of the dollar: rising rates drain liquidity and the strongest currency becomes the refuge, even though Trump historically preferred a weaker dollar for exports.</li><li><span class="dot" style="background:#93711b;"></span>George: interest rises when the lender doubts repayment; investors with skin in the game have the last word; he cites his interview with Dumitru Bortun, who says Nicusor Dan is lying.</li><li><span class="dot" style="background:#93711b;"></span>Oligarchs make money in high-rate economies and park it in low-rate ones; with the US paying <b>5%</b>+ and able to print, why take other risks? Reference: Thomas Sowell's Basic Economics.</li><li><span class="dot" style="background:#93711b;"></span>Europe is hit hardest: Russian gas gone, Hormuz blocked in 2026, voters seeking nostalgia alternatives; France is again in protests with fires.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>5 October 2026: Nasdaq at an all-time high, S&amp;P near one, bond yields at levels not seen since the early 2000s, dollar rising, crypto strong.</li><li><span class="dot" style="background:#8a6918;"></span>France 10-year yield up almost a full point from 3.7% in early July to <b>4.86%</b>, equal to the rise from September 2022 to July 2026 over four years.</li><li><span class="dot" style="background:#8a6918;"></span>Fed raised rates; US yields climbing despite Trump's weekly assurances about Iran; Scott Bessent's "house on fire" with no firefighters.</li><li><span class="dot" style="background:#8a6918;"></span>Milkshake theory of the dollar: rising rates drain liquidity and the strongest currency becomes the refuge, even though Trump historically preferred a weaker dollar for exports.</li><li><span class="dot" style="background:#8a6918;"></span>George: interest rises when the lender doubts repayment; investors with skin in the game have the last word; he cites his interview with Dumitru Bortun, who says Nicusor Dan is lying.</li><li><span class="dot" style="background:#8a6918;"></span>Oligarchs make money in high-rate economies and park it in low-rate ones; with the US paying <b>5%</b>+ and able to print, why take other risks? Reference: Thomas Sowell's Basic Economics.</li><li><span class="dot" style="background:#8a6918;"></span>Europe is hit hardest: Russian gas gone, Hormuz blocked in 2026, voters seeking nostalgia alternatives; France is again in protests with fires.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Cine minte? Cine este impostorul?&#8221;<cite>— Andrei</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Cine minte? Cine este impostorul?&#8221;<cite>— Andrei</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Both hosts speculate on timing; Andrei says he cannot say which instrument is wrong.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Both hosts speculate on timing; Andrei says he cannot say which instrument is wrong.</div></div>
     </div>
   </div>
 </section>
@@ -222,7 +231,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Andrei notes he cannot confirm the Bloomberg-based export figures independently.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Andrei notes he cannot confirm the Bloomberg-based export figures independently.</div></div>
     </div>
   </div>
 </section>
@@ -240,8 +249,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>BMW<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low · to end of decade</span></b><span>Case study: operating margin guided 2-3% versus 13-16% a decade ago.</span></div><div class="namechip"><b>Volkswagen<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Over 100,000 job cuts announced; restructuring slow.</span></div><div class="namechip"><b>Ferrari (RACE)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Produces one car fewer than demand to keep prices up.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">George notes friends in factories as the source for supplier-quality claims.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>BMW<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low · to end of decade</span></b><span>Case study: operating margin guided 2-3% versus 13-16% a decade ago.</span></div><div class="namechip"><b>Volkswagen<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Over 100,000 job cuts announced; restructuring slow.</span></div><div class="namechip"><b>Ferrari (RACE)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Produces one car fewer than demand to keep prices up.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">George notes friends in factories as the source for supplier-quality claims.</div></div>
     </div>
   </div>
 </section>
@@ -259,12 +268,13 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Rejected at $87K, near $85K; Andrei says the bear market is finished.</span></div><div class="namechip"><b>Ethereum (ETH)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Around $2,693 on very low volatility.</span></div><div class="namechip"><b>Strategy (MSTR)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Michael Saylor's weekly purchase of 334 BTC.</span></div><div class="namechip"><b>Coinbase (COIN)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Coinbase premium indicator hints at US institutional inflows.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">George says crypto has become "too stable" and expects strong volatility soon; he warns of a self-fulfilling prophecy.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Rejected at $87K, near $85K; Andrei says the bear market is finished.</span></div><div class="namechip"><b>Ethereum (ETH)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Around $2,693 on very low volatility.</span></div><div class="namechip"><b>Strategy (MSTR)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Michael Saylor's weekly purchase of 334 BTC.</span></div><div class="namechip"><b>Coinbase (COIN)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Coinbase premium indicator hints at US institutional inflows.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">George says crypto has become "too stable" and expects strong volatility soon; he warns of a self-fulfilling prophecy.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="talent-ecosystems">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -165,7 +174,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Dolan is a partner at Link Ventures and discusses her own portfolio companies throughout, so the bets are positions she holds.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Dolan is a partner at Link Ventures and discusses her own portfolio companies throughout, so the bets are positions she holds.</div></div>
     </div>
   </div>
 </section>
@@ -183,7 +192,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I'm really focused on the dirty industries.&#8221;<cite>— Lisa Dolan</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Mercor<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Seed win, now valued at $20B; model-labeling and recruiting for the big labs.</span></div><div class="namechip"><b>Caterpillar (CAT)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Customer of her mining-robotics portfolio company.</span></div><div class="namechip"><b>Heidelberg Materials (HEI)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Cement maker selling-into target for her mining-robotics company.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Mercor<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Seed win, now valued at $20B; model-labeling and recruiting for the big labs.</span></div><div class="namechip"><b>Caterpillar (CAT)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Customer of her mining-robotics portfolio company.</span></div><div class="namechip"><b>Heidelberg Materials (HEI)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Cement maker selling-into target for her mining-robotics company.</span></div></div>
       
     </div>
   </div>
@@ -210,42 +219,43 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="risk-anthropic">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">RISK UNDERPRICED · ANTHROPIC BULLISH</span><span class="ttag">policy</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Privacy and regulation risk are underpriced; Anthropic's distribution is the moat</h2>
+  <h2 style="border-left:4px solid #8a6918;">Privacy and regulation risk are underpriced; Anthropic's distribution is the moat</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Dolan thinks data breaches and regulation are not in AI valuations, yet she stays bullish on Anthropic because mass distribution lets it pivot.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>She says privacy, risk and regulation are underpriced in AI valuations and better risk controls will be required.</li><li><span class="dot" style="background:#93711b;"></span>The Mercor data breach was, in her words, a 'pin prick' of the breaches to come; investors can't easily price it.</li><li><span class="dot" style="background:#93711b;"></span>Risk controls around any given AI application is a vertical people will invest in.</li><li><span class="dot" style="background:#93711b;"></span>On Anthropic's reported <b>80%</b> gross margins, she says those exclude partner-shared revenue and stock-based compensation, so the company is losing money.</li><li><span class="dot" style="background:#93711b;"></span>She says Anthropic's business model will be different in two, three or five years; whoever has mass distribution can hire the best talent and keep pivoting.</li><li><span class="dot" style="background:#93711b;"></span>She is very bullish on Anthropic for that reason, and says the best founders are both visionary and fast to react to real-time market changes.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>She says privacy, risk and regulation are underpriced in AI valuations and better risk controls will be required.</li><li><span class="dot" style="background:#8a6918;"></span>The Mercor data breach was, in her words, a 'pin prick' of the breaches to come; investors can't easily price it.</li><li><span class="dot" style="background:#8a6918;"></span>Risk controls around any given AI application is a vertical people will invest in.</li><li><span class="dot" style="background:#8a6918;"></span>On Anthropic's reported <b>80%</b> gross margins, she says those exclude partner-shared revenue and stock-based compensation, so the company is losing money.</li><li><span class="dot" style="background:#8a6918;"></span>She says Anthropic's business model will be different in two, three or five years; whoever has mass distribution can hire the best talent and keep pivoting.</li><li><span class="dot" style="background:#8a6918;"></span>She is very bullish on Anthropic for that reason, and says the best founders are both visionary and fast to react to real-time market changes.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Whoever is going to have mass distribution today will be able to hire the best talent and roll the punches and pivot and pivot and pivot.&#8221;<cite>— Lisa Dolan</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Whoever is going to have mass distribution today will be able to hire the best talent and roll the punches and pivot and pivot and pivot.&#8221;<cite>— Lisa Dolan</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · 2-5 years</span></b><span>Very bullish on distribution-led pivoting; notes 80% gross margin excludes partner revenue share and SBC.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Dolan says she is bullish on Anthropic but gives no holding; she is also an early investor in Mercor, which was breached.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Dolan says she is bullish on Anthropic but gives no holding; she is also an early investor in Mercor, which was breached.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="bio-contrarian">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Speculative</span>
+    <span class="badge" style="background:#8a6918;">Speculative</span>
     <span class="theme-status">AI BIO · CONTRARIAN ADVICE</span><span class="ttag">biotech</span><span class="ttag">mindset</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">AI bio's money is in manufacturing; her advice is to zig while others zag</h2>
+  <h2 style="border-left:4px solid #8a6918;">AI bio's money is in manufacturing; her advice is to zig while others zag</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">She sees bio as the most exciting application but expects the dollars to flow to production and personalized medicine, not to general chatbots.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Bio keeps her up at night: she expects instant molecule generation and small changes enabling personalized medicine, which is where she expects dollars to flow.</li><li><span class="dot" style="background:#93711b;"></span>She says the money will go to whoever gets a share of added production, not ChatGPT.</li><li><span class="dot" style="background:#93711b;"></span>She flags that bio needs heavy risk controls because 'with every good you can also have bad'.</li><li><span class="dot" style="background:#93711b;"></span>She criticizes the volume of AI social-media tools such as automating LinkedIn posting as the easy opportunities.</li><li><span class="dot" style="background:#93711b;"></span>She notes many CEOs, especially mid-size and small, still don't grasp AI's value to their business.</li><li><span class="dot" style="background:#93711b;"></span>Closing advice: think for yourself, do what others aren't doing, and zig when everyone else zags.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Bio keeps her up at night: she expects instant molecule generation and small changes enabling personalized medicine, which is where she expects dollars to flow.</li><li><span class="dot" style="background:#8a6918;"></span>She says the money will go to whoever gets a share of added production, not ChatGPT.</li><li><span class="dot" style="background:#8a6918;"></span>She flags that bio needs heavy risk controls because 'with every good you can also have bad'.</li><li><span class="dot" style="background:#8a6918;"></span>She criticizes the volume of AI social-media tools such as automating LinkedIn posting as the easy opportunities.</li><li><span class="dot" style="background:#8a6918;"></span>She notes many CEOs, especially mid-size and small, still don't grasp AI's value to their business.</li><li><span class="dot" style="background:#8a6918;"></span>Closing advice: think for yourself, do what others aren't doing, and zig when everyone else zags.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Think for yourself and do what others are not doing. That's the hardest thing to do right now.&#8221;<cite>— Lisa Dolan</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Think for yourself and do what others are not doing. That's the hardest thing to do right now.&#8221;<cite>— Lisa Dolan</cite></div>
       
       
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

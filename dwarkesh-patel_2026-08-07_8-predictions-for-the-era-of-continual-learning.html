@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,19 +159,20 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="notes-vs-learning">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">PREMISE — WHY MARKDOWN MEMORY ISN'T ENOUGH</span><span class="ttag">ai-infra</span><span class="ttag">software</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Session-to-session notes can't replace real learning</h2>
+  <h2 style="border-left:4px solid #8a6918;">Session-to-session notes can't replace real learning</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">An AI that only writes markdown files between sessions can't do the whole job as well as a human.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Analogy: an endless line of first-time saxophone students, each reading and extending the previous student's notes — no sequence of text lets the next one master it on the first try.</li><li><span class="dot" style="background:#93711b;"></span>At some point the skill has to accumulate in the learner's own brain; the same applies to workplace skills AI is meant to pick up.</li><li><span class="dot" style="background:#93711b;"></span>Everything below assumes true continual learning arrives; Dwarkesh says much will change before it works and the biggest changes are the hardest to predict.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Analogy: an endless line of first-time saxophone students, each reading and extending the previous student's notes — no sequence of text lets the next one master it on the first try.</li><li><span class="dot" style="background:#8a6918;"></span>At some point the skill has to accumulate in the learner's own brain; the same applies to workplace skills AI is meant to pick up.</li><li><span class="dot" style="background:#8a6918;"></span>Everything below assumes true continual learning arrives; Dwarkesh says much will change before it works and the biggest changes are the hardest to predict.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I don't think there is any sequence of text they could write to each other that would allow the next student to immediately master the saxophone on the first try.&#8221;<cite>— Dwarkesh Patel</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I don't think there is any sequence of text they could write to each other that would allow the next student to immediately master the saxophone on the first try.&#8221;<cite>— Dwarkesh Patel</cite></div>
       
       
     </div>
@@ -172,38 +181,38 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="safety-and-regulation">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Structural critique</span>
+    <span class="badge" style="background:#8a6918;">Structural critique</span>
     <span class="theme-status">PREDICTIONS 1–2</span><span class="ttag">policy</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Train-then-deploy safety regimes stop making sense</h2>
+  <h2 style="border-left:4px solid #8a6918;">Train-then-deploy safety regimes stop making sense</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">If a model improves daily from millions of work sessions, 'check it before deployment' stops being a meaningful category.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Many AI regulation proposals assume train, test, deploy — Dwarkesh is <b>concerned about locking in a safety regime now</b> when the technology a year out is unknown.</li><li><span class="dot" style="background:#93711b;"></span>Alternative: monthly or quarterly risk inspections rather than isolating a point between training and deployment.</li><li><span class="dot" style="background:#93711b;"></span>Lab compliance research mostly asks how a fixed set of weights behaves; little covers constant weight updates without hacking or a deceptive or evil personality.</li><li><span class="dot" style="background:#93711b;"></span>Cross-user learning raises a new attack surface: users planting backdoors or malicious biases in the shared model.</li><li><span class="dot" style="background:#93711b;"></span>He frames it as alignment for people: children learn out in the world, sometimes pick up crazy ideologies; you hope early values let them self-improve safely.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Many AI regulation proposals assume train, test, deploy — Dwarkesh is <b>concerned about locking in a safety regime now</b> when the technology a year out is unknown.</li><li><span class="dot" style="background:#8a6918;"></span>Alternative: monthly or quarterly risk inspections rather than isolating a point between training and deployment.</li><li><span class="dot" style="background:#8a6918;"></span>Lab compliance research mostly asks how a fixed set of weights behaves; little covers constant weight updates without hacking or a deceptive or evil personality.</li><li><span class="dot" style="background:#8a6918;"></span>Cross-user learning raises a new attack surface: users planting backdoors or malicious biases in the shared model.</li><li><span class="dot" style="background:#8a6918;"></span>He frames it as alignment for people: children learn out in the world, sometimes pick up crazy ideologies; you hope early values let them self-improve safely.</li></ul>
     </div>
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Dwarkesh states he has no children himself; the parenting comparison is an analogy, not experience.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Dwarkesh states he has no children himself; the parenting comparison is an analogy, not experience.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="diversity-and-leadership">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Speculative</span>
+    <span class="badge" style="background:#8a6918;">Speculative</span>
     <span class="theme-status">PREDICTIONS 3–5</span><span class="ttag">ai-infra</span><span class="ttag">software</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">More diverse models, faster leader compounding, earlier releases</h2>
+  <h2 style="border-left:4px solid #8a6918;">More diverse models, faster leader compounding, earlier releases</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">When deployment becomes part of training, the best lab pulls ahead faster and can't sit on its smartest model.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Today fewer than five prominent foundation models serve hundreds of millions of users, all similar because of roughly the same training data.</li><li><span class="dot" style="background:#93711b;"></span>Learning from experience that differs by company and by instance should diversify outputs — he sees that as positive and fears a boring monolithic 'singleton'.</li><li><span class="dot" style="background:#93711b;"></span>If the best model attracts more complex work and more feedback, it gets smarter — <b>returns to leadership accelerate</b>.</li><li><span class="dot" style="background:#93711b;"></span>Labs would feel pressure to release their smartest models early: Anthropic reportedly used an internal model from February but only released it publicly in June.</li><li><span class="dot" style="background:#93711b;"></span>Under real continual learning a four-month internal-to-external gap is untenable — the competitor shipping the worse model would gain a better version from real-world experience.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Today fewer than five prominent foundation models serve hundreds of millions of users, all similar because of roughly the same training data.</li><li><span class="dot" style="background:#8a6918;"></span>Learning from experience that differs by company and by instance should diversify outputs — he sees that as positive and fears a boring monolithic 'singleton'.</li><li><span class="dot" style="background:#8a6918;"></span>If the best model attracts more complex work and more feedback, it gets smarter — <b>returns to leadership accelerate</b>.</li><li><span class="dot" style="background:#8a6918;"></span>Labs would feel pressure to release their smartest models early: Anthropic reportedly used an internal model from February but only released it publicly in June.</li><li><span class="dot" style="background:#8a6918;"></span>Under real continual learning a four-month internal-to-external gap is untenable — the competitor shipping the worse model would gain a better version from real-world experience.</li></ul>
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Cited for a reported February internal / June public release gap that continual learning would make uncompetitive</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The internal model name is garbled in the captions, so it is described rather than named; the Anthropic timeline is stated as 'reportedly'.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Cited for a reported February internal / June public release gap that continual learning would make uncompetitive</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The internal model name is garbled in the captions, so it is described rather than named; the Anthropic timeline is stated as 'reportedly'.</div></div>
     </div>
   </div>
 </section>
@@ -221,12 +230,13 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Claude Code named as one of three interchangeable coding tools today; Amodei's cloud-margin analogy</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Codex named as a coding tool a dev can switch between today</span></div><div class="namechip"><b>Cursor<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Named as a coding tool a dev can switch between today</span></div><div class="namechip"><b>Amazon (AMZN), Alphabet (GOOGL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Cloud providers whose high margins come from switching costs — the analogy for AI labs</span></div><div class="namechip"><b>DeepSeek<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>DeepSeek V3 used as the example sparse model for the batch-size estimate</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Dwarkesh is an interviewer and commentator, not a lab insider; the 2,400-sequence figure is described as a rough estimate.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Claude Code named as one of three interchangeable coding tools today; Amodei's cloud-margin analogy</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Codex named as a coding tool a dev can switch between today</span></div><div class="namechip"><b>Cursor<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Named as a coding tool a dev can switch between today</span></div><div class="namechip"><b>Amazon (AMZN), Alphabet (GOOGL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Cloud providers whose high margins come from switching costs — the analogy for AI labs</span></div><div class="namechip"><b>DeepSeek<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>DeepSeek V3 used as the example sparse model for the batch-size estimate</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Dwarkesh is an interviewer and commentator, not a lab insider; the 2,400-sequence figure is described as a rough estimate.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

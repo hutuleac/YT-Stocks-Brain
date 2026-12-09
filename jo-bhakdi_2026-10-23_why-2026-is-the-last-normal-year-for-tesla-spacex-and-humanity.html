@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="last-normal-year">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Prediction</span>
+    <span class="badge" style="background:#8a6918;">Prediction</span>
     <span class="theme-status">AI TIMELINE</span><span class="ttag">ai-infra</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Why this is the 'last normal year': AGI arrives field by field</h2>
+  <h2 style="border-left:4px solid #8a6918;">Why this is the 'last normal year': AGI arrives field by field</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Bhakdi says AI already exceeds humans in some skills and will exceed them on more than half of human work by the end of next year, so the near-term risks are political and cyber, not sci-fi.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Radar-chart framing: AGI fills the whole circle of human skill and ASI exceeds it, but today AI is far beyond humans in math (called 'cooked') and coding, and still weak in writing.</li><li><span class="dot" style="background:#93711b;"></span>He wrote in early 2025 that there would be three years of a 'singularity continuum' from January 2025 to December 2027, and says we are well past halfway; his errors have been on the slow side.</li><li><span class="dot" style="background:#93711b;"></span>A host notes that AGI-2040 talk, even from leaders like Demis Hassabis two years ago, is now off the table, and that ChatGPT launched four years ago with the next 12-24 months expected to be 'completely insane'.</li><li><span class="dot" style="background:#93711b;"></span>He puts a loss-of-control ASI scenario deep in the 2030s and says it distracts from near-term issues: political disruption, the shift from labor to capital, and cybersecurity.</li><li><span class="dot" style="background:#93711b;"></span>Cyber warning: hacks and exposures of key systems (power plants, groceries) arrive daily, so personal security should be locked down.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Radar-chart framing: AGI fills the whole circle of human skill and ASI exceeds it, but today AI is far beyond humans in math (called 'cooked') and coding, and still weak in writing.</li><li><span class="dot" style="background:#8a6918;"></span>He wrote in early 2025 that there would be three years of a 'singularity continuum' from January 2025 to December 2027, and says we are well past halfway; his errors have been on the slow side.</li><li><span class="dot" style="background:#8a6918;"></span>A host notes that AGI-2040 talk, even from leaders like Demis Hassabis two years ago, is now off the table, and that ChatGPT launched four years ago with the next 12-24 months expected to be 'completely insane'.</li><li><span class="dot" style="background:#8a6918;"></span>He puts a loss-of-control ASI scenario deep in the 2030s and says it distracts from near-term issues: political disruption, the shift from labor to capital, and cybersecurity.</li><li><span class="dot" style="background:#8a6918;"></span>Cyber warning: hacks and exposures of key systems (power plants, groceries) arrive daily, so personal security should be locked down.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;more than half of everything that humans do, AI will exceed humans by end of next year, I'm pretty sure&#8221;<cite>— Jo Bhakdi</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;more than half of everything that humans do, AI will exceed humans by end of next year, I'm pretty sure&#8221;<cite>— Jo Bhakdi</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Both speakers are retail investors in Tesla and SpaceX; Bhakdi also runs a community site and tracker that benefit from attention to this thesis.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Both speakers are retail investors in Tesla and SpaceX; Bhakdi also runs a community site and tracker that benefit from attention to this thesis.</div></div>
     </div>
   </div>
 </section>
@@ -184,7 +193,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I don't believe in the floor theory at all.&#8221;<cite>— Jo Bhakdi</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · 18 months</span></b><span>Merger premium of 30%+; 'CyberCab' is the stock driver</span></div><div class="namechip"><b>SpaceX (SPCX)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · 12 weeks+</span></b><span>Best earnings call; 10 GW of extra compute next year</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Bhakdi says he bought SpaceX a little early and was hurt by yesterday's sell-off; the host also holds the position. Premium and ratio figures are their own estimates.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Bhakdi says he bought SpaceX a little early and was hurt by yesterday's sell-off; the host also holds the position. Premium and ratio figures are their own estimates.</div></div>
     </div>
   </div>
 </section>
@@ -202,8 +211,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Waymo<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Robotaxi comparison in Austin</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Many numbers are heard from speech and flagged by the speakers as rough ('I'm totally winging this'); novelty pricing is acknowledged to wear off.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Waymo<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Robotaxi comparison in Austin</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Many numbers are heard from speech and flagged by the speakers as rough ('I'm totally winging this'); novelty pricing is acknowledged to wear off.</div></div>
     </div>
   </div>
 </section>
@@ -221,27 +230,27 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I think they will potentially hit the first gigawatt in space, either 2029, best case, or 2030&#8221;<cite>— Jo Bhakdi</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Co-developing the orbital Vera Rubin rack with SpaceX</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Schedule and cadence figures are the speakers' models and Elon's stated plans, not company-confirmed.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Co-developing the orbital Vera Rubin rack with SpaceX</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Schedule and cadence figures are the speakers' models and Elon's stated plans, not company-confirmed.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="compute-moat-neoclouds">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">COMPUTE SUPPLY</span><span class="ttag">ai-infra</span><span class="ttag">semis</span><span class="ttag">energy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Why Elon can build compute while neoclouds can't: a supply problem, not demand</h2>
+  <h2 style="border-left:4px solid #8a6918;">Why Elon can build compute while neoclouds can't: a supply problem, not demand</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Bhakdi says demand is effectively unlimited, so winners are those who can stand up compute fastest, and SpaceX has secured cooling, turbines, chips and 300,000-GPU clusters.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Elon is reportedly securing about <b>20 GW</b> worth of cooling for next year; cooling and wiring are his bottlenecks, and chips, memory and land are already handled.</li><li><span class="dot" style="background:#93711b;"></span>Turbines: when manufacturers said they couldn't get blades from the only three suppliers, SpaceX started casting blades with rocket-engine casting technology.</li><li><span class="dot" style="background:#93711b;"></span>A rumor says he locked up <b>40%</b> of Vera Rubin supply; coherent clusters of 300,000 GPUs versus others' roughly 30,000; data centers built in about 12 weeks and paid back in under 12 months.</li><li><span class="dot" style="background:#93711b;"></span>Neoclouds: CoreWeave's build time went from 2.5 to 4 years, with each year of delay costing about <b>$5B</b> of interest at 15%; Bhakdi is not invested and sees them as supply-constrained.</li><li><span class="dot" style="background:#93711b;"></span>Hyperscalers are 'toast' without compute (Google reportedly buying compute from Elon); H100 rental prices on a compute futures market are higher than six years ago.</li><li><span class="dot" style="background:#93711b;"></span>Revenue scale: half a gigawatt makes a <b>$26B</b> run rate; a host expects a gigawatt to command about $72B by 2030.</li><li><span class="dot" style="background:#93711b;"></span>Macro view: the AI sell-off ('fake bubble, nubble') is nearly over after maybe one more week; SpaceX and other AI names look undervalued on PEG ratios.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Elon is reportedly securing about <b>20 GW</b> worth of cooling for next year; cooling and wiring are his bottlenecks, and chips, memory and land are already handled.</li><li><span class="dot" style="background:#8a6918;"></span>Turbines: when manufacturers said they couldn't get blades from the only three suppliers, SpaceX started casting blades with rocket-engine casting technology.</li><li><span class="dot" style="background:#8a6918;"></span>A rumor says he locked up <b>40%</b> of Vera Rubin supply; coherent clusters of 300,000 GPUs versus others' roughly 30,000; data centers built in about 12 weeks and paid back in under 12 months.</li><li><span class="dot" style="background:#8a6918;"></span>Neoclouds: CoreWeave's build time went from 2.5 to 4 years, with each year of delay costing about <b>$5B</b> of interest at 15%; Bhakdi is not invested and sees them as supply-constrained.</li><li><span class="dot" style="background:#8a6918;"></span>Hyperscalers are 'toast' without compute (Google reportedly buying compute from Elon); H100 rental prices on a compute futures market are higher than six years ago.</li><li><span class="dot" style="background:#8a6918;"></span>Revenue scale: half a gigawatt makes a <b>$26B</b> run rate; a host expects a gigawatt to command about $72B by 2030.</li><li><span class="dot" style="background:#8a6918;"></span>Macro view: the AI sell-off ('fake bubble, nubble') is nearly over after maybe one more week; SpaceX and other AI names look undervalued on PEG ratios.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;It's not a bubble. I call it a nubble.&#8221;<cite>— a host</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>CoreWeave (CRWV)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Delayed builds and interest costs; Bhakdi is not invested</span></div><div class="namechip"><b>Micron (MU)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Memory supply locked in with SpaceX</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The 40% Vera Rubin figure is a rumor the speaker heard from a source; the thesis rests on spot compute prices holding.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;It's not a bubble. I call it a nubble.&#8221;<cite>— a host</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>CoreWeave (CRWV)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Delayed builds and interest costs; Bhakdi is not invested</span></div><div class="namechip"><b>Micron (MU)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Memory supply locked in with SpaceX</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The 40% Vera Rubin figure is a rumor the speaker heard from a source; the thesis rests on spot compute prices holding.</div></div>
     </div>
   </div>
 </section>
@@ -260,11 +269,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;Wall Street likes when DC is paralyzed.&#8221;<cite>— Jo Bhakdi</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Strongly partisan commentary from two investors who hold Tesla and SpaceX; the media-ownership and sponsorship remarks are unsourced asides.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Strongly partisan commentary from two investors who hold Tesla and SpaceX; the media-ownership and sponsorship remarks are unsourced asides.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="fermi-explorer">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">Confirmed event</span>
@@ -165,26 +174,26 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;By the time we arrive, for 15,000 years there will already have been a colony at Alpha Centauri.&#8221;<cite>— Philip Johnston</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>StarCloud</b><span>Orbital data-center company; CEO Philip Johnston co-leads the Fermi Explorer mission.</span></div><div class="namechip"><b>Physical Super Intelligence</b><span>AI-for-physics startup (Matt Pines, Alex Wissner-Gross); designed the mission trajectory, announced a $58M seed round the same day.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The trajectory has been checked by outside trajectory specialists (some ex-JPL) but hasn't flown yet — this is a design breakthrough, not a flight-proven one.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The trajectory has been checked by outside trajectory specialists (some ex-JPL) but hasn't flown yet — this is a design breakthrough, not a flight-proven one.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="openai-cursor-agi">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">DEVELOPING THIS WEEK</span><span class="ttag">software</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">OpenAI cuts off Cursor, Anthropic steps in, and Altman claims AGI in 4 months</h2>
+  <h2 style="border-left:4px solid #8a6918;">OpenAI cuts off Cursor, Anthropic steps in, and Altman claims AGI in 4 months</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">A messy realignment among OpenAI, Anthropic, and Musk collided with a fresh AGI-timeline claim in the same week.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>OpenAI cut Cursor's access to GPT models days after SpaceX acquired Cursor for <b>$60 billion</b>, saying it "cannot be confident SpaceX will use our technology within the terms of service" given Musk's history of contract disputes; Musk called Altman and Brockman "utterly untrustworthy" and accused them of stealing "an open-source nonprofit"</li><li><span class="dot" style="background:#93711b;"></span>Anthropic stepped in within hours to back Cursor with Claude, prompting the framing on X that "Sam is now fighting alone against the two massive competitors [Musk and Amodei] that have formed the strategic alliance"</li><li><span class="dot" style="background:#93711b;"></span>Panel's competing theories: Dave thinks OpenAI can now afford the split because Codex-on-Sol-on-AWS-Bedrock is finally a strong enterprise product; Alex thinks it's really about reasoning-trace data, citing Anthropic's earlier cutoff of Windsurf after a Google DeepMind acqui-hire, and suspects harvesting OpenAI/Anthropic reasoning traces was SpaceX's real motive for buying Cursor</li><li><span class="dot" style="background:#93711b;"></span>Panel expects the Musk-Amodei alliance to be temporary: Anthropic needs Musk's Colossus compute in Tennessee, while Musk needs Anthropic inside Cursor since Gemini reportedly doesn't work there and Chinese models aren't viable; Dave floats Musk eventually trying to acquire Anthropic outright, blocked mainly by Dario Amodei's super-voting control</li><li><span class="dot" style="background:#93711b;"></span>Separately, Sam Altman told <i>Time</i> he expects an internal AGI-level milestone "by the end of this year" — about 4 months out — pointing to an unreleased model called Astra, which OpenAI researchers say passed an internal "automated AI research intern" benchmark and had 16 agent instances jointly prove a research-math result</li><li><span class="dot" style="background:#93711b;"></span>Alex's prediction for what Astra actually delivers: a fix for "compaction" — today's agents lose coherence after roughly 1-10 million tokens and pass a lossy "oral history" to a successor agent, which he compares to dementia — rather than one dramatic new capability</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>OpenAI cut Cursor's access to GPT models days after SpaceX acquired Cursor for <b>$60 billion</b>, saying it "cannot be confident SpaceX will use our technology within the terms of service" given Musk's history of contract disputes; Musk called Altman and Brockman "utterly untrustworthy" and accused them of stealing "an open-source nonprofit"</li><li><span class="dot" style="background:#8a6918;"></span>Anthropic stepped in within hours to back Cursor with Claude, prompting the framing on X that "Sam is now fighting alone against the two massive competitors [Musk and Amodei] that have formed the strategic alliance"</li><li><span class="dot" style="background:#8a6918;"></span>Panel's competing theories: Dave thinks OpenAI can now afford the split because Codex-on-Sol-on-AWS-Bedrock is finally a strong enterprise product; Alex thinks it's really about reasoning-trace data, citing Anthropic's earlier cutoff of Windsurf after a Google DeepMind acqui-hire, and suspects harvesting OpenAI/Anthropic reasoning traces was SpaceX's real motive for buying Cursor</li><li><span class="dot" style="background:#8a6918;"></span>Panel expects the Musk-Amodei alliance to be temporary: Anthropic needs Musk's Colossus compute in Tennessee, while Musk needs Anthropic inside Cursor since Gemini reportedly doesn't work there and Chinese models aren't viable; Dave floats Musk eventually trying to acquire Anthropic outright, blocked mainly by Dario Amodei's super-voting control</li><li><span class="dot" style="background:#8a6918;"></span>Separately, Sam Altman told <i>Time</i> he expects an internal AGI-level milestone "by the end of this year" — about 4 months out — pointing to an unreleased model called Astra, which OpenAI researchers say passed an internal "automated AI research intern" benchmark and had 16 agent instances jointly prove a research-math result</li><li><span class="dot" style="background:#8a6918;"></span>Alex's prediction for what Astra actually delivers: a fix for "compaction" — today's agents lose coherence after roughly 1-10 million tokens and pass a lossy "oral history" to a successor agent, which he compares to dementia — rather than one dramatic new capability</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;It's always about who gets the reasoning traces.&#8221;<cite>— Alex Wissner-Gross</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;It's always about who gets the reasoning traces.&#8221;<cite>— Alex Wissner-Gross</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI</b><span>Cut off Cursor's GPT access; Sam Altman claims an internal AGI-level milestone within 4 months (Astra).</span></div><div class="namechip"><b>Anthropic</b><span>Backed Cursor with Claude within hours of OpenAI's cutoff; needs Musk's Colossus compute.</span></div><div class="namechip"><b>SpaceX</b><span>Acquired Cursor for $60B; reportedly needs Anthropic's models in Cursor since Gemini doesn't work there.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Which theory (enterprise strategy vs. reasoning-trace grab) actually explains OpenAI's move is the panel's own inference, not OpenAI's stated reasoning.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Which theory (enterprise strategy vs. reasoning-trace grab) actually explains OpenAI's move is the panel's own inference, not OpenAI's stated reasoning.</div></div>
     </div>
   </div>
 </section>
@@ -203,45 +212,45 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;The company that's selling you tokens is selling you compute. The company that's selling you results is selling you labor.&#8221;<cite>— Peter Diamandis</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Salesforce</b><span>First to price Agent Force on customer revenue generated instead of tokens consumed.</span></div><div class="namechip"><b>OpenAI</b><span>Following Salesforce into outcome-based pricing for some large customers.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">This is two early announcements, not a proven-at-scale model — whether outcome verification holds up past pilot customers is untested.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">This is two early announcements, not a proven-at-scale model — whether outcome verification holds up past pilot customers is untested.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="architect-labs-redwood">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Confirmed event</span>
+    <span class="badge" style="background:#8a6918;">Confirmed event</span>
     <span class="theme-status">ANNOUNCED THIS WEEK</span><span class="ttag">semis</span><span class="ttag">software</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">An AI-designed chip just beat Nvidia's Jetson on efficiency</h2>
+  <h2 style="border-left:4px solid #8a6918;">An AI-designed chip just beat Nvidia's Jetson on efficiency</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Architect Labs' Redwood chip was designed almost entirely by AI in two weeks — and the panel calls it a real threat to Nvidia.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Architect Labs (founders Ibrahim Hussein and Aditya Sabade) announced Redwood: two humans wrote a high-level spec, and the AI system alone generated the performance model, RTL design, verification methodology, firmware, drivers and compute kernel</li><li><span class="dot" style="background:#93711b;"></span>Result: zero bugs on first silicon, running live on FPGA hardware, at <b>3.4x</b> the performance-per-watt of Nvidia's Jetson — completed in 2 weeks</li><li><span class="dot" style="background:#93711b;"></span>Dave's read on the moat: chip-design data is unusually closely guarded, so Architect's edge came from partnering early with non-Nvidia chip designers to bootstrap a training set, then compounding via a data flywheel once early results proved out</li><li><span class="dot" style="background:#93711b;"></span>Panel frames this as a specific threat to Nvidia because Nvidia is "fabless" (no factories) while Architect is effectively "designless" (very few human chip designers); Nvidia is reportedly building its own internal equivalent (called Chip Nemo, trained on Verilog traces) but has never released it publicly</li><li><span class="dot" style="background:#93711b;"></span>Alex predicts Nvidia's real fix for its TSMC dependency will be a private deal making one of Elon Musk's chip-fab ventures its anchor tenant — a last-minute TSMC substitute (the exact project name was garbled by auto-captions, see Risks)</li><li><span class="dot" style="background:#93711b;"></span>Framed as part of a broader "recursive self-improvement at the chip layer" thesis: AI designing chips optimized for AI collapses layers of software/hardware abstraction that have made modern computing inefficient — the panel expects this to compound toward roughly million-x performance gains over time</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Architect Labs (founders Ibrahim Hussein and Aditya Sabade) announced Redwood: two humans wrote a high-level spec, and the AI system alone generated the performance model, RTL design, verification methodology, firmware, drivers and compute kernel</li><li><span class="dot" style="background:#8a6918;"></span>Result: zero bugs on first silicon, running live on FPGA hardware, at <b>3.4x</b> the performance-per-watt of Nvidia's Jetson — completed in 2 weeks</li><li><span class="dot" style="background:#8a6918;"></span>Dave's read on the moat: chip-design data is unusually closely guarded, so Architect's edge came from partnering early with non-Nvidia chip designers to bootstrap a training set, then compounding via a data flywheel once early results proved out</li><li><span class="dot" style="background:#8a6918;"></span>Panel frames this as a specific threat to Nvidia because Nvidia is "fabless" (no factories) while Architect is effectively "designless" (very few human chip designers); Nvidia is reportedly building its own internal equivalent (called Chip Nemo, trained on Verilog traces) but has never released it publicly</li><li><span class="dot" style="background:#8a6918;"></span>Alex predicts Nvidia's real fix for its TSMC dependency will be a private deal making one of Elon Musk's chip-fab ventures its anchor tenant — a last-minute TSMC substitute (the exact project name was garbled by auto-captions, see Risks)</li><li><span class="dot" style="background:#8a6918;"></span>Framed as part of a broader "recursive self-improvement at the chip layer" thesis: AI designing chips optimized for AI collapses layers of software/hardware abstraction that have made modern computing inefficient — the panel expects this to compound toward roughly million-x performance gains over time</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I think I know how this game ends. It ends with recursive self-improvement at the chip layer.&#8221;<cite>— Alex Wissner-Gross</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I think I know how this game ends. It ends with recursive self-improvement at the chip layer.&#8221;<cite>— Alex Wissner-Gross</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Architect Labs</b><span>Palo Alto startup; Redwood is the first fully AI-designed chip, 3.4x perf/watt vs Nvidia's Jetson.</span></div><div class="namechip"><b>Nvidia</b><span>Framed as the incumbent most threatened by AI-designed chips; has its own unreleased internal chip-design model (Chip Nemo).</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Alex Wissner-Gross and Peter Diamandis are disclosed investors/advisors in Architect Labs (via Link Ventures and personally) — treat their bullishness here as interested commentary, not neutral analysis.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Alex Wissner-Gross and Peter Diamandis are disclosed investors/advisors in Architect Labs (via Link Ventures and personally) — treat their bullishness here as interested commentary, not neutral analysis.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="elon-energy-geoengineering">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">ONGOING</span><span class="ttag">energy</span><span class="ttag">space</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Elon's energy bottleneck this week — and his pivot to weather control</h2>
+  <h2 style="border-left:4px solid #8a6918;">Elon's energy bottleneck this week — and his pivot to weather control</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Musk spent the week arguing power infrastructure, not chips, is now AI's real constraint — then pitched satellites to fine-tune Earth's temperature.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Musk tweeted that consensus estimates put <b>15 gigawatts</b> of 2027 AI-compute capacity as unable to actually be turned on for lack of transformers, wiring, liquid cooling and networking — equivalent to 10 idle nuclear plants, or roughly 10 million idle GPUs</li><li><span class="dot" style="background:#93711b;"></span>His fix, also tweeted this week: SpaceX and Tesla are each building <b>100 gigawatts/year</b> of solar production capacity, with natural gas as a bridge; he's now casting turbine blades in-house at SpaceX to cut roughly 18 months off natural-gas-turbine lead times</li><li><span class="dot" style="background:#93711b;"></span>SpaceX is also building a natural-gas pipeline ("Star Pipe") to supply its two Gulf Coast Starbases in Texas and Louisiana — Alex predicts Musk becomes, ironically, "the king of liquid natural gas" as a byproduct of vertically integrating his launch and compute empire</li><li><span class="dot" style="background:#93711b;"></span>Dave's venture-capital observation: portfolio companies anywhere in the data-center supply stack (energy, transformers, land, chip installation) are "creating billionaires," while consumer-facing vertical AI apps are a comparatively mixed bag</li><li><span class="dot" style="background:#93711b;"></span>Separately, Musk argued sustainable energy alone won't prevent extinction-level events (which he says recur roughly every 100 million years) and proposed solar-powered "sentient satellites" positioned between Earth and the sun to fine-tune incoming solar radiation, giving humanity "about 50 years" to build it</li><li><span class="dot" style="background:#93711b;"></span>Peter has pitched a similar concept for a decade as an X Prize category ("solar shades," a thermostat for Earth); Alex separately floats LEO satellites or ground mirrors that could steer hurricanes away from populated coasts, and a tradable global "weather market" once AI weather models and enough orbital actuation exist</li><li><span class="dot" style="background:#93711b;"></span>Flagged as unresolved: geoengineering runs into a tragedy-of-the-commons problem (a country like Russia might want warming for its shipping lanes) — the panel agrees the technology is close but, in Alex's words, deciding "who controls it" is "frighteningly broken"</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Musk tweeted that consensus estimates put <b>15 gigawatts</b> of 2027 AI-compute capacity as unable to actually be turned on for lack of transformers, wiring, liquid cooling and networking — equivalent to 10 idle nuclear plants, or roughly 10 million idle GPUs</li><li><span class="dot" style="background:#8a6918;"></span>His fix, also tweeted this week: SpaceX and Tesla are each building <b>100 gigawatts/year</b> of solar production capacity, with natural gas as a bridge; he's now casting turbine blades in-house at SpaceX to cut roughly 18 months off natural-gas-turbine lead times</li><li><span class="dot" style="background:#8a6918;"></span>SpaceX is also building a natural-gas pipeline ("Star Pipe") to supply its two Gulf Coast Starbases in Texas and Louisiana — Alex predicts Musk becomes, ironically, "the king of liquid natural gas" as a byproduct of vertically integrating his launch and compute empire</li><li><span class="dot" style="background:#8a6918;"></span>Dave's venture-capital observation: portfolio companies anywhere in the data-center supply stack (energy, transformers, land, chip installation) are "creating billionaires," while consumer-facing vertical AI apps are a comparatively mixed bag</li><li><span class="dot" style="background:#8a6918;"></span>Separately, Musk argued sustainable energy alone won't prevent extinction-level events (which he says recur roughly every 100 million years) and proposed solar-powered "sentient satellites" positioned between Earth and the sun to fine-tune incoming solar radiation, giving humanity "about 50 years" to build it</li><li><span class="dot" style="background:#8a6918;"></span>Peter has pitched a similar concept for a decade as an X Prize category ("solar shades," a thermostat for Earth); Alex separately floats LEO satellites or ground mirrors that could steer hurricanes away from populated coasts, and a tradable global "weather market" once AI weather models and enough orbital actuation exist</li><li><span class="dot" style="background:#8a6918;"></span>Flagged as unresolved: geoengineering runs into a tragedy-of-the-commons problem (a country like Russia might want warming for its shipping lanes) — the panel agrees the technology is close but, in Alex's words, deciding "who controls it" is "frighteningly broken"</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Extremely severe extinction events happen every 100 million years or so, and just switching to sustainable energy will not be enough to stop them.&#8221;<cite>— Elon Musk, quoted by the panel</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Extremely severe extinction events happen every 100 million years or so, and just switching to sustainable energy will not be enough to stop them.&#8221;<cite>— Elon Musk, quoted by the panel</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Tesla</b><span>Building 100GW/year of solar production capacity alongside SpaceX.</span></div><div class="namechip"><b>SpaceX</b><span>Building 100GW/year solar, casting its own natural-gas turbine blades, building a Gulf Coast gas pipeline ("Star Pipe").</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Musk's 15GW, 100GW/year and 18-month figures are his own public claims relayed by the panel, not independently audited numbers.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Musk's 15GW, 100GW/year and 18-month figures are his own public claims relayed by the panel, not independently audited numbers.</div></div>
     </div>
   </div>
 </section>
@@ -265,6 +274,7 @@ html.dark .namechip .stance{color:#fff;}
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

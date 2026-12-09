@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -150,6 +158,7 @@ html.dark .namechip .stance{color:#fff;}
       <div class="card" style="margin-top:16px;"><ol class="snap"><li>Boris Cherny, creator of Claude Code, describes Opus 5 (shipped the day before this talk) as newly capable of running autonomously for days, weeks, or months without stopping or needing scaffolding, and — notably — appears to have essentially solved prompt injection when combined with a mechanistic-interpretability-based classifier and an auto-mode classifier layered on top of an aligned model.</li><li>Anthropic deleted over <b>80%</b> of Claude Code's system prompt with the Opus 5 release, part of a standing practice called 'ablation': delete the entire system prompt with every new model, then add lines back one at a time only when the model repeatedly and demonstrably needs them — Cherny says the model is often measurably more capable without legacy prompt instructions written for older, less capable models.</li><li>Traces Claude Code's origin to a concept called 'product overhang' (the flip side of 'hobbling'): models often already have capabilities the surrounding product doesn't let them express — Claude Code itself was born from realizing Sonnet 3.5 (an early Claude coding model) could write entire files, but existing coding tools only offered single-line autocomplete or read-only chat.</li><li>Shares two real capability demonstrations: the Bun JavaScript runtime's entire 100,000+ line codebase was rewritten from Zig to Rust by Claude in 11 days via a single prompt (dynamic workflow with steering), versus an estimated year-plus for human engineers; separately, Cherny has had Claude running for over two weeks attempting to rewrite Anthropic's Electron desktop app in Swift, verifying pixel-by-pixel against screenshots, with no end date yet.</li><li>Describes 'dynamic workflows' (orchestrating thousands of agents in sequenced/parallel stages within a sandboxed Bun virtual machine) and 'loops and routines' (repeating, memory-sharing tasks run locally or in the cloud) as the mechanisms letting Claude now self-maintain Anthropic's own codebases daily — automatically finding dead code, unifying duplicated abstractions, writing and pruning tests, and shipping fully-rolled-out experiments.</li><li>Closing advice: treat models empirically rather than theoretically (give a task slightly harder than expected, let the model verify its own work, only add instructions when it repeatedly fails), be willing to 'press delete' on prompts/code the way Anthropic does, and — for CS students — still learn how to apply programming practically to real problems, not just the theory, the way Cherny first taught himself to code on a TI-83 calculator to cheat on math tests.</li></ol></div>
     </section>
 
+    
     
 <section class="theme" id="opus-5-capabilities">
   <div class="theme-badgerow">
@@ -222,7 +231,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;This would have taken, in the past, even with the best engineers... definitely over a year.&#8221;<cite>— Boris Cherny</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The Electron-to-Swift rewrite was still an unfinished, in-progress experiment as of this talk (roughly 14-15 days in) — presented as a live demonstration of long-horizon autonomy, not a completed case study.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The Electron-to-Swift rewrite was still an unfinished, in-progress experiment as of this talk (roughly 14-15 days in) — presented as a live demonstration of long-horizon autonomy, not a completed case study.</div></div>
     </div>
   </div>
 </section>
@@ -265,6 +274,7 @@ html.dark .namechip .stance{color:#fff;}
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

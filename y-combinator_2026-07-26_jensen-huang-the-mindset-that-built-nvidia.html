@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="wrong-technology-origin">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Personal story</span>
+    <span class="badge" style="background:#8a6918;">Personal story</span>
     <span class="theme-status">FOUNDING STORY, 1993-1999</span><span class="ttag">semis</span><span class="ttag">career</span><span class="ttag">mindset</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Nvidia's founding technology was wrong — Sega's $5 million bought time to learn the right one</h2>
+  <h2 style="border-left:4px solid #8a6918;">Nvidia's founding technology was wrong — Sega's $5 million bought time to learn the right one</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Nvidia started with an algorithm that was 'exactly wrong' and learned the correct 3D-graphics approach from three textbooks.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>1993: the idea was to turn every PC into a game console by reinventing a supercomputer-class graphics algorithm to fit in a PC.</li><li><span class="dot" style="background:#93711b;"></span>By 1995 they realized it didn't work — and none of them knew the right way; about 35-40 other companies already made PC 3D graphics.</li><li><span class="dot" style="background:#93711b;"></span>Jensen spent a couple hundred dollars at Fry's on three OpenGL and graphics-pipeline textbooks for the engineers: 'we learned it from a textbook'.</li><li><span class="dot" style="background:#93711b;"></span>Sega had contracted Nvidia for a roughly $12 million console project (the one that became Dreamcast, built by others); Jensen told Sega's CEO it couldn't be delivered, advised using someone else, and still asked for the money — about <b>$5 million</b> kept the company alive.</li><li><span class="dot" style="background:#93711b;"></span>Sega's stake was sold at Nvidia's 1999 IPO, when Nvidia was valued at <b>$300 million</b>; today it is worth well over a trillion dollars.</li><li><span class="dot" style="background:#93711b;"></span>Lesson: technology changes constantly; as long as you confront reality and can learn, the starting technology doesn't matter.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>1993: the idea was to turn every PC into a game console by reinventing a supercomputer-class graphics algorithm to fit in a PC.</li><li><span class="dot" style="background:#8a6918;"></span>By 1995 they realized it didn't work — and none of them knew the right way; about 35-40 other companies already made PC 3D graphics.</li><li><span class="dot" style="background:#8a6918;"></span>Jensen spent a couple hundred dollars at Fry's on three OpenGL and graphics-pipeline textbooks for the engineers: 'we learned it from a textbook'.</li><li><span class="dot" style="background:#8a6918;"></span>Sega had contracted Nvidia for a roughly $12 million console project (the one that became Dreamcast, built by others); Jensen told Sega's CEO it couldn't be delivered, advised using someone else, and still asked for the money — about <b>$5 million</b> kept the company alive.</li><li><span class="dot" style="background:#8a6918;"></span>Sega's stake was sold at Nvidia's 1999 IPO, when Nvidia was valued at <b>$300 million</b>; today it is worth well over a trillion dollars.</li><li><span class="dot" style="background:#8a6918;"></span>Lesson: technology changes constantly; as long as you confront reality and can learn, the starting technology doesn't matter.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;The technology that founded the company turns out to be exactly wrong.&#8221;<cite>— Jensen Huang</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Founded on a wrong algorithm; Sega contract money kept it alive</span></div><div class="namechip"><b>Sega<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Contracted a ~$12M console project and paid about $5M though Nvidia couldn't deliver</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Founding-era figures are Jensen's recollection on stage; the 'sold for 15 million' figure was a host's question, not confirmed by him.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;The technology that founded the company turns out to be exactly wrong.&#8221;<cite>— Jensen Huang</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Founded on a wrong algorithm; Sega contract money kept it alive</span></div><div class="namechip"><b>Sega<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Contracted a ~$12M console project and paid about $5M though Nvidia couldn't deliver</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Founding-era figures are Jensen's recollection on stage; the 'sold for 15 million' figure was a host's question, not confirmed by him.</div></div>
     </div>
   </div>
 </section>
@@ -202,27 +211,27 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Controllability is probably the single biggest breakthrough that we need for agents at every single level.&#8221;<cite>— Jensen Huang</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · 5-10 years</span></b><span>Designs systems 5-10 years ahead for agentic workloads; supports OpenClaw and Hermes</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Claude Code used autonomously inside Nvidia; Claude recommended for everyone to use</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>ChatGPT and Codex named among tools to use</span></div><div class="namechip"><b>Cursor<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>One of the coding tools Nvidia staff choose</span></div><div class="namechip"><b>Cognition<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>One of the coding tools Nvidia staff choose</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Captions garble 'OpenClaw' as 'OpenCL' in several places; the brief reads them as OpenClaw from context. Nvidia sells the compute agents run on.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · 5-10 years</span></b><span>Designs systems 5-10 years ahead for agentic workloads; supports OpenClaw and Hermes</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Claude Code used autonomously inside Nvidia; Claude recommended for everyone to use</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>ChatGPT and Codex named among tools to use</span></div><div class="namechip"><b>Cursor<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>One of the coding tools Nvidia staff choose</span></div><div class="namechip"><b>Cognition<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>One of the coding tools Nvidia staff choose</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Captions garble 'OpenClaw' as 'OpenCL' in several places; the brief reads them as OpenClaw from context. Nvidia sells the compute agents run on.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="jobs-tasks-purpose">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Counterintuitive take</span>
+    <span class="badge" style="background:#8a6918;">Counterintuitive take</span>
     <span class="theme-status">AI AND EMPLOYMENT</span><span class="ttag">career</span><span class="ttag">policy</span><span class="ttag">software</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">'The narrative about AI destroying jobs is exactly backwards'</h2>
+  <h2 style="border-left:4px solid #8a6918;">'The narrative about AI destroying jobs is exactly backwards'</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">AI eliminates tasks, not jobs, because a job has a purpose made of many tasks — and backlogs of ambition absorb the productivity gain.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Software: coding is automated, yet software-engineer jobs are up about <b>10%</b> year over year, he says.</li><li><span class="dot" style="background:#93711b;"></span>Radiology: scan reading is automated, yet radiology jobs are up roughly <b>20%</b> in recent years because patient backlogs are huge.</li><li><span class="dot" style="background:#93711b;"></span>Law: Harvey was predicted to wipe out paralegals; paralegals are 'growing like crazy' as firms take on more cases.</li><li><span class="dot" style="background:#93711b;"></span>Mechanism: productivity raises growth, growth raises employment; there is more employment today than when he left school.</li><li><span class="dot" style="background:#93711b;"></span>Chip scale as proof of ambition: his generation designed ~1,000-transistor chips; a trillion-transistor chip is now 'not a thing'.</li><li><span class="dot" style="background:#93711b;"></span>Advice to the young: simple tasks (like long division or typing code) get automated; hard sciences, systems thinking and the intersections of tech and social problems remain — 'stay in school'.</li><li><span class="dot" style="background:#93711b;"></span>Caveat he states: automation is uneven, many tasks and every job will change, and new jobs will appear.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Software: coding is automated, yet software-engineer jobs are up about <b>10%</b> year over year, he says.</li><li><span class="dot" style="background:#8a6918;"></span>Radiology: scan reading is automated, yet radiology jobs are up roughly <b>20%</b> in recent years because patient backlogs are huge.</li><li><span class="dot" style="background:#8a6918;"></span>Law: Harvey was predicted to wipe out paralegals; paralegals are 'growing like crazy' as firms take on more cases.</li><li><span class="dot" style="background:#8a6918;"></span>Mechanism: productivity raises growth, growth raises employment; there is more employment today than when he left school.</li><li><span class="dot" style="background:#8a6918;"></span>Chip scale as proof of ambition: his generation designed ~1,000-transistor chips; a trillion-transistor chip is now 'not a thing'.</li><li><span class="dot" style="background:#8a6918;"></span>Advice to the young: simple tasks (like long division or typing code) get automated; hard sciences, systems thinking and the intersections of tech and social problems remain — 'stay in school'.</li><li><span class="dot" style="background:#8a6918;"></span>Caveat he states: automation is uneven, many tasks and every job will change, and new jobs will appear.</li></ul>
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Harvey<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Cited as the legal AI predicted to eliminate paralegals, which instead grew</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The job-growth percentages are Jensen's on-stage figures with no source named; he sells the compute behind AI automation.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Harvey<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Cited as the legal AI predicted to eliminate paralegals, which instead grew</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The job-growth percentages are Jensen's on-stage figures with no source named; he sells the compute behind AI automation.</div></div>
     </div>
   </div>
 </section>
@@ -240,12 +249,13 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · under 10 years</span></b><span>Physical AI near $10B now, 'next $100 billion business' in under ten years</span></div><div class="namechip"><b>Waymo<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Uses Nvidia chips in its self-driving cars</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Nvidia was in the car and is now in Tesla's data center</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Segment sizes and timing are Nvidia management's own estimates; the model name 'Alpamayo' is garbled in the captions and read from context.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · under 10 years</span></b><span>Physical AI near $10B now, 'next $100 billion business' in under ten years</span></div><div class="namechip"><b>Waymo<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Uses Nvidia chips in its self-driving cars</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Nvidia was in the car and is now in Tesla's data center</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Segment sizes and timing are Nvidia management's own estimates; the model name 'Alpamayo' is garbled in the captions and read from context.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

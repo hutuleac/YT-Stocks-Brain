@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="jensen-key-man">
   <div class="theme-badgerow">
     <span class="badge" style="background:#a23f22;">Contested</span>
@@ -164,22 +173,22 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;Jensen is so hands on 3:00 a.m. like he'll be like emailing someone in marketing about some slide.&#8221;<cite>— Dan Ives</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#93711b;">UNCERTAIN · Medium · 12 months</span></b><span>Key-man risk around Jensen; ~$4.5T market cap.</span></div><div class="namechip"><b>AMD (AMD)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Market read: a damaged Jensen is bullish for AMD.</span></div><div class="namechip"><b>Broadcom (AVGO)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Named among semis that rallied on the story.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The spy narrative is unresolved; both speakers say the full story may never be known.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#8a6918;">UNCERTAIN · Medium · 12 months</span></b><span>Key-man risk around Jensen; ~$4.5T market cap.</span></div><div class="namechip"><b>AMD (AMD)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Market read: a damaged Jensen is bullish for AMD.</span></div><div class="namechip"><b>Broadcom (AVGO)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Named among semis that rallied on the story.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The spy narrative is unresolved; both speakers say the full story may never be known.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="china-chips">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Hot take</span>
+    <span class="badge" style="background:#8a6918;">Hot take</span>
     <span class="theme-status">US-CHINA CHIP POLICY</span><span class="ttag">geopolitics</span><span class="ttag">policy</span><span class="ttag">semis</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Chips to China are 'done', and the US lead is at risk from only two things</h2>
+  <h2 style="border-left:4px solid #8a6918;">Chips to China are 'done', and the US lead is at risk from only two things</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Ives says the spy story plus the blue wave unites both parties against selling chips to China.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Ives: US chip sales to China are over; the story landed a week after the blue wave, which already rallied both parties around an anti-China mode.</li><li><span class="dot" style="background:#93711b;"></span>Counter-risk he names: not selling chips can make China more powerful, and he calls it a complicated spider web.</li><li><span class="dot" style="background:#93711b;"></span>First time in 30 years the US is ahead of China in tech; Ives sees two ways that reverses: politicians go anti-data-center/anti-AI, or a China leap built on Nvidia/Jensen information.</li><li><span class="dot" style="background:#93711b;"></span>A frontier model or chip breakthrough in China in 6-12 months could look like it came from the leak, and nobody would know.</li><li><span class="dot" style="background:#93711b;"></span>Pompliano relays Trump's unconfirmed remark about an AI-company leader told to stop or face jail; he treats the media narrative as unreliable.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Ives: US chip sales to China are over; the story landed a week after the blue wave, which already rallied both parties around an anti-China mode.</li><li><span class="dot" style="background:#8a6918;"></span>Counter-risk he names: not selling chips can make China more powerful, and he calls it a complicated spider web.</li><li><span class="dot" style="background:#8a6918;"></span>First time in 30 years the US is ahead of China in tech; Ives sees two ways that reverses: politicians go anti-data-center/anti-AI, or a China leap built on Nvidia/Jensen information.</li><li><span class="dot" style="background:#8a6918;"></span>A frontier model or chip breakthrough in China in 6-12 months could look like it came from the leak, and nobody would know.</li><li><span class="dot" style="background:#8a6918;"></span>Pompliano relays Trump's unconfirmed remark about an AI-company leader told to stop or face jail; he treats the media narrative as unreliable.</li></ul>
     </div>
     <div class="theme-side">
       
@@ -191,14 +200,14 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="blue-wave-capex">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">NASDAQ CORRECTION — POST-MIDTERM</span><span class="ttag">ai-infra</span><span class="ttag">macro-rates</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">The blue wave moves the capex peak earlier, not away</h2>
+  <h2 style="border-left:4px solid #8a6918;">The blue wave moves the capex peak earlier, not away</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Ives thinks last week's selloff over-read the midterms: data centers are largely permitted and demand outruns supply 4:1.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>About <b>75%</b> of roughly 800 to 1,000 planned data centers are effectively permitted; Ives sets 10% as not happening, 20% worst case.</li><li><span class="dot" style="background:#93711b;"></span>Demand to supply for compute still <b>four to one</b>; spending runs $3-4 trillion.</li><li><span class="dot" style="background:#93711b;"></span>Capex now peaks in <b>2027</b> instead of 2028-29, which he reads as less overbuild worry and a faster free-cash-flow rebound.</li><li><span class="dot" style="background:#93711b;"></span>Nasdaq is down more than <b>10%</b>; Ives compares last week's panic (Nasdaq down 5%) to 2008, March 2020 and April 2025's Liberation Day.</li><li><span class="dot" style="background:#93711b;"></span>Hyperscalers with existing capacity (Microsoft, Amazon) should be worth more post-midterms; Meta is in a great position (3.6B users, works with communities on data centers) that he says is not in the stock.</li><li><span class="dot" style="background:#93711b;"></span>Pompliano's macro list: hotter inflation, 10-year near <b>5%</b>, oil volatility, a Middle East war; stocks rallying through all of it would be the most resilient bull market ever.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>About <b>75%</b> of roughly 800 to 1,000 planned data centers are effectively permitted; Ives sets 10% as not happening, 20% worst case.</li><li><span class="dot" style="background:#8a6918;"></span>Demand to supply for compute still <b>four to one</b>; spending runs $3-4 trillion.</li><li><span class="dot" style="background:#8a6918;"></span>Capex now peaks in <b>2027</b> instead of 2028-29, which he reads as less overbuild worry and a faster free-cash-flow rebound.</li><li><span class="dot" style="background:#8a6918;"></span>Nasdaq is down more than <b>10%</b>; Ives compares last week's panic (Nasdaq down 5%) to 2008, March 2020 and April 2025's Liberation Day.</li><li><span class="dot" style="background:#8a6918;"></span>Hyperscalers with existing capacity (Microsoft, Amazon) should be worth more post-midterms; Meta is in a great position (3.6B users, works with communities on data centers) that he says is not in the stock.</li><li><span class="dot" style="background:#8a6918;"></span>Pompliano's macro list: hotter inflation, 10-year near <b>5%</b>, oil volatility, a Middle East war; stocks rallying through all of it would be the most resilient bull market ever.</li></ul>
     </div>
     <div class="theme-side">
       
@@ -210,19 +219,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="anthropic-ipo">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">ROADSHOW LAUNCHED — TRADING EXPECTED NEXT WEEK</span><span class="ttag">ai-infra</span><span class="ttag">software</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Anthropic's valuation reset is healthy; OpenAI follows</h2>
+  <h2 style="border-left:4px solid #8a6918;">Anthropic's valuation reset is healthy; OpenAI follows</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Ives welcomes a roughly 50% fall in Anthropic's reported IPO valuation as the market setting a digestible price.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Pompliano: reported IPO talk went from about <b>$2T</b> three weeks ago, to $1.5T a week ago, to about $1T now (soft numbers).</li><li><span class="dot" style="background:#93711b;"></span>Ives: justifying $1.5T would take <b>$600-800B</b> of yearly revenue in six to seven years; some hubris came off, which is healthy for tech.</li><li><span class="dot" style="background:#93711b;"></span>He expects OpenAI to go public by <b>spring 2027</b> (maybe late winter), having learned from Anthropic's pricing and with a stronger enterprise business than it gets credit for.</li><li><span class="dot" style="background:#93711b;"></span>Pompliano says Anthropic's new personal-finance tool shows frontier labs can compete with their own customers.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Pompliano: reported IPO talk went from about <b>$2T</b> three weeks ago, to $1.5T a week ago, to about $1T now (soft numbers).</li><li><span class="dot" style="background:#8a6918;"></span>Ives: justifying $1.5T would take <b>$600-800B</b> of yearly revenue in six to seven years; some hubris came off, which is healthy for tech.</li><li><span class="dot" style="background:#8a6918;"></span>He expects OpenAI to go public by <b>spring 2027</b> (maybe late winter), having learned from Anthropic's pricing and with a stronger enterprise business than it gets credit for.</li><li><span class="dot" style="background:#8a6918;"></span>Pompliano says Anthropic's new personal-finance tool shows frontier labs can compete with their own customers.</li></ul>
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">UNCERTAIN · Medium</span></b><span>IPO valuation reset; Ives expects continued growth.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">UNCERTAIN · Low · by spring 2027</span></b><span>Expected to IPO by spring 2027.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Ives and Pompliano both hold views on frontier-lab competition; Pompliano is building a sovereign-AI business that benefits from the vendor-risk argument.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">UNCERTAIN · Medium</span></b><span>IPO valuation reset; Ives expects continued growth.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">UNCERTAIN · Low · by spring 2027</span></b><span>Expected to IPO by spring 2027.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Ives and Pompliano both hold views on frontier-lab competition; Pompliano is building a sovereign-AI business that benefits from the vendor-risk argument.</div></div>
     </div>
   </div>
 </section>
@@ -241,7 +250,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Palantir (PLTR)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Applied-AI use cases and sovereign AI.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Pompliano says his own bet is sovereign AI, the thesis he is arguing.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Pompliano says his own bet is sovereign AI, the thesis he is arguing.</div></div>
     </div>
   </div>
 </section>
@@ -259,12 +268,13 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Still bullish; Texas dependence; expects SpaceX to acquire Tesla.</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Robotics and autonomy are the future; Cybertruck ending.</span></div><div class="namechip"><b>Oracle (ORCL)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Poster child for leverage; Ives more cautious.</span></div><div class="namechip"><b>CoreWeave (CRWV)<span class="stance" style="background:#93711b;">UNCERTAIN · Medium</span></b><span>Heavy debt, but a likely survivor; capital structure must change.</span></div><div class="namechip"><b>Nebius (NBIS)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Better placed than CoreWeave on debt.</span></div><div class="namechip"><b>Marvell (MRVL)<span class="stance" style="background:#93711b;">UNCERTAIN · Low</span></b><span>Over $100B stock-for-stock deal sold off hard.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Still bullish; Texas dependence; expects SpaceX to acquire Tesla.</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Robotics and autonomy are the future; Cybertruck ending.</span></div><div class="namechip"><b>Oracle (ORCL)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Poster child for leverage; Ives more cautious.</span></div><div class="namechip"><b>CoreWeave (CRWV)<span class="stance" style="background:#8a6918;">UNCERTAIN · Medium</span></b><span>Heavy debt, but a likely survivor; capital structure must change.</span></div><div class="namechip"><b>Nebius (NBIS)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Better placed than CoreWeave on debt.</span></div><div class="namechip"><b>Marvell (MRVL)<span class="stance" style="background:#8a6918;">UNCERTAIN · Low</span></b><span>Over $100B stock-for-stock deal sold off hard.</span></div></div>
       
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="fear-mongering-regulatory-capture">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Structural critique</span>
+    <span class="badge" style="background:#8a6918;">Structural critique</span>
     <span class="theme-status">NO SOURCE NAMED</span><span class="ttag">policy</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">AI doom messaging is PR strategy from a handful of labs, not a reflection of reality</h2>
+  <h2 style="border-left:4px solid #8a6918;">AI doom messaging is PR strategy from a handful of labs, not a reflection of reality</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Ng traces the current wave of AI fear (data centers, job loss, loss of control) to an unnamed group of leading AI companies using fear-based PR to push regulation that entrenches their giant, expensive models against free/open-source alternatives.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>His claim: a 'handful of leading AI companies' spent billions training giant LLMs and have an incentive to fear-monger into regulation that creates 'an unfair playing field that favors incumbents' over researchers and open-source releases.</li><li><span class="dot" style="background:#93711b;"></span>Calls the AI-vs-nuclear-weapons comparison 'an analogy that has no basis in fact' and says water-usage claims about data centers are exaggerated relative to reality.</li><li><span class="dot" style="background:#93711b;"></span>Consequence he draws: the fear drumbeat has 'skewed societal perception to be really negative on AI,' which is 'slowing down American adoption in AI' and 'making America less competitive.'</li><li><span class="dot" style="background:#93711b;"></span>Positions his own stance as pro-open-source and pro-adoption against this narrative — relevant given he doesn't name the companies he's accusing.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>His claim: a 'handful of leading AI companies' spent billions training giant LLMs and have an incentive to fear-monger into regulation that creates 'an unfair playing field that favors incumbents' over researchers and open-source releases.</li><li><span class="dot" style="background:#8a6918;"></span>Calls the AI-vs-nuclear-weapons comparison 'an analogy that has no basis in fact' and says water-usage claims about data centers are exaggerated relative to reality.</li><li><span class="dot" style="background:#8a6918;"></span>Consequence he draws: the fear drumbeat has 'skewed societal perception to be really negative on AI,' which is 'slowing down American adoption in AI' and 'making America less competitive.'</li><li><span class="dot" style="background:#8a6918;"></span>Positions his own stance as pro-open-source and pro-adoption against this narrative — relevant given he doesn't name the companies he's accusing.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;This drum beat of fear-based messaging has skewed societal perception to be really negative on AI, which is unfortunate because this is slowing down American adoption in AI.&#8221;<cite>— Andrew Ng</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;This drum beat of fear-based messaging has skewed societal perception to be really negative on AI, which is unfortunate because this is slowing down American adoption in AI.&#8221;<cite>— Andrew Ng</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Ng never names which AI companies he means, and the claim that regulatory pushes are primarily PR/competitive strategy rather than genuine safety concern is his own interpretation, not sourced to any document or reporting.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Ng never names which AI companies he means, and the claim that regulatory pushes are primarily PR/competitive strategy rather than genuine safety concern is his own interpretation, not sourced to any document or reporting.</div></div>
     </div>
   </div>
 </section>
@@ -210,19 +219,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="ai-bad-for-learning-learnvector">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Skill-atrophy warning</span>
+    <span class="badge" style="background:#8a6918;">Skill-atrophy warning</span>
     <span class="theme-status">BACKED BY $100M COURSERA INVESTMENT</span><span class="ttag">career</span><span class="ttag">consumer</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">AI models are 'terrible for learning' as commonly used — LearnVector is his fix</h2>
+  <h2 style="border-left:4px solid #8a6918;">AI models are 'terrible for learning' as commonly used — LearnVector is his fix</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Ng makes a deliberately controversial claim — that AI, despite being great at getting work done, is actively bad for retention — and says this is why he's building LearnVector, a one-to-one AI tutoring venture backed by a $100M Coursera investment.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Cites emerging research: college students who use AI score higher on homework but show much worse long-term retention, because 'their AI do[es] the work for them' — a cognitive-offloading effect he says is now backed by multiple studies, not just one.</li><li><span class="dot" style="background:#93711b;"></span>Personal example: he's asked AI the same front-end/back-end technical question repeatedly over six months because he never retained the answer himself the first time.</li><li><span class="dot" style="background:#93711b;"></span>Distinguishes this from tools like Wikipedia or web search, which he calls 'wonderful' for facts without the same offloading effect on how you use them.</li><li><span class="dot" style="background:#93711b;"></span>His response: leading a new venture, LearnVector, focused on one-to-one (not one-to-many) personalized learning experiences, following a <b>$100M</b> investment from Coursera — more detail promised 'by early next year.'</li><li><span class="dot" style="background:#93711b;"></span>Extends the same worry to his own children: he deliberately withholds calculators from his 5- and 7-year-olds while teaching multiplication, and built his own typing app for his 7-year-old rather than use existing free tools.</li><li><span class="dot" style="background:#93711b;"></span>Adds a structural reason fresh grads struggle: universities are 'poorly matched' to AI's pace of change — new courses take faculty a year or two to master the skills, then get through curriculum-committee and faculty-senate approval, so many are still teaching for the jobs of 2022 rather than 2028 and beyond.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Cites emerging research: college students who use AI score higher on homework but show much worse long-term retention, because 'their AI do[es] the work for them' — a cognitive-offloading effect he says is now backed by multiple studies, not just one.</li><li><span class="dot" style="background:#8a6918;"></span>Personal example: he's asked AI the same front-end/back-end technical question repeatedly over six months because he never retained the answer himself the first time.</li><li><span class="dot" style="background:#8a6918;"></span>Distinguishes this from tools like Wikipedia or web search, which he calls 'wonderful' for facts without the same offloading effect on how you use them.</li><li><span class="dot" style="background:#8a6918;"></span>His response: leading a new venture, LearnVector, focused on one-to-one (not one-to-many) personalized learning experiences, following a <b>$100M</b> investment from Coursera — more detail promised 'by early next year.'</li><li><span class="dot" style="background:#8a6918;"></span>Extends the same worry to his own children: he deliberately withholds calculators from his 5- and 7-year-olds while teaching multiplication, and built his own typing app for his 7-year-old rather than use existing free tools.</li><li><span class="dot" style="background:#8a6918;"></span>Adds a structural reason fresh grads struggle: universities are 'poorly matched' to AI's pace of change — new courses take faculty a year or two to master the skills, then get through curriculum-committee and faculty-senate approval, so many are still teaching for the jobs of 2022 rather than 2028 and beyond.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;It's just so clear that LLMs, as they are most commonly used, are terrible for learning.&#8221;<cite>— Andrew Ng</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;It's just so clear that LLMs, as they are most commonly used, are terrible for learning.&#8221;<cite>— Andrew Ng</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Coursera</b><span>Co-founded by Ng; made a $100M investment in his new venture LearnVector.</span></div><div class="namechip"><b>LearnVector</b><span>Ng's new venture building one-to-one, personalized AI tutoring experiences, launched with $100M from Coursera.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Ng says the retention-loss research is now backed by multiple studies rather than one, but names no specific study, author, or publication in the interview.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Ng says the retention-loss research is now backed by multiple studies rather than one, but names no specific study, author, or publication in the interview.</div></div>
     </div>
   </div>
 </section>
@@ -248,23 +257,24 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="privacy-safety-agi">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Mixed signal</span>
+    <span class="badge" style="background:#8a6918;">Mixed signal</span>
     <span class="theme-status">SEVERAL DISTINCT CLAIMS</span><span class="ttag">policy</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Trusts hyperscalers over lesser-known AI vendors; AGI is 'decades away' by his definition</h2>
+  <h2 style="border-left:4px solid #8a6918;">Trusts hyperscalers over lesser-known AI vendors; AGI is 'decades away' by his definition</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">A cluster of shorter positions: full trust in hyperscaler terms of service but not all AI vendors, local open-weight models for sensitive data, an airplane analogy for AI safety, support for deepfake penalties, and a strict AGI bar he says is still decades out.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Says he'd trust the largest hyperscalers to honor their terms of service '<b>100%</b>,' but flags at least one unnamed AI company that has 'occasionally change[d] the terms of service' to claim rights to train on user data via easy-to-miss pop-ups.</li><li><span class="dot" style="background:#93711b;"></span>For material non-public information <b>(MNPI)</b> — his company AI Aspire works with banks — he avoids sending sensitive data to frontier labs and instead runs local open-weight models; names Meta's Llama and Alibaba's Qwen as currently strong enough to use this way.</li><li><span class="dot" style="background:#93711b;"></span>On loss-of-control fears (raised against Yoshua Bengio's more alarmed public position): compares AI to airplanes — never perfectly controllable, but safe enough through iterative, careful capability growth and incident-driven correction.</li><li><span class="dot" style="background:#93711b;"></span>Calls non-consensual intimate deepfake imagery 'one of the most disgusting things I've ever seen or heard of' and welcomes US Congress moving to outlaw and penalize it.</li><li><span class="dot" style="background:#93711b;"></span>Defines AGI strictly as AI able to do any intellectual task a human can (a five-year PhD thesis, driving a truck through dense rainforest after minutes of practice) and says by that bar it's still decades away — pushed on Jensen Huang's public claim that AGI has already been reached, he holds his stricter line.</li><li><span class="dot" style="background:#93711b;"></span>Notes OpenAI had an economic incentive under its (since renegotiated) Microsoft agreement to declare AGI reached under a looser definition, and that under sufficiently loose definitions 'you could totally have reached AGI already, or even 30 years ago.'</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Says he'd trust the largest hyperscalers to honor their terms of service '<b>100%</b>,' but flags at least one unnamed AI company that has 'occasionally change[d] the terms of service' to claim rights to train on user data via easy-to-miss pop-ups.</li><li><span class="dot" style="background:#8a6918;"></span>For material non-public information <b>(MNPI)</b> — his company AI Aspire works with banks — he avoids sending sensitive data to frontier labs and instead runs local open-weight models; names Meta's Llama and Alibaba's Qwen as currently strong enough to use this way.</li><li><span class="dot" style="background:#8a6918;"></span>On loss-of-control fears (raised against Yoshua Bengio's more alarmed public position): compares AI to airplanes — never perfectly controllable, but safe enough through iterative, careful capability growth and incident-driven correction.</li><li><span class="dot" style="background:#8a6918;"></span>Calls non-consensual intimate deepfake imagery 'one of the most disgusting things I've ever seen or heard of' and welcomes US Congress moving to outlaw and penalize it.</li><li><span class="dot" style="background:#8a6918;"></span>Defines AGI strictly as AI able to do any intellectual task a human can (a five-year PhD thesis, driving a truck through dense rainforest after minutes of practice) and says by that bar it's still decades away — pushed on Jensen Huang's public claim that AGI has already been reached, he holds his stricter line.</li><li><span class="dot" style="background:#8a6918;"></span>Notes OpenAI had an economic incentive under its (since renegotiated) Microsoft agreement to declare AGI reached under a looser definition, and that under sufficiently loose definitions 'you could totally have reached AGI already, or even 30 years ago.'</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;No one can perfectly control AI... but I think we are certainly controlling them well enough that this loss of control doesn't feel like science fiction.&#8221;<cite>— Andrew Ng</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;No one can perfectly control AI... but I think we are certainly controlling them well enough that this loss of control doesn't feel like science fiction.&#8221;<cite>— Andrew Ng</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Meta</b><span>Maker of Llama, named by Ng as one of the open-weight models he runs locally for sensitive data.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The claim about an unnamed AI company quietly changing data-retention terms is not attributed to a specific company, making it unverifiable as stated.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The claim about an unnamed AI company quietly changing data-retention terms is not attributed to a specific company, making it unverifiable as stated.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

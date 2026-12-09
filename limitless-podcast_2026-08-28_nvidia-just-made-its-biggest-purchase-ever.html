@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="nvidia-earnings">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">Confirmed event</span>
@@ -165,7 +174,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;We're the kings here. We've been doing this for 33 years. You've been doing this for 3 months.&#8221;<cite>— Jensen Huang, on OpenAI's in-house Jalapeno chip (paraphrased by the hosts from his CNBC appearance)</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)</b><span>Record quarter, guidance raised to 70% YoY growth for 2028, banks lifting price targets to as high as $420/share.</span></div><div class="namechip"><b>OpenAI</b><span>Building its own custom AI chip, Jalapeno, claimed to be more efficient than Nvidia's — not yet deployed at scale.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Jensen's 'we control 70-85% of the market' framing is his own response to competitive threats (OpenAI's Jalapeno ASIC, Google TPUs, Amazon's chips) — those chips haven't been proven at scale yet, so the moat claim is untested, not settled.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Jensen's 'we control 70-85% of the market' framing is his own response to competitive threats (OpenAI's Jalapeno ASIC, Google TPUs, Amazon's chips) — those chips haven't been proven at scale yet, so the moat claim is untested, not settled.</div></div>
     </div>
   </div>
 </section>
@@ -184,26 +193,26 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Hugging Face</b><span>Open-source AI model hosting platform (~3 million hosted models) acquired by Nvidia for $13B.</span></div><div class="namechip"><b>Poolside</b><span>AI coding-model startup Nvidia invested roughly $9B into the prior week, described as an acquihire of ~100 employees.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The 'Nvidia is quietly building a cloud business' read is explicitly framed by the hosts as a conspiracy theory ("can I put my tinfoil hound on") — not confirmed by Nvidia.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The 'Nvidia is quietly building a cloud business' read is explicitly framed by the hosts as a conspiracy theory ("can I put my tinfoil hound on") — not confirmed by Nvidia.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="chinese-silicon">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">FIRST OF ITS KIND, PER THE HOSTS</span><span class="ttag">semis</span><span class="ttag">geopolitics</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">A free 100-trillion-token giveaway turned out to be Chinese silicon's coming-out party</h2>
+  <h2 style="border-left:4px solid #8a6918;">A free 100-trillion-token giveaway turned out to be Chinese silicon's coming-out party</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>Z.AI's GLM 5.3 Flash gave away roughly 100+ trillion tokens for free for a week — and every one of them was generated on a Huawei-built cluster running entirely on Chinese silicon.</b></p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Benchmarks put GLM 5.3 Flash at roughly Opus-tier agentic performance, not frontier, but at 15 cents per million tokens, and with video/audio/text understanding.</li><li><span class="dot" style="background:#93711b;"></span>US export bans have blocked Nvidia chip sales to China for about four months; China can't yet train frontier models on domestic chips but is using techniques like distillation to make its chips work well for inference, which the hosts note is where most of AI's money gets made anyway.</li><li><span class="dot" style="background:#93711b;"></span>Per the hosts, Chinese chip makers were roughly 2.5 years behind six months ago and are now running the inference stack for a competitive open-source model — Huawei's cluster went from announced to full-scale production in about a month.</li><li><span class="dot" style="background:#93711b;"></span>The push is partly state-mandated: the Chinese government has directed reduced reliance on Nvidia chips, and chipmakers have responded that training isn't ready yet but inference is.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Benchmarks put GLM 5.3 Flash at roughly Opus-tier agentic performance, not frontier, but at 15 cents per million tokens, and with video/audio/text understanding.</li><li><span class="dot" style="background:#8a6918;"></span>US export bans have blocked Nvidia chip sales to China for about four months; China can't yet train frontier models on domestic chips but is using techniques like distillation to make its chips work well for inference, which the hosts note is where most of AI's money gets made anyway.</li><li><span class="dot" style="background:#8a6918;"></span>Per the hosts, Chinese chip makers were roughly 2.5 years behind six months ago and are now running the inference stack for a competitive open-source model — Huawei's cluster went from announced to full-scale production in about a month.</li><li><span class="dot" style="background:#8a6918;"></span>The push is partly state-mandated: the Chinese government has directed reduced reliance on Nvidia chips, and chipmakers have responded that training isn't ready yet but inference is.</li></ul>
     </div>
     <div class="theme-side">
       
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Huawei</b><span>Built the Chinese silicon cluster now reportedly at full-scale production, used to serve Z.AI's GLM 5.3 Flash inference.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The hosts frame the speed of China's catch-up as 'concerning' and 'a little unnerving' but stop short of independently verifying the chip's specs or Huawei's production claims — this is relayed from public announcements, not measured firsthand.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The hosts frame the speed of China's catch-up as 'concerning' and 'a little unnerving' but stop short of independently verifying the chip's specs or Huawei's production claims — this is relayed from public announcements, not measured firsthand.</div></div>
     </div>
   </div>
 </section>
@@ -229,19 +238,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="leopold-probe">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">SEC SUBPOENAS ISSUED</span><span class="ttag">finance</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Leopold Aschenbrenner's fund is now under SEC scrutiny</h2>
+  <h2 style="border-left:4px solid #8a6918;">Leopold Aschenbrenner's fund is now under SEC scrutiny</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>The SEC has subpoenaed banks tied to Leopold Aschenbrenner's Situational Awareness fund over suspected insider trading, though the hosts think it's likely nothing.</b></p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>The subpoenas target banks that facilitated trades for the fund, on suspicion Aschenbrenner may have traded on non-public information rather than disclosing it.</li><li><span class="dot" style="background:#93711b;"></span>The hosts note his wife, referred to as Anthropic's chief of staff, as a potential information-proximity angle, without claiming any wrongdoing is confirmed.</li><li><span class="dot" style="background:#93711b;"></span>Despite the probe and an earlier public portfolio wipeout, Aschenbrenner has made a <b>$400M</b> private investment in another company and the fund is reportedly still up overall.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>The subpoenas target banks that facilitated trades for the fund, on suspicion Aschenbrenner may have traded on non-public information rather than disclosing it.</li><li><span class="dot" style="background:#8a6918;"></span>The hosts note his wife, referred to as Anthropic's chief of staff, as a potential information-proximity angle, without claiming any wrongdoing is confirmed.</li><li><span class="dot" style="background:#8a6918;"></span>Despite the probe and an earlier public portfolio wipeout, Aschenbrenner has made a <b>$400M</b> private investment in another company and the fund is reportedly still up overall.</li></ul>
     </div>
     <div class="theme-side">
       
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Citadel</b><span>Bought out Aschenbrenner's earlier fund after an earlier drawdown, per the hosts' recap.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The hosts are explicit that opening an SEC investigation only requires a filed complaint, and that they think this will likely 'blow over' — this is an open probe, not a finding.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The hosts are explicit that opening an SEC investigation only requires a filed complaint, and that they think this will likely 'blow over' — this is an open probe, not a finding.</div></div>
     </div>
   </div>
 </section>
@@ -260,11 +269,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The hosts explicitly flag they don't trust the underlying numbers ('I don't think these are necessarily reliable') and call the chart's framing a possible 'hit piece' — treat the stagnation claim itself as contested, not established.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The hosts explicitly flag they don't trust the underlying numbers ('I don't think these are necessarily reliable') and call the chart's framing a possible 'hit piece' — treat the stagnation claim itself as contested, not established.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

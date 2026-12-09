@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="everything-code">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">Framework</span>
@@ -165,7 +174,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Government debt is the inverse of the labor force participation rate.&#8221;<cite>— Raoul Pal</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Pal sells the dashboard, the Real Vision subscription and <i>The Everything Code</i> book the framework is built on, and promotes them throughout the show.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Pal sells the dashboard, the Real Vision subscription and <i>The Everything Code</i> book the framework is built on, and promotes them throughout the show.</div></div>
     </div>
   </div>
 </section>
@@ -184,7 +193,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;This is the first infinite demand good that we've ever had.&#8221;<cite>— Raoul Pal</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Called the frontier-model leader with unmatched profit growth.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Pal talks his own book on AI-linked assets and sells research on it; the view is his macro thesis, not a company-level analysis.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Pal talks his own book on AI-linked assets and sells research on it; the view is his macro thesis, not a company-level analysis.</div></div>
     </div>
   </div>
 </section>
@@ -203,30 +212,31 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;All I do is accumulate.&#8221;<cite>— Raoul Pal</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · High · long term; weak into year-end</span></b><span>Accumulating at lows; expects poor near-term price action with liquidity flat.</span></div><div class="namechip"><b>Gold<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Moves with financial conditions; will rally as conditions ease.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The 65% hit rate is Pal's own tally of his GMI recommendations; the 2005 start date is as spoken.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The 65% hit rate is Pal's own tally of his GMI recommendations; the 2005 start date is as spoken.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="dollar-rates-path">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">FCI LEADS LIQUIDITY BY ~1 MONTH</span><span class="ttag">macro-rates</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Another growth dip, then easing: dollar toward 93, rate cuts in 2027</h2>
+  <h2 style="border-left:4px solid #8a6918;">Another growth dip, then easing: dollar toward 93, rate cuts in 2027</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Financial conditions point to a slowdown first, then looser conditions as the dollar and rates fall.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Financial conditions lead global liquidity by about a month and say another drop in its rate of change is coming; the <b>ISM follows</b>, so the business cycle slows.</li><li><span class="dot" style="background:#93711b;"></span>Oil, the dollar and rates all rose; Nasdaq's 12-month rate of change tracks financial conditions with a <b>3-month lead</b>.</li><li><span class="dot" style="background:#93711b;"></span>He expects recession talk in the first 3-4 months of 2027, but "it's not going to happen at all because nobody can allow it." The capex boom cushions it.</li><li><span class="dot" style="background:#93711b;"></span>Dollar: <b>counter-trend rally</b>, likely a final leg down to the bottom of its range (<b>DXY ~93</b>), then another leg lower in his view; the long-term view remains dollar-bullish.</li><li><span class="dot" style="background:#93711b;"></span>Personal history: in 2011 he moved his business billing and savings into dollars and bought property in a dollar-linked place, a multi-decade call that paid off.</li><li><span class="dot" style="background:#93711b;"></span>Two-year yield: failed at a prior level; watch for a break of the trend line and a gap close. Gold, the 2-year and the dollar are his three dials.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Financial conditions lead global liquidity by about a month and say another drop in its rate of change is coming; the <b>ISM follows</b>, so the business cycle slows.</li><li><span class="dot" style="background:#8a6918;"></span>Oil, the dollar and rates all rose; Nasdaq's 12-month rate of change tracks financial conditions with a <b>3-month lead</b>.</li><li><span class="dot" style="background:#8a6918;"></span>He expects recession talk in the first 3-4 months of 2027, but "it's not going to happen at all because nobody can allow it." The capex boom cushions it.</li><li><span class="dot" style="background:#8a6918;"></span>Dollar: <b>counter-trend rally</b>, likely a final leg down to the bottom of its range (<b>DXY ~93</b>), then another leg lower in his view; the long-term view remains dollar-bullish.</li><li><span class="dot" style="background:#8a6918;"></span>Personal history: in 2011 he moved his business billing and savings into dollars and bought property in a dollar-linked place, a multi-decade call that paid off.</li><li><span class="dot" style="background:#8a6918;"></span>Two-year yield: failed at a prior level; watch for a break of the trend line and a gap close. Gold, the 2-year and the dollar are his three dials.</li></ul>
     </div>
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Pal calls the dollar call "maybe me hoping" and says markets "do things you never expect"; his dollar-bullish history is from 2011.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Pal calls the dollar call "maybe me hoping" and says markets "do things you never expect"; his dollar-bullish history is from 2011.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

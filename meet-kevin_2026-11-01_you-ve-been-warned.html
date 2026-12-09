@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="momentum-flush">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -164,8 +173,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;this is not a stock market that's falling apart.&#8221;<cite>— Kevin Paffrath</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>RSP<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>S&amp;P 500 equal-weight ETF sitting near all-time highs during the sell-off.</span></div><div class="namechip"><b>Intel (INTC)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Missed on PC sales as memory prices rose; Kevin calls it unrelated to the AI boom.</span></div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Sell-off blamed on weak search, treated as an idiosyncratic issue.</span></div><div class="namechip"><b>SK Hynix<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Kevin points anxious holders to its earnings call and an earlier brief.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Kevin says he has been over-exposed to margin in his own career and now carries no debt, so he treats drops as short-term volatility. The hedge-fund short ratio is his rough read, not a cited figure.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>RSP<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>S&amp;P 500 equal-weight ETF sitting near all-time highs during the sell-off.</span></div><div class="namechip"><b>Intel (INTC)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Missed on PC sales as memory prices rose; Kevin calls it unrelated to the AI boom.</span></div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Sell-off blamed on weak search, treated as an idiosyncratic issue.</span></div><div class="namechip"><b>SK Hynix<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Kevin points anxious holders to its earnings call and an earlier brief.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Kevin says he has been over-exposed to margin in his own career and now carries no debt, so he treats drops as short-term volatility. The hedge-fund short ratio is his rough read, not a cited figure.</div></div>
     </div>
   </div>
 </section>
@@ -183,31 +192,32 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>JPMorgan (JPM)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Source of the tactically bullish call, GDP and earnings forecasts.</span></div><div class="namechip"><b>Eli Lilly (LLY)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · Medium · 3-4 months so far</span></b><span>Bought over the past three or four months as pharma re-rates.</span></div><div class="namechip"><b>Moderna (MRNA)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · Medium · 3-4 months so far</span></b><span>Bought alongside Lilly; Kevin is a big fan.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Kevin says he dislikes JPMorgan as a bank but agrees with its call; the forecasts are JPMorgan's, relayed by him.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>JPMorgan (JPM)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Source of the tactically bullish call, GDP and earnings forecasts.</span></div><div class="namechip"><b>Eli Lilly (LLY)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · Medium · 3-4 months so far</span></b><span>Bought over the past three or four months as pharma re-rates.</span></div><div class="namechip"><b>Moderna (MRNA)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · Medium · 3-4 months so far</span></b><span>Bought alongside Lilly; Kevin is a big fan.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Kevin says he dislikes JPMorgan as a bank but agrees with its call; the forecasts are JPMorgan's, relayed by him.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="iran-oil-midterms">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">IRAN TALKS IN DOHA · MIDTERMS</span><span class="ttag">geopolitics</span><span class="ttag">energy</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Iran talks decide the oil path, with midterm odds in the background</h2>
+  <h2 style="border-left:4px solid #8a6918;">Iran talks decide the oil path, with midterm odds in the background</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Hope of a deal sends stocks higher, strikes send oil up, and the political incentive may be pushing a deal.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Al Jazeera: Iran's foreign minister says Tehran is studying a letter from JD Vance, with talks continuing in Doha through mediators including Qatar; Iranians and mediators say US officials have changed tone from stonewalling and demanding a <b>50%</b> cut to asking about a deal.</li><li><span class="dot" style="background:#93711b;"></span>JPMorgan calls Iran the swing factor: strikes lift oil sharply, while talks that lead anywhere take stocks "straight up".</li><li><span class="dot" style="background:#93711b;"></span>TS Lombard says a war restart after midterms is mostly priced in, but a 1970s-style tail risk with oil above <b>$140</b> a barrel is not.</li><li><span class="dot" style="background:#93711b;"></span>Goldman Sachs cites Kalshi odds of about <b>65%</b> for a Democratic sweep; Kevin reads Senate control at 92% and House at 94% in that market.</li><li><span class="dot" style="background:#93711b;"></span>Kevin's speculation: with Republicans facing a rout, the pivot to an Iran deal and credit to JD Vance could be strategic positioning for 2028.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Al Jazeera: Iran's foreign minister says Tehran is studying a letter from JD Vance, with talks continuing in Doha through mediators including Qatar; Iranians and mediators say US officials have changed tone from stonewalling and demanding a <b>50%</b> cut to asking about a deal.</li><li><span class="dot" style="background:#8a6918;"></span>JPMorgan calls Iran the swing factor: strikes lift oil sharply, while talks that lead anywhere take stocks "straight up".</li><li><span class="dot" style="background:#8a6918;"></span>TS Lombard says a war restart after midterms is mostly priced in, but a 1970s-style tail risk with oil above <b>$140</b> a barrel is not.</li><li><span class="dot" style="background:#8a6918;"></span>Goldman Sachs cites Kalshi odds of about <b>65%</b> for a Democratic sweep; Kevin reads Senate control at 92% and House at 94% in that market.</li><li><span class="dot" style="background:#8a6918;"></span>Kevin's speculation: with Republicans facing a rout, the pivot to an Iran deal and credit to JD Vance could be strategic positioning for 2028.</li></ul>
     </div>
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Kevin says the Al Jazeera report could be fake news or branding; the odds and oil scenarios are third-party figures.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Kevin says the Al Jazeera report could be fake news or branding; the odds and oil scenarios are third-party figures.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

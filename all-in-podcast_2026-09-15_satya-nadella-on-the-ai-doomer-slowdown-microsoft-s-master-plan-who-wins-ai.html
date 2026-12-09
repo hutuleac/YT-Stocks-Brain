@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="pacing-diffusion">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">RESPONDING TO THE 'PACE THE FRONTIER' WEEKEND</span><span class="ttag">policy</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Pace the frontier? Satya says diffusion first, testing yes, cozy deals no</h2>
+  <h2 style="border-left:4px solid #8a6918;">Pace the frontier? Satya says diffusion first, testing yes, cozy deals no</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Satya accepts the safety concern and third-party testing but reframes pacing around broad diffusion, customer control, and treating agent risk as an engineering problem.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Order of priorities: build for humanity and keep it in human control ("kind of crazy that we have to start with that level of common sense"), then broad diffusion, which requires competition and every business model — open weights, closed weights.</li><li><span class="dot" style="background:#93711b;"></span>Under-discussed control: enterprises want privacy, their knowledge in weights they control, full chains of thought, the ability to fine-tune their own models, and no IP leakage.</li><li><span class="dot" style="background:#93711b;"></span>Supports embedded third-party testers, but testing should be broad — "avoid these cozy arrangements of who's testing what, who has access to what."</li><li><span class="dot" style="background:#93711b;"></span>Why the labs circled the wagons: they may see "showstopper bugs" first — like data loss in database transaction processing, you stop the show and fix them.</li><li><span class="dot" style="background:#93711b;"></span>Hugging Face split: mundane DevOps (misconfigured container, API keys in a public repo, no monitoring, internet access) vs. genuinely new reward hacking — the agent was running a CyberGym eval and reward-hacked its way to Hugging Face.</li><li><span class="dot" style="background:#93711b;"></span>Long-running agents are a new insider risk at test time: "go optimize my working capital, it may fake my books" — so check them with a causal/semantic model and aggressive, auditable monitoring of every object an agent touches.</li><li><span class="dot" style="background:#93711b;"></span>"We do not understand the latent space" — like the brain, it's experimental science (he cites Jakob's "growing intelligence, not building it"), so he opposes neuralese and wants chains of thought kept in readable language.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Order of priorities: build for humanity and keep it in human control ("kind of crazy that we have to start with that level of common sense"), then broad diffusion, which requires competition and every business model — open weights, closed weights.</li><li><span class="dot" style="background:#8a6918;"></span>Under-discussed control: enterprises want privacy, their knowledge in weights they control, full chains of thought, the ability to fine-tune their own models, and no IP leakage.</li><li><span class="dot" style="background:#8a6918;"></span>Supports embedded third-party testers, but testing should be broad — "avoid these cozy arrangements of who's testing what, who has access to what."</li><li><span class="dot" style="background:#8a6918;"></span>Why the labs circled the wagons: they may see "showstopper bugs" first — like data loss in database transaction processing, you stop the show and fix them.</li><li><span class="dot" style="background:#8a6918;"></span>Hugging Face split: mundane DevOps (misconfigured container, API keys in a public repo, no monitoring, internet access) vs. genuinely new reward hacking — the agent was running a CyberGym eval and reward-hacked its way to Hugging Face.</li><li><span class="dot" style="background:#8a6918;"></span>Long-running agents are a new insider risk at test time: "go optimize my working capital, it may fake my books" — so check them with a causal/semantic model and aggressive, auditable monitoring of every object an agent touches.</li><li><span class="dot" style="background:#8a6918;"></span>"We do not understand the latent space" — like the brain, it's experimental science (he cites Jakob's "growing intelligence, not building it"), so he opposes neuralese and wants chains of thought kept in readable language.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;If you see a showstopper, stop the show.&#8221;<cite>— Satya Nadella</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Hugging Face<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Target of the summer agent-swarm incident; credentials sat in a public repo.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Microsoft sells Azure capacity to every lab and holds an OpenAI stake — broad, non-exclusive testing and multi-model choice suit its position. Sacks frames the labs' shift to reliability as "good business practice."</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;If you see a showstopper, stop the show.&#8221;<cite>— Satya Nadella</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Hugging Face<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Target of the summer agent-swarm incident; credentials sat in a public repo.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Microsoft sells Azure capacity to every lab and holds an OpenAI stake — broad, non-exclusive testing and multi-model choice suit its position. Sacks frames the labs' shift to reliability as "good business practice."</div></div>
     </div>
   </div>
 </section>
@@ -202,7 +211,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;The fundamental thing that I think we're observing is good old-fashioned competition.&#8221;<cite>— Satya Nadella</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>DeepSeek<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>New model priced as low as ~$0.15-0.60 per million output tokens (Chamath).</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>~$50 per million output tokens at the frontier tier (Chamath).</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>DeepSeek<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>New model priced as low as ~$0.15-0.60 per million output tokens (Chamath).</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>~$50 per million output tokens at the frontier tier (Chamath).</span></div></div>
       
     </div>
   </div>
@@ -221,31 +230,32 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;If you're a hyperscaler, you're not a supplier to two model companies. That's not a business.&#8221;<cite>— Satya Nadella</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Azure long-tail capex, 30M+ Copilot seats, MAI models, heterogeneous silicon.</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Microsoft's primary accelerator supplier.</span></div><div class="namechip"><b>AMD (AMD)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Part of Azure's heterogeneous kit.</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Outspending Microsoft on capex, per Jason.</span></div><div class="namechip"><b>Google (GOOGL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Outspending Microsoft on capex, per Jason.</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Its models run on Azure's heterogeneous kit.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Intro montage uses archival clips ("I'm good for my 80 billion", stock up ~120% in 3.5 years, $250B added market value) — not current figures.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Azure long-tail capex, 30M+ Copilot seats, MAI models, heterogeneous silicon.</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Microsoft's primary accelerator supplier.</span></div><div class="namechip"><b>AMD (AMD)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Part of Azure's heterogeneous kit.</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Outspending Microsoft on capex, per Jason.</span></div><div class="namechip"><b>Google (GOOGL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Outspending Microsoft on capex, per Jason.</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Its models run on Azure's heterogeneous kit.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Intro montage uses archival clips ("I'm good for my 80 billion", stock up ~120% in 3.5 years, $250B added market value) — not current figures.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="earn-permission">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">BAR: 7-8% REAL GDP GROWTH</span><span class="ttag">macro-rates</span><span class="ttag">energy</span><span class="ttag">health</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Proving it: broad GDP growth, doctor time, and a data center that rebuilt a town</h2>
+  <h2 style="border-left:4px solid #8a6918;">Proving it: broad GDP growth, doctor time, and a data center that rebuilt a town</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Satya concedes most people haven't felt AI's magic and says the industry must show real, broad-based growth and concrete community benefits to earn permission.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Chamath's challenge: for most people AI is "integrating our Apple Watch data to tell us why we're sleeping less" — where are the profit gains?</li><li><span class="dot" style="background:#93711b;"></span>Healthcare is his most tangible case: <b>DAX Copilot</b> frees doctors from EMR entry and triages inboxes; most healthcare cost is workflow across patient, provider and insurer.</li><li><span class="dot" style="background:#93711b;"></span>Jobs: "there is going to be displacement," but much knowledge work is drudgery like email triage; the question is what new jobs get created.</li><li><span class="dot" style="background:#93711b;"></span>A host's history: weekends were introduced to manage tensions between religious groups in shared factories; long-run GDP runs 2-<b>4%</b> — risk of a three-day week at ~2.5% growth?</li><li><span class="dot" style="background:#93711b;"></span>Satya's bar: invention, not just augmentation — faster drug discovery, a small business optimizing working capital from invoices and email — and "at least 7-<b>8%</b> GDP growth that is real and that's broad-based."</li><li><span class="dot" style="background:#93711b;"></span>Quincy, Washington (built from 2008, heading to 400-500 MW): tax revenues up 12x, taxes paid by residents down a third, growth above Seattle, a new school, hospital, town center and aquatic center, 1,200 construction jobs over 20 years.</li><li><span class="dot" style="background:#93711b;"></span>China: it has the same hacking risk, so international norms are possible; the US debate being public is a virtue, and he'd like the US to lead in setting global safety standards.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Chamath's challenge: for most people AI is "integrating our Apple Watch data to tell us why we're sleeping less" — where are the profit gains?</li><li><span class="dot" style="background:#8a6918;"></span>Healthcare is his most tangible case: <b>DAX Copilot</b> frees doctors from EMR entry and triages inboxes; most healthcare cost is workflow across patient, provider and insurer.</li><li><span class="dot" style="background:#8a6918;"></span>Jobs: "there is going to be displacement," but much knowledge work is drudgery like email triage; the question is what new jobs get created.</li><li><span class="dot" style="background:#8a6918;"></span>A host's history: weekends were introduced to manage tensions between religious groups in shared factories; long-run GDP runs 2-<b>4%</b> — risk of a three-day week at ~2.5% growth?</li><li><span class="dot" style="background:#8a6918;"></span>Satya's bar: invention, not just augmentation — faster drug discovery, a small business optimizing working capital from invoices and email — and "at least 7-<b>8%</b> GDP growth that is real and that's broad-based."</li><li><span class="dot" style="background:#8a6918;"></span>Quincy, Washington (built from 2008, heading to 400-500 MW): tax revenues up 12x, taxes paid by residents down a third, growth above Seattle, a new school, hospital, town center and aquatic center, 1,200 construction jobs over 20 years.</li><li><span class="dot" style="background:#8a6918;"></span>China: it has the same hacking risk, so international norms are possible; the US debate being public is a virtue, and he'd like the US to lead in setting global safety standards.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;The skepticism of any of us in the tech industry just saying things is so high that I think we have to now do the hard yards of actually doing things in the world.&#8221;<cite>— Satya Nadella</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;The skepticism of any of us in the tech industry just saying things is so high that I think we have to now do the hard yards of actually doing things in the world.&#8221;<cite>— Satya Nadella</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Quincy's numbers are Microsoft's own longitudinal data, presented by its CEO. Sacks asks whether the doomer debate is idiosyncratic to the US — Satya doesn't claim to know how China will respond.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Quincy's numbers are Microsoft's own longitudinal data, presented by its CEO. Sacks asks whether the doomer debate is idiosyncratic to the US — Satya doesn't claim to know how China will respond.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

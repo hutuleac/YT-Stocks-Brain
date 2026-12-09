@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="asts-exit">
   <div class="theme-badgerow">
     <span class="badge" style="background:#a23f22;">Position exit</span>
@@ -164,46 +173,46 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;prioritatea mea este sa administrez cat mai bine cei 100.000 USD, nu sa am dreptate.&#8221;<cite>— Valentin Dragu</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>AST SpaceMobile (ASTS)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Sold out of his IBKR account on competition; GYW portfolios hold at -30%, DCA below $45.</span></div><div class="namechip"><b>Grain Management<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Seller of the ~$8B 800 MHz spectrum to SpaceX.</span></div><div class="namechip"><b>T-Mobile (TMUS)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Fell ~13% on the Starlink spectrum news.</span></div><div class="namechip"><b>AT&amp;T (T)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Fell nearly 10% on the Starlink spectrum news.</span></div><div class="namechip"><b>Verizon (VZ)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Fell nearly 9% on the Starlink spectrum news.</span></div><div class="namechip"><b>CleanSpark (CLSK)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>His previous hard exit: sold at a loss into AMD in April 2025.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Valentin runs the paid GYW community and now holds SPCX at 1,000 shares; the rotation was into the very competitor that hit ASTS.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>AST SpaceMobile (ASTS)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Sold out of his IBKR account on competition; GYW portfolios hold at -30%, DCA below $45.</span></div><div class="namechip"><b>Grain Management<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Seller of the ~$8B 800 MHz spectrum to SpaceX.</span></div><div class="namechip"><b>T-Mobile (TMUS)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Fell ~13% on the Starlink spectrum news.</span></div><div class="namechip"><b>AT&amp;T (T)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Fell nearly 10% on the Starlink spectrum news.</span></div><div class="namechip"><b>Verizon (VZ)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Fell nearly 9% on the Starlink spectrum news.</span></div><div class="namechip"><b>CleanSpark (CLSK)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>His previous hard exit: sold at a loss into AMD in April 2025.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Valentin runs the paid GYW community and now holds SPCX at 1,000 shares; the rotation was into the very competitor that hit ASTS.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="trump-spacex-bonds">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Structural context</span>
+    <span class="badge" style="background:#8a6918;">Structural context</span>
     <span class="theme-status">DISCLOSED IN OCTOBER, TRADES FROM AUGUST</span><span class="ttag">policy</span><span class="ttag">space</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Trump bought SpaceX bonds two days before signing the space policy</h2>
+  <h2 style="border-left:4px solid #8a6918;">Trump bought SpaceX bonds two days before signing the space policy</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">He reads the sequence as context for SpaceX's tailwinds, not as a signal to chase space stocks.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Aug 18: Trump bought $1-5M of SpaceX <b>senior unsecured</b> bonds, 5.35% coupon, maturing July 2031. Aug 20: he signed the National Space Transportation Policy targeting 1,000+ US launches and re-entries a year by 2030.</li><li><span class="dot" style="background:#93711b;"></span>The policy's two mechanisms: faster licensing from application to approval, and commercial access to publicly funded federal launch facilities. The biggest winner is the highest-cadence operator; SpaceX is a major NASA launch provider and US government contractor.</li><li><span class="dot" style="background:#93711b;"></span>Why debt, not equity? His two personal readings: pre-IPO SpaceX shares were too restricted, or a bond draws fewer questions because the holder doesn't benefit from a re-rating.</li><li><span class="dot" style="background:#93711b;"></span>The disclosure listed <b>517</b> securities trades in August, including $5-25M of Meta stock on Aug 21: direct equity, a much bigger order of magnitude.</li><li><span class="dot" style="background:#93711b;"></span>Weeks later, on Sept 29, Trump hosted Musk, Mark Zuckerberg and other AI leaders at the White House and argued against stricter AI safety rules; Valentin thinks that permissive stance supports valuations of heavy AI spenders.</li><li><span class="dot" style="background:#93711b;"></span>Lessons: retail learns this ~2 months late; regulation is a valuation factor; a policy with a 2030 horizon takes years to become cash flow. He warns that a <b>15%</b> one-day jump in a small launch stock on such a headline traps people at the top.</li><li><span class="dot" style="background:#93711b;"></span>He watches three things: whether licensing actually speeds up launch cadence, whether federal-facility access turns into concrete contracts, and whether the AI deregulation tone becomes administrative decisions.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Aug 18: Trump bought $1-5M of SpaceX <b>senior unsecured</b> bonds, 5.35% coupon, maturing July 2031. Aug 20: he signed the National Space Transportation Policy targeting 1,000+ US launches and re-entries a year by 2030.</li><li><span class="dot" style="background:#8a6918;"></span>The policy's two mechanisms: faster licensing from application to approval, and commercial access to publicly funded federal launch facilities. The biggest winner is the highest-cadence operator; SpaceX is a major NASA launch provider and US government contractor.</li><li><span class="dot" style="background:#8a6918;"></span>Why debt, not equity? His two personal readings: pre-IPO SpaceX shares were too restricted, or a bond draws fewer questions because the holder doesn't benefit from a re-rating.</li><li><span class="dot" style="background:#8a6918;"></span>The disclosure listed <b>517</b> securities trades in August, including $5-25M of Meta stock on Aug 21: direct equity, a much bigger order of magnitude.</li><li><span class="dot" style="background:#8a6918;"></span>Weeks later, on Sept 29, Trump hosted Musk, Mark Zuckerberg and other AI leaders at the White House and argued against stricter AI safety rules; Valentin thinks that permissive stance supports valuations of heavy AI spenders.</li><li><span class="dot" style="background:#8a6918;"></span>Lessons: retail learns this ~2 months late; regulation is a valuation factor; a policy with a 2030 horizon takes years to become cash flow. He warns that a <b>15%</b> one-day jump in a small launch stock on such a headline traps people at the top.</li><li><span class="dot" style="background:#8a6918;"></span>He watches three things: whether licensing actually speeds up launch cadence, whether federal-facility access turns into concrete contracts, and whether the AI deregulation tone becomes administrative decisions.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Eu am trecut informatia asta la capitolul „context structural”, nu la capitolul „semnal de cumparare”&#8221;<cite>— Valentin Dragu</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Eu am trecut informatia asta la capitolul „context structural”, nu la capitolul „semnal de cumparare”&#8221;<cite>— Valentin Dragu</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">His own caveat: no evidence the trade and the policy are causally linked, and public figures' portfolios are often run by third parties. He also just reached 1,000 SPCX shares and says Musk's ties to the presidency made him more bullish.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">His own caveat: no evidence the trade and the policy are causally linked, and public figures' portfolios are often run by third parties. He also just reached 1,000 SPCX shares and says Musk's ties to the presidency made him more bullish.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="macro-yields">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Selective market</span>
+    <span class="badge" style="background:#8a6918;">Selective market</span>
     <span class="theme-status">FRIDAY OCT 9 CLOSE</span><span class="ttag">macro-rates</span><span class="ttag">energy</span><span class="ttag">crypto</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Indices up, breadth thin, and 5%+ Treasuries set the bar for growth</h2>
+  <h2 style="border-left:4px solid #8a6918;">Indices up, breadth thin, and 5%+ Treasuries set the bar for growth</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">The trend is positive, but participation is uneven and long yields stay the variable that decides valuations.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Friday: S&amp;P 500 7,811.54 (+<b>0.59%</b>), Nasdaq 27,366.17 (+0.64%), Dow 51,654.95 (+0.83%), Russell 2000 +0.46%. Week: S&amp;P +1.2%, Nasdaq +0.6%, Dow +0.9%, Russell 2000 -0.9%.</li><li><span class="dot" style="background:#93711b;"></span>Breadth: NYSE advancers/decliners 1.65:1, Nasdaq 1.38:1, 10 of 11 sectors up (communication services lagged on telecoms). But Nasdaq had <b>41</b> new highs vs 209 new lows, and volume of 14.37B was below the 17.76B 20-day average.</li><li><span class="dot" style="background:#93711b;"></span>VIX fell to 14.84 from 15.41. A sub-15 VIX doesn't mean low single-stock risk: ASTS lost <b>10%</b>+ in a calm market; concentrated growth portfolios run far hotter than the S&amp;P 500.</li><li><span class="dot" style="background:#93711b;"></span>Treasuries: 2Y <b>4.79%</b>, 10Y 5.24%, 30Y 5.60%. The 10Y ended below its 24-year highs on strong auction demand. Above 5%, investors get paid without single-stock risk, so long-duration growth names must offer more.</li><li><span class="dot" style="background:#93711b;"></span>AVGO and META already generate strong cash flow; NBIS, IREN, RKLB, ONDS and ASTS need heavy investment before meaningful profit, so they're far more rate-sensitive.</li><li><span class="dot" style="background:#93711b;"></span>UMich preliminary sentiment fell to 46.3 in October from 48.1 (consensus ~47.8); 12-month inflation expectations rose to <b>4.7%</b> from 4.6%, long-term to 3.5% from 3.4%. Uncomfortable for the Fed, but he says the data does not support a stagflation call.</li><li><span class="dot" style="background:#93711b;"></span>Brent ranged ~<b>$102.50</b>-105 and closed $104.72 (+0.4%) after the administration signaled no new strikes on Iran before November's elections; DXY ~102.0-102.3, fourth straight weekly gain; Bitcoin ~$82,500-82,600, relevant to IREN and HOOD.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Friday: S&amp;P 500 7,811.54 (+<b>0.59%</b>), Nasdaq 27,366.17 (+0.64%), Dow 51,654.95 (+0.83%), Russell 2000 +0.46%. Week: S&amp;P +1.2%, Nasdaq +0.6%, Dow +0.9%, Russell 2000 -0.9%.</li><li><span class="dot" style="background:#8a6918;"></span>Breadth: NYSE advancers/decliners 1.65:1, Nasdaq 1.38:1, 10 of 11 sectors up (communication services lagged on telecoms). But Nasdaq had <b>41</b> new highs vs 209 new lows, and volume of 14.37B was below the 17.76B 20-day average.</li><li><span class="dot" style="background:#8a6918;"></span>VIX fell to 14.84 from 15.41. A sub-15 VIX doesn't mean low single-stock risk: ASTS lost <b>10%</b>+ in a calm market; concentrated growth portfolios run far hotter than the S&amp;P 500.</li><li><span class="dot" style="background:#8a6918;"></span>Treasuries: 2Y <b>4.79%</b>, 10Y 5.24%, 30Y 5.60%. The 10Y ended below its 24-year highs on strong auction demand. Above 5%, investors get paid without single-stock risk, so long-duration growth names must offer more.</li><li><span class="dot" style="background:#8a6918;"></span>AVGO and META already generate strong cash flow; NBIS, IREN, RKLB, ONDS and ASTS need heavy investment before meaningful profit, so they're far more rate-sensitive.</li><li><span class="dot" style="background:#8a6918;"></span>UMich preliminary sentiment fell to 46.3 in October from 48.1 (consensus ~47.8); 12-month inflation expectations rose to <b>4.7%</b> from 4.6%, long-term to 3.5% from 3.4%. Uncomfortable for the Fed, but he says the data does not support a stagflation call.</li><li><span class="dot" style="background:#8a6918;"></span>Brent ranged ~<b>$102.50</b>-105 and closed $104.72 (+0.4%) after the administration signaled no new strikes on Iran before November's elections; DXY ~102.0-102.3, fourth straight weekly gain; Bitcoin ~$82,500-82,600, relevant to IREN and HOOD.</li></ul>
     </div>
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">PIMCO CIO Dan Ivascyn's 6% 10Y is presented as a risk scenario, not a forecast.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">PIMCO CIO Dan Ivascyn's 6% 10Y is presented as a risk scenario, not a forecast.</div></div>
     </div>
   </div>
 </section>
@@ -221,7 +230,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>JPMorgan (JPM)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Reports Oct 13; credit-quality read for SOFI and HOOD.</span></div><div class="namechip"><b>Goldman Sachs (GS)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Reports Oct 13; also upgraded PLTR to buy.</span></div><div class="namechip"><b>Citi (C)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Reports Oct 13.</span></div><div class="namechip"><b>Wells Fargo (WFC)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Reports Oct 13.</span></div><div class="namechip"><b>Bank of America (BAC)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Reports Oct 14.</span></div><div class="namechip"><b>ASML<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Reports Oct 14; order signals are a semis risk.</span></div><div class="namechip"><b>TSMC (TSM)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Reports Oct 15; demand/capacity outlook matters for AMD and AVGO.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>JPMorgan (JPM)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Reports Oct 13; credit-quality read for SOFI and HOOD.</span></div><div class="namechip"><b>Goldman Sachs (GS)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Reports Oct 13; also upgraded PLTR to buy.</span></div><div class="namechip"><b>Citi (C)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Reports Oct 13.</span></div><div class="namechip"><b>Wells Fargo (WFC)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Reports Oct 13.</span></div><div class="namechip"><b>Bank of America (BAC)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Reports Oct 14.</span></div><div class="namechip"><b>ASML<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Reports Oct 14; order signals are a semis risk.</span></div><div class="namechip"><b>TSMC (TSM)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Reports Oct 15; demand/capacity outlook matters for AMD and AVGO.</span></div></div>
       
     </div>
   </div>
@@ -240,8 +249,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Broadcom (AVGO)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · High · long term</span></b><span>Added 100 shares to a $100k position; ~$60B Anthropic debt financing is the new variable.</span></div><div class="namechip"><b>AMD<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; no aggressive adds until it stabilizes after the run.</span></div><div class="namechip"><b>Palantir (PLTR)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; broke out on Goldman and Barclays calls; valuation is the risk.</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; funds AI from profits; banned TikTok/ByteDance ads.</span></div><div class="namechip"><b>Nebius (NBIS)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; correction not confirmed over.</span></div><div class="namechip"><b>IREN<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; re-rating on data-center capex, -15.7% on the week.</span></div><div class="namechip"><b>Barclays (BCS)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Initiated PLTR at overweight, $265 target.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Valentin owns every name in this card; levels are his own working zones, to be confirmed by price and volume.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Broadcom (AVGO)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · High · long term</span></b><span>Added 100 shares to a $100k position; ~$60B Anthropic debt financing is the new variable.</span></div><div class="namechip"><b>AMD<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; no aggressive adds until it stabilizes after the run.</span></div><div class="namechip"><b>Palantir (PLTR)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; broke out on Goldman and Barclays calls; valuation is the risk.</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; funds AI from profits; banned TikTok/ByteDance ads.</span></div><div class="namechip"><b>Nebius (NBIS)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; correction not confirmed over.</span></div><div class="namechip"><b>IREN<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; re-rating on data-center capex, -15.7% on the week.</span></div><div class="namechip"><b>Barclays (BCS)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Initiated PLTR at overweight, $265 target.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Valentin owns every name in this card; levels are his own working zones, to be confirmed by price and volume.</div></div>
     </div>
   </div>
 </section>
@@ -259,12 +268,13 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;14 companii nu inseamna automat 14 surse independente de risc&#8221;<cite>— Valentin Dragu</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX (SPCX)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · High · medium to long term</span></b><span>Bought 300 more, reaching 1,000 shares early; more bullish on Musk's ties to the presidency.</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; more optimistic than before; Q3 report Oct 21.</span></div><div class="namechip"><b>Rocket Lab (RKLB)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · Medium</span></b><span>Added 100 shares from the ASTS proceeds; Neutron thesis.</span></div><div class="namechip"><b>SoFi (SOFI)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; earnings Oct 27.</span></div><div class="namechip"><b>Robinhood (HOOD)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; Morgan Stanley target $160.</span></div><div class="namechip"><b>Ondas (ONDS)<span class="stance" style="background:#3f6b2e;">OWNS · Low</span></b><span>Held; dilution is the worry.</span></div><div class="namechip"><b>Centrus Energy (LEU)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; nuclear-fuel supply-chain thesis.</span></div><div class="namechip"><b>Morgan Stanley (MS)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Raised HOOD target to $160.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Valentin owns all of these; his SpaceX optimism leans partly on Musk's political ties, which he names himself.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX (SPCX)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · High · medium to long term</span></b><span>Bought 300 more, reaching 1,000 shares early; more bullish on Musk's ties to the presidency.</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; more optimistic than before; Q3 report Oct 21.</span></div><div class="namechip"><b>Rocket Lab (RKLB)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · Medium</span></b><span>Added 100 shares from the ASTS proceeds; Neutron thesis.</span></div><div class="namechip"><b>SoFi (SOFI)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; earnings Oct 27.</span></div><div class="namechip"><b>Robinhood (HOOD)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; Morgan Stanley target $160.</span></div><div class="namechip"><b>Ondas (ONDS)<span class="stance" style="background:#3f6b2e;">OWNS · Low</span></b><span>Held; dilution is the worry.</span></div><div class="namechip"><b>Centrus Energy (LEU)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; nuclear-fuel supply-chain thesis.</span></div><div class="namechip"><b>Morgan Stanley (MS)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Raised HOOD target to $160.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Valentin owns all of these; his SpaceX optimism leans partly on Musk's political ties, which he names himself.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="bank-apocalypse">
   <div class="theme-badgerow">
     <span class="badge" style="background:#a23f22;">Structural critique</span>
@@ -164,46 +173,46 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Citigroup (C)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium · next year</span></b><span>Example of a slow incumbent: ~$200B market cap, ~200,000 employees.</span></div><div class="namechip"><b>Stripe<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>~$160B valuation, ~10,000 staff, revenue +41%; built for crypto and agent commerce.</span></div><div class="namechip"><b>Visa (V), Mastercard (MA)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Benefit from settlement delay; same-day settlement erodes the float.</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Blocked agents such as Muse; Paul Graham sees a rare wedge to disrupt it.</span></div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>iOS changes read as keeping agents out.</span></div><div class="namechip"><b>Shopify (SHOP)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Leaning into agents buying things.</span></div><div class="namechip"><b>Salesforce (CRM)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Cited as down despite good earnings, showing positioning beats fundamentals.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Visser built the framing from a Bloomberg-covered X post and says he 'played with' the SaaS apocalypse idea for the bank headline; he previously worked at a large bank and is invested in crypto.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Citigroup (C)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium · next year</span></b><span>Example of a slow incumbent: ~$200B market cap, ~200,000 employees.</span></div><div class="namechip"><b>Stripe<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>~$160B valuation, ~10,000 staff, revenue +41%; built for crypto and agent commerce.</span></div><div class="namechip"><b>Visa (V), Mastercard (MA)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Benefit from settlement delay; same-day settlement erodes the float.</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Blocked agents such as Muse; Paul Graham sees a rare wedge to disrupt it.</span></div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>iOS changes read as keeping agents out.</span></div><div class="namechip"><b>Shopify (SHOP)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Leaning into agents buying things.</span></div><div class="namechip"><b>Salesforce (CRM)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Cited as down despite good earnings, showing positioning beats fundamentals.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Visser built the framing from a Bloomberg-covered X post and says he 'played with' the SaaS apocalypse idea for the bank headline; he previously worked at a large bank and is invested in crypto.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="model-commoditization">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">HOST VS GUEST: COMMODITIZED OR COMPUTE-GATED</span><span class="ttag">ai-infra</span><span class="ttag">software</span><span class="ttag">semis</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Are AI models commoditizing, or will compute-rich labs keep the best ones?</h2>
+  <h2 style="border-left:4px solid #8a6918;">Are AI models commoditizing, or will compute-rich labs keep the best ones?</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Pompliano argues general-purpose models are a race to zero and value shifts to applications; Visser argues compute decides who owns superintelligence and the best models won't be public.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Trigger: Elon Musk said Grok will open its backend and route queries to whichever model is best; Pompliano reads that as a signal models are commoditized and others may be forced to follow. Musk also posted about commoditization of intelligence.</li><li><span class="dot" style="background:#93711b;"></span>Visser's view: Opus 5.5 is the best model 'for the stuff that I do' (images, video, general work), Gemini makes mistakes, and time to answer matters (2 minutes on Opus vs 12 on a cheaper model) because token cost adds up.</li><li><span class="dot" style="background:#93711b;"></span>Visser: open source will cover ~<b>90%</b> of tasks at near-zero cost, but the remaining 10% grows with adoption (Jevons); Rubin hardware arrives next year and smart groups, including Musk, are buying as much as they can.</li><li><span class="dot" style="background:#93711b;"></span>Pompliano's data point: processing 500M tokens costs ~<b>$5,000 </b>on Claude and ~97% less on their own model and hardware. He cites the fat-protocol-thesis analogy, where crypto value moved to infrastructure and applications.</li><li><span class="dot" style="background:#93711b;"></span>Pompliano's 'hot take': the big labs trail in personal agents (Muse and Instinct lead) and in vertical apps. He sees Anthropic going into bio and OpenAI into consumer assistants.</li><li><span class="dot" style="background:#93711b;"></span>Visser's counter: best models go to businesses, not the public, so they can't be distilled; open-source models can't match labs' compute; a Wall Street Journal piece says AI spending is nearly impossible to budget.</li><li><span class="dot" style="background:#93711b;"></span>Where they converge: law firms will use cheaper customized open models, but a one-person law firm times a billion changes the picture, so you can't pick winners as a VC.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Trigger: Elon Musk said Grok will open its backend and route queries to whichever model is best; Pompliano reads that as a signal models are commoditized and others may be forced to follow. Musk also posted about commoditization of intelligence.</li><li><span class="dot" style="background:#8a6918;"></span>Visser's view: Opus 5.5 is the best model 'for the stuff that I do' (images, video, general work), Gemini makes mistakes, and time to answer matters (2 minutes on Opus vs 12 on a cheaper model) because token cost adds up.</li><li><span class="dot" style="background:#8a6918;"></span>Visser: open source will cover ~<b>90%</b> of tasks at near-zero cost, but the remaining 10% grows with adoption (Jevons); Rubin hardware arrives next year and smart groups, including Musk, are buying as much as they can.</li><li><span class="dot" style="background:#8a6918;"></span>Pompliano's data point: processing 500M tokens costs ~<b>$5,000 </b>on Claude and ~97% less on their own model and hardware. He cites the fat-protocol-thesis analogy, where crypto value moved to infrastructure and applications.</li><li><span class="dot" style="background:#8a6918;"></span>Pompliano's 'hot take': the big labs trail in personal agents (Muse and Instinct lead) and in vertical apps. He sees Anthropic going into bio and OpenAI into consumer assistants.</li><li><span class="dot" style="background:#8a6918;"></span>Visser's counter: best models go to businesses, not the public, so they can't be distilled; open-source models can't match labs' compute; a Wall Street Journal piece says AI spending is nearly impossible to budget.</li><li><span class="dot" style="background:#8a6918;"></span>Where they converge: law firms will use cheaper customized open models, but a one-person law firm times a billion changes the picture, so you can't pick winners as a VC.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;if you have the compute you get the best model.&#8221;<cite>— Jordi Visser</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Visser: will own most compute and best models; going into bio per Pompliano.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Compute-rich; Dots personal assistant; consumer orientation.</span></div><div class="namechip"><b>xAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Grok opening its backend to any model; Musk buying Rubin capacity.</span></div><div class="namechip"><b>Google (GOOGL)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Visser says Gemini makes mistakes in his use.</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · next year</span></b><span>Vera Rubin arrives next year; more output per gigawatt.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Pompliano says his own firm bet on building a model router, which puts him on the commoditization side; Visser discloses heavy daily use of frontier models. They state outright that their disagreement is the story: 'nobody really knows'.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;if you have the compute you get the best model.&#8221;<cite>— Jordi Visser</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Visser: will own most compute and best models; going into bio per Pompliano.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Compute-rich; Dots personal assistant; consumer orientation.</span></div><div class="namechip"><b>xAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Grok opening its backend to any model; Musk buying Rubin capacity.</span></div><div class="namechip"><b>Google (GOOGL)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Visser says Gemini makes mistakes in his use.</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · next year</span></b><span>Vera Rubin arrives next year; more output per gigawatt.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Pompliano says his own firm bet on building a model router, which puts him on the commoditization side; Visser discloses heavy daily use of frontier models. They state outright that their disagreement is the story: 'nobody really knows'.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="meta-agents">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">HOW DO MUSE AND INSTINCT MAKE MONEY?</span><span class="ttag">software</span><span class="ttag">consumer</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Meta's personal agents: transaction fees and ads versus the end of the attention economy</h2>
+  <h2 style="border-left:4px solid #8a6918;">Meta's personal agents: transaction fees and ads versus the end of the attention economy</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Visser says Meta's Muse and Instinct will print cash through transaction take rates and better ad targeting; Pompliano isn't sure they have a moat.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Visser: Meta wants as much transaction volume as possible through the agent and can take a cut, pressuring card networks, processors and merchants; he says Zuckerberg wants it free forever and monetize via transactions.</li><li><span class="dot" style="background:#93711b;"></span>He worked inside Meta's ads business: more user data makes ad targeting better, so it's 'Facebook makes money as much as Muse does'; Instagram already shows a 'download Muse' interstitial.</li><li><span class="dot" style="background:#93711b;"></span>An interview (guest name garbled in captions) is cited as calling ads 'the attention economy' and predicting it collapses; Visser answers 'maybe'. The pair agree a phone is a clumsy home for a personal agent, display ads in an agent feed are not very valuable, and companies are chasing a new gadget.</li><li><span class="dot" style="background:#93711b;"></span>Agreed point: agents transacting expands the market for merchants, Meta and consumers.</li><li><span class="dot" style="background:#93711b;"></span>Visser would not invest in one agent when seven more launch (plus Europe and Asia); he prefers the toll collectors.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Visser: Meta wants as much transaction volume as possible through the agent and can take a cut, pressuring card networks, processors and merchants; he says Zuckerberg wants it free forever and monetize via transactions.</li><li><span class="dot" style="background:#8a6918;"></span>He worked inside Meta's ads business: more user data makes ad targeting better, so it's 'Facebook makes money as much as Muse does'; Instagram already shows a 'download Muse' interstitial.</li><li><span class="dot" style="background:#8a6918;"></span>An interview (guest name garbled in captions) is cited as calling ads 'the attention economy' and predicting it collapses; Visser answers 'maybe'. The pair agree a phone is a clumsy home for a personal agent, display ads in an agent feed are not very valuable, and companies are chasing a new gadget.</li><li><span class="dot" style="background:#8a6918;"></span>Agreed point: agents transacting expands the market for merchants, Meta and consumers.</li><li><span class="dot" style="background:#8a6918;"></span>Visser would not invest in one agent when seven more launch (plus Europe and Asia); he prefers the toll collectors.</li></ul>
     </div>
     <div class="theme-side">
       
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Muse and Instinct monetized via transactions and ads; 'they're going to print cash'.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Visser worked at the company he is analyzing and says he understands its ad business. Neither speaker discloses a position in Meta.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Visser worked at the company he is analyzing and says he understands its ad business. Neither speaker discloses a position in Meta.</div></div>
     </div>
   </div>
 </section>
@@ -221,31 +230,32 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I want the digital money guardrails, the toll collectors.&#8221;<cite>— Jordi Visser</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · next year</span></b><span>Consolidating in a bull market; agent payments and tokenization as catalysts.</span></div><div class="namechip"><b>Ethereum (ETH)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Mentioned alongside Bitcoin in the 200-day average analogy.</span></div><div class="namechip"><b>Micron (MU)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Analogy: AI-driven rally from $100 to ~$1,400 that retraced to its 200-day average.</span></div><div class="namechip"><b>BlackRock (BLK)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Published research on crypto and Wall Street, taken as validation.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Visser runs a crypto-focused video series and is positive on Bitcoin; Pompliano is a Bitcoin investor and the episode carries crypto sponsors (excluded here). Neither discloses current position sizes.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · next year</span></b><span>Consolidating in a bull market; agent payments and tokenization as catalysts.</span></div><div class="namechip"><b>Ethereum (ETH)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Mentioned alongside Bitcoin in the 200-day average analogy.</span></div><div class="namechip"><b>Micron (MU)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Analogy: AI-driven rally from $100 to ~$1,400 that retraced to its 200-day average.</span></div><div class="namechip"><b>BlackRock (BLK)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Published research on crypto and Wall Street, taken as validation.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Visser runs a crypto-focused video series and is positive on Bitcoin; Pompliano is a Bitcoin investor and the episode carries crypto sponsors (excluded here). Neither discloses current position sizes.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="bubble-talk">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Counterintuitive take</span>
+    <span class="badge" style="background:#8a6918;">Counterintuitive take</span>
     <span class="theme-status">AI BUBBLE TALK</span><span class="ttag">macro-rates</span><span class="ttag">finance</span><span class="ttag">career</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Why Visser dismisses Ray Dalio's 'bond yields may prick the AI bubble'</h2>
+  <h2 style="border-left:4px solid #8a6918;">Why Visser dismisses Ray Dalio's 'bond yields may prick the AI bubble'</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Visser says bubble warnings are a recurring headline and lists six shocks the market has already absorbed; the alpha, he says, is concentrated in a few themes.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>On Dalio: the 'may' headline matters only because of his name; an LLM query shows Dalio has called a bubble many times, and he now writes history books, so he has a thesis he must stick to.</li><li><span class="dot" style="background:#93711b;"></span>Shocks absorbed: a pandemic, the fastest rate hikes in US history, ~<b>10%</b> inflation, Silicon Valley Bank and a bank run, broad tariffs (a ~20% fall, then new highs), and the Strait of Hormuz closure this year.</li><li><span class="dot" style="background:#93711b;"></span>He allows for another 20-<b>30%</b> correction next year, possibly from rate-driven stress in indebted European firms, but expects governments to pump money in again because they have 'financialized everything'.</li><li><span class="dot" style="background:#93711b;"></span>Concentration: only about 24-<b>25%</b> of 1,500 companies beat the index; highest-probability bets are compute build-out and crypto.</li><li><span class="dot" style="background:#93711b;"></span>Practical advice to young people: ignore bubble talk, learn to use AI, build and ship apps on GitHub; ten apps each making <b>$10,000 </b>can match a $115,000 salary, enabled by Stripe.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>On Dalio: the 'may' headline matters only because of his name; an LLM query shows Dalio has called a bubble many times, and he now writes history books, so he has a thesis he must stick to.</li><li><span class="dot" style="background:#8a6918;"></span>Shocks absorbed: a pandemic, the fastest rate hikes in US history, ~<b>10%</b> inflation, Silicon Valley Bank and a bank run, broad tariffs (a ~20% fall, then new highs), and the Strait of Hormuz closure this year.</li><li><span class="dot" style="background:#8a6918;"></span>He allows for another 20-<b>30%</b> correction next year, possibly from rate-driven stress in indebted European firms, but expects governments to pump money in again because they have 'financialized everything'.</li><li><span class="dot" style="background:#8a6918;"></span>Concentration: only about 24-<b>25%</b> of 1,500 companies beat the index; highest-probability bets are compute build-out and crypto.</li><li><span class="dot" style="background:#8a6918;"></span>Practical advice to young people: ignore bubble talk, learn to use AI, build and ship apps on GitHub; ten apps each making <b>$10,000 </b>can match a $115,000 salary, enabled by Stripe.</li></ul>
     </div>
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Dalio's quote is relayed secondhand. The 24-25% statistic is cited without a source and attributed loosely to a 1,500-company universe.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Dalio's quote is relayed secondhand. The 24-25% statistic is cited without a source and attributed loosely to a 1,500-company universe.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

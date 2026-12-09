@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="btc-dip-bull">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -164,8 +173,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I described it the other day as a choose your own adventure novel where every choice leads on the same page at the end, which is with Bitcoin's price higher.&#8221;<cite>— Matt Hougan</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>~$82K; pullback after breakout seen as buy; media 'killed' the bull market too early.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Revenue-shortfall report (~$20B) blamed for a Bitcoin drop; Scott calls it an accounting mismatch with Anthropic.</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Its reported revenue includes cloud-partner sales via AWS and Google Cloud.</span></div><div class="namechip"><b>Gold<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Scott notes gold breaking below key levels while Bitcoin breaks above.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Matt works at Bitwise, an issuer that sells crypto ETFs and benefits from inflows. Scott discloses holding NEAR and says he is bullish on Bitcoin.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>~$82K; pullback after breakout seen as buy; media 'killed' the bull market too early.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Revenue-shortfall report (~$20B) blamed for a Bitcoin drop; Scott calls it an accounting mismatch with Anthropic.</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Its reported revenue includes cloud-partner sales via AWS and Google Cloud.</span></div><div class="namechip"><b>Gold<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Scott notes gold breaking below key levels while Bitcoin breaks above.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Matt works at Bitwise, an issuer that sells crypto ETFs and benefits from inflows. Scott discloses holding NEAR and says he is bullish on Bitcoin.</div></div>
     </div>
   </div>
 </section>
@@ -183,7 +192,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;We're only as weird as gold bugs or Tesla fanatics now.&#8221;<cite>— Matt Hougan</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>JPMorgan (JPM)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Research note estimating ~$50B of 2026 crypto inflows.</span></div><div class="namechip"><b>Morgan Stanley (MS)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Launching Bitcoin ETFs, cited as mainstreaming evidence.</span></div><div class="namechip"><b>Wells Fargo (WFC)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Putting Bitcoin into models.</span></div><div class="namechip"><b>BlackRock (BLK)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Note on AI agents using Bitcoin as a store of value.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>JPMorgan (JPM)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Research note estimating ~$50B of 2026 crypto inflows.</span></div><div class="namechip"><b>Morgan Stanley (MS)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Launching Bitcoin ETFs, cited as mainstreaming evidence.</span></div><div class="namechip"><b>Wells Fargo (WFC)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Putting Bitcoin into models.</span></div><div class="namechip"><b>BlackRock (BLK)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Note on AI agents using Bitcoin as a store of value.</span></div></div>
       
     </div>
   </div>
@@ -202,50 +211,51 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Anytime you can get a free moonshot, I think that's pretty cool.&#8221;<cite>— Matt Hougan</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitwise<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Issuer of the first US spot NEAR ETF; two AI ETF filings pending.</span></div><div class="namechip"><b>Near (NEAR)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Chain with Intents revenue and AI-agent optionality; Matt 'hugely bullish', Scott holds and added.</span></div><div class="namechip"><b>Netflix (NFLX)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Analogy for a core business funding a side bet that later becomes the main story.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Matt's firm Bitwise issues the NEAR ETF and Hunter Horsley (Bitwise CEO) is cited saying AI and crypto are cut from the same cloth; Scott holds NEAR personally.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitwise<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Issuer of the first US spot NEAR ETF; two AI ETF filings pending.</span></div><div class="namechip"><b>Near (NEAR)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Chain with Intents revenue and AI-agent optionality; Matt 'hugely bullish', Scott holds and added.</span></div><div class="namechip"><b>Netflix (NFLX)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Analogy for a core business funding a side bet that later becomes the main story.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Matt's firm Bitwise issues the NEAR ETF and Hunter Horsley (Bitwise CEO) is cited saying AI and crypto are cut from the same cloth; Scott holds NEAR personally.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="citrini-basket-defi">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">CITRINI RESEARCH REPORT — OCT 2026</span><span class="ttag">crypto</span><span class="ttag">finance</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Citrini's AI x DeFi basket marks an asset class widening, and baskets are the next ETF stage</h2>
+  <h2 style="border-left:4px solid #8a6918;">Citrini's AI x DeFi basket marks an asset class widening, and baskets are the next ETF stage</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Matt sees Wall Street adopting ~50 tokens, not three, with differentiated winners and the multi-asset ETF coming next.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span><b>Citrini Research</b> published an AI-and-crypto piece with an investment basket of percentage weights; Scott says Wall Street friends sent it to him, and Matt says it reached real institutional distribution.</li><li><span class="dot" style="background:#93711b;"></span>Matt: the analyst 'remembered DeFi as an NFT playground' and found a <b>24/7 financial system</b>; Bitwise's own research starts at Derive and goes through Lighter and similar projects.</li><li><span class="dot" style="background:#93711b;"></span>Matt on size: many named protocols are <b>sub-$1B micro-caps</b> in equity terms, yet cited as the leading provider of their function.</li><li><span class="dot" style="background:#93711b;"></span>ETF path: single asset to <b>multi-asset to active</b>; Matt guesses active crypto strategies in about 18 months. Index products (Bitwise's index and hashed products) are only now resonating.</li><li><span class="dot" style="background:#93711b;"></span>Single-asset ETFs dominate because the first buyers are experts with asset-specific views; a basket suits a bet on a whole ecosystem.</li><li><span class="dot" style="background:#93711b;"></span>Matt on breadth: of the top 50 tokens, <b>20-25 have a real shot</b>; a 'half on, half off' market where some zombie projects die. Scott's view may now widen beyond a few assets.</li><li><span class="dot" style="background:#93711b;"></span>Matt: no froth yet; he would worry if zombie coins rallied hundreds of percent, as a sign of a local top.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span><b>Citrini Research</b> published an AI-and-crypto piece with an investment basket of percentage weights; Scott says Wall Street friends sent it to him, and Matt says it reached real institutional distribution.</li><li><span class="dot" style="background:#8a6918;"></span>Matt: the analyst 'remembered DeFi as an NFT playground' and found a <b>24/7 financial system</b>; Bitwise's own research starts at Derive and goes through Lighter and similar projects.</li><li><span class="dot" style="background:#8a6918;"></span>Matt on size: many named protocols are <b>sub-$1B micro-caps</b> in equity terms, yet cited as the leading provider of their function.</li><li><span class="dot" style="background:#8a6918;"></span>ETF path: single asset to <b>multi-asset to active</b>; Matt guesses active crypto strategies in about 18 months. Index products (Bitwise's index and hashed products) are only now resonating.</li><li><span class="dot" style="background:#8a6918;"></span>Single-asset ETFs dominate because the first buyers are experts with asset-specific views; a basket suits a bet on a whole ecosystem.</li><li><span class="dot" style="background:#8a6918;"></span>Matt on breadth: of the top 50 tokens, <b>20-25 have a real shot</b>; a 'half on, half off' market where some zombie projects die. Scott's view may now widen beyond a few assets.</li><li><span class="dot" style="background:#8a6918;"></span>Matt: no froth yet; he would worry if zombie coins rallied hundreds of percent, as a sign of a local top.</li></ul>
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Citrini Research<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Research firm whose AI x crypto basket reached Wall Street desks.</span></div><div class="namechip"><b>Hyperliquid (HYPE)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Bitwise's earlier single-asset ETF; cited as a very successful launch.</span></div><div class="namechip"><b>Ethereum (ETH)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Flows cooled alongside Bitcoin; mentioned in single-asset preference examples.</span></div><div class="namechip"><b>Solana (SOL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Example of an asset buyers like or dislike separately.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Matt's firm Bitwise sells index and single-asset crypto ETFs and would issue a basket product.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Citrini Research<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Research firm whose AI x crypto basket reached Wall Street desks.</span></div><div class="namechip"><b>Hyperliquid (HYPE)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Bitwise's earlier single-asset ETF; cited as a very successful launch.</span></div><div class="namechip"><b>Ethereum (ETH)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Flows cooled alongside Bitcoin; mentioned in single-asset preference examples.</span></div><div class="namechip"><b>Solana (SOL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Example of an asset buyers like or dislike separately.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Matt's firm Bitwise sells index and single-asset crypto ETFs and would issue a basket product.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="weekly-reckoning">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Confirmed event</span>
+    <span class="badge" style="background:#8a6918;">Confirmed event</span>
     <span class="theme-status">WEEKLY RECKONING — OCT 9, 2026</span><span class="ttag">crypto</span><span class="ttag">finance</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Weekly reckoning: Strategy's Q3 gain, tokenized stocks, 3x ETFs, Samsung USDC and quantum FUD</h2>
+  <h2 style="border-left:4px solid #8a6918;">Weekly reckoning: Strategy's Q3 gain, tokenized stocks, 3x ETFs, Samsung USDC and quantum FUD</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">A week of treasury restarts and stablecoin plumbing going mainstream, with a leveraged-ETF warning attached.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span><b>Strategy</b> reported a $21B Q3 2026 digital-asset gain, bought 334 BTC this week and raised $176M via STRC, now near par; Scott notes it sold Bitcoin at the bottom, then rebought ~$20K higher.</li><li><span class="dot" style="background:#93711b;"></span><b>Strive</b> bought about 10x as much Bitcoin as Strategy this week, funded by its comparable preferred, which Scott says trades at par.</li><li><span class="dot" style="background:#93711b;"></span><b>ICE x OKX</b> 50/50 joint venture filed for 24/7 tokenized US stock trading, backed by Uniswap liquidity pools from self-custodied wallets — first major move after the SEC innovation exemption (still in comment period).</li><li><span class="dot" style="background:#93711b;"></span>SEC approved <b>3x leveraged Bitcoin and Ether ETFs</b> (CME, options-based, daily reset); Scott warns of decay: +10% then -10% leaves you below start, 'not an investment product' unless trading daily.</li><li><span class="dot" style="background:#93711b;"></span><b>Samsung</b> integrates USDC for cross-border payments for <b>82M Galaxy users</b>, on Solana, hidden in the wallet; Scott links it to SoFi's Mastercard settling on blockchain rails behind the scenes.</li><li><span class="dot" style="background:#93711b;"></span><b>Robinhood</b> added $25M of Bitcoin to its balance sheet; <b>Bitmine</b> set a 5% ether-supply hard cap, near its accumulation target.</li><li><span class="dot" style="background:#93711b;"></span>Macro/China: Beijing shut hundreds of banks to shore up its financial system; Scott says 30-year yields hit a 24-year high despite a brief bounce after a 10-year auction.</li><li><span class="dot" style="background:#93711b;"></span>Quantum FUD: Ethereum Foundation's Justin Drake argued AI could crack keys before quantum; Coinbase pushed back; <b>Vitalik</b> said take it seriously but don't rush to new wallets.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span><b>Strategy</b> reported a $21B Q3 2026 digital-asset gain, bought 334 BTC this week and raised $176M via STRC, now near par; Scott notes it sold Bitcoin at the bottom, then rebought ~$20K higher.</li><li><span class="dot" style="background:#8a6918;"></span><b>Strive</b> bought about 10x as much Bitcoin as Strategy this week, funded by its comparable preferred, which Scott says trades at par.</li><li><span class="dot" style="background:#8a6918;"></span><b>ICE x OKX</b> 50/50 joint venture filed for 24/7 tokenized US stock trading, backed by Uniswap liquidity pools from self-custodied wallets — first major move after the SEC innovation exemption (still in comment period).</li><li><span class="dot" style="background:#8a6918;"></span>SEC approved <b>3x leveraged Bitcoin and Ether ETFs</b> (CME, options-based, daily reset); Scott warns of decay: +10% then -10% leaves you below start, 'not an investment product' unless trading daily.</li><li><span class="dot" style="background:#8a6918;"></span><b>Samsung</b> integrates USDC for cross-border payments for <b>82M Galaxy users</b>, on Solana, hidden in the wallet; Scott links it to SoFi's Mastercard settling on blockchain rails behind the scenes.</li><li><span class="dot" style="background:#8a6918;"></span><b>Robinhood</b> added $25M of Bitcoin to its balance sheet; <b>Bitmine</b> set a 5% ether-supply hard cap, near its accumulation target.</li><li><span class="dot" style="background:#8a6918;"></span>Macro/China: Beijing shut hundreds of banks to shore up its financial system; Scott says 30-year yields hit a 24-year high despite a brief bounce after a 10-year auction.</li><li><span class="dot" style="background:#8a6918;"></span>Quantum FUD: Ethereum Foundation's Justin Drake argued AI could crack keys before quantum; Coinbase pushed back; <b>Vitalik</b> said take it seriously but don't rush to new wallets.</li></ul>
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>MicroStrategy (MSTR)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Strategy: $21B Q3 gain, 334 BTC bought this week, STRC near par.</span></div><div class="namechip"><b>Strive<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Bought ~10x Strategy's weekly Bitcoin amount via a preferred at par.</span></div><div class="namechip"><b>Intercontinental Exchange (ICE)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>50/50 venture with OKX for tokenized-stock trading.</span></div><div class="namechip"><b>OKX<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Tokenized-stock venture with ICE; building stablecoin consumer products.</span></div><div class="namechip"><b>Samsung (005930.KS)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>USDC integration for 82M Galaxy users on Solana.</span></div><div class="namechip"><b>Robinhood (HOOD)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Added $25M Bitcoin to its balance sheet.</span></div><div class="namechip"><b>Bitmine<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Sets a 5% ether supply cap; nearing its accumulation target.</span></div><div class="namechip"><b>Coinbase (COIN)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Pushed back on the quantum-risk argument.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Scott holds NEAR and is bullish on Bitcoin. OKX is named as a venue partner and as building stablecoin consumer products.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>MicroStrategy (MSTR)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Strategy: $21B Q3 gain, 334 BTC bought this week, STRC near par.</span></div><div class="namechip"><b>Strive<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Bought ~10x Strategy's weekly Bitcoin amount via a preferred at par.</span></div><div class="namechip"><b>Intercontinental Exchange (ICE)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>50/50 venture with OKX for tokenized-stock trading.</span></div><div class="namechip"><b>OKX<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Tokenized-stock venture with ICE; building stablecoin consumer products.</span></div><div class="namechip"><b>Samsung (005930.KS)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>USDC integration for 82M Galaxy users on Solana.</span></div><div class="namechip"><b>Robinhood (HOOD)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Added $25M Bitcoin to its balance sheet.</span></div><div class="namechip"><b>Bitmine<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Sets a 5% ether supply cap; nearing its accumulation target.</span></div><div class="namechip"><b>Coinbase (COIN)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Pushed back on the quantum-risk argument.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Scott holds NEAR and is bullish on Bitcoin. OKX is named as a venue partner and as building stablecoin consumer products.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

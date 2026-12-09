@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="cerebras-demand">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -165,26 +174,26 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;The right way to get the timing right in a startup is to be wrong for a long time and not be dead.&#8221;<cite>— Andrew Feldman</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Cerebras<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · 2026-2027</span></b><span>$25B backlog, 8x/8x manufacturing ramp, gigawatt contracts; wafer-scale inference 10-50x GPU speed</span></div><div class="namechip"><b>Nvidia<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>~$5T; Feldman admires its 2003-2013 grind as a near-cash public company; jokes he'd call Jensen to buy him</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Every number here is the CEO describing his own company on stage; Feldman himself warns that as a public-market CEO he sees "everybody selling their own book all the time." Raza notes Cerebras made mistakes that "got corrected before the public knew."</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Every number here is the CEO describing his own company on stage; Feldman himself warns that as a public-market CEO he sees "everybody selling their own book all the time." Raza notes Cerebras made mistakes that "got corrected before the public knew."</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="bottleneck">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">CONSTRAINT SHIFTS: DATA CENTERS NOW → FABS IN 3 YEARS</span><span class="ttag">ai-infra</span><span class="ttag">energy</span><span class="ttag">semis</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">The bottleneck: data centers today, fabs next — and weights that shouldn't move</h2>
+  <h2 style="border-left:4px solid #8a6918;">The bottleneck: data centers today, fabs next — and weights that shouldn't move</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Asked to remove one constraint, Feldman picks data-center availability now and fab capacity in three years; Blundin says the real waste is inside the chip.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Feldman: software moves at software speed, <b>data centers move like real estate</b> — that is holding the whole industry back.</li><li><span class="dot" style="background:#93711b;"></span>Raza splits it: energy and building data centers "we can't fix"; what goes inside them the people on stage can.</li><li><span class="dot" style="background:#93711b;"></span>Blundin: burning energy on HBM, "the most expensive chips in the world," to move weights into a GPU for a picosecond and dump them is idiotic; weight-stationary designs are 1,000x-1,000,000x more efficient.</li><li><span class="dot" style="background:#93711b;"></span>Why they don't exist yet: the supply chain is slow and nobody wants to hardwire an algorithm that software then obsoletes.</li><li><span class="dot" style="background:#93711b;"></span>Raza: inference is going consumer → enterprise → multi-stage with fan-outs as context windows swell; each step must carry prior context, so it gets far more <b>memory-intensive</b>. In-memory compute is moving from edge to data center, but it also needs workload scheduling.</li><li><span class="dot" style="background:#93711b;"></span>Whole supply chain "stretched past breaking": memory, CPUs, GPUs, accelerators, PCBs, substrates, power regulators.</li><li><span class="dot" style="background:#93711b;"></span>Backup gas generators are short; Caterpillar and GE Vernova gear saw "no innovation in 30 years" — now diesel gensets, turbines, fuel cells and power switching are all innovating.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Feldman: software moves at software speed, <b>data centers move like real estate</b> — that is holding the whole industry back.</li><li><span class="dot" style="background:#8a6918;"></span>Raza splits it: energy and building data centers "we can't fix"; what goes inside them the people on stage can.</li><li><span class="dot" style="background:#8a6918;"></span>Blundin: burning energy on HBM, "the most expensive chips in the world," to move weights into a GPU for a picosecond and dump them is idiotic; weight-stationary designs are 1,000x-1,000,000x more efficient.</li><li><span class="dot" style="background:#8a6918;"></span>Why they don't exist yet: the supply chain is slow and nobody wants to hardwire an algorithm that software then obsoletes.</li><li><span class="dot" style="background:#8a6918;"></span>Raza: inference is going consumer → enterprise → multi-stage with fan-outs as context windows swell; each step must carry prior context, so it gets far more <b>memory-intensive</b>. In-memory compute is moving from edge to data center, but it also needs workload scheduling.</li><li><span class="dot" style="background:#8a6918;"></span>Whole supply chain "stretched past breaking": memory, CPUs, GPUs, accelerators, PCBs, substrates, power regulators.</li><li><span class="dot" style="background:#8a6918;"></span>Backup gas generators are short; Caterpillar and GE Vernova gear saw "no innovation in 30 years" — now diesel gensets, turbines, fuel cells and power switching are all innovating.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Well, what we do right now at AI inference is utterly idiotic. The weights do not need to move.&#8221;<cite>— Dave Blundin</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Caterpillar<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Backup generators now short for data centers after decades without innovation</span></div><div class="namechip"><b>GE Vernova<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Named alongside Caterpillar as a gen-set/turbine supplier suddenly under data-center demand pressure</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Blundin's 1,000-1,000,000x range is his own estimate, and he says he is starting new companies in this stack.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Well, what we do right now at AI inference is utterly idiotic. The weights do not need to move.&#8221;<cite>— Dave Blundin</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Caterpillar<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Backup generators now short for data centers after decades without innovation</span></div><div class="namechip"><b>GE Vernova<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Named alongside Caterpillar as a gen-set/turbine supplier suddenly under data-center demand pressure</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Blundin's 1,000-1,000,000x range is his own estimate, and he says he is starting new companies in this stack.</div></div>
     </div>
   </div>
 </section>
@@ -221,8 +230,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;Well, it's not great to say but we're getting clobbered in robots.&#8221;<cite>— Andrew Feldman</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · several years</span></b><span>Cerebras customer; gave the fast inference to its own engineers for six months; frontier lead of 4-8 months</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Co-leader of the frontier that open models trail by 4-8 months</span></div><div class="namechip"><b>Dell<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Feldman's example of a fast follower spending absurdly little on R&amp;D</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Feldman has a commercial relationship with OpenAI, the frontier lab in his gap comparison.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · several years</span></b><span>Cerebras customer; gave the fast inference to its own engineers for six months; frontier lead of 4-8 months</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Co-leader of the frontier that open models trail by 4-8 months</span></div><div class="namechip"><b>Dell<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Feldman's example of a fast follower spending absurdly little on R&amp;D</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Feldman has a commercial relationship with OpenAI, the frontier lab in his gap comparison.</div></div>
     </div>
   </div>
 </section>
@@ -240,8 +249,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;If your 12-year-old has been naughty, don't take away their phone. Set it to dial-up rate.&#8221;<cite>— Andrew Feldman</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Netflix<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Analogy: fast internet turned a DVD mailer into a studio</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Feldman sells the fastest inference hardware — speed-as-the-axis is also his book, and he says so himself.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Netflix<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Analogy: fast internet turned a DVD mailer into a studio</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Feldman sells the fastest inference hardware — speed-as-the-axis is also his book, and he says so himself.</div></div>
     </div>
   </div>
 </section>
@@ -259,12 +268,13 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;AI will still 20 years from today be the biggest thing that's happened in human history by far.&#8221;<cite>— Dave Blundin</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Chewy<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Proof that the Pets.com idea worked on a 10-15 year view</span></div><div class="namechip"><b>Google<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Born during the dot-com collapse — Blundin's rebuttal to the bubble frame</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Chewy<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Proof that the Pets.com idea worked on a 10-15 year view</span></div><div class="namechip"><b>Google<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Born during the dot-com collapse — Blundin's rebuttal to the bubble frame</span></div></div>
       
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

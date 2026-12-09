@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="ai-race-liquidity">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -164,27 +173,27 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;The game is so big that nobody will stop.&#8221;<cite>— Raoul Pal</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>'Most important part of the units-of-energy-into-intelligence process'; already past 2 standard deviations on its log trend.</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Grew 80x in Q1 vs an expected 10x; short of compute.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Hypothetical blow-up case; assets would be auctioned.</span></div><div class="namechip"><b>xAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Giving older data centers to Anthropic.</span></div><div class="namechip"><b>Google (GOOGL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>22x forward revenues cited as modest for its growth; past 2 sigma on log trend.</span></div><div class="namechip"><b>Rocket Lab (RKLB)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; roughly 13x since purchase.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Pal sells macro research and a Real Vision membership built on the 'exponential age' thesis and discloses owning several of the names he discusses.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>'Most important part of the units-of-energy-into-intelligence process'; already past 2 standard deviations on its log trend.</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Grew 80x in Q1 vs an expected 10x; short of compute.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Hypothetical blow-up case; assets would be auctioned.</span></div><div class="namechip"><b>xAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Giving older data centers to Anthropic.</span></div><div class="namechip"><b>Google (GOOGL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>22x forward revenues cited as modest for its growth; past 2 sigma on log trend.</span></div><div class="namechip"><b>Rocket Lab (RKLB)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; roughly 13x since purchase.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Pal sells macro research and a Real Vision membership built on the 'exponential age' thesis and discloses owning several of the names he discusses.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="economic-singularity">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Speculative</span>
+    <span class="badge" style="background:#8a6918;">Speculative</span>
     <span class="theme-status">FOUR YEARS TO THE ECONOMIC SINGULARITY</span><span class="ttag">ai-infra</span><span class="ttag">macro-rates</span><span class="ttag">crypto</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Reed's law, agents as economic actors, and the system breaking</h2>
+  <h2 style="border-left:4px solid #8a6918;">Reed's law, agents as economic actors, and the system breaking</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Pal says AI is the first observed case of Reed's law (exponential of the exponential), which means institutions and economic measurement will stop functioning.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Definition: the system can no longer keep up with technology's speed; the growth formula (population + productivity + debt) breaks when population can be 18 billion, 100 billion or a trillion agents.</li><li><span class="dot" style="background:#93711b;"></span>ARC research cited: AI's annual word output exceeded all humans' annual output in three years, and by 2028 will exceed all words ever written by humanity.</li><li><span class="dot" style="background:#93711b;"></span>Speed: silicon runs about six orders of magnitude faster than a neuron, 'a million times the speed'; Elon's robots may be the largest product ever sold.</li><li><span class="dot" style="background:#93711b;"></span>Economic agents were 'birthed' last October and are scaling; memecoins foreshadow instant capital formation and destruction, with agents building and closing digital businesses quickly.</li><li><span class="dot" style="background:#93711b;"></span>He earlier said six years; now it's about four years to own as much as possible before the biggest uncertainty.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Definition: the system can no longer keep up with technology's speed; the growth formula (population + productivity + debt) breaks when population can be 18 billion, 100 billion or a trillion agents.</li><li><span class="dot" style="background:#8a6918;"></span>ARC research cited: AI's annual word output exceeded all humans' annual output in three years, and by 2028 will exceed all words ever written by humanity.</li><li><span class="dot" style="background:#8a6918;"></span>Speed: silicon runs about six orders of magnitude faster than a neuron, 'a million times the speed'; Elon's robots may be the largest product ever sold.</li><li><span class="dot" style="background:#8a6918;"></span>Economic agents were 'birthed' last October and are scaling; memecoins foreshadow instant capital formation and destruction, with agents building and closing digital businesses quickly.</li><li><span class="dot" style="background:#8a6918;"></span>He earlier said six years; now it's about four years to own as much as possible before the biggest uncertainty.</li></ul>
     </div>
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Reed's law as applied here is Pal's own framing and has no cited empirical source in the conversation beyond the ARC word-count claim.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Reed's law as applied here is Pal's own framing and has no cited empirical source in the conversation beyond the ARC word-count claim.</div></div>
     </div>
   </div>
 </section>
@@ -202,8 +211,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;It's a nasty correction in a bull market.&#8221;<cite>— Raoul Pal</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">OWNS · High · long term</span></b><span>Never selling; global-savings asset, power-law path; cheapest vs NASDAQ in its trend.</span></div><div class="namechip"><b>Hyperliquid (HYPE)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Great niche product that priced oil on weekends during the war; Pal doesn't trade perps and has no view on the token.</span></div><div class="namechip"><b>Robinhood (HOOD)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Expected to compete with Hyperliquid.</span></div><div class="namechip"><b>Coinbase (COIN)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Expected to compete with Hyperliquid.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Pal discloses being in crypto since 2013 and holding most names he discusses; the $100T target and 70/30 odds are his own estimates.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">OWNS · High · long term</span></b><span>Never selling; global-savings asset, power-law path; cheapest vs NASDAQ in its trend.</span></div><div class="namechip"><b>Hyperliquid (HYPE)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Great niche product that priced oil on weekends during the war; Pal doesn't trade perps and has no view on the token.</span></div><div class="namechip"><b>Robinhood (HOOD)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Expected to compete with Hyperliquid.</span></div><div class="namechip"><b>Coinbase (COIN)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Expected to compete with Hyperliquid.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Pal discloses being in crypto since 2013 and holding most names he discusses; the $100T target and 70/30 odds are his own estimates.</div></div>
     </div>
   </div>
 </section>
@@ -222,7 +231,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Bitcoin with privacy.&#8221;<cite>— Raoul Pal, on Zcash</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Ethereum (ETH)<span class="stance" style="background:#3f6b2e;">OWNS · High · 10 years</span></b><span>Largest economic and intelligence density; Microsoft-like safe choice.</span></div><div class="namechip"><b>Solana (SOL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · 10 years</span></b><span>Proven, fast and cheap; one of three that held density.</span></div><div class="namechip"><b>Sui (SUI)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · Medium</span></b><span>Bought more; early, with exceptional speed and programmability; 13x 'easily' possible.</span></div><div class="namechip"><b>Zcash (ZEC)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · Medium</span></b><span>Added in correction; 'Bitcoin with privacy' and quantum-proof angle.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Pal says he is biased because he sits on a board (the entity is not clear in the captions) and discloses owning the chains he ranks. The host raised the DeFi-hacks objection; Pal answered it generally.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Pal says he is biased because he sits on a board (the entity is not clear in the captions) and discloses owning the chains he ranks. The host raised the DeFi-hacks objection; Pal answered it generally.</div></div>
     </div>
   </div>
 </section>
@@ -241,30 +250,31 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Pal is launching and marketing the fund and holds NFTs himself; he and the host concede five years of pain and that some collections may not recover.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Pal is launching and marketing the fund and holds NFTs himself; he and the host concede five years of pain and that some collections may not recover.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="never-sell">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Framework</span>
+    <span class="badge" style="background:#8a6918;">Framework</span>
     <span class="theme-status">THE DISCIPLINE</span><span class="ttag">crypto</span><span class="ttag">mindset</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Never sell, buy monthly, and use the log-regression bands only at the extremes</h2>
+  <h2 style="border-left:4px solid #8a6918;">Never sell, buy monthly, and use the log-regression bands only at the extremes</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Pal says almost nobody times tops and bottoms, so own the trend, add monthly, and act only when price is one to two standard deviations off its log trend.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Method: buy at 1-2 standard deviations oversold on the log-regression channel; sell only into 2-sigma overbought, mostly for lifestyle spending; do nothing in the middle. It implies trading about 2-3 times in five years.</li><li><span class="dot" style="background:#93711b;"></span>Why not trade: selling 25-<b>50%</b> at the top and re-buying at the bottom is almost impossible; in 35 years he knows nobody who does it.</li><li><span class="dot" style="background:#93711b;"></span>Evidence: most traders lose; the highest-profit brokerage customers are dead ones; Paul Tudor Jones, Louis Bacon and Stan Druckenmiller are 'five-sigma talents' who also earned asset-management fees. The crypto fortunes belong to people who did nothing.</li><li><span class="dot" style="background:#93711b;"></span>Sizing logic: if the thesis hasn't changed and tomorrow is more digital than today, a 60-<b>80%</b> drawdown is a chance to add; he lives off salary and income so he doesn't need to sell.</li><li><span class="dot" style="background:#93711b;"></span>Framing: 'humanity's pension plan'; trading burns mental and emotional energy, so hold Bitcoin and spend energy on AI.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Method: buy at 1-2 standard deviations oversold on the log-regression channel; sell only into 2-sigma overbought, mostly for lifestyle spending; do nothing in the middle. It implies trading about 2-3 times in five years.</li><li><span class="dot" style="background:#8a6918;"></span>Why not trade: selling 25-<b>50%</b> at the top and re-buying at the bottom is almost impossible; in 35 years he knows nobody who does it.</li><li><span class="dot" style="background:#8a6918;"></span>Evidence: most traders lose; the highest-profit brokerage customers are dead ones; Paul Tudor Jones, Louis Bacon and Stan Druckenmiller are 'five-sigma talents' who also earned asset-management fees. The crypto fortunes belong to people who did nothing.</li><li><span class="dot" style="background:#8a6918;"></span>Sizing logic: if the thesis hasn't changed and tomorrow is more digital than today, a 60-<b>80%</b> drawdown is a chance to add; he lives off salary and income so he doesn't need to sell.</li><li><span class="dot" style="background:#8a6918;"></span>Framing: 'humanity's pension plan'; trading burns mental and emotional energy, so hold Bitcoin and spend energy on AI.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Just buy the f***ing dip, you idiot.&#8221;<cite>— Raoul Pal (quoting the viral cartoon)</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Just buy the f***ing dip, you idiot.&#8221;<cite>— Raoul Pal (quoting the viral cartoon)</cite></div>
       
       
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

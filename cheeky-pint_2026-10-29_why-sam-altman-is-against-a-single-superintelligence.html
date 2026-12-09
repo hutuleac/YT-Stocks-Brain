@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="php-week-cyber">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">PHP WEEK — DAY ONE 'BETTER THAN EXPECTED'</span><span class="ttag">software</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">PHP week: models are finding vulnerabilities everywhere, and the fix is new architectures</h2>
+  <h2 style="border-left:4px solid #8a6918;">PHP week: models are finding vulnerabilities everywhere, and the fix is new architectures</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Altman expects far more serious vulnerabilities than even pessimists assume, because models keep improving and nobody had pointed them at all the code on the internet.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Collison: the durable fix is changing architectures, not just patching — Altman: a new generation of startups is building a whole new stack, which 'would have seemed insane two years ago'.</li><li><span class="dot" style="background:#93711b;"></span>Open question: rewrite PHP codebases in Rust or upgrade them — and does the global software upgrade mean huge consulting work for Infosys and peers?</li><li><span class="dot" style="background:#93711b;"></span>Day one of PHP week 'went much better than I expected': companies took apps offline for an hour to scan, patch and redeploy — Altman won't declare victory.</li><li><span class="dot" style="background:#93711b;"></span>Cyber experts no longer trust their threat models — if AI finds deep novel <b>hardware</b> bugs relying on unknown physics, core assumptions break.</li><li><span class="dot" style="background:#93711b;"></span>On the cyber-RL 'SNL thing' (we urge you to urge us to stop): Altman concedes the field hasn't explained 'why we think all of the potential downside of this technology is worth it'.</li><li><span class="dot" style="background:#93711b;"></span>His answer is iterative deployment — unpopular with the AI safety community — and avoiding a 'capability overhang'; 'the prevented exploits do not' get headlines.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Collison: the durable fix is changing architectures, not just patching — Altman: a new generation of startups is building a whole new stack, which 'would have seemed insane two years ago'.</li><li><span class="dot" style="background:#8a6918;"></span>Open question: rewrite PHP codebases in Rust or upgrade them — and does the global software upgrade mean huge consulting work for Infosys and peers?</li><li><span class="dot" style="background:#8a6918;"></span>Day one of PHP week 'went much better than I expected': companies took apps offline for an hour to scan, patch and redeploy — Altman won't declare victory.</li><li><span class="dot" style="background:#8a6918;"></span>Cyber experts no longer trust their threat models — if AI finds deep novel <b>hardware</b> bugs relying on unknown physics, core assumptions break.</li><li><span class="dot" style="background:#8a6918;"></span>On the cyber-RL 'SNL thing' (we urge you to urge us to stop): Altman concedes the field hasn't explained 'why we think all of the potential downside of this technology is worth it'.</li><li><span class="dot" style="background:#8a6918;"></span>His answer is iterative deployment — unpopular with the AI safety community — and avoiding a 'capability overhang'; 'the prevented exploits do not' get headlines.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;You're not going to just sit and get a basic income and have a bunch of people sitting in a few square miles of San Francisco make all the decisions about the future.&#8221;<cite>— Sam Altman</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Infosys (INFY)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Collison asks if the global software upgrade means a consulting boom for IT services firms</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Altman runs the lab whose models both found the vulnerabilities and are being used to patch them; he hedges that 'some bad things are going to happen'.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;You're not going to just sit and get a basic income and have a bunch of people sitting in a few square miles of San Francisco make all the decisions about the future.&#8221;<cite>— Sam Altman</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Infosys (INFY)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Collison asks if the global software upgrade means a consulting boom for IT services firms</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Altman runs the lab whose models both found the vulnerabilities and are being used to patch them; he hedges that 'some bad things are going to happen'.</div></div>
     </div>
   </div>
 </section>
@@ -184,7 +193,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;I would much rather intuitively have a trillion AIs of slightly superhuman intelligence join society than one AI of 1 trillion IQ join society.&#8221;<cite>— Sam Altman</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Altman frames this as a direction 'we have to push for', not where the field is headed by default.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Altman frames this as a direction 'we have to push for', not where the field is headed by default.</div></div>
     </div>
   </div>
 </section>
@@ -202,27 +211,27 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;It's actually slightly bad to be high on the token leaderboard.&#8221;<cite>— Sam Altman</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Altman's company; ~$10M Navier-Stokes proof, 700+ proofs, internal compute latitude</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Altman says OpenAI holds unpublished results and is still deciding how to release discoveries without upending the fields that produced them.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Altman's company; ~$10M Navier-Stokes proof, 700+ proofs, internal compute latitude</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Altman says OpenAI holds unpublished results and is still deciding how to release discoveries without upending the fields that produced them.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="compute-supply-chain">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">MEMORY PRICES HIGH · SUPPLY RESPONSE LAGGING</span><span class="ttag">semis</span><span class="ttag">ai-infra</span><span class="ttag">energy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">The invisible hand is failing: memory, the $70B gigawatt and self-replicating data centers</h2>
+  <h2 style="border-left:4px solid #8a6918;">The invisible hand is failing: memory, the $70B gigawatt and self-replicating data centers</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Altman argues high prices aren't pulling in enough supply because memory makers remember their busts, and that per-gigawatt costs must fall sharply.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Expect irrational exuberance and busts, glut and shortage — but demand for capable, cheap enough models 'only goes one way'.</li><li><span class="dot" style="background:#93711b;"></span>OpenAI's response: its own chip (strong intelligence per watt), learning to build data centers, and a robotics program aimed at building data centers — <b>self-replicating data centers</b> as 'the real RSI'.</li><li><span class="dot" style="background:#93711b;"></span>Data centers are permitting- and component-bottlenecked; robots could make more components eventually.</li><li><span class="dot" style="background:#93711b;"></span>DRAM history: invest <b>$20B</b> of capex to make $19B, near-bankruptcies — now each maker is heading to ~$100B free cash flow a year, yet capex stays conservative.</li><li><span class="dot" style="background:#93711b;"></span>Collison: Intel could get back into memory 'as is tradition'. Altman: local inference wastes scarce DRAM sitting idle in PCs ~<b>95%</b> of the time; cloud utilization matters.</li><li><span class="dot" style="background:#93711b;"></span>Supply responses so far: turbines, batteries, concrete, steel and industrial-robot actuators — 'not the humanoid fake demos'. OpenAI selling its chip could be another.</li><li><span class="dot" style="background:#93711b;"></span>Chip design is 'a great problem for AI'; lithography is known by 'one company on Earth'.</li><li><span class="dot" style="background:#93711b;"></span>Cost per gigawatt is ~<b>$70B</b> over five-year TCO; Altman wants $20B with 10x better performance a year — that needs cheaper energy and compressed margin stacking, not just zero profits.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Expect irrational exuberance and busts, glut and shortage — but demand for capable, cheap enough models 'only goes one way'.</li><li><span class="dot" style="background:#8a6918;"></span>OpenAI's response: its own chip (strong intelligence per watt), learning to build data centers, and a robotics program aimed at building data centers — <b>self-replicating data centers</b> as 'the real RSI'.</li><li><span class="dot" style="background:#8a6918;"></span>Data centers are permitting- and component-bottlenecked; robots could make more components eventually.</li><li><span class="dot" style="background:#8a6918;"></span>DRAM history: invest <b>$20B</b> of capex to make $19B, near-bankruptcies — now each maker is heading to ~$100B free cash flow a year, yet capex stays conservative.</li><li><span class="dot" style="background:#8a6918;"></span>Collison: Intel could get back into memory 'as is tradition'. Altman: local inference wastes scarce DRAM sitting idle in PCs ~<b>95%</b> of the time; cloud utilization matters.</li><li><span class="dot" style="background:#8a6918;"></span>Supply responses so far: turbines, batteries, concrete, steel and industrial-robot actuators — 'not the humanoid fake demos'. OpenAI selling its chip could be another.</li><li><span class="dot" style="background:#8a6918;"></span>Chip design is 'a great problem for AI'; lithography is known by 'one company on Earth'.</li><li><span class="dot" style="background:#8a6918;"></span>Cost per gigawatt is ~<b>$70B</b> over five-year TCO; Altman wants $20B with 10x better performance a year — that needs cheaper energy and compressed margin stacking, not just zero profits.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I think the invisible hand is failing right now.&#8221;<cite>— Sam Altman</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Intel (INTC)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Collison suggests it could re-enter memory production</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">OpenAI is the largest buyer pressing for a compute glut — falling input costs serve its margins directly.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I think the invisible hand is failing right now.&#8221;<cite>— Sam Altman</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Intel (INTC)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Collison suggests it could re-enter memory production</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">OpenAI is the largest buyer pressing for a compute glut — falling input costs serve its margins directly.</div></div>
     </div>
   </div>
 </section>
@@ -240,8 +249,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;I think there are more companies with the problem of not using enough AI rather than using too much AI.&#8221;<cite>— Sam Altman</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Stripe<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>~1% of OpEx on tokens, expected to rise to 5-20%</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Altman flags his own bias: 'I'm really talking about my book here'.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Stripe<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>~1% of OpEx on tokens, expected to rise to 5-20%</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Altman flags his own bias: 'I'm really talking about my book here'.</div></div>
     </div>
   </div>
 </section>
@@ -259,8 +268,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;your defensibility probably did not come from your ability to put together HTML.&#8221;<cite>— John Collison</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Altman: 'in a great place' if commerce goes agentic, thanks to fulfillment</span></div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>App Store analogy for businesses fearing loss of the customer relationship</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Both have a stake: Altman runs the chat app businesses would be ceding to ('I have a bias here'), and Stripe processes agentic payments.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Altman: 'in a great place' if commerce goes agentic, thanks to fulfillment</span></div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>App Store analogy for businesses fearing loss of the customer relationship</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Both have a stake: Altman runs the chat app businesses would be ceding to ('I have a bias here'), and Stripe processes agentic payments.</div></div>
     </div>
   </div>
 </section>
@@ -284,6 +293,7 @@ html.dark .namechip .stance{color:#fff;}
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="physics-consciousness-priors">
   <div class="theme-badgerow">
     <span class="badge" style="background:#65695f;">Speculative</span>
@@ -165,7 +174,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;I don't think this is a real issue.&#8221;<cite>— Alex Wissner-Gross, on whether human training-data bias will limit AI's scientific discovery</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">This is Alex's own confident framing of frontier AI-research debates that are genuinely unresolved in the field — he says himself that even defining "consciousness" rigorously enough to answer the question is likely 5+ years away.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">This is Alex's own confident framing of frontier AI-research debates that are genuinely unresolved in the field — he says himself that even defining "consciousness" rigorously enough to answer the question is likely 5+ years away.</div></div>
     </div>
   </div>
 </section>
@@ -184,21 +193,21 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;I am 100% sure that the compute substrate is going to move to photonics.&#8221;<cite>— Dave Blundin</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Both the 18-months-to-2-years architecture timeline and the 10-year post-fusion call are personal estimates offered live on the show, not published research.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Both the 18-months-to-2-years architecture timeline and the 10-year post-fusion call are personal estimates offered live on the show, not published research.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="bci-disability">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Recommendation</span>
+    <span class="badge" style="background:#8a6918;">Recommendation</span>
     <span class="theme-status"></span><span class="ttag">health</span><span class="ttag">dev-workflow</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">BCI as the near-term unlock for disability — and eventually for everyone</h2>
+  <h2 style="border-left:4px solid #8a6918;">BCI as the near-term unlock for disability — and eventually for everyone</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Two separate callers — one asking about cognitive "bandwidth," one asking about disability services — both got steered toward brain-computer interfaces as the answer.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Peter frames two coming "interfaces": (1) a personal AI that filters and summarizes information better than a person can for themselves, and (2) <b>BCI</b> — feeding pre-formed concepts (his example: the idea of a rabbit) directly into the brain rather than through language.</li><li><span class="dot" style="background:#93711b;"></span>Peter discloses he is an investor/adviser to <b>three BCI companies</b> and says Ray Kurzweil personally introduced him to a fourth; he cites the brain's roughly 100 trillion synaptic connections / 100 billion neurons as the ceiling BCI is meant to extend, via what he calls a "third corpus callosum."</li><li><span class="dot" style="background:#93711b;"></span>Alex and Salim expect BCI, full-dive VR, and human/non-human uploading to all <b>coexist</b> over the next few years rather than one replacing the others.</li><li><span class="dot" style="background:#93711b;"></span>On disability (caller Rod, a retired psychiatric social worker): Alex tells the story of an MIT fraternity brother who broke his neck and became quadriplegic, typing with a pencil held in his mouth — Alex says AI today would let him build his own fully independent communication environment using only eyes and face.</li><li><span class="dot" style="background:#93711b;"></span>Alex separately flags MIT's <b>H2O for Human</b> program as prior work on BCI for both disability and general human augmentation, and argues the exact same innovations enabling disability treatments (easier to get regulatory approval for) will spill over into augmentation for people without disabilities.</li><li><span class="dot" style="background:#93711b;"></span>Peter's framing for anyone dealing with a genetic, medical, or neurodegenerative condition in their life: "there's no better time ever to be alive than now to have a chance to deal with it, potentially cure it, or at least augment."</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Peter frames two coming "interfaces": (1) a personal AI that filters and summarizes information better than a person can for themselves, and (2) <b>BCI</b> — feeding pre-formed concepts (his example: the idea of a rabbit) directly into the brain rather than through language.</li><li><span class="dot" style="background:#8a6918;"></span>Peter discloses he is an investor/adviser to <b>three BCI companies</b> and says Ray Kurzweil personally introduced him to a fourth; he cites the brain's roughly 100 trillion synaptic connections / 100 billion neurons as the ceiling BCI is meant to extend, via what he calls a "third corpus callosum."</li><li><span class="dot" style="background:#8a6918;"></span>Alex and Salim expect BCI, full-dive VR, and human/non-human uploading to all <b>coexist</b> over the next few years rather than one replacing the others.</li><li><span class="dot" style="background:#8a6918;"></span>On disability (caller Rod, a retired psychiatric social worker): Alex tells the story of an MIT fraternity brother who broke his neck and became quadriplegic, typing with a pencil held in his mouth — Alex says AI today would let him build his own fully independent communication environment using only eyes and face.</li><li><span class="dot" style="background:#8a6918;"></span>Alex separately flags MIT's <b>H2O for Human</b> program as prior work on BCI for both disability and general human augmentation, and argues the exact same innovations enabling disability treatments (easier to get regulatory approval for) will spill over into augmentation for people without disabilities.</li><li><span class="dot" style="background:#8a6918;"></span>Peter's framing for anyone dealing with a genetic, medical, or neurodegenerative condition in their life: "there's no better time ever to be alive than now to have a chance to deal with it, potentially cure it, or at least augment."</li></ul>
     </div>
     <div class="theme-side">
       
@@ -210,17 +219,17 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="ai-era-playbook">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Recommendation</span>
+    <span class="badge" style="background:#8a6918;">Recommendation</span>
     <span class="theme-status"></span><span class="ttag">career</span><span class="ttag">dev-workflow</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">The AI-era playbook: sell your data, fund your hardware startup, reinvent mid-career</h2>
+  <h2 style="border-left:4px solid #8a6918;">The AI-era playbook: sell your data, fund your hardware startup, reinvent mid-career</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Three very different callers — a civil engineer, an 18-year-old drone founder, and a mid-career Midwest professional — got the same underlying advice: package what you have and make it trivially easy for someone else to say yes.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span><b>Selling proprietary data to AI labs</b> (caller John, 40-year civil engineer with 30 years of full project records): Dave says labs including Mero, Scale, and OpenAI are actively writing <b>$5-10M+ checks</b> to buy corporate data archives outright — but a <i>conversation</i> is more expensive for them than a check, so package the data as a due-diligence deal with your own price attached; they won't have time to negotiate and will just accept a confident number.</li><li><span class="dot" style="background:#93711b;"></span>Dave's anecdote for getting past the wall of silence at a lab: <b>Kevin Weil</b> (former OpenAI chief product officer) interviewed there, got no callback for weeks, assumed he'd been passed over — then ran into Sam Altman on the street, who told him "just show up... it's chaos." Dave's takeaway: physically go to San Francisco and meet the person doing acquisitions face to face; a coffee-shop meeting massively raises the odds of a deal.</li><li><span class="dot" style="background:#93711b;"></span><b>Funding hardware as a young founder</b> (caller Pierce, 18, building autonomous construction drones): Dave says VCs are newly serious about hardware and now expect <b>bigger checks</b> and a fully gelled 2-3-person founding team going in; he'd pair Pierce with an industry co-investor (his own example: a real-estate/hotel owner interested in construction automation) rather than raise alone. His framing advice: think of yourself as "an intelligence company whose products happen to have atoms," not a hardware company.</li><li><span class="dot" style="background:#93711b;"></span>Dave's fallback path for a founder who can't assemble that syndicate: join an existing funded rocket or drone company for 6-9 months to build a track record, then spin out.</li><li><span class="dot" style="background:#93711b;"></span><b>Mid-career reinvention without quitting your job</b> (caller Matt, Indiana): Dave's advice is to "build your own Skippy" (a personal AI agent) and hack on small AI-driven revenue ideas at night; he expects <b>10-100 franchise-style opportunities</b> this year specifically designed by AI labs for non-technical people to plug into. He also cites Drew Houston's line — "you become the average of the five people you spend the most time with" — as a reason to deliberately build a circle of 4-5 peers online around this, not just locally.</li><li><span class="dot" style="background:#93711b;"></span>Concrete tools named: <b>mercor.com</b>, where you describe your domain expertise and the system tells you its market value; and, for a caller building a glamping resort business, Dave suggests using new models (Fable 5.1 or Astra) to "vibe up" a customer-facing app in a day rather than hiring a developer.</li><li><span class="dot" style="background:#93711b;"></span>Salim's advice to a caller worried Australia is falling behind in AI: don't worry — being outside the US/Europe/Japan means you skip "unlearning 50 years of Harvard MBA thinking," and he recommends deliberately blocking off 10-<b>20%</b> of unscheduled time for experimentation, since "if you wait till you have spare time, you'll never catch up."</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span><b>Selling proprietary data to AI labs</b> (caller John, 40-year civil engineer with 30 years of full project records): Dave says labs including Mero, Scale, and OpenAI are actively writing <b>$5-10M+ checks</b> to buy corporate data archives outright — but a <i>conversation</i> is more expensive for them than a check, so package the data as a due-diligence deal with your own price attached; they won't have time to negotiate and will just accept a confident number.</li><li><span class="dot" style="background:#8a6918;"></span>Dave's anecdote for getting past the wall of silence at a lab: <b>Kevin Weil</b> (former OpenAI chief product officer) interviewed there, got no callback for weeks, assumed he'd been passed over — then ran into Sam Altman on the street, who told him "just show up... it's chaos." Dave's takeaway: physically go to San Francisco and meet the person doing acquisitions face to face; a coffee-shop meeting massively raises the odds of a deal.</li><li><span class="dot" style="background:#8a6918;"></span><b>Funding hardware as a young founder</b> (caller Pierce, 18, building autonomous construction drones): Dave says VCs are newly serious about hardware and now expect <b>bigger checks</b> and a fully gelled 2-3-person founding team going in; he'd pair Pierce with an industry co-investor (his own example: a real-estate/hotel owner interested in construction automation) rather than raise alone. His framing advice: think of yourself as "an intelligence company whose products happen to have atoms," not a hardware company.</li><li><span class="dot" style="background:#8a6918;"></span>Dave's fallback path for a founder who can't assemble that syndicate: join an existing funded rocket or drone company for 6-9 months to build a track record, then spin out.</li><li><span class="dot" style="background:#8a6918;"></span><b>Mid-career reinvention without quitting your job</b> (caller Matt, Indiana): Dave's advice is to "build your own Skippy" (a personal AI agent) and hack on small AI-driven revenue ideas at night; he expects <b>10-100 franchise-style opportunities</b> this year specifically designed by AI labs for non-technical people to plug into. He also cites Drew Houston's line — "you become the average of the five people you spend the most time with" — as a reason to deliberately build a circle of 4-5 peers online around this, not just locally.</li><li><span class="dot" style="background:#8a6918;"></span>Concrete tools named: <b>mercor.com</b>, where you describe your domain expertise and the system tells you its market value; and, for a caller building a glamping resort business, Dave suggests using new models (Fable 5.1 or Astra) to "vibe up" a customer-facing app in a day rather than hiring a developer.</li><li><span class="dot" style="background:#8a6918;"></span>Salim's advice to a caller worried Australia is falling behind in AI: don't worry — being outside the US/Europe/Japan means you skip "unlearning 50 years of Harvard MBA thinking," and he recommends deliberately blocking off 10-<b>20%</b> of unscheduled time for experimentation, since "if you wait till you have spare time, you'll never catch up."</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Having a conversation is much more expensive than writing the check.&#8221;<cite>— Dave Blundin</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Having a conversation is much more expensive than writing the check.&#8221;<cite>— Dave Blundin</cite></div>
       
       
     </div>
@@ -241,30 +250,31 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;I am deathly concerned that we will overregulate our way into losing a superintelligence race with China.&#8221;<cite>— Alex Wissner-Gross</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">This is Alex's personal policy stance, stated directly to a caller who works in tech regulation — it's a minority position relative to most public AI-safety commentary and is presented here without a counter-voice from the panel.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">This is Alex's personal policy stance, stated directly to a caller who works in tech regulation — it's a minority position relative to most public AI-safety commentary and is presented here without a counter-voice from the panel.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="institutions-education-collapse">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Structural critique</span>
+    <span class="badge" style="background:#8a6918;">Structural critique</span>
     <span class="theme-status"></span><span class="ttag">policy</span><span class="ttag">career</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Institutions are breaking before abundance arrives, and school hasn't noticed yet</h2>
+  <h2 style="border-left:4px solid #8a6918;">Institutions are breaking before abundance arrives, and school hasn't noticed yet</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Two callers — one worried about a coming "period of pain," one horrified that kindergarten classrooms look unchanged since the 1960s — got tied together into one thesis: the old institutions can't survive this many simultaneous shocks, and education is the clearest example.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Peter's framework: roughly <b>50 core institutions</b> run the world (healthcare, education, law, IP, democracy), and none of them can survive what he calls <b>~20 simultaneous "Gutenberg moments"</b> — AI plus life-extension plus other shifts hitting at once — without being rebuilt from scarcity-era assumptions to abundance-era ones.</li><li><span class="dot" style="background:#93711b;"></span>Peter's own uncertainty window: this turbulent period started roughly 5-10 years ago and he expects it to run <b>another 10-20 years</b>, with the explicit open question being whether society can minimize how deep the "trough" gets.</li><li><span class="dot" style="background:#93711b;"></span>Dave separately flags a <b>2-8 year window of civil-unrest risk</b>, driven by his read that most revolutions come from young men who are angry about jobs, family formation, or cost of living — not necessarily rationally connected to AI itself — a thesis he says he wrote up on Substack.</li><li><span class="dot" style="background:#93711b;"></span>Historical parallels offered as reassurance this pattern isn't new: the Cuban Missile Crisis/duck-and-cover era, FDR's "only thing we have to fear is fear itself," and 1500s panic over the printing press (feared to destroy memory, spread misinformation, and corrupt the young) — Salim: "same pattern, every single time we have major technological change."</li><li><span class="dot" style="background:#93711b;"></span>On education (caller Patrick, a classroom educator): Salim says schools are still run on a 19th-century model, and the core problem is an "impedance mismatch" — a child with AI can learn in an hour what takes a full day in a classroom. His fix: stop training kids for <b>supply-side</b> careers (doctor, lawyer, engineer) chosen before demand exists, and instead start from a problem they care about (a <i>massive transformative purpose</i>), then backfill skills plus what he calls the <b>21st-century "six C's."</b></li><li><span class="dot" style="background:#93711b;"></span>Peter points to <b>TKS.world</b> (an overlay program for ages 13-18 he's personally involved with) and <b>Alpha School</b> (built by his friend McKenzie Price) as existing models doing this now, and cites Mark Twain — "there are two important days in your life: the day you were born, and the day you find out why" — as the guiding idea.</li><li><span class="dot" style="background:#93711b;"></span>Salim ties this to Immad Mostaque's "sovereign agent" concept, floating whether every child should get their own persistent AI agent from age five — Peter calls this "the Young Primer" and points to Neal Stephenson's <i>Diamond Age</i> as the source vision; Salim's own EXO community (~50,000 people) is described as an early attempt at organizing people for this institutional transition, functioning like "a peace corps for the world."</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Peter's framework: roughly <b>50 core institutions</b> run the world (healthcare, education, law, IP, democracy), and none of them can survive what he calls <b>~20 simultaneous "Gutenberg moments"</b> — AI plus life-extension plus other shifts hitting at once — without being rebuilt from scarcity-era assumptions to abundance-era ones.</li><li><span class="dot" style="background:#8a6918;"></span>Peter's own uncertainty window: this turbulent period started roughly 5-10 years ago and he expects it to run <b>another 10-20 years</b>, with the explicit open question being whether society can minimize how deep the "trough" gets.</li><li><span class="dot" style="background:#8a6918;"></span>Dave separately flags a <b>2-8 year window of civil-unrest risk</b>, driven by his read that most revolutions come from young men who are angry about jobs, family formation, or cost of living — not necessarily rationally connected to AI itself — a thesis he says he wrote up on Substack.</li><li><span class="dot" style="background:#8a6918;"></span>Historical parallels offered as reassurance this pattern isn't new: the Cuban Missile Crisis/duck-and-cover era, FDR's "only thing we have to fear is fear itself," and 1500s panic over the printing press (feared to destroy memory, spread misinformation, and corrupt the young) — Salim: "same pattern, every single time we have major technological change."</li><li><span class="dot" style="background:#8a6918;"></span>On education (caller Patrick, a classroom educator): Salim says schools are still run on a 19th-century model, and the core problem is an "impedance mismatch" — a child with AI can learn in an hour what takes a full day in a classroom. His fix: stop training kids for <b>supply-side</b> careers (doctor, lawyer, engineer) chosen before demand exists, and instead start from a problem they care about (a <i>massive transformative purpose</i>), then backfill skills plus what he calls the <b>21st-century "six C's."</b></li><li><span class="dot" style="background:#8a6918;"></span>Peter points to <b>TKS.world</b> (an overlay program for ages 13-18 he's personally involved with) and <b>Alpha School</b> (built by his friend McKenzie Price) as existing models doing this now, and cites Mark Twain — "there are two important days in your life: the day you were born, and the day you find out why" — as the guiding idea.</li><li><span class="dot" style="background:#8a6918;"></span>Salim ties this to Immad Mostaque's "sovereign agent" concept, floating whether every child should get their own persistent AI agent from age five — Peter calls this "the Young Primer" and points to Neal Stephenson's <i>Diamond Age</i> as the source vision; Salim's own EXO community (~50,000 people) is described as an early attempt at organizing people for this institutional transition, functioning like "a peace corps for the world."</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;A child with an AI today in an hour can learn what they could learn sitting in a classroom for the whole day. That impedance mismatch will break the existing system.&#8221;<cite>— Salim Ismail</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;A child with an AI today in an hour can learn what they could learn sitting in a classroom for the whole day. That impedance mismatch will break the existing system.&#8221;<cite>— Salim Ismail</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The 10-20 year and 2-8 year windows are Peter and Dave's own working estimates, offered live rather than modeled forecasts.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The 10-20 year and 2-8 year windows are Peter and Dave's own working estimates, offered live rather than modeled forecasts.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

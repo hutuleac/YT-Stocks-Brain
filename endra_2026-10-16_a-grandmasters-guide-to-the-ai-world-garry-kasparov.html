@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,57 +159,58 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="deep-blue-doomsaying">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Counterintuitive take</span>
+    <span class="badge" style="background:#8a6918;">Counterintuitive take</span>
     <span class="theme-status">DEEP BLUE, 30 YEARS ON</span><span class="ttag">mindset</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Deep Blue was no intelligence, and doom is a business model</h2>
+  <h2 style="border-left:4px solid #8a6918;">Deep Blue was no intelligence, and doom is a business model</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Kasparov treats both the 'brain's last stand' story and the end-of-the-world story as mythology with a payoff for the teller.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>He won the first match in Philadelphia (1996) and lost the 1997 rematch; IBM turned down his demand for a rubber match, which he first saw as a curse and now calls a blessing.</li><li><span class="dot" style="background:#93711b;"></span>Deep Blue was about IBM's parallel processors, with chess as a model; its play quality is far below a chess engine on a phone today.</li><li><span class="dot" style="background:#93711b;"></span>Technology didn't kill chess: hundreds of millions now play, and anyone can follow top games with an engine saying good move or blunder, though the mystery is gone.</li><li><span class="dot" style="background:#93711b;"></span>Behind any doomsaying, even from the best experts and top managers, he sees a profit interest or an attempt to keep the situation under control.</li><li><span class="dot" style="background:#93711b;"></span>Trying to stop AI is like a genie left out of the bottle ages ago; he calls attempts to play on natural fear of the unknown unfair.</li><li><span class="dot" style="background:#93711b;"></span>AGI and superintelligence: he doesn't know what AGI is, and thinks the terms exist to paralyze minds.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>He won the first match in Philadelphia (1996) and lost the 1997 rematch; IBM turned down his demand for a rubber match, which he first saw as a curse and now calls a blessing.</li><li><span class="dot" style="background:#8a6918;"></span>Deep Blue was about IBM's parallel processors, with chess as a model; its play quality is far below a chess engine on a phone today.</li><li><span class="dot" style="background:#8a6918;"></span>Technology didn't kill chess: hundreds of millions now play, and anyone can follow top games with an engine saying good move or blunder, though the mystery is gone.</li><li><span class="dot" style="background:#8a6918;"></span>Behind any doomsaying, even from the best experts and top managers, he sees a profit interest or an attempt to keep the situation under control.</li><li><span class="dot" style="background:#8a6918;"></span>Trying to stop AI is like a genie left out of the bottle ages ago; he calls attempts to play on natural fear of the unknown unfair.</li><li><span class="dot" style="background:#8a6918;"></span>AGI and superintelligence: he doesn't know what AGI is, and thinks the terms exist to paralyze minds.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Deep Blue and I keep saying that it was not intelligent, it was as intelligent as your alarm clock.&#8221;<cite>— Garry Kasparov</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Deep Blue and I keep saying that it was not intelligent, it was as intelligent as your alarm clock.&#8221;<cite>— Garry Kasparov</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">His public role since the match is the humans-working-with-computers view, which he says the loss gave him credibility to argue.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">His public role since the match is the humans-working-with-computers view, which he says the loss gave him credibility to argue.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="free-world-strategy">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Structural critique</span>
+    <span class="badge" style="background:#8a6918;">Structural critique</span>
     <span class="theme-status">STRATEGY GAP</span><span class="ttag">geopolitics</span><span class="ttag">policy</span><span class="ttag">semis</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">The free world leads AI but has no strategy; regulation hands rivals an edge</h2>
+  <h2 style="border-left:4px solid #8a6918;">The free world leads AI but has no strategy; regulation hands rivals an edge</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">He says dangerous and uncontrollable is a fact to respond to, not a reason to slow down.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>AI misuse by bad actors is 'a big risk' we should discuss, and unlike nukes (reactors, billions, scientists) it only needs data to be transferred.</li><li><span class="dot" style="background:#93711b;"></span>China is good at copying and offers free tools to the global south; controlling AI in Europe or the US gives enemies an unfair advantage.</li><li><span class="dot" style="background:#93711b;"></span>His analogy: if it's raining you can complain about climate change or buy an umbrella.</li><li><span class="dot" style="background:#93711b;"></span>Edge still stands: America has the most potent research and production, and chips come from Taiwan, a small democratic Chinese nation, not mainland China.</li><li><span class="dot" style="background:#93711b;"></span>Why free societies win: getting one Google may need 1,000 failures, and centralized systems narrow the field instead of tolerating mistakes.</li><li><span class="dot" style="background:#93711b;"></span>He suggests a nuclear-deterrence-style approach where aggressors know the damage they'd face; the gap is strategy at society level, not just big-corporation level.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>AI misuse by bad actors is 'a big risk' we should discuss, and unlike nukes (reactors, billions, scientists) it only needs data to be transferred.</li><li><span class="dot" style="background:#8a6918;"></span>China is good at copying and offers free tools to the global south; controlling AI in Europe or the US gives enemies an unfair advantage.</li><li><span class="dot" style="background:#8a6918;"></span>His analogy: if it's raining you can complain about climate change or buy an umbrella.</li><li><span class="dot" style="background:#8a6918;"></span>Edge still stands: America has the most potent research and production, and chips come from Taiwan, a small democratic Chinese nation, not mainland China.</li><li><span class="dot" style="background:#8a6918;"></span>Why free societies win: getting one Google may need 1,000 failures, and centralized systems narrow the field instead of tolerating mistakes.</li><li><span class="dot" style="background:#8a6918;"></span>He suggests a nuclear-deterrence-style approach where aggressors know the damage they'd face; the gap is strategy at society level, not just big-corporation level.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;while China has a strategy, while Putin has a strategy, we don't.&#8221;<cite>— Garry Kasparov</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;while China has a strategy, while Putin has a strategy, we don't.&#8221;<cite>— Garry Kasparov</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">He is a prominent Putin opponent and says so; his framing is explicitly ideological (free vs unfree world).</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He is a prominent Putin opponent and says so; his framing is explicitly ideological (free vs unfree world).</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="progress-means-pain">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Principle</span>
+    <span class="badge" style="background:#8a6918;">Principle</span>
     <span class="theme-status">AUTOMATION AND JOBS</span><span class="ttag">career</span><span class="ttag">policy</span><span class="ttag">mindset</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Progress means pain: automation, Luddites and the humanity-level view</h2>
+  <h2 style="border-left:4px solid #8a6918;">Progress means pain: automation, Luddites and the humanity-level view</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Every technological revolution leaves people behind, and the job is to bring them in, not pretend there is a win-win.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>The Luddite debate in early 19th-century Britain: Lord Byron's maiden speech in the House of Lords in March 1812 was the most powerful speech against the machines.</li><li><span class="dot" style="background:#93711b;"></span>He calls 'we can move forward without the pain' a leftist fantasy, yet says he doesn't dismiss lost jobs.</li><li><span class="dot" style="background:#93711b;"></span>Society moved from agriculture to cities to offshored manufacturing; now white-collar jobs in places like America or Sweden are threatened.</li><li><span class="dot" style="background:#93711b;"></span>Judge from humanity's view: cheap AI diagnostics could help millions in Africa and Asia who would otherwise be denied care.</li><li><span class="dot" style="background:#93711b;"></span>He doesn't name who should lead the AI debate, saying it is happening elsewhere and should be centralized.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>The Luddite debate in early 19th-century Britain: Lord Byron's maiden speech in the House of Lords in March 1812 was the most powerful speech against the machines.</li><li><span class="dot" style="background:#8a6918;"></span>He calls 'we can move forward without the pain' a leftist fantasy, yet says he doesn't dismiss lost jobs.</li><li><span class="dot" style="background:#8a6918;"></span>Society moved from agriculture to cities to offshored manufacturing; now white-collar jobs in places like America or Sweden are threatened.</li><li><span class="dot" style="background:#8a6918;"></span>Judge from humanity's view: cheap AI diagnostics could help millions in Africa and Asia who would otherwise be denied care.</li><li><span class="dot" style="background:#8a6918;"></span>He doesn't name who should lead the AI debate, saying it is happening elsewhere and should be centralized.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Progress means pain.&#8221;<cite>— Garry Kasparov</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Progress means pain.&#8221;<cite>— Garry Kasparov</cite></div>
       
       
     </div>
@@ -222,11 +231,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Asteroid-resource payoff is his belief from reading history, not a sourced forecast.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Asteroid-resource payoff is his belief from reading history, not a sourced forecast.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

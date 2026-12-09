@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="grokbot-caps">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">GROKBOT METERS JUMPED TO 100% OVER HALLOWEEN WEEKEND</span><span class="ttag">ai-infra</span><span class="ttag">software</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Flat-rate agent plans are breaking, and the panel says pay more</h2>
+  <h2 style="border-left:4px solid #8a6918;">Flat-rate agent plans are breaking, and the panel says pay more</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Always-on agents burn far more compute than subscription revenue covers, so labs are throttling and the panel expects higher prices.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Grokbot subscribers saw weekly usage meters hit 100%, some while bots sat idle; Musk said it was <b>not a glitch</b> and cost was unsustainable. Two weeks earlier on SpaceX's Q3 call he said he had never seen anything grow this fast.</li><li><span class="dot" style="background:#93711b;"></span>Anthropic and OpenAI have also pulled back from all-you-can-eat plans; Goldman Sachs limited Claude Code and GitHub Copilot to engineers only after a productivity and risk review, cutting off bankers and traders.</li><li><span class="dot" style="background:#93711b;"></span>Spend range: Garry Tan says <b>$100</b>-200K a year on tokens; Jason ~$40K a year for ~20 people (~$200 each) and claims $2M+ of software value; Nick runs 10-20 always-on agents and has spent $10-20K in a week; Peter Morales spent $100K in a couple of weeks building software.</li><li><span class="dot" style="background:#93711b;"></span>Willingness to pay: Jason <b>$1,000</b>/month; Mark Jeffrey $1,000 (now $200-300); Nick ~$500 personal. Jason's ladder: $200 plan at half today's token allowance, plus a $500 tier.</li><li><span class="dot" style="background:#93711b;"></span>Peter Morales's firm is moving staff to on-prem compute and self-hosted models, driven by token spend and the fear of a frontier price jump.</li><li><span class="dot" style="background:#93711b;"></span>Jason's analogy: the Uber/Lyft price war ran close to a decade before Uber's funding outlasted Lyft. With Anthropic and OpenAI going public, he expects pressure for a path to profitability.</li><li><span class="dot" style="background:#93711b;"></span>Jason's theory: Anthropic hasn't shipped its bot product because it is compute constrained and would hit the same all-you-can-eat wall.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Grokbot subscribers saw weekly usage meters hit 100%, some while bots sat idle; Musk said it was <b>not a glitch</b> and cost was unsustainable. Two weeks earlier on SpaceX's Q3 call he said he had never seen anything grow this fast.</li><li><span class="dot" style="background:#8a6918;"></span>Anthropic and OpenAI have also pulled back from all-you-can-eat plans; Goldman Sachs limited Claude Code and GitHub Copilot to engineers only after a productivity and risk review, cutting off bankers and traders.</li><li><span class="dot" style="background:#8a6918;"></span>Spend range: Garry Tan says <b>$100</b>-200K a year on tokens; Jason ~$40K a year for ~20 people (~$200 each) and claims $2M+ of software value; Nick runs 10-20 always-on agents and has spent $10-20K in a week; Peter Morales spent $100K in a couple of weeks building software.</li><li><span class="dot" style="background:#8a6918;"></span>Willingness to pay: Jason <b>$1,000</b>/month; Mark Jeffrey $1,000 (now $200-300); Nick ~$500 personal. Jason's ladder: $200 plan at half today's token allowance, plus a $500 tier.</li><li><span class="dot" style="background:#8a6918;"></span>Peter Morales's firm is moving staff to on-prem compute and self-hosted models, driven by token spend and the fear of a frontier price jump.</li><li><span class="dot" style="background:#8a6918;"></span>Jason's analogy: the Uber/Lyft price war ran close to a decade before Uber's funding outlasted Lyft. With Anthropic and OpenAI going public, he expects pressure for a path to profitability.</li><li><span class="dot" style="background:#8a6918;"></span>Jason's theory: Anthropic hasn't shipped its bot product because it is compute constrained and would hit the same all-you-can-eat wall.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;When you become unmetered on inference, you stop thinking about the meter, your behavior just changes.&#8221;<cite>— Jason Calacanis</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>xAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Grokbot maker; throttled usage after serving costs outran revenue</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Pulled back on unlimited plans; bot product reportedly in testing</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Also pulled back on all-you-can-eat plans</span></div><div class="namechip"><b>Goldman Sachs (GS)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Restricted Claude Code and GitHub Copilot to engineers</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Jason's firm spends on these tools and he is a consulting partner and investor in Stillcore Capital, whose Mark Jeffrey is on the panel.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;When you become unmetered on inference, you stop thinking about the meter, your behavior just changes.&#8221;<cite>— Jason Calacanis</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>xAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Grokbot maker; throttled usage after serving costs outran revenue</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Pulled back on unlimited plans; bot product reportedly in testing</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Also pulled back on all-you-can-eat plans</span></div><div class="namechip"><b>Goldman Sachs (GS)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Restricted Claude Code and GitHub Copilot to engineers</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Jason's firm spends on these tools and he is a consulting partner and investor in Stillcore Capital, whose Mark Jeffrey is on the panel.</div></div>
     </div>
   </div>
 </section>
@@ -184,7 +193,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bittensor (TAO)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Decentralized network where subnets earn token rewards for compute and inference</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Mark Jeffrey is a partner at Stillcore Capital, which invests in the Bittensor TAO ecosystem (128 subnets), and Jason is a consulting partner and investor there.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Mark Jeffrey is a partner at Stillcore Capital, which invests in the Bittensor TAO ecosystem (128 subnets), and Jason is a consulting partner and investor there.</div></div>
     </div>
   </div>
 </section>
@@ -202,7 +211,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;I think this mood can flip so hard so fast.&#8221;<cite>— Nick Harris</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>CoreWeave (CRWV)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Cited as shut out of the bond market; also Mark's cost comparison for Bittensor</span></div><div class="namechip"><b>Nebius (NBIS)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Shut out of bond market per WSJ</span></div><div class="namechip"><b>NScale<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Shut out of bond market per WSJ</span></div><div class="namechip"><b>Nvidia (NVDA), AMD (AMD), Intel (INTC), Dell (DELL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Fell in the Oct 30 chip selloff</span></div><div class="namechip"><b>Oracle (ORCL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Fell 8.8% on Monday</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Marketing $20B of bonds</span></div><div class="namechip"><b>Shopify (SHOP)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Sank on first revenue miss since 2022</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>CoreWeave (CRWV)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Cited as shut out of the bond market; also Mark's cost comparison for Bittensor</span></div><div class="namechip"><b>Nebius (NBIS)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Shut out of bond market per WSJ</span></div><div class="namechip"><b>NScale<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Shut out of bond market per WSJ</span></div><div class="namechip"><b>Nvidia (NVDA), AMD (AMD), Intel (INTC), Dell (DELL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Fell in the Oct 30 chip selloff</span></div><div class="namechip"><b>Oracle (ORCL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Fell 8.8% on Monday</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Marketing $20B of bonds</span></div><div class="namechip"><b>Shopify (SHOP)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Sank on first revenue miss since 2022</span></div></div>
       
     </div>
   </div>
@@ -210,19 +219,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="colossus-pricing">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">COLOSSUS ONE-AND-TWO BUILDOUT</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Colossus hits ~1.1M GPUs and the bill has to be recouped through pricing</h2>
+  <h2 style="border-left:4px solid #8a6918;">Colossus hits ~1.1M GPUs and the bill has to be recouped through pricing</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Jason says Musk told him the xAI buildout is far bigger than assumed, so prices must rise and tiered pricing will follow.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Per Jason's conversation with Musk (and a tweet): over a million GPUs, 1.11M chips, power from ~300 MW to ~1 GW, capital cost from <b>$13B</b> to $36B.</li><li><span class="dot" style="background:#93711b;"></span>Jason expects Google and Meta-style price discrimination: tweak value up for some users, give others free tiers and charge what each will pay, like an ad network.</li><li><span class="dot" style="background:#93711b;"></span>Peter Morales: not all tokens are equal. Heavyweight reasoning models trained on Colossus-class systems are for hard problems such as formal-methods proofs; a booking agent can run partly on a phone.</li><li><span class="dot" style="background:#93711b;"></span>Nick Harris: AI is improving as expected and breakthroughs should come soon; he cites Fields medalists saying they feel obsolete.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Per Jason's conversation with Musk (and a tweet): over a million GPUs, 1.11M chips, power from ~300 MW to ~1 GW, capital cost from <b>$13B</b> to $36B.</li><li><span class="dot" style="background:#8a6918;"></span>Jason expects Google and Meta-style price discrimination: tweak value up for some users, give others free tiers and charge what each will pay, like an ad network.</li><li><span class="dot" style="background:#8a6918;"></span>Peter Morales: not all tokens are equal. Heavyweight reasoning models trained on Colossus-class systems are for hard problems such as formal-methods proofs; a booking agent can run partly on a phone.</li><li><span class="dot" style="background:#8a6918;"></span>Nick Harris: AI is improving as expected and breakthroughs should come soon; he cites Fields medalists saying they feel obsolete.</li></ul>
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>xAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Colossus 1 and 2 buildout</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Jason is relaying a private conversation with Musk.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>xAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Colossus 1 and 2 buildout</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Jason is relaying a private conversation with Musk.</div></div>
     </div>
   </div>
 </section>
@@ -241,7 +250,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;same gigawatt data center you can train the model three times faster&#8221;<cite>— Nick Harris</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Light Matter<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · ships 2027</span></b><span>Photonic interconnect maker; partnerships with Nvidia and Qualcomm announced this year</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Nick Harris runs Light Matter, so the speed and throughput figures are the company's own.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Nick Harris runs Light Matter, so the speed and throughput figures are the company's own.</div></div>
     </div>
   </div>
 </section>
@@ -259,7 +268,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;It's going to be a very agentic Christmas over the break.&#8221;<cite>— Jason Calacanis</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Lovable<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Used by Jason's team to build internal dashboards</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Lovable<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Used by Jason's team to build internal dashboards</span></div></div>
       
     </div>
   </div>
@@ -267,23 +276,24 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="math-and-elections">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">ALLEGATION AND WASHINGTON POST REPORT</span><span class="ttag">policy</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">AI proof credit fight and chatbots sourcing election answers from AI-built sites</h2>
+  <h2 style="border-left:4px solid #8a6918;">AI proof credit fight and chatbots sourcing election answers from AI-built sites</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Two trust stories: a disputed claim that OpenAI front-ran mathematicians, and a Washington Post review showing chatbots lean on three small AI-built voter sites.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Mark Jeffrey's cynical telling: mathematicians were nearing a human-written Navier-Stokes proof with an AI product when OpenAI announced its computer solved it; the allegation is that it benefited from their prompts. Mark says it was messy and "who knows if it's true."</li><li><span class="dot" style="background:#93711b;"></span>Peter Morales relays Terence Tao: the age of heroes in mathematics is over. Nick Harris's counter: now superheroes. Domain experts' questions are their moat.</li><li><span class="dot" style="background:#93711b;"></span>WaPo review of thousands of chatbot answers: ChatGPT, Copilot and others lean on Ballot Brief, Smarter.vote and Decode the Vote. ChatGPT cited Ballot Brief in <b>22%</b> of election answers; Copilot in 75% (680,000+ referrals in 30 days).</li><li><span class="dot" style="background:#93711b;"></span>Ballot Brief had errors: it credited a senator with backing a bill passed before they took office and merged two California Robert Garcias into one profile.</li><li><span class="dot" style="background:#93711b;"></span>Gemini declined to answer 2024 election questions in the US and India, as shown by a Google announcement read on air.</li><li><span class="dot" style="background:#93711b;"></span>Prediction markets: a panelist speculates large money could distort Polymarket and Kalshi but says they are just guessing; a fake survey firm got into poll aggregators.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Mark Jeffrey's cynical telling: mathematicians were nearing a human-written Navier-Stokes proof with an AI product when OpenAI announced its computer solved it; the allegation is that it benefited from their prompts. Mark says it was messy and "who knows if it's true."</li><li><span class="dot" style="background:#8a6918;"></span>Peter Morales relays Terence Tao: the age of heroes in mathematics is over. Nick Harris's counter: now superheroes. Domain experts' questions are their moat.</li><li><span class="dot" style="background:#8a6918;"></span>WaPo review of thousands of chatbot answers: ChatGPT, Copilot and others lean on Ballot Brief, Smarter.vote and Decode the Vote. ChatGPT cited Ballot Brief in <b>22%</b> of election answers; Copilot in 75% (680,000+ referrals in 30 days).</li><li><span class="dot" style="background:#8a6918;"></span>Ballot Brief had errors: it credited a senator with backing a bill passed before they took office and merged two California Robert Garcias into one profile.</li><li><span class="dot" style="background:#8a6918;"></span>Gemini declined to answer 2024 election questions in the US and India, as shown by a Google announcement read on air.</li><li><span class="dot" style="background:#8a6918;"></span>Prediction markets: a panelist speculates large money could distort Polymarket and Kalshi but says they are just guessing; a fake survey firm got into poll aggregators.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;the age of heroes in mathematics is over&#8221;<cite>— Terence Tao, relayed by Peter Morales</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Subject of the front-running allegation</span></div><div class="namechip"><b>Polymarket<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Speculated manipulation target</span></div><div class="namechip"><b>Kalshi<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Speculated manipulation target</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Mark Jeffrey's Navier-Stokes account is an allegation he calls messy and unconfirmed.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;the age of heroes in mathematics is over&#8221;<cite>— Terence Tao, relayed by Peter Morales</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Subject of the front-running allegation</span></div><div class="namechip"><b>Polymarket<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Speculated manipulation target</span></div><div class="namechip"><b>Kalshi<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Speculated manipulation target</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Mark Jeffrey's Navier-Stokes account is an allegation he calls messy and unconfirmed.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

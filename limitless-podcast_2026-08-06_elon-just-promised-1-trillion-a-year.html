@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="earnings-beat">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">Confirmed event</span>
@@ -172,19 +181,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="trillion-bet">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">GUIDANCE — PULLED FORWARD FROM 2031 TO 2030</span><span class="ttag">ai-infra</span><span class="ttag">semis</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">The $1 Trillion Bet: Musk Goes All-In on Nvidia</h2>
+  <h2 style="border-left:4px solid #8a6918;">The $1 Trillion Bet: Musk Goes All-In on Nvidia</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Musk is now guiding to more revenue by 2030 than any company earns today — built on an exclusive, all-in bet on Nvidia compute.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span><b>$1T</b> revenue target by 2030 ('non-zero chance' of 2029, per Musk) would exceed Walmart's current $680B — today's single largest company on Earth by revenue.</li><li><span class="dot" style="background:#93711b;"></span>Musk also separately guided to a <b>$100B</b> annual recurring revenue (ARR) run rate by December 2026 — the only other company hosts have heard a comparable ARR projection made for is Anthropic.</li><li><span class="dot" style="background:#93711b;"></span>Wall Street disagrees by a wide margin: Morgan Stanley models <b>$330B</b> and Goldman Sachs $470B for SpaceX by 2030 — roughly a third to half of Musk's number.</li><li><span class="dot" style="background:#93711b;"></span>On the call, Musk committed SpaceX exclusively to Nvidia's Vera Rubin architecture: 'we've decided to build exclusively on Nvidia because we think it's the best AI computer.'</li><li><span class="dot" style="background:#93711b;"></span>Guided to 10 gigawatts of compute by end of 2027, with a 15GW floor and ~20GW target by 2030 — using Jensen Huang's own rule of thumb (~<b>$40</b>-50B revenue per gigawatt), 15GW alone implies $600-750B, before Starlink or launch.</li><li><span class="dot" style="background:#93711b;"></span>Capex ran <b>$18.37B</b> this quarter (39% above the ~$13.2B estimate), of which ~$15.8B went to AI infrastructure — almost NASA's entire annual budget ($25B) spent in one quarter, or $2.35 spent for every $1 earned.</li><li><span class="dot" style="background:#93711b;"></span>Hosts' 'GPU auction' framing: scarce Nvidia allocation goes to the highest-value bidder, not first-come-first-served — illustrated with a hypothetical where a company using GPUs to cut admin costs <b>30%</b> will always be outbid by one using the same GPUs to train a cancer cure. SpaceX's capital access positions it to win that auction more often than most labs.</li><li><span class="dot" style="background:#93711b;"></span>Every major hyperscaler (Amazon, Google, Microsoft/Azure) is independently reporting cloud revenue compounding ~40-<b>45%</b> per quarter with expanding margins — hosts cite this as the strongest rebuttal to the 'AI bubble is just GPU capex that won't be repaid' bear case.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span><b>$1T</b> revenue target by 2030 ('non-zero chance' of 2029, per Musk) would exceed Walmart's current $680B — today's single largest company on Earth by revenue.</li><li><span class="dot" style="background:#8a6918;"></span>Musk also separately guided to a <b>$100B</b> annual recurring revenue (ARR) run rate by December 2026 — the only other company hosts have heard a comparable ARR projection made for is Anthropic.</li><li><span class="dot" style="background:#8a6918;"></span>Wall Street disagrees by a wide margin: Morgan Stanley models <b>$330B</b> and Goldman Sachs $470B for SpaceX by 2030 — roughly a third to half of Musk's number.</li><li><span class="dot" style="background:#8a6918;"></span>On the call, Musk committed SpaceX exclusively to Nvidia's Vera Rubin architecture: 'we've decided to build exclusively on Nvidia because we think it's the best AI computer.'</li><li><span class="dot" style="background:#8a6918;"></span>Guided to 10 gigawatts of compute by end of 2027, with a 15GW floor and ~20GW target by 2030 — using Jensen Huang's own rule of thumb (~<b>$40</b>-50B revenue per gigawatt), 15GW alone implies $600-750B, before Starlink or launch.</li><li><span class="dot" style="background:#8a6918;"></span>Capex ran <b>$18.37B</b> this quarter (39% above the ~$13.2B estimate), of which ~$15.8B went to AI infrastructure — almost NASA's entire annual budget ($25B) spent in one quarter, or $2.35 spent for every $1 earned.</li><li><span class="dot" style="background:#8a6918;"></span>Hosts' 'GPU auction' framing: scarce Nvidia allocation goes to the highest-value bidder, not first-come-first-served — illustrated with a hypothetical where a company using GPUs to cut admin costs <b>30%</b> will always be outbid by one using the same GPUs to train a cancer cure. SpaceX's capital access positions it to win that auction more often than most labs.</li><li><span class="dot" style="background:#8a6918;"></span>Every major hyperscaler (Amazon, Google, Microsoft/Azure) is independently reporting cloud revenue compounding ~40-<b>45%</b> per quarter with expanding margins — hosts cite this as the strongest rebuttal to the 'AI bubble is just GPU capex that won't be repaid' bear case.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Going forward, we've decided to build exclusively on Nvidia because we think that the Vera Rubin architecture is the best architecture.&#8221;<cite>— Elon Musk, SpaceX Q2 2026 earnings call</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Exclusive GPU/compute partner for SpaceX going forward; hosts estimate SpaceX's buildout alone could route $100-200B into Nvidia's pocket by end of 2027.</span></div><div class="namechip"><b>Walmart<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Today's largest company on Earth by revenue ($680B) — the benchmark SpaceX's 2030 target would clear by 40-47%.</span></div><div class="namechip"><b>Amazon / Google (hyperscalers)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Cited as proof the AI-bubble bear case is weak — their cloud units (AWS, Google Cloud, Azure) are reportedly compounding revenue ~40-45% per quarter with expanding margins, evidence that GPU capex is being repaid by real demand.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Hitting $1T by 2030 requires a ~122% compound annual growth rate for five straight years — this is Musk's own guidance, not an independent forecast, and the sell-side gap above is wide enough to flag prominently rather than take at face value.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Going forward, we've decided to build exclusively on Nvidia because we think that the Vera Rubin architecture is the best architecture.&#8221;<cite>— Elon Musk, SpaceX Q2 2026 earnings call</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Exclusive GPU/compute partner for SpaceX going forward; hosts estimate SpaceX's buildout alone could route $100-200B into Nvidia's pocket by end of 2027.</span></div><div class="namechip"><b>Walmart<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Today's largest company on Earth by revenue ($680B) — the benchmark SpaceX's 2030 target would clear by 40-47%.</span></div><div class="namechip"><b>Amazon / Google (hyperscalers)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Cited as proof the AI-bubble bear case is weak — their cloud units (AWS, Google Cloud, Azure) are reportedly compounding revenue ~40-45% per quarter with expanding margins, evidence that GPU capex is being repaid by real demand.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Hitting $1T by 2030 requires a ~122% compound annual growth rate for five straight years — this is Musk's own guidance, not an independent forecast, and the sell-side gap above is wide enough to flag prominently rather than take at face value.</div></div>
     </div>
   </div>
 </section>
@@ -202,50 +211,51 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;This is like the New York Yankees playing in a little league.&#8221;<cite>— Elon Musk, on SpaceX's terrestrial data-center execution speed</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Buyer of SpaceX compute per the hosts; separately signed its own deal with AMD (up to 2GW of MI450 GPUs, up to $5B AMD investment, confirmed ~July 22, 2026) — shows compute-vendor diversification happening industry-wide even as SpaceX itself goes Nvidia-exclusive.</span></div><div class="namechip"><b>Google<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Also cited as a buyer of SpaceX's AI compute capacity, alongside Anthropic.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The 12-month payback figure is CFO self-reporting relayed second-hand by the hosts, not an independently audited number — treat as a claim to verify in future filings, not a confirmed fact.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Buyer of SpaceX compute per the hosts; separately signed its own deal with AMD (up to 2GW of MI450 GPUs, up to $5B AMD investment, confirmed ~July 22, 2026) — shows compute-vendor diversification happening industry-wide even as SpaceX itself goes Nvidia-exclusive.</span></div><div class="namechip"><b>Google<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Also cited as a buyer of SpaceX's AI compute capacity, alongside Anthropic.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The 12-month payback figure is CFO self-reporting relayed second-hand by the hosts, not an independently audited number — treat as a claim to verify in future filings, not a confirmed fact.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="starlink-growth">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Mixed signal</span>
+    <span class="badge" style="background:#8a6918;">Mixed signal</span>
     <span class="theme-status">SUBSCRIBERS DOUBLING, REVENUE PER USER FALLING</span><span class="ttag">space</span><span class="ttag">consumer</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Starlink's Quiet Hockey Stick, With a Catch</h2>
+  <h2 style="border-left:4px solid #8a6918;">Starlink's Quiet Hockey Stick, With a Catch</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Starlink is the cleanest growth story in the report — but monetization per user is moving the wrong way.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Subscribers doubled YoY to 12M, with 1.7M net adds in this quarter alone — connectivity revenue reached <b>$4.3B</b>, +66% YoY.</li><li><span class="dot" style="background:#93711b;"></span>President Gwynne Shotwell described a 'foundational competitive advantage' toward a direct-to-cell mobile service that could rival Verizon or AT&amp;T and eliminate cellular dead zones; hosts expect meaningfully better phone bandwidth within roughly a year.</li><li><span class="dot" style="background:#93711b;"></span>Starlink V3 satellites are slated to launch as soon as the next Starship flight.</li><li><span class="dot" style="background:#93711b;"></span>Hosts frame reliable connectivity as itself becoming AI infrastructure: as AI agents run 24/7 on GPUs doing real work, they need internet that doesn't go down — positioning Starlink as complementary to, not separate from, SpaceX's compute buildout.</li><li><span class="dot" style="background:#93711b;"></span>But average revenue per user <b>(ARPU)</b> fell ~22% YoY as growth increasingly comes from cheaper international markets — subscribers are growing faster than revenue per subscriber.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Subscribers doubled YoY to 12M, with 1.7M net adds in this quarter alone — connectivity revenue reached <b>$4.3B</b>, +66% YoY.</li><li><span class="dot" style="background:#8a6918;"></span>President Gwynne Shotwell described a 'foundational competitive advantage' toward a direct-to-cell mobile service that could rival Verizon or AT&amp;T and eliminate cellular dead zones; hosts expect meaningfully better phone bandwidth within roughly a year.</li><li><span class="dot" style="background:#8a6918;"></span>Starlink V3 satellites are slated to launch as soon as the next Starship flight.</li><li><span class="dot" style="background:#8a6918;"></span>Hosts frame reliable connectivity as itself becoming AI infrastructure: as AI agents run 24/7 on GPUs doing real work, they need internet that doesn't go down — positioning Starlink as complementary to, not separate from, SpaceX's compute buildout.</li><li><span class="dot" style="background:#8a6918;"></span>But average revenue per user <b>(ARPU)</b> fell ~22% YoY as growth increasingly comes from cheaper international markets — subscribers are growing faster than revenue per subscriber.</li></ul>
     </div>
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">ARPU compression is the one metric in this report that cuts against the otherwise uniformly bullish framing — hosts flag it but don't resolve whether it stabilizes as international markets mature.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">ARPU compression is the one metric in this report that cuts against the otherwise uniformly bullish framing — hosts flag it but don't resolve whether it stabilizes as international markets mature.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="unlock-and-thesis">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Speculative</span>
+    <span class="badge" style="background:#8a6918;">Speculative</span>
     <span class="theme-status">UNLOCK OCCURRED AUG 6 — HOSTS WATCHING, NOT BUYING YET</span><span class="ttag">finance</span><span class="ttag">space</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">$100B Share Unlock and the Tesla Parallel</h2>
+  <h2 style="border-left:4px solid #8a6918;">$100B Share Unlock and the Tesla Parallel</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">The stock fell on the earnings beat itself, then faced its first major post-IPO supply event — hosts read this as a possible entry window, not a red flag.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>~911.5M insider shares (~<b>$100B</b>) became eligible to trade Aug 6, 2026, the first unlock tranche since SpaceX's June 2026 IPO; another 319M unlock Aug 12, with more than 4B shares cumulatively tradeable by year-end.</li><li><span class="dot" style="background:#93711b;"></span>At time of recording, shares traded roughly <b>20%</b> below the $135 IPO price and more than 50% off the June 16 peak of $225.64.</li><li><span class="dot" style="background:#93711b;"></span>Hosts draw a direct historical parallel to Tesla, one of the most heavily shorted stocks in the market for 2-3 years before a ~13x repricing in 2020-2021.</li><li><span class="dot" style="background:#93711b;"></span>There are unconfirmed rumors SpaceX could eventually merge with Tesla into a combined entity — which hosts note would draw even more scrutiny to Musk.</li><li><span class="dot" style="background:#93711b;"></span>Biggest named risks: key-man risk (Musk's attention split across SpaceX, Tesla, xAI, Neuralink) and the unproven 15-20GW compute timeline the whole revenue thesis depends on.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>~911.5M insider shares (~<b>$100B</b>) became eligible to trade Aug 6, 2026, the first unlock tranche since SpaceX's June 2026 IPO; another 319M unlock Aug 12, with more than 4B shares cumulatively tradeable by year-end.</li><li><span class="dot" style="background:#8a6918;"></span>At time of recording, shares traded roughly <b>20%</b> below the $135 IPO price and more than 50% off the June 16 peak of $225.64.</li><li><span class="dot" style="background:#8a6918;"></span>Hosts draw a direct historical parallel to Tesla, one of the most heavily shorted stocks in the market for 2-3 years before a ~13x repricing in 2020-2021.</li><li><span class="dot" style="background:#8a6918;"></span>There are unconfirmed rumors SpaceX could eventually merge with Tesla into a combined entity — which hosts note would draw even more scrutiny to Musk.</li><li><span class="dot" style="background:#8a6918;"></span>Biggest named risks: key-man risk (Musk's attention split across SpaceX, Tesla, xAI, Neuralink) and the unproven 15-20GW compute timeline the whole revenue thesis depends on.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;It's mostly a matter of if, not when. Or perhaps if and when.&#8221;<cite>— Josh, on whether SpaceX converts its guided buildout into the trillion-dollar outcome</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Tesla<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Historical parallel for the current short-interest/skepticism setup, plus the source of an unconfirmed SpaceX-merger rumor.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Hosts themselves call the unlock's market impact 'TBD' — whether it turns out net bullish or bearish over the following weeks/months is explicitly unresolved, not a confident call.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;It's mostly a matter of if, not when. Or perhaps if and when.&#8221;<cite>— Josh, on whether SpaceX converts its guided buildout into the trillion-dollar outcome</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Tesla<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Historical parallel for the current short-interest/skepticism setup, plus the source of an unconfirmed SpaceX-merger rumor.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Hosts themselves call the unlock's market impact 'TBD' — whether it turns out net bullish or bearish over the following weeks/months is explicitly unresolved, not a confident call.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="bitcoin-sigma-breakout">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -165,64 +174,64 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;As Michael Saylor says, you don't find Bitcoin, Bitcoin finds you. We are at the Bitcoin finds you moment.&#8221;<cite>— Jordi Visser</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>7-sigma weekly move, +22-23%, broke above the 200-day MA</span></div><div class="namechip"><b>Ethereum (ETH)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · Medium</span></b><span>200-day MA turned up; Visser recently added a position, expects it to lead the next leg</span></div><div class="namechip"><b>Silver<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>multi-sigma move alongside Bitcoin/gold; Visser long via SLV and SIL</span></div><div class="namechip"><b>MicroStrategy (MSTR)</b><span>up ~600% (~76%/yr) since end of 2022, cited as a Bitcoin-proxy return case study</span></div><div class="namechip"><b>Bitdeer (BTDR)</b><span>one of the Bitcoin miners Stan Druckenmiller's family office added exposure to this week</span></div><div class="namechip"><b>Riot Platforms (RIOT)</b><span>Bitcoin mining exposure added by Druckenmiller's family office</span></div><div class="namechip"><b>Hut 8 (HUT)</b><span>Bitcoin mining exposure added by Druckenmiller's family office</span></div><div class="namechip"><b>IREN (IREN)</b><span>Bitcoin mining exposure added by Druckenmiller's family office</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Visser explicitly says the pattern resembles the four-year cycle even while distancing himself from that framework — he's calling it off the sigma/200-day signal, not the calendar.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Visser explicitly says the pattern resembles the four-year cycle even while distancing himself from that framework — he's calling it off the sigma/200-day signal, not the calendar.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="ai-terminal-value-destruction">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">STRUCTURAL THESIS, IN PROGRESS</span><span class="ttag">ai-infra</span><span class="ttag">software</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Why Visser thinks AI is quietly destroying 'terminal value' for every public company</h2>
+  <h2 style="border-left:4px solid #8a6918;">Why Visser thinks AI is quietly destroying 'terminal value' for every public company</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>Visser's structural argument: AI agents compress competitive cycles so fast that no public company's value three years out can be trusted anymore — Bitcoin is the one asset immune to it.</b></p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Framing: AI agents speed up competition and let anyone rebuild a business idea with far fewer people, compressing 'innovation cycles in time' — Visser's rough estimate is that AI-agent output runs at something like 10-to-1 versus human time (vs. an optimistic 'best case' figure of 70 agent-days equaling a year that he cites and discounts).</li><li><span class="dot" style="background:#93711b;"></span>Disruption order: software/digital-first companies go first (Adobe cited as an early example), physical/commodity companies (silver, oil producers) go last — but Visser argues eventually every company's growth gets disrupted as AI-native entrepreneurs scale.</li><li><span class="dot" style="background:#93711b;"></span>Anthropic's revenue growth is described as the fastest ARR growth of any company in history; Visser thinks a jump from its current ~<b>$2 trillion</b> valuation to $3 trillion is plausible and says short-term 'is Anthropic slowing' worries are noise given how early adoption still is.</li><li><span class="dot" style="background:#93711b;"></span>Stripe's acquisition of Open Router this week, plus a company interview on the a16z podcast ('Tokens are the new dollar'), is cited as proof Stripe is building the financial infrastructure stack (money, compute, tokens, intelligent output, revenue) for an AI agent economy — Stripe reported first-half signups up <b>50%</b> YoY with newer startup cohorts monetizing faster than prior ones.</li><li><span class="dot" style="background:#93711b;"></span>Visser frames the falling cost per AI token against rising economically-viable task volume as a Jevons-paradox dynamic — the addressable pie growing faster than any single company's revenue growth can be judged against.</li><li><span class="dot" style="background:#93711b;"></span>'Agentic commerce' is described as still missing basic infrastructure — which Visser says is exactly why crypto hasn't yet caught the wave he expects once that infrastructure arrives, likely before year-end as hedge funds start pricing it in.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Framing: AI agents speed up competition and let anyone rebuild a business idea with far fewer people, compressing 'innovation cycles in time' — Visser's rough estimate is that AI-agent output runs at something like 10-to-1 versus human time (vs. an optimistic 'best case' figure of 70 agent-days equaling a year that he cites and discounts).</li><li><span class="dot" style="background:#8a6918;"></span>Disruption order: software/digital-first companies go first (Adobe cited as an early example), physical/commodity companies (silver, oil producers) go last — but Visser argues eventually every company's growth gets disrupted as AI-native entrepreneurs scale.</li><li><span class="dot" style="background:#8a6918;"></span>Anthropic's revenue growth is described as the fastest ARR growth of any company in history; Visser thinks a jump from its current ~<b>$2 trillion</b> valuation to $3 trillion is plausible and says short-term 'is Anthropic slowing' worries are noise given how early adoption still is.</li><li><span class="dot" style="background:#8a6918;"></span>Stripe's acquisition of Open Router this week, plus a company interview on the a16z podcast ('Tokens are the new dollar'), is cited as proof Stripe is building the financial infrastructure stack (money, compute, tokens, intelligent output, revenue) for an AI agent economy — Stripe reported first-half signups up <b>50%</b> YoY with newer startup cohorts monetizing faster than prior ones.</li><li><span class="dot" style="background:#8a6918;"></span>Visser frames the falling cost per AI token against rising economically-viable task volume as a Jevons-paradox dynamic — the addressable pie growing faster than any single company's revenue growth can be judged against.</li><li><span class="dot" style="background:#8a6918;"></span>'Agentic commerce' is described as still missing basic infrastructure — which Visser says is exactly why crypto hasn't yet caught the wave he expects once that infrastructure arrives, likely before year-end as hedge funds start pricing it in.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;You cannot value companies three years from now... that's not just a Micron story.&#8221;<cite>— Jordi Visser</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;You cannot value companies three years from now... that's not just a Micron story.&#8221;<cite>— Jordi Visser</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic</b><span>fastest ARR growth in company history; ~$2T valuation, Visser thinks $3T is plausible</span></div><div class="namechip"><b>Stripe</b><span>acquired Open Router; building an AI-agent-economy financial infrastructure stack</span></div><div class="namechip"><b>Adobe</b><span>cited as one of the first companies disrupted by AI-driven competition</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">This is Visser's own framework, not a consensus view — he repeatedly says 'you don't have to agree with me' and frames it as a bet he's making, not a fact.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">This is Visser's own framework, not a consensus view — he repeatedly says 'you don't have to agree with me' and frames it as a bet he's making, not a fact.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="fed-treasury-pivot">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">IN PROGRESS — WARSH FED-CHAIR PROCESS ONGOING</span><span class="ttag">macro-rates</span><span class="ttag">crypto</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Bessent's yen intervention and Kevin Warsh's Fed-chair bid are reframing the rate debate</h2>
+  <h2 style="border-left:4px solid #8a6918;">Bessent's yen intervention and Kevin Warsh's Fed-chair bid are reframing the rate debate</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>Visser reads a cluster of Treasury/Fed moves this week — a yen intervention, a debt-buyback shift, and a Fed-chair candidate arguing AI is deflationary — as the real macro catalyst behind Bitcoin's move, not the '9-10% yields' or '3 rate hikes' narratives he dismisses as noise.</b></p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Bessent's yen intervention (the first since 1998) plus increased nominal-yen liquidity support is called the single most important news of the week for Bitcoin's move; Bessent is now described as 'the most interventionist Treasury chief in decades.'</li><li><span class="dot" style="background:#93711b;"></span>Bessent, interviewed on the All-In podcast following the AI Action Plan and heavily involved in vetting Kevin Warsh as Fed-chair candidate, told Nikkei the next Fed chair must be able to examine the Fed's institutional framework, not just inherit old models.</li><li><span class="dot" style="background:#93711b;"></span>Warsh testified to Congress that AI-driven productivity increases the economy's supply-side potential output — a deflationary force Visser says is bigger than any near-term inflation bump from AI data-center capex spending, making further rate hikes unlikely absent an inflation surprise.</li><li><span class="dot" style="background:#93711b;"></span>President Trump publicly wants lower rates and has renewed attacks on the Fed even while praising Bessent — Visser reads this as continued political pressure toward rate cuts rather than genuine Fed independence.</li><li><span class="dot" style="background:#93711b;"></span>At a White House crypto event this week, Trump framed stablecoins, prediction markets, and blockchain finance as tools for maintaining US financial dominance versus China, pressuring passage of the Clarity Act; the Genius Act is separately in a Treasury public-comment rulemaking period (as of August 17).</li><li><span class="dot" style="background:#93711b;"></span>Robinhood, Coinbase, and Chainlink executives are named as part of the broader industry push connecting crypto policy to the same US-vs-China competitive framing as AI policy.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Bessent's yen intervention (the first since 1998) plus increased nominal-yen liquidity support is called the single most important news of the week for Bitcoin's move; Bessent is now described as 'the most interventionist Treasury chief in decades.'</li><li><span class="dot" style="background:#8a6918;"></span>Bessent, interviewed on the All-In podcast following the AI Action Plan and heavily involved in vetting Kevin Warsh as Fed-chair candidate, told Nikkei the next Fed chair must be able to examine the Fed's institutional framework, not just inherit old models.</li><li><span class="dot" style="background:#8a6918;"></span>Warsh testified to Congress that AI-driven productivity increases the economy's supply-side potential output — a deflationary force Visser says is bigger than any near-term inflation bump from AI data-center capex spending, making further rate hikes unlikely absent an inflation surprise.</li><li><span class="dot" style="background:#8a6918;"></span>President Trump publicly wants lower rates and has renewed attacks on the Fed even while praising Bessent — Visser reads this as continued political pressure toward rate cuts rather than genuine Fed independence.</li><li><span class="dot" style="background:#8a6918;"></span>At a White House crypto event this week, Trump framed stablecoins, prediction markets, and blockchain finance as tools for maintaining US financial dominance versus China, pressuring passage of the Clarity Act; the Genius Act is separately in a Treasury public-comment rulemaking period (as of August 17).</li><li><span class="dot" style="background:#8a6918;"></span>Robinhood, Coinbase, and Chainlink executives are named as part of the broader industry push connecting crypto policy to the same US-vs-China competitive framing as AI policy.</li></ul>
     </div>
     <div class="theme-side">
       
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Coinbase</b><span>Brian Armstrong cited alongside Robinhood/Chainlink in the White House crypto-policy push</span></div><div class="namechip"><b>Robinhood (HOOD)</b><span>cited as part of the industry group tying crypto policy to US financial dominance</span></div><div class="namechip"><b>Chainlink</b><span>named alongside Coinbase/Robinhood in the same policy discussion</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Visser flags this as his own read of a 'cat and mouse' political dynamic (is pressure aimed at Bessent or at Warsh?) — he says explicitly this is speculative interpretation, not confirmed intent.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Visser flags this as his own read of a 'cat and mouse' political dynamic (is pressure aimed at Bessent or at Warsh?) — he says explicitly this is speculative interpretation, not confirmed intent.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="not-a-bubble">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">S&amp;P FORWARD P/E DOWN ~20% DESPITE PRICE GAINS</span><span class="ttag">ai-infra</span><span class="ttag">semis</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Visser's case that AI stocks aren't in a bubble — falling multiples, not exuberance</h2>
+  <h2 style="border-left:4px solid #8a6918;">Visser's case that AI stocks aren't in a bubble — falling multiples, not exuberance</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>Visser argues the market's own pricing behavior — falling multiples even as earnings and prices both rise — is the opposite of bubble behavior, and dismisses the 'oil to $200' and '10-year yields to 6-7%' calls as recycled noise.</b></p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>S&amp;P forward P/E has fallen roughly <b>20%</b> since AI agents emerged even as the index price rose — Visser reads this as the market pricing in terminal-value destruction, not euphoria; he expects the multiple to keep declining until profit margins prove out, which would confirm his disruption thesis rather than refute it.</li><li><span class="dot" style="background:#93711b;"></span>Nvidia's PEG ratio has stayed below 1 for most of the last three years despite constant 'bubble' claims; Visser thinks fair value implies a P/E closer to 50, roughly double where it trades — Nvidia is still up ~14x since the 2022 low despite the stock badly lagging the S&amp;P for all but 4 of the last 26 months (what he calls the 'Nvidia mud trap').</li><li><span class="dot" style="background:#93711b;"></span>Warren Pies flagged early cracks in GPU availability/pricing data this week and the market overreacted; Visser says GPU prices plateauing is normal (they were never going to keep rising indefinitely) and isn't a bearish signal on its own.</li><li><span class="dot" style="background:#93711b;"></span>The S&amp;P has compounded roughly <b>20%</b>/year since the end-2022 low despite tariffs, SVB, and the Iran war — a run Visser says people keep calling a bubble precisely because it keeps working.</li><li><span class="dot" style="background:#93711b;"></span>Oil's <b>27%</b> year-over-year gain and 10-year Treasury yields stuck between 4% and 4.7% for three years are both dismissed as irrelevant noise — he says rate-of-change numbers on oil don't matter unless the level itself sustains, and yield bears have been 'fighting the government' the entire cycle.</li><li><span class="dot" style="background:#93711b;"></span>Goldman Sachs' list of the most-crowded hedge-fund names overlaps heavily with Visser's own AI thematic portfolio — he says that crowding doesn't make the thesis wrong, just harder to extract alpha from in the near term.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>S&amp;P forward P/E has fallen roughly <b>20%</b> since AI agents emerged even as the index price rose — Visser reads this as the market pricing in terminal-value destruction, not euphoria; he expects the multiple to keep declining until profit margins prove out, which would confirm his disruption thesis rather than refute it.</li><li><span class="dot" style="background:#8a6918;"></span>Nvidia's PEG ratio has stayed below 1 for most of the last three years despite constant 'bubble' claims; Visser thinks fair value implies a P/E closer to 50, roughly double where it trades — Nvidia is still up ~14x since the 2022 low despite the stock badly lagging the S&amp;P for all but 4 of the last 26 months (what he calls the 'Nvidia mud trap').</li><li><span class="dot" style="background:#8a6918;"></span>Warren Pies flagged early cracks in GPU availability/pricing data this week and the market overreacted; Visser says GPU prices plateauing is normal (they were never going to keep rising indefinitely) and isn't a bearish signal on its own.</li><li><span class="dot" style="background:#8a6918;"></span>The S&amp;P has compounded roughly <b>20%</b>/year since the end-2022 low despite tariffs, SVB, and the Iran war — a run Visser says people keep calling a bubble precisely because it keeps working.</li><li><span class="dot" style="background:#8a6918;"></span>Oil's <b>27%</b> year-over-year gain and 10-year Treasury yields stuck between 4% and 4.7% for three years are both dismissed as irrelevant noise — he says rate-of-change numbers on oil don't matter unless the level itself sustains, and yield bears have been 'fighting the government' the entire cycle.</li><li><span class="dot" style="background:#8a6918;"></span>Goldman Sachs' list of the most-crowded hedge-fund names overlaps heavily with Visser's own AI thematic portfolio — he says that crowding doesn't make the thesis wrong, just harder to extract alpha from in the near term.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Every time you hear bubble, it's total BS.&#8221;<cite>— Jordi Visser, on Nvidia</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>PEG ratio under 1 for most of 3 years; up ~14x since 2022 low but lagged S&amp;P 22 of last 26 months</span></div><div class="namechip"><b>Micron (MU)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>cited as another '14-bagger' since 2022 despite AI-bubble fears; Druckenmiller exited this name</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Visser concedes this is his own interpretation of multiple compression as healthy — he does not claim consensus support for reading falling P/Es as bullish.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Every time you hear bubble, it's total BS.&#8221;<cite>— Jordi Visser, on Nvidia</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>PEG ratio under 1 for most of 3 years; up ~14x since 2022 low but lagged S&amp;P 22 of last 26 months</span></div><div class="namechip"><b>Micron (MU)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>cited as another '14-bagger' since 2022 despite AI-bubble fears; Druckenmiller exited this name</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Visser concedes this is his own interpretation of multiple compression as healthy — he does not claim consensus support for reading falling P/Es as bullish.</div></div>
     </div>
   </div>
 </section>
@@ -241,7 +250,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Eli Lilly (LLY)<span class="stance" style="background:#3f6b2e;">OWNS · High · within 5 years</span></b><span>new all-time highs; Visser's pharma AI re-rating thesis, expects it to become the biggest company within 5 years</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Visser states repeatedly this is educational, not investment advice, and that his own trading (he trades constantly) may not match what he says on any given video.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Visser states repeatedly this is educational, not investment advice, and that his own trading (he trades constantly) may not match what he says on any given video.</div></div>
     </div>
   </div>
 </section>
@@ -265,6 +274,7 @@ html.dark .namechip .stance{color:#fff;}
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

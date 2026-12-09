@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="first-real-bull">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -165,26 +174,26 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I think calling 2021 a bull market is the same as calling 1998, 1999 a bull market for internet stocks.&#8221;<cite>— Ran Neuner</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Store of value; 'a lot of my wealth is in Bitcoin', but not where he sees the upside.</span></div><div class="namechip"><b>Ethereum (ETH)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>ETH/BTC breakout after 9 years is his signal of product-market fit.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Neuner publicly shares his crypto trades and says his net asset value in crypto is at an all-time high; he is long the assets he discusses.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Neuner publicly shares his crypto trades and says his net asset value in crypto is at an all-time high; he is long the assets he discusses.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="casino-social-network">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">USE CASE — TOKENIZATION + SOCIAL TRADING</span><span class="ttag">crypto</span><span class="ttag">consumer</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">The first real use case: the world's biggest casino has a baby with the world's biggest social network</h2>
+  <h2 style="border-left:4px solid #8a6918;">The first real use case: the world's biggest casino has a baby with the world's biggest social network</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Crypto lets people trade anything 24/7 with a public P&amp;L, which stacks a casino's dopamine hit on a social network's validation loop.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Use case one is tokenization of everything: stocks, bonds, commodities, even computing power go on chain. In 2014 crypto was 'a solution without a problem'; now 'you don't need a token for that' no longer holds.</li><li><span class="dot" style="background:#93711b;"></span>Dopamine formula: motivation, work, result, gratification. Likes are ethereal; a live P&amp;L is a scoreboard where your net worth is the like counter.</li><li><span class="dot" style="background:#93711b;"></span>FOMO and Pump.fun are the 'V1': every token shows badges for who bought, leaderboards, a portfolio feed and alerts, app-first. He says he has no financial interest and does not short-term trade himself.</li><li><span class="dot" style="background:#93711b;"></span>Predicts most human trading becomes social trading, with results published near real time instead of quarterly.</li><li><span class="dot" style="background:#93711b;"></span>Pushback from Raoul Pal: <b>85%</b> of retail traders lose money. Neuner: same is true in stocks in a bear market, and he still calls the shift 'a very good thing'. Raoul notes Real Vision has the same trade-idea and leaderboard mechanics.</li><li><span class="dot" style="background:#93711b;"></span>Origin: on a quiet-market vacation he started learning Arabic because he was starved of dopamine; his advertising background (studying purchase decisions) made the pattern click.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Use case one is tokenization of everything: stocks, bonds, commodities, even computing power go on chain. In 2014 crypto was 'a solution without a problem'; now 'you don't need a token for that' no longer holds.</li><li><span class="dot" style="background:#8a6918;"></span>Dopamine formula: motivation, work, result, gratification. Likes are ethereal; a live P&amp;L is a scoreboard where your net worth is the like counter.</li><li><span class="dot" style="background:#8a6918;"></span>FOMO and Pump.fun are the 'V1': every token shows badges for who bought, leaderboards, a portfolio feed and alerts, app-first. He says he has no financial interest and does not short-term trade himself.</li><li><span class="dot" style="background:#8a6918;"></span>Predicts most human trading becomes social trading, with results published near real time instead of quarterly.</li><li><span class="dot" style="background:#8a6918;"></span>Pushback from Raoul Pal: <b>85%</b> of retail traders lose money. Neuner: same is true in stocks in a bear market, and he still calls the shift 'a very good thing'. Raoul notes Real Vision has the same trade-idea and leaderboard mechanics.</li><li><span class="dot" style="background:#8a6918;"></span>Origin: on a quiet-market vacation he started learning Arabic because he was starved of dopamine; his advertising background (studying purchase decisions) made the pattern click.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;It's the world's biggest casino having a baby with the world's biggest social network.&#8221;<cite>— Ran Neuner</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Pump.fun<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Memecoin launchpad making roughly $1-5M a day in revenue, even in the bear market.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Neuner is open that this is engineered addiction ('the ultimate dopamine machine') and argues it is positive, which the host's 85%-lose-money point leaves unresolved.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;It's the world's biggest casino having a baby with the world's biggest social network.&#8221;<cite>— Ran Neuner</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Pump.fun<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Memecoin launchpad making roughly $1-5M a day in revenue, even in the bear market.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Neuner is open that this is engineered addiction ('the ultimate dopamine machine') and argues it is positive, which the host's 85%-lose-money point leaves unresolved.</div></div>
     </div>
   </div>
 </section>
@@ -202,27 +211,27 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Please tell me my thesis is wrong. Tell me that these AI agents aren't going to use blockchain rails.&#8221;<cite>— Ran Neuner, to a developer in New York</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>BlackRock (BLK)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Report published the day of recording said agentic AI and machine payments will raise demand for blockchain rails.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The 1B-agents and 217B-transactions figures are a number Neuner 'saw earlier today' and he says he does not know how accurate it is; the BlackRock report's blockchain-rails line is a forecast, not a deployed standard.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>BlackRock (BLK)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Report published the day of recording said agentic AI and machine payments will raise demand for blockchain rails.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The 1B-agents and 217B-transactions figures are a number Neuner 'saw earlier today' and he says he does not know how accurate it is; the BlackRock report's blockchain-rails line is a forecast, not a deployed standard.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="layer1-and-fees">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">L1 WAR — BLOCK SPACE LARGELY SETTLED, TWO OPEN PRIZES</span><span class="ttag">crypto</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">The layer-1 war: ETH and Solana won block space; the agentic and TradFi L1s are still open</h2>
+  <h2 style="border-left:4px solid #8a6918;">The layer-1 war: ETH and Solana won block space; the agentic and TradFi L1s are still open</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Neuner says the L1 block-space debate is 'pretty much finished', but L1s still cannot capture the value built on them.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Bitcoin is the store-of-value L1; ETH (via L2s such as Robinhood chain and Base) and Solana 'have basically won'.</li><li><span class="dot" style="background:#93711b;"></span>Two unsolved prizes: the <b>agentic L1</b> (contenders: Sui, whose object-based design suits AI transactions; Near; possibly Solana or Base) and the <b>TradFi L1</b> (where DTCC and existing clearing houses migrate).</li><li><span class="dot" style="background:#93711b;"></span>Value-capture gap: Robinhood's chain made ~<b>$50 million</b> in its first two weeks; ETH captured about $50,000 of that, 'the most perfectly executed launch crypto has ever seen'.</li><li><span class="dot" style="background:#93711b;"></span>Alternative L1 valuation: what value is destroyed if ETH is switched off (Robinhood, Base, DeFi, stablecoins, digital art), maybe <b>$1</b>-2 trillion. Fees are 'a red herring'; in tech, fees trend to zero.</li><li><span class="dot" style="background:#93711b;"></span>Security funding is either token-native inflation ('a bad inflation', same as government inflation) or fees; today the L1 model works only because token inflation subsidizes it. Bitcoin's version of the problem arrives when emissions stop around 2140-2150.</li><li><span class="dot" style="background:#93711b;"></span>Raoul Pal disagrees on fees: in an agent economy velocity explodes, so a tiny fee on a trillion transactions is still a lot. Example he gives: artist Jack Butcher sold ~123,000 pieces at ~<b>$8 </b>via X Money in a day (~$1-2M), with a buyback-and-burn.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Bitcoin is the store-of-value L1; ETH (via L2s such as Robinhood chain and Base) and Solana 'have basically won'.</li><li><span class="dot" style="background:#8a6918;"></span>Two unsolved prizes: the <b>agentic L1</b> (contenders: Sui, whose object-based design suits AI transactions; Near; possibly Solana or Base) and the <b>TradFi L1</b> (where DTCC and existing clearing houses migrate).</li><li><span class="dot" style="background:#8a6918;"></span>Value-capture gap: Robinhood's chain made ~<b>$50 million</b> in its first two weeks; ETH captured about $50,000 of that, 'the most perfectly executed launch crypto has ever seen'.</li><li><span class="dot" style="background:#8a6918;"></span>Alternative L1 valuation: what value is destroyed if ETH is switched off (Robinhood, Base, DeFi, stablecoins, digital art), maybe <b>$1</b>-2 trillion. Fees are 'a red herring'; in tech, fees trend to zero.</li><li><span class="dot" style="background:#8a6918;"></span>Security funding is either token-native inflation ('a bad inflation', same as government inflation) or fees; today the L1 model works only because token inflation subsidizes it. Bitcoin's version of the problem arrives when emissions stop around 2140-2150.</li><li><span class="dot" style="background:#8a6918;"></span>Raoul Pal disagrees on fees: in an agent economy velocity explodes, so a tiny fee on a trillion transactions is still a lot. Example he gives: artist Jack Butcher sold ~123,000 pieces at ~<b>$8 </b>via X Money in a day (~$1-2M), with a buyback-and-burn.</li></ul>
     </div>
     <div class="theme-side">
       
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Solana (SOL)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>'Basically won' the L1 war; core 'savings account' holding.</span></div><div class="namechip"><b>Sui (SUI)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Leading agentic-L1 contender because object-based design suits AI transactions.</span></div><div class="namechip"><b>Near (NEAR)<span class="stance" style="background:#3f6b2e;">OWNS · Low</span></b><span>Another agentic-L1 contender building agent tools; small position.</span></div><div class="namechip"><b>Robinhood (HOOD)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW</span></b><span>Launched a chain on Arbitrum tech; ~$50M revenue in two weeks, ETH captured ~$50K.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Neuner holds Solana, Sui and Near (see portfolio theme), so his L1 verdicts come from a long position.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Neuner holds Solana, Sui and Near (see portfolio theme), so his L1 verdicts come from a long position.</div></div>
     </div>
   </div>
 </section>
@@ -240,8 +249,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I'm looking for pressure in pipes. What's the scarcest token with the highest buying pressure?&#8221;<cite>— Ran Neuner</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Hyperliquid (HYPE)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Network with real revenue ($3-5M/day) and buyback-and-burn; $20B market cap vs $89B FDV; a large position.</span></div><div class="namechip"><b>Coinbase (COIN)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Used as the stock comparison: $52.4B market cap.</span></div><div class="namechip"><b>Collector Crypt (CARDS)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Tokenized Pokemon cards; fee switch pending SEC clarity.</span></div><div class="namechip"><b>SpaceX<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Raoul's free-float comparison; index inclusion supplies automated buying.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Neuner says the formula is unfinished ('we haven't cracked it yet') and that he already holds the tokens he uses as examples.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Hyperliquid (HYPE)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Network with real revenue ($3-5M/day) and buyback-and-burn; $20B market cap vs $89B FDV; a large position.</span></div><div class="namechip"><b>Coinbase (COIN)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Used as the stock comparison: $52.4B market cap.</span></div><div class="namechip"><b>Collector Crypt (CARDS)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Tokenized Pokemon cards; fee switch pending SEC clarity.</span></div><div class="namechip"><b>SpaceX<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Raoul's free-float comparison; index inclusion supplies automated buying.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Neuner says the formula is unfinished ('we haven't cracked it yet') and that he already holds the tokens he uses as examples.</div></div>
     </div>
   </div>
 </section>
@@ -260,11 +269,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;If you're not using AI today in the crypto environment to do your research, then I think you're falling really far behind.&#8221;<cite>— Ran Neuner</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Zcash (ZEC)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Bought ~$100, ~17x; &gt;10% of portfolio at the time of the scare; unrebalanced.</span></div><div class="namechip"><b>Lighter<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Regulation-friendly Hyperliquid competitor; doubled down at ~$180, now ~$550.</span></div><div class="namechip"><b>Arbitrum (ARB)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW</span></b><span>Earns 10% of Robinhood chain revenue; AI-found trade, ~5x.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Neuner discloses he owns Zcash, Lighter, Hyperliquid, Solana, Sui, Near, ETH and Bitcoin and talks about them on a public daily show; Raoul also holds some Zcash (entered around $300).</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Neuner discloses he owns Zcash, Lighter, Hyperliquid, Solana, Sui, Near, ETH and Bitcoin and talks about them on a public daily show; Raoul also holds some Zcash (entered around $300).</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

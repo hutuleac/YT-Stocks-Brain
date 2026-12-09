@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="degrossing-rotation">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -164,46 +173,46 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Picking the end of a hedge fund deleveraging is not easy.&#8221;<cite>— Jordi Visser</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Intel (INTC)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Fell 20%+, spreading losses across the AI trade; the government entered near $20 a share.</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · Low</span></b><span>Added in small amounts at times; 30% annualized over about 30 months.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Visser says the deleveraging continued into month-end and next week carries midterms and Iran risk; his own agentic portfolio rose 1% on the week despite big drops in some holdings.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Intel (INTC)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Fell 20%+, spreading losses across the AI trade; the government entered near $20 a share.</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · Low</span></b><span>Added in small amounts at times; 30% annualized over about 30 months.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Visser says the deleveraging continued into month-end and next week carries midterms and Iran risk; his own agentic portfolio rose 1% on the week despite big drops in some holdings.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="strikeout-home-run">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">High conviction</span>
+    <span class="badge" style="background:#8a6918;">High conviction</span>
     <span class="theme-status">MARCH VIDEO: LEAVING THE QE WORLD</span><span class="ttag">finance</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Market structure has changed: strikeouts, then a home run, and borrowing hyperscalers</h2>
+  <h2 style="border-left:4px solid #8a6918;">Market structure has changed: strikeouts, then a home run, and borrowing hyperscalers</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">The hyperscalers left the debt-free QE world and now trade like leveraged bets; staying out risks missing the few months that matter.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Nvidia returned about <b>30%</b> annualized over roughly 30 months, and a single four-month stretch made the entire move; fewer than 15% of months drove it. The S&amp;P shows the same shape: one run from September produced 150% of the return over 13 months.</li><li><span class="dot" style="background:#93711b;"></span>In March he argued the market was leaving the SaaS/Google/Amazon/Meta world of no debt and always-beat earnings for one of higher oil, rising rates, credit spreads and volatility, like the emerging markets he lived through.</li><li><span class="dot" style="background:#93711b;"></span>The four hyperscalers (Amazon, Microsoft, Google, Meta) are flat relative to the S&amp;P since 2020 and flat since October 2025; this week Google fell <b>12%</b> relative to the S&amp;P, its biggest relative drop back to the financial crisis.</li><li><span class="dot" style="background:#93711b;"></span>Single-day wipeouts this year: Google ~<b>$500B</b>, Microsoft $357B and Nvidia on DeepSeek $589B (about 20% of the whole Russell 2000). Microsoft is now the best performer because it is the one that hasn't raised capital.</li><li><span class="dot" style="background:#93711b;"></span>Hyperscalers and the AI semis trade used to be uncorrelated (trade was underpriced); now they are locked together, so doubting hyperscaler capex means doubting memory and semis too.</li><li><span class="dot" style="background:#93711b;"></span>Advice for his RAAS/FAS followers: trim hyperscaler weights, add agentic compute, keep longevity (Eli Lilly) and energy; rates stay higher and long-term yields probably peaked. Apple holds a ~40 P/E on a quality balance sheet with no spending.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Nvidia returned about <b>30%</b> annualized over roughly 30 months, and a single four-month stretch made the entire move; fewer than 15% of months drove it. The S&amp;P shows the same shape: one run from September produced 150% of the return over 13 months.</li><li><span class="dot" style="background:#8a6918;"></span>In March he argued the market was leaving the SaaS/Google/Amazon/Meta world of no debt and always-beat earnings for one of higher oil, rising rates, credit spreads and volatility, like the emerging markets he lived through.</li><li><span class="dot" style="background:#8a6918;"></span>The four hyperscalers (Amazon, Microsoft, Google, Meta) are flat relative to the S&amp;P since 2020 and flat since October 2025; this week Google fell <b>12%</b> relative to the S&amp;P, its biggest relative drop back to the financial crisis.</li><li><span class="dot" style="background:#8a6918;"></span>Single-day wipeouts this year: Google ~<b>$500B</b>, Microsoft $357B and Nvidia on DeepSeek $589B (about 20% of the whole Russell 2000). Microsoft is now the best performer because it is the one that hasn't raised capital.</li><li><span class="dot" style="background:#8a6918;"></span>Hyperscalers and the AI semis trade used to be uncorrelated (trade was underpriced); now they are locked together, so doubting hyperscaler capex means doubting memory and semis too.</li><li><span class="dot" style="background:#8a6918;"></span>Advice for his RAAS/FAS followers: trim hyperscaler weights, add agentic compute, keep longevity (Eli Lilly) and energy; rates stay higher and long-term yields probably peaked. Apple holds a ~40 P/E on a quality balance sheet with no spending.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Adapt or die.&#8221;<cite>— Jordi Visser</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Down 12% relative to the S&amp;P in a week, a $500B one-day wipeout, with CDS widening.</span></div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Best hyperscaler this year as it hadn't borrowed; now $25B deal and 60,000-worker buyout.</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Hyperscaler borrower; CDS peaked after earnings.</span></div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>~40 P/E because of a quality balance sheet and no AI spending.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Visser's March call and his portfolio positions both color this theme; he is a subscriber-product seller as well.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Adapt or die.&#8221;<cite>— Jordi Visser</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Down 12% relative to the S&amp;P in a week, a $500B one-day wipeout, with CDS widening.</span></div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Best hyperscaler this year as it hadn't borrowed; now $25B deal and 60,000-worker buyout.</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Hyperscaler borrower; CDS peaked after earnings.</span></div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>~40 P/E because of a quality balance sheet and no AI spending.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Visser's March call and his portfolio positions both color this theme; he is a subscriber-product seller as well.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="ai-credit-rates">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">$1T AI DEBT · CCC ~16% · NOV 4 REFUNDING</span><span class="ttag">macro-rates</span><span class="ttag">ai-infra</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">AI financing is the binding constraint, and rates decide the pace</h2>
+  <h2 style="border-left:4px solid #8a6918;">AI financing is the binding constraint, and rates decide the pace</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Demand is not the issue; absorption, concentration and long-end rates are.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Goldman (Allison Nathan interview, August): financing needs peak in <b>2027</b>; the constraint is investor absorption and concentration. Insurance demand for long-duration debt fell ~50% because of overexposure to 10 or so names; private markets and SPVs, with ~$4.5T of buying power, fill the gap.</li><li><span class="dot" style="background:#93711b;"></span>About <b>$1 trillion</b> was raised this year across 16 companies (Meta, SpaceX via SPV and others), falling as rates rose; AI capex is 27% then 33% then 35% of the IG market through 2027. Microsoft announced a $25B deal and its CDS stayed calm because it hadn't borrowed.</li><li><span class="dot" style="background:#93711b;"></span>Oracle had its best CDS week since September 2025 and the biggest tightening on record after pledging no more than <b>$20B</b> of extra financing through 2030, free cash flow positive in H2 2028 and $30B by 2029. Gavin Baker (TBPN): external financing for AI may be approaching a peak. CoreWeave debt also handled news well.</li><li><span class="dot" style="background:#93711b;"></span>Compute has moved into contango and GPU rental prices are rising; Baker says future capacity is getting more expensive. Visser says capex guidance of <b>$196B</b> vs $185B is irrelevant next to the buildout.</li><li><span class="dot" style="background:#93711b;"></span>Rates: the 10-year peaked around Oct 7 and broke its 50-day, with <b>4.50%</b> a possible target if Bessent errs at the refunding; mortgage rates are up 100 bp since April (60 since Jackson Hole); CCC yields are ~16%, wider than 2022, so he expects bankruptcies.</li><li><span class="dot" style="background:#93711b;"></span>Catalyst: the quarterly refunding on Nov 4. Citi expects Bessent to cut long-bond sales; Visser sees a possible twist or yield-curve-control-like shift if 20- and 30-year auctions shrink. Fed hike odds stayed near <b>75%</b> for December, which he thinks isn't a given.</li><li><span class="dot" style="background:#93711b;"></span>Goldman also shows energy, tariff and software inflation effects rolling off, and year-over-year DRAM prices collapsing; Intel was hit by memory costs.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Goldman (Allison Nathan interview, August): financing needs peak in <b>2027</b>; the constraint is investor absorption and concentration. Insurance demand for long-duration debt fell ~50% because of overexposure to 10 or so names; private markets and SPVs, with ~$4.5T of buying power, fill the gap.</li><li><span class="dot" style="background:#8a6918;"></span>About <b>$1 trillion</b> was raised this year across 16 companies (Meta, SpaceX via SPV and others), falling as rates rose; AI capex is 27% then 33% then 35% of the IG market through 2027. Microsoft announced a $25B deal and its CDS stayed calm because it hadn't borrowed.</li><li><span class="dot" style="background:#8a6918;"></span>Oracle had its best CDS week since September 2025 and the biggest tightening on record after pledging no more than <b>$20B</b> of extra financing through 2030, free cash flow positive in H2 2028 and $30B by 2029. Gavin Baker (TBPN): external financing for AI may be approaching a peak. CoreWeave debt also handled news well.</li><li><span class="dot" style="background:#8a6918;"></span>Compute has moved into contango and GPU rental prices are rising; Baker says future capacity is getting more expensive. Visser says capex guidance of <b>$196B</b> vs $185B is irrelevant next to the buildout.</li><li><span class="dot" style="background:#8a6918;"></span>Rates: the 10-year peaked around Oct 7 and broke its 50-day, with <b>4.50%</b> a possible target if Bessent errs at the refunding; mortgage rates are up 100 bp since April (60 since Jackson Hole); CCC yields are ~16%, wider than 2022, so he expects bankruptcies.</li><li><span class="dot" style="background:#8a6918;"></span>Catalyst: the quarterly refunding on Nov 4. Citi expects Bessent to cut long-bond sales; Visser sees a possible twist or yield-curve-control-like shift if 20- and 30-year auctions shrink. Fed hike odds stayed near <b>75%</b> for December, which he thinks isn't a given.</li><li><span class="dot" style="background:#8a6918;"></span>Goldman also shows energy, tariff and software inflation effects rolling off, and year-over-year DRAM prices collapsing; Intel was hit by memory costs.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;The constraint is investor absorption.&#8221;<cite>— Goldman Sachs, via Jordi Visser</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Oracle (ORCL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low · FCF positive H2 2028</span></b><span>Best CDS week since Sept 2025 after a plan to turn cash flow positive.</span></div><div class="namechip"><b>CoreWeave (CRWV)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Opened at the week's lows but its debt and stock handled bad then good news well.</span></div><div class="namechip"><b>Goldman Sachs (GS)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Source of the financing-peak-in-2027 analysis and AI long-short basket.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Visser deliberately held the August Goldman interview until Oracle's news; Musk's "guppy level death" warning for neoclouds comes as he raises $40B (Visser's reading is that he wants to crowd out rivals).</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;The constraint is investor absorption.&#8221;<cite>— Goldman Sachs, via Jordi Visser</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Oracle (ORCL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low · FCF positive H2 2028</span></b><span>Best CDS week since Sept 2025 after a plan to turn cash flow positive.</span></div><div class="namechip"><b>CoreWeave (CRWV)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Opened at the week's lows but its debt and stock handled bad then good news well.</span></div><div class="namechip"><b>Goldman Sachs (GS)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Source of the financing-peak-in-2027 analysis and AI long-short basket.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Visser deliberately held the August Goldman interview until Oracle's news; Musk's "guppy level death" warning for neoclouds comes as he raises $40B (Visser's reading is that he wants to crowd out rivals).</div></div>
     </div>
   </div>
 </section>
@@ -221,8 +230,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;it is a very hard business to be fighting up in commoditization.&#8221;<cite>— Jordi Visser</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">UNCERTAIN · Medium · IPO in ~2 weeks</span></b><span>S-1: $132B cash, steep growth; IPO expected in a couple of weeks. Visser wouldn't own it.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Visser says he wouldn't own Anthropic at the IPO even while calling the S-1 a positive for AI; he hasn't yet watched the Altman interview.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">UNCERTAIN · Medium · IPO in ~2 weeks</span></b><span>S-1: $132B cash, steep growth; IPO expected in a couple of weeks. Visser wouldn't own it.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Visser says he wouldn't own Anthropic at the IPO even while calling the S-1 a positive for AI; he hasn't yet watched the Altman interview.</div></div>
     </div>
   </div>
 </section>
@@ -241,30 +250,31 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Micron (MU)<span class="stance" style="background:#3f6b2e;">OWNS · Medium · 2030</span></b><span>Position rebuilt after a 40% fall; memory demand booked to 2030.</span></div><div class="namechip"><b>SK Hynix<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Blew away earnings; fell later in the week with the US unwind.</span></div><div class="namechip"><b>Corning (GLW)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · 2028</span></b><span>Optical connectivity could expand 10x per GPU; accelerates 2028.</span></div><div class="namechip"><b>Eli Lilly (LLY)<span class="stance" style="background:#3f6b2e;">OWNS · High · by end of 2030</span></b><span>+39% revenue; GLP-1 under-penetrated; expects biggest S&amp;P stock by 2030.</span></div><div class="namechip"><b>Silver<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Still liked for the embodied phase; down big and CTAs short.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">These are Visser's own holdings and trades; he discloses the Micron, silver, EWZ, Lilly and optical positions and that the memory trade has lost money recently.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">These are Visser's own holdings and trades; he discloses the Micron, silver, EWZ, Lilly and optical positions and that the memory trade has lost money recently.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="bitcoin-quantum-tokenization">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">BITCOIN -4% WEEK · BINANCE HACK</span><span class="ttag">crypto</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Bitcoin shrugs off the Binance hack; quantum risk and tokenization</h2>
+  <h2 style="border-left:4px solid #8a6918;">Bitcoin shrugs off the Binance hack; quantum risk and tokenization</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Bitcoin barely moved on the largest crypto heist, and Visser stays long it against the Nasdaq.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>The Binance theft, the largest ever, was not a hack of Bitcoin; Bitcoin fell <b>4%</b> on the week and the day showed no trace. October: Nasdaq 100 down 16.5% vs Bitcoin down 7; it is still up 25%.</li><li><span class="dot" style="background:#93711b;"></span>Trade: Elliott-wave count shows a classic five-wave move and a <b>38%</b> retracement of wave four; he favors long Bitcoin, short NDX. It has traded correlated to the SMH since the fifth-wave top, with oil and 10-year yields as the other drivers.</li><li><span class="dot" style="background:#93711b;"></span>Quantum: a quantum company (name garbled) claims it will break the cryptography by 2028; Visser fed the claims plus Google, IBM and others into ChatGPT, which gave about a <b>15%</b> chance of getting there by December 2028.</li><li><span class="dot" style="background:#93711b;"></span>AI hacking is global, including Forex brokers in Japan. Tokenization: his prompt covered Ondo, Centrifuge, Figure and others; Google is building a Bitcoin and crypto custody service for institutions, Solana RWA hit a record and the DTCC tokenization service is live.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>The Binance theft, the largest ever, was not a hack of Bitcoin; Bitcoin fell <b>4%</b> on the week and the day showed no trace. October: Nasdaq 100 down 16.5% vs Bitcoin down 7; it is still up 25%.</li><li><span class="dot" style="background:#8a6918;"></span>Trade: Elliott-wave count shows a classic five-wave move and a <b>38%</b> retracement of wave four; he favors long Bitcoin, short NDX. It has traded correlated to the SMH since the fifth-wave top, with oil and 10-year yields as the other drivers.</li><li><span class="dot" style="background:#8a6918;"></span>Quantum: a quantum company (name garbled) claims it will break the cryptography by 2028; Visser fed the claims plus Google, IBM and others into ChatGPT, which gave about a <b>15%</b> chance of getting there by December 2028.</li><li><span class="dot" style="background:#8a6918;"></span>AI hacking is global, including Forex brokers in Japan. Tokenization: his prompt covered Ondo, Centrifuge, Figure and others; Google is building a Bitcoin and crypto custody service for institutions, Solana RWA hit a record and the DTCC tokenization service is live.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;this wasn't a hack of Bitcoin.&#8221;<cite>— Jordi Visser</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Down 4% on the week, 7% on the month; long vs short NDX.</span></div><div class="namechip"><b>Binance<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Suffered the largest crypto heist; Bitcoin itself was unaffected.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Visser is long Bitcoin and calls the Elliott-wave read his own; the quantum probability comes from his ChatGPT analysis, not a published estimate.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;this wasn't a hack of Bitcoin.&#8221;<cite>— Jordi Visser</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Down 4% on the week, 7% on the month; long vs short NDX.</span></div><div class="namechip"><b>Binance<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Suffered the largest crypto heist; Bitcoin itself was unaffected.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Visser is long Bitcoin and calls the Elliott-wave read his own; the quantum probability comes from his ChatGPT analysis, not a published estimate.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

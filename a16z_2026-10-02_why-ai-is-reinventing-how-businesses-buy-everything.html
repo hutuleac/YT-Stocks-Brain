@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="incumbents">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">a16z THESIS — 'THE INCUMBENTS ARE COMING'</span><span class="ttag">software</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Incumbents plus a frontier model are tougher rivals, but they're stuck in one system of record</h2>
+  <h2 style="border-left:4px solid #8a6918;">Incumbents plus a frontier model are tougher rivals, but they're stuck in one system of record</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Seema says incumbent-plus-model is the new third competitor, and the startup's opening is owning the end-to-end job no single system of record touches.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>The old frame, in partner Alex Rampell's phrase, was distribution vs innovation. Now an incumbent can layer a model on top ("Claude plus <b>Salesforce</b>") and keep the data and the users.</li><li><span class="dot" style="background:#93711b;"></span>Example: a customer charged after cancelling. Resolving it hits billing, chat history and the contract. That's knowledge across systems, not one record. In legal, the equivalent is owning everything from brief through trial.</li><li><span class="dot" style="background:#93711b;"></span>Vlad: the record says "8K for aluminum." It hides a supplier asking 10K and a cost engineer's 3 weeks of spreadsheets and 3D modeling. Most procurement work happens outside the ERP.</li><li><span class="dot" style="background:#93711b;"></span>Incumbents have trust and distribution. Salesforce's Agentforce was an easy yes at almost no extra cost. But resolving the work cannibalizes workflow products sold to different buyers by different VPs.</li><li><span class="dot" style="background:#93711b;"></span>Vlad: incumbents can <b>destroy the trust</b> they have by shipping agents too early. A startup has to earn it.</li><li><span class="dot" style="background:#93711b;"></span>Some incumbents partner with OpenAI or Anthropic to supercharge their stack. Seema says they're "held back," not holding back.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>The old frame, in partner Alex Rampell's phrase, was distribution vs innovation. Now an incumbent can layer a model on top ("Claude plus <b>Salesforce</b>") and keep the data and the users.</li><li><span class="dot" style="background:#8a6918;"></span>Example: a customer charged after cancelling. Resolving it hits billing, chat history and the contract. That's knowledge across systems, not one record. In legal, the equivalent is owning everything from brief through trial.</li><li><span class="dot" style="background:#8a6918;"></span>Vlad: the record says "8K for aluminum." It hides a supplier asking 10K and a cost engineer's 3 weeks of spreadsheets and 3D modeling. Most procurement work happens outside the ERP.</li><li><span class="dot" style="background:#8a6918;"></span>Incumbents have trust and distribution. Salesforce's Agentforce was an easy yes at almost no extra cost. But resolving the work cannibalizes workflow products sold to different buyers by different VPs.</li><li><span class="dot" style="background:#8a6918;"></span>Vlad: incumbents can <b>destroy the trust</b> they have by shipping agents too early. A startup has to earn it.</li><li><span class="dot" style="background:#8a6918;"></span>Some incumbents partner with OpenAI or Anthropic to supercharge their stack. Seema says they're "held back," not holding back.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;The opportunity for the AI native startup is to say, we're going to own that entire end-to-end arc.&#8221;<cite>— Seema Amble</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Salesforce (CRM)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Agentforce: easy adoption through existing trust and near-zero added cost, but limited by internal product conflicts.</span></div><div class="namechip"><b>SAP (SAP), Oracle (ORCL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>The ERP systems of record that invoice agents push data back into. Most procurement work happens outside them.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">a16z led Lio's $30M Series A, and Seema is on the investing side. This is a portfolio CEO and his investor making the startup-beats-incumbent case.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;The opportunity for the AI native startup is to say, we're going to own that entire end-to-end arc.&#8221;<cite>— Seema Amble</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Salesforce (CRM)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Agentforce: easy adoption through existing trust and near-zero added cost, but limited by internal product conflicts.</span></div><div class="namechip"><b>SAP (SAP), Oracle (ORCL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>The ERP systems of record that invoice agents push data back into. Most procurement work happens outside them.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">a16z led Lio's $30M Series A, and Seema is on the investing side. This is a portfolio CEO and his investor making the startup-beats-incumbent case.</div></div>
     </div>
   </div>
 </section>
@@ -221,7 +230,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;If they missed this email, hundreds of millions of damage.&#8221;<cite>— Vlad Keil</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Boeing (BA)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Vlad's example of a fully autonomous bolt purchase run end to end by agents.</span></div><div class="namechip"><b>Polymarket<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Prediction-market odds on disruptions as one source of outside context for supplier decisions.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Boeing (BA)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Vlad's example of a fully autonomous bolt purchase run end to end by agents.</span></div><div class="namechip"><b>Polymarket<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Prediction-market odds on disruptions as one source of outside context for supplier decisions.</span></div></div>
       
     </div>
   </div>
@@ -229,18 +238,18 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="last-20">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">BUILD VS BUY</span><span class="ttag">software</span><span class="ttag">dev-workflow</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Models are a commodity, so the moat is the last 20%: harness, proprietary data, deployment</h2>
+  <h2 style="border-left:4px solid #8a6918;">Models are a commodity, so the moat is the last 20%: harness, proprietary data, deployment</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Anyone can build 70% of a vertical agent in a day. The durable company owns the last 20% that gets it into production, and the customer dependence that follows.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Lio's first viral product (quote into SAP), built by 3-4 engineers, is now an <b>8-hour</b> hiring test. A DIY build reaches 70% performance, but that still means 100% of the work gets checked.</li><li><span class="dot" style="background:#93711b;"></span>Seema: a Fortune 500 firm spent 3-4 months building its own cash-collection tool. It had poor context, two ERPs plus a third coming, and nobody to maintain mappings, so it dropped the effort.</li><li><span class="dot" style="background:#93711b;"></span>Lio uses models from all providers as a commodity. A harness gets some jobs to <b>100%</b>, others stall at 80%, and that last 20% takes ~80% of the effort (Pareto). Like Harvey and Decagon, it's starting to fine-tune.</li><li><span class="dot" style="background:#93711b;"></span>The remaining gaps are <b>should-cost modeling</b> and price benchmarking. Those need proprietary cross-enterprise data, and BCG and McKinsey quotes can differ 10x for the same work.</li><li><span class="dot" style="background:#93711b;"></span>Vlad wants outcome-trained models that capture an expert's gut feel and output a price, not text. (The model name he cites is unclear in the captions.)</li><li><span class="dot" style="background:#93711b;"></span>Moats are hard to forecast. Seema's signal is dependence: an old CRM logged deals, while a new sales agent does the prep, outbound and inbound itself.</li><li><span class="dot" style="background:#93711b;"></span>Lio is <b>85%</b> engineers. Forward-deployed engineers have one KPI: automate their own job. Seema contrasts this with paying Accenture for SAP customization.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Lio's first viral product (quote into SAP), built by 3-4 engineers, is now an <b>8-hour</b> hiring test. A DIY build reaches 70% performance, but that still means 100% of the work gets checked.</li><li><span class="dot" style="background:#8a6918;"></span>Seema: a Fortune 500 firm spent 3-4 months building its own cash-collection tool. It had poor context, two ERPs plus a third coming, and nobody to maintain mappings, so it dropped the effort.</li><li><span class="dot" style="background:#8a6918;"></span>Lio uses models from all providers as a commodity. A harness gets some jobs to <b>100%</b>, others stall at 80%, and that last 20% takes ~80% of the effort (Pareto). Like Harvey and Decagon, it's starting to fine-tune.</li><li><span class="dot" style="background:#8a6918;"></span>The remaining gaps are <b>should-cost modeling</b> and price benchmarking. Those need proprietary cross-enterprise data, and BCG and McKinsey quotes can differ 10x for the same work.</li><li><span class="dot" style="background:#8a6918;"></span>Vlad wants outcome-trained models that capture an expert's gut feel and output a price, not text. (The model name he cites is unclear in the captions.)</li><li><span class="dot" style="background:#8a6918;"></span>Moats are hard to forecast. Seema's signal is dependence: an old CRM logged deals, while a new sales agent does the prep, outbound and inbound itself.</li><li><span class="dot" style="background:#8a6918;"></span>Lio is <b>85%</b> engineers. Forward-deployed engineers have one KPI: automate their own job. Seema contrasts this with paying Accenture for SAP customization.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;You will only reach 70% of the performance… 70% of performance doesn't mean 70% automation.&#8221;<cite>— Vlad Keil</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Harvey, Decagon<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Vertical AI companies cited as now fine-tuning their own models.</span></div><div class="namechip"><b>Accenture (ACN)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>The old route to SAP customization, which forward-deployed, software-driven setup is replacing.</span></div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;You will only reach 70% of the performance… 70% of performance doesn't mean 70% automation.&#8221;<cite>— Vlad Keil</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Harvey, Decagon<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Vertical AI companies cited as now fine-tuning their own models.</span></div><div class="namechip"><b>Accenture (ACN)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>The old route to SAP customization, which forward-deployed, software-driven setup is replacing.</span></div></div>
       
     </div>
   </div>
@@ -260,11 +269,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;You have like boring, highly emotional and then plus crazy business impact… a trillion dollar business opportunity.&#8221;<cite>— Vlad Keil</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Coupa<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Legacy procurement system of record. Seema's example of a deeply disgruntled user.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The trillion-dollar figure is Vlad's own opinion ('that's my opinion') about the market he sells into.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The trillion-dollar figure is Vlad's own opinion ('that's my opinion') about the market he sells into.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

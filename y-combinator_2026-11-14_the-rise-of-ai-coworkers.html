@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="bots-as-employees">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">Product thesis</span>
@@ -165,26 +174,26 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Our goal is not to rebuild all of B2B SaaS. Our goal is to build the thing that can access those tools and work inside of them&#8221;<cite>— Roman Ugarte</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Auth, permissioning and bot identity are called an industry-wide open question with no silver bullet yet; bots in Slack threads also lack 'EQ' about whom to listen to.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Auth, permissioning and bot identity are called an industry-wide open question with no silver bullet yet; bots in Slack threads also lack 'EQ' about whom to listen to.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="trust-ladder">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Framework</span>
+    <span class="badge" style="background:#8a6918;">Framework</span>
     <span class="theme-status">STEP 3 STILL FAR AWAY</span><span class="ttag">dev-workflow</span><span class="ttag">career</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Trust is built in three steps, and most companies are on step one</h2>
+  <h2 style="border-left:4px solid #8a6918;">Trust is built in three steps, and most companies are on step one</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Start read-only, graduate to end-to-end tasks, and only later let a bot own an outcome.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Step one: <b>Data Bot</b> — read access to the warehouse, lives in Slack, answers 'can you do a quick analysis' requests the data science team kept getting.</li><li><span class="dot" style="background:#93711b;"></span>Vendor procurement built a similar step-one bot and shared it with the whole team.</li><li><span class="dot" style="background:#93711b;"></span>Step two: the bot takes action and completes a task end to end; step three: it owns a job responsibility or an outcome continuously.</li><li><span class="dot" style="background:#93711b;"></span>Individual users follow the same arc: task, then objective, then 'a full job now'.</li><li><span class="dot" style="background:#93711b;"></span>Bots can chat with each other via a first-class tool; a 'lead engineer' bot given feedback started scolding its sub-bots like a disciplinarian.</li><li><span class="dot" style="background:#93711b;"></span>YC runs an internal forum where everyone's coding agents talk to each other — 'like an internal Stack Overflow', which the host finds about <b>5%</b> eerie.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Step one: <b>Data Bot</b> — read access to the warehouse, lives in Slack, answers 'can you do a quick analysis' requests the data science team kept getting.</li><li><span class="dot" style="background:#8a6918;"></span>Vendor procurement built a similar step-one bot and shared it with the whole team.</li><li><span class="dot" style="background:#8a6918;"></span>Step two: the bot takes action and completes a task end to end; step three: it owns a job responsibility or an outcome continuously.</li><li><span class="dot" style="background:#8a6918;"></span>Individual users follow the same arc: task, then objective, then 'a full job now'.</li><li><span class="dot" style="background:#8a6918;"></span>Bots can chat with each other via a first-class tool; a 'lead engineer' bot given feedback started scolding its sub-bots like a disciplinarian.</li><li><span class="dot" style="background:#8a6918;"></span>YC runs an internal forum where everyone's coding agents talk to each other — 'like an internal Stack Overflow', which the host finds about <b>5%</b> eerie.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;It's as if you were to onboard an employee who has no EQ and like no like social awareness of the room.&#8221;<cite>— Roman Ugarte</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;It's as if you were to onboard an employee who has no EQ and like no like social awareness of the room.&#8221;<cite>— Roman Ugarte</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">A host flags abliterated (refusal-removed) models as the combination to worry about: still helpful by default, but they will follow malicious instructions without refusing.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">A host flags abliterated (refusal-removed) models as the combination to worry about: still helpful by default, but they will follow malicious instructions without refusing.</div></div>
     </div>
   </div>
 </section>
@@ -203,7 +212,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I didn't even look at cursor for this project which I just we just we did it all in in the Slack thread.&#8221;<cite>— Lauren Tan</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Lauren says she works at a lab with unlimited tokens and that reaching this setup took 'quite a while' — not an overnight switch.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Lauren says she works at a lab with unlimited tokens and that reaching this setup took 'quite a while' — not an overnight switch.</div></div>
     </div>
   </div>
 </section>
@@ -229,23 +238,24 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="taste-bottleneck">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Structural shift</span>
+    <span class="badge" style="background:#8a6918;">Structural shift</span>
     <span class="theme-status">FROM EXECUTION-CONSTRAINED TO EXECUTION ABUNDANCE</span><span class="ttag">career</span><span class="ttag">dev-workflow</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">When execution is cheap, specification and taste become the scarce resource</h2>
+  <h2 style="border-left:4px solid #8a6918;">When execution is cheap, specification and taste become the scarce resource</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">The gap stops being execution failure and becomes intent-specification failure — and deciding what not to merge.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Roman: code compiles or passes CI; knowledge work has no such harness, and its context is stuck in heads, paper and filing cabinets.</li><li><span class="dot" style="background:#93711b;"></span>The team's bottleneck is now roadmap alignment: someone suggests a change and a colleague already has a weekend PR for it.</li><li><span class="dot" style="background:#93711b;"></span>Default rule: if a change doesn't get internal product-market fit — even mixed — it doesn't ship; core UI changes get dogfooded longer than feels comfortable.</li><li><span class="dot" style="background:#93711b;"></span>Lauren points her factories at <b>maintenance</b> (performance, bugs, quality-of-life) rather than features, keeping human judgment on the experience.</li><li><span class="dot" style="background:#93711b;"></span>Jack Dorsey's AI-native org model is cited: no middle management, ICs who ship outcomes, DRIs who orchestrate, and a temporary AI 'player coach'.</li><li><span class="dot" style="background:#93711b;"></span>Lauren wonders whether the final form of agent interaction is chat at all, citing a Neuralink post about a mind-reading interface.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Roman: code compiles or passes CI; knowledge work has no such harness, and its context is stuck in heads, paper and filing cabinets.</li><li><span class="dot" style="background:#8a6918;"></span>The team's bottleneck is now roadmap alignment: someone suggests a change and a colleague already has a weekend PR for it.</li><li><span class="dot" style="background:#8a6918;"></span>Default rule: if a change doesn't get internal product-market fit — even mixed — it doesn't ship; core UI changes get dogfooded longer than feels comfortable.</li><li><span class="dot" style="background:#8a6918;"></span>Lauren points her factories at <b>maintenance</b> (performance, bugs, quality-of-life) rather than features, keeping human judgment on the experience.</li><li><span class="dot" style="background:#8a6918;"></span>Jack Dorsey's AI-native org model is cited: no middle management, ICs who ship outcomes, DRIs who orchestrate, and a temporary AI 'player coach'.</li><li><span class="dot" style="background:#8a6918;"></span>Lauren wonders whether the final form of agent interaction is chat at all, citing a Neuralink post about a mind-reading interface.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;we've been living in a bit of an execution bandwidth constrained world and now we're going to shift to to execution abundance&#8221;<cite>— Roman Ugarte</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;we've been living in a bit of an execution bandwidth constrained world and now we're going to shift to to execution abundance&#8221;<cite>— Roman Ugarte</cite></div>
       
       
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

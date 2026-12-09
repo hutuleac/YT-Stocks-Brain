@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="electrons-to-tokens-moat">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -184,43 +193,43 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;None of the bottlenecks last longer than a couple, two, three years. None of them.&#8221;<cite>— Jensen Huang</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>TSMC (TSM)</b><span>Nvidia's sole foundry partner of nearly 30 years, run without a formal legal contract; now scaling CoWoS packaging at the same priority as core logic.</span></div><div class="namechip"><b>Micron (MU)</b><span>Made an early, deep bet on HBM/LPDDR memory for Nvidia roughly five years ago after Jensen's direct pitch — credited as a major beneficiary.</span></div><div class="namechip"><b>SK Hynix (000660.KS)</b><span>Named alongside Micron and Samsung as an HBM memory supplier Nvidia depends on.</span></div><div class="namechip"><b>Samsung (005930.KS)</b><span>Third named HBM/memory supplier in Nvidia's packaging supply chain.</span></div><div class="namechip"><b>ASML (ASML)</b><span>Maker of the EUV lithography tools Jensen says can scale within 2-3 years given a clear demand signal from TSMC.</span></div><div class="namechip"><b>Coherent Corp (COHR)</b><span>Named as part of Nvidia's silicon-photonics ecosystem investment over recent years.</span></div><div class="namechip"><b>Lumentum (LITE)</b><span>Named alongside Coherent as part of the silicon-photonics supply chain Nvidia has built up around TSMC's COUPE packaging.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Jensen's own caveat undercuts the confident framing: instantaneous demand outpacing supply is, in his words, actually the <i>good</i> condition for an industry to be in — the concerning case is the opposite.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Jensen's own caveat undercuts the confident framing: instantaneous demand outpacing supply is, in his words, actually the <i>good</i> condition for an industry to be in — the concerning case is the opposite.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="tpu-asic-competition">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">CONTESTED — Anthropic/TPU pushback from Dwarkesh</span><span class="ttag">semis</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">"Anthropic is a unique instance, not a trend": Jensen's answer to the TPU threat</h2>
+  <h2 style="border-left:4px solid #8a6918;">"Anthropic is a unique instance, not a trend": Jensen's answer to the TPU threat</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>Pressed on why two of the top three frontier models (Claude, Gemini) train on TPUs, Jensen's answer is that without Anthropic specifically, TPU and Trainium growth would be essentially zero.</b></p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Jensen's technical case against fixed-function accelerators: a TPU's systolic array is optimized for matrix multiplies, but AI research increasingly needs a fully programmable architecture — new attention mechanisms, hybrid state-space models, diffusion/autoregressive fusion — none of which are easy to invent on rigid ASIC hardware.</li><li><span class="dot" style="background:#93711b;"></span>Since Moore's law now delivers only ~<b>25%</b>/year, Jensen argues the only way to get 10x-100x leaps is architecture and algorithm co-design — CUDA's flexibility is what let Nvidia claim Blackwell was 35x more energy-efficient than Hopper; he says SemiAnalysis's Dylan Patel later found the real number was actually 50x, that Nvidia had "sandbagged" its own claim.</li><li><span class="dot" style="background:#93711b;"></span>Nvidia's flywheel argument: best performance-per-dollar (lowest token cost), best performance-per-watt (most tokens per gigawatt of data center), and the largest installed base of paying customers to rent to — a combination he says no ASIC vendor can currently demonstrate on public benchmarks like MLPerf or InferenceMAX.</li><li><span class="dot" style="background:#93711b;"></span>Direct pushback from Dwarkesh: Anthropic just announced a new multi-gigawatt deal with Broadcom and Google for TPUs, and OpenAI is building its own "Titan" accelerator with AMD. Jensen's reply: Anthropic is "<b>100%</b>" the entire source of TPU and Trainium growth — "without Anthropic, why would there be any TPU growth at all?"</li><li><span class="dot" style="background:#93711b;"></span>Jensen's explanation for why Google and Amazon, not Nvidia, ended up funding Anthropic and OpenAI early on: he didn't "deeply internalize" that a frontier lab needed multi-billion-dollar strategic backing that no VC would provide — "that was my miss" — while Google and Amazon made those investments in exchange for compute commitments.</li><li><span class="dot" style="background:#93711b;"></span>New pricing wrinkle tied to this competitive pressure: Nvidia has folded AI chip startup Groq into its CUDA ecosystem, and is now segmenting inference pricing by response latency — a premium, lower-throughput/faster-response token tier for customers (like coding assistants) willing to pay more for speed, something Jensen says wasn't economically viable until token values rose sharply.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Jensen's technical case against fixed-function accelerators: a TPU's systolic array is optimized for matrix multiplies, but AI research increasingly needs a fully programmable architecture — new attention mechanisms, hybrid state-space models, diffusion/autoregressive fusion — none of which are easy to invent on rigid ASIC hardware.</li><li><span class="dot" style="background:#8a6918;"></span>Since Moore's law now delivers only ~<b>25%</b>/year, Jensen argues the only way to get 10x-100x leaps is architecture and algorithm co-design — CUDA's flexibility is what let Nvidia claim Blackwell was 35x more energy-efficient than Hopper; he says SemiAnalysis's Dylan Patel later found the real number was actually 50x, that Nvidia had "sandbagged" its own claim.</li><li><span class="dot" style="background:#8a6918;"></span>Nvidia's flywheel argument: best performance-per-dollar (lowest token cost), best performance-per-watt (most tokens per gigawatt of data center), and the largest installed base of paying customers to rent to — a combination he says no ASIC vendor can currently demonstrate on public benchmarks like MLPerf or InferenceMAX.</li><li><span class="dot" style="background:#8a6918;"></span>Direct pushback from Dwarkesh: Anthropic just announced a new multi-gigawatt deal with Broadcom and Google for TPUs, and OpenAI is building its own "Titan" accelerator with AMD. Jensen's reply: Anthropic is "<b>100%</b>" the entire source of TPU and Trainium growth — "without Anthropic, why would there be any TPU growth at all?"</li><li><span class="dot" style="background:#8a6918;"></span>Jensen's explanation for why Google and Amazon, not Nvidia, ended up funding Anthropic and OpenAI early on: he didn't "deeply internalize" that a frontier lab needed multi-billion-dollar strategic backing that no VC would provide — "that was my miss" — while Google and Amazon made those investments in exchange for compute commitments.</li><li><span class="dot" style="background:#8a6918;"></span>New pricing wrinkle tied to this competitive pressure: Nvidia has folded AI chip startup Groq into its CUDA ecosystem, and is now segmenting inference pricing by response latency — a premium, lower-throughput/faster-response token tier for customers (like coding assistants) willing to pay more for speed, something Jensen says wasn't economically viable until token values rose sharply.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Not one company can demonstrate to me that any single platform in the world today has better performance-per-TCO. Not one.&#8221;<cite>— Jensen Huang</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Not one company can demonstrate to me that any single platform in the world today has better performance-per-TCO. Not one.&#8221;<cite>— Jensen Huang</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Alphabet (GOOGL)</b><span>TPU maker; cited as the company whose Gemini model trains primarily on its own accelerators, not Nvidia.</span></div><div class="namechip"><b>Broadcom (AVGO)</b><span>Named as Anthropic's new multi-gigawatt TPU-related hardware partner.</span></div><div class="namechip"><b>Amazon (AMZN)</b><span>Maker of the Trainium accelerator; Jensen says its growth is almost entirely attributable to Anthropic's usage.</span></div><div class="namechip"><b>AMD (AMD)</b><span>Named as OpenAI's partner for its in-development "Titan" custom accelerator.</span></div><div class="namechip"><b>Groq</b><span>AI chip startup Nvidia is now folding into its CUDA ecosystem.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Dwarkesh explicitly presses that Anthropic and Google already run majority-TPU workloads and OpenAI is building its own silicon — Jensen doesn't dispute the specific deals, only their significance as a broader trend.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Dwarkesh explicitly presses that Anthropic and Google already run majority-TPU workloads and OpenAI is building its own silicon — Jensen doesn't dispute the specific deals, only their significance as a broader trend.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="investment-philosophy">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Confirmed event</span>
+    <span class="badge" style="background:#8a6918;">Confirmed event</span>
     <span class="theme-status">CONFIRMED — up to $30B OpenAI, $10B Anthropic stakes reported</span><span class="ttag">ai-infra</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">"Do as little as possible": Nvidia's investing philosophy, and the OpenAI/Anthropic stakes it now holds</h2>
+  <h2 style="border-left:4px solid #8a6918;">"Do as little as possible": Nvidia's investing philosophy, and the OpenAI/Anthropic stakes it now holds</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>Jensen says Nvidia deliberately avoids becoming a hyperscaler, a financier, or a picker of winners — but has still built up reported stakes of up to $30B in OpenAI and $10B in Anthropic.</b></p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Jensen's stated reason Nvidia won't become a cloud/hyperscaler itself despite having the cash: "we should do as much as needed as little as possible" — it builds the compute platform because nobody else would, but deliberately leaves cloud operation to partners like CoreWeave, Nscale, and Nebius, who it backs only once they come asking with their own business case.</li><li><span class="dot" style="background:#93711b;"></span>Explicit denial of being in the financing business: "we don't want to be we want to... rather work with all of the people who are in the financing business than to be a financier ourselves," though Nvidia will step in when a lab like OpenAI needs an investment "of <b>$30 billion</b> scale" before an IPO.</li><li><span class="dot" style="background:#93711b;"></span>Nvidia's policy of never picking winners among foundation model labs — "when I invest in one of them, I invest in all of them" — is rooted, he says, in Nvidia's own near-death experience in the 1990s, when it was one of 60 competing 3D graphics companies with an architecture Jensen calls "precisely wrong," and nobody would have picked it to survive.</li><li><span class="dot" style="background:#93711b;"></span>As reported, Nvidia has invested up to roughly <b>$30B</b> in OpenAI and $10B in Anthropic — Jensen frames the delay in backing them earlier (when their valuations were roughly a tenth of today's) as a genuine miss: "it's still okay to have regrets."</li><li><span class="dot" style="background:#93711b;"></span>He also cites helping xAI operate its own Nvidia-based systems and helping Eli Lilly stand up a supercomputer for drug discovery as examples of "do as little as possible" — enabling customers to operate their own infrastructure rather than Nvidia running it for them.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Jensen's stated reason Nvidia won't become a cloud/hyperscaler itself despite having the cash: "we should do as much as needed as little as possible" — it builds the compute platform because nobody else would, but deliberately leaves cloud operation to partners like CoreWeave, Nscale, and Nebius, who it backs only once they come asking with their own business case.</li><li><span class="dot" style="background:#8a6918;"></span>Explicit denial of being in the financing business: "we don't want to be we want to... rather work with all of the people who are in the financing business than to be a financier ourselves," though Nvidia will step in when a lab like OpenAI needs an investment "of <b>$30 billion</b> scale" before an IPO.</li><li><span class="dot" style="background:#8a6918;"></span>Nvidia's policy of never picking winners among foundation model labs — "when I invest in one of them, I invest in all of them" — is rooted, he says, in Nvidia's own near-death experience in the 1990s, when it was one of 60 competing 3D graphics companies with an architecture Jensen calls "precisely wrong," and nobody would have picked it to survive.</li><li><span class="dot" style="background:#8a6918;"></span>As reported, Nvidia has invested up to roughly <b>$30B</b> in OpenAI and $10B in Anthropic — Jensen frames the delay in backing them earlier (when their valuations were roughly a tenth of today's) as a genuine miss: "it's still okay to have regrets."</li><li><span class="dot" style="background:#8a6918;"></span>He also cites helping xAI operate its own Nvidia-based systems and helping Eli Lilly stand up a supercomputer for drug discovery as examples of "do as little as possible" — enabling customers to operate their own infrastructure rather than Nvidia running it for them.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;It's still okay to have regrets.&#8221;<cite>— Jensen Huang</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;It's still okay to have regrets.&#8221;<cite>— Jensen Huang</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI</b><span>Received up to a reported $30B investment from Nvidia — a stake Jensen frames as correcting an earlier miss.</span></div><div class="namechip"><b>Anthropic</b><span>Received a reported $10B investment from Nvidia after training primarily on Google TPUs and Amazon Trainium due to Nvidia's earlier reluctance to invest directly.</span></div><div class="namechip"><b>CoreWeave (CRWV)</b><span>Neocloud Jensen says "wouldn't exist" without Nvidia's backing.</span></div><div class="namechip"><b>Nebius (NBIS)</b><span>Another neocloud named as a beneficiary of Nvidia's ecosystem support.</span></div><div class="namechip"><b>Eli Lilly (LLY)</b><span>Example cited of a customer Nvidia helps operate its own supercomputer for drug discovery and biological science research.</span></div></div>
       
     </div>
@@ -260,11 +269,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;The day that DeepSeek comes out on Huawei first, that is a horrible outcome for our nation.&#8221;<cite>— Jensen Huang</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Huawei</b><span>Cited by Jensen as having its largest shipment year in company history and demonstrating silicon-photonics interconnects to compensate for its node disadvantage.</span></div><div class="namechip"><b>SMIC (0981.HK)</b><span>China's leading domestic foundry, referenced in the discussion of China's process-node gap (stuck near 7nm without EUV access).</span></div><div class="namechip"><b>DeepSeek</b><span>Cited as the kind of consequential open-source model Jensen says would be "a horrible outcome" if it emerged optimized for Huawei's stack instead of Nvidia's.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">This is a live, unresolved disagreement inside the interview itself — Jensen and Dwarkesh explicitly circle back to it multiple times without reaching agreement.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">This is a live, unresolved disagreement inside the interview itself — Jensen and Dwarkesh explicitly circle back to it multiple times without reaching agreement.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

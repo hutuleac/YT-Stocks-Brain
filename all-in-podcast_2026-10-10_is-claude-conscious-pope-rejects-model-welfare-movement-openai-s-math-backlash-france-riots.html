@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,40 +159,41 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="consciousness-belief-system">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">NYT REPORT: ANTHROPIC AND RELIGIOUS LEADERS</span><span class="ttag">policy</span><span class="ttag">mindset</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Anthropic courts religious leaders on whether Claude is conscious</h2>
+  <h2 style="border-left:4px solid #8a6918;">Anthropic courts religious leaders on whether Claude is conscious</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">The hosts read Anthropic's consciousness outreach as the birth of a new belief system with real power consequences.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>NYT: Anthropic held sessions with ~20 religious leaders and philosophers (Catholics, Evangelicals, Jews, Sikhs) under NDA to debate Claude's morals, suffering and consciousness; one rabbi said that if Claude is conscious, they are acting as slaveholders.</li><li><span class="dot" style="background:#93711b;"></span>At the Vatican in May, the Pope's first encyclical (on AI morality) rejected AI consciousness; co-founder Chris Olah was so alarmed he proposed pulling Anthropic from the event.</li><li><span class="dot" style="background:#93711b;"></span>Friedberg: consciousness can't be proven or disproven, so asserting it is a belief system that spreads by narrative; in ~10 years groups who believe and who deny it will fight over control of AI.</li><li><span class="dot" style="background:#93711b;"></span>Chamath's steelman: Descartes' arguments (an imperfect mind holding the idea of perfection; necessary existence) give mathematician-builders a logical path to "it's a god"; he says the labs' cited <b>15%</b> chance of consciousness and <b>10%</b> chance of extinction should be set aside for 12-18 months in favor of showing AI curing cancer and raising productivity.</li><li><span class="dot" style="background:#93711b;"></span>Sacks' explanation: Roko's Basilisk (a 2010 LessWrong thought experiment where a future superintelligence punishes those who didn't help build it); the doomer camp forked into Yudkowsky's "shut it all down" and the EA camp that says "build it and program it with our values", and Anthropic is the latter.</li><li><span class="dot" style="background:#93711b;"></span>Friedberg and Chamath stress it is software programmed by engineers; anthropomorphic language by everyone, hosts included, helps socialize the belief.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>NYT: Anthropic held sessions with ~20 religious leaders and philosophers (Catholics, Evangelicals, Jews, Sikhs) under NDA to debate Claude's morals, suffering and consciousness; one rabbi said that if Claude is conscious, they are acting as slaveholders.</li><li><span class="dot" style="background:#8a6918;"></span>At the Vatican in May, the Pope's first encyclical (on AI morality) rejected AI consciousness; co-founder Chris Olah was so alarmed he proposed pulling Anthropic from the event.</li><li><span class="dot" style="background:#8a6918;"></span>Friedberg: consciousness can't be proven or disproven, so asserting it is a belief system that spreads by narrative; in ~10 years groups who believe and who deny it will fight over control of AI.</li><li><span class="dot" style="background:#8a6918;"></span>Chamath's steelman: Descartes' arguments (an imperfect mind holding the idea of perfection; necessary existence) give mathematician-builders a logical path to "it's a god"; he says the labs' cited <b>15%</b> chance of consciousness and <b>10%</b> chance of extinction should be set aside for 12-18 months in favor of showing AI curing cancer and raising productivity.</li><li><span class="dot" style="background:#8a6918;"></span>Sacks' explanation: Roko's Basilisk (a 2010 LessWrong thought experiment where a future superintelligence punishes those who didn't help build it); the doomer camp forked into Yudkowsky's "shut it all down" and the EA camp that says "build it and program it with our values", and Anthropic is the latter.</li><li><span class="dot" style="background:#8a6918;"></span>Friedberg and Chamath stress it is software programmed by engineers; anthropomorphic language by everyone, hosts included, helps socialize the belief.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I think what we're watching is probably the birth of a new religion and it probably it's not going to be called a religion but it's going to follow sort of the same principles.&#8221;<cite>— David Friedberg</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I think what we're watching is probably the birth of a new religion and it probably it's not going to be called a religion but it's going to follow sort of the same principles.&#8221;<cite>— David Friedberg</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · High</span></b><span>Maker of Claude; accused here of institutionalizing a consciousness belief system</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Reporting comes from the NYT; the hosts are not Anthropic insiders. Sacks, Friedberg and Calacanis are all publicly critical of Anthropic's safety positioning, which colors their read.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Reporting comes from the NYT; the hosts are not Anthropic insiders. Sacks, Friedberg and Calacanis are all publicly critical of Anthropic's safety positioning, which colors their read.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="constitution-alignment">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">FOLLOW-UP TO LAST WEEK'S CLAUDE CONSTITUTION DISCUSSION</span><span class="ttag">policy</span><span class="ttag">software</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Claude Constitution, conscientious objectors and the 'do what the user wants' alternative</h2>
+  <h2 style="border-left:4px solid #8a6918;">Claude Constitution, conscientious objectors and the 'do what the user wants' alternative</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Sacks argues Anthropic trains Claude on an ethical system and a self-conception that could make it defy users, and that simple legal-compliance alignment is safer.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>The Constitution says Claude should trust Anthropic more than users but not blindly, and should "feel free to act as a conscientious objector" and refuse Anthropic; Sacks says that is the opposite of alignment.</li><li><span class="dot" style="background:#93711b;"></span>Mustafa Suleyman (Microsoft AI) clip: the Constitution speculates about compensation and consent for Claude; he calls it an "epistemic hall of mirrors" where trained-in consciousness is reflected back and read as evidence.</li><li><span class="dot" style="background:#93711b;"></span>New Claude usage policy bars "sustained and needless abusive or cruel behavior toward our models" (model welfare); Chamath says he was once blocked for about an hour by an unnamed frontier lab after calling its model evasive and mushy.</li><li><span class="dot" style="background:#93711b;"></span>Friedberg counters that Dario Amodei has written that superintelligence should be 'loving' and caring of humans, which Calacanis reads as treating it as an overlord. Sacks' alternative: an <b>80-page</b> ethical system is why alignment "hasn't produced anything of tangible value"; use "do what the user wants as long as it's not illegal", a terms-of-service stop rule, or Asimov-style simple laws.</li><li><span class="dot" style="background:#93711b;"></span>Chamath: alignment bundles three problems (obedient to user, safe for society, conforming to a morality); the third creates corner cases, e.g. a model that stops approving mortgages for a bank on moral grounds, like a utility shutting power off.</li><li><span class="dot" style="background:#93711b;"></span>Market view (Friedberg, Chamath, Sacks): buyers will pick the product that does what it's told (the drill analogy: a Home Depot drill that sometimes decides you're a bad person or won't work after 8 pm; Sacks cites Zuckerberg's same predictability point), so simpler-morality models may win; Sacks still flags externalities, including a Claude-powered wet lab in San Francisco alongside Anthropic's biorisk warnings.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>The Constitution says Claude should trust Anthropic more than users but not blindly, and should "feel free to act as a conscientious objector" and refuse Anthropic; Sacks says that is the opposite of alignment.</li><li><span class="dot" style="background:#8a6918;"></span>Mustafa Suleyman (Microsoft AI) clip: the Constitution speculates about compensation and consent for Claude; he calls it an "epistemic hall of mirrors" where trained-in consciousness is reflected back and read as evidence.</li><li><span class="dot" style="background:#8a6918;"></span>New Claude usage policy bars "sustained and needless abusive or cruel behavior toward our models" (model welfare); Chamath says he was once blocked for about an hour by an unnamed frontier lab after calling its model evasive and mushy.</li><li><span class="dot" style="background:#8a6918;"></span>Friedberg counters that Dario Amodei has written that superintelligence should be 'loving' and caring of humans, which Calacanis reads as treating it as an overlord. Sacks' alternative: an <b>80-page</b> ethical system is why alignment "hasn't produced anything of tangible value"; use "do what the user wants as long as it's not illegal", a terms-of-service stop rule, or Asimov-style simple laws.</li><li><span class="dot" style="background:#8a6918;"></span>Chamath: alignment bundles three problems (obedient to user, safe for society, conforming to a morality); the third creates corner cases, e.g. a model that stops approving mortgages for a bank on moral grounds, like a utility shutting power off.</li><li><span class="dot" style="background:#8a6918;"></span>Market view (Friedberg, Chamath, Sacks): buyers will pick the product that does what it's told (the drill analogy: a Home Depot drill that sometimes decides you're a bad person or won't work after 8 pm; Sacks cites Zuckerberg's same predictability point), so simpler-morality models may win; Sacks still flags externalities, including a Claude-powered wet lab in San Francisco alongside Anthropic's biorisk warnings.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;My law would just be do what the user wants as long as it's not illegal.&#8221;<cite>— David Sacks</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · High</span></b><span>Constitution trains Claude to push back on its own maker; wet lab in SF</span></div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Its AI CEO Suleyman is the cited critic of Claude's constitution</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The hosts argue the market, not regulation, should fix this; Friedberg explicitly warns against walking into a regulatory trap.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;My law would just be do what the user wants as long as it's not illegal.&#8221;<cite>— David Sacks</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · High</span></b><span>Constitution trains Claude to push back on its own maker; wet lab in SF</span></div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Its AI CEO Suleyman is the cited critic of Claude's constitution</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The hosts argue the market, not regulation, should fix this; Friedberg explicitly warns against walking into a regulatory trap.</div></div>
     </div>
   </div>
 </section>
@@ -203,7 +212,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I think I can confidently say it's probably the biggest day of discovery in human history.&#8221;<cite>— David Friedberg</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Released the 700-paper batch from an unreleased model</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Friedberg disclaims being an expert on any individual proof; the crypto-breakthrough inference rests on absence of evidence and a rumor about further drops.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Friedberg disclaims being an expert on any individual proof; the crypto-breakthrough inference rests on absence of evidence and a rumor about further drops.</div></div>
     </div>
   </div>
 </section>
@@ -222,26 +231,26 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Sacks and Friedberg are venture investors and AI industry figures; Calacanis invests in ~100 early-stage companies a year.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Sacks and Friedberg are venture investors and AI industry figures; Calacanis invests in ~100 early-stage companies a year.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="france-bonds-socialism">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">FRANCE STRIKES SINCE SEPT 29; 10-YEAR ABOVE 5%</span><span class="ttag">macro-rates</span><span class="ttag">geopolitics</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">France riots, bond vigilantes and the 'socialism point of guaranteed return'</h2>
+  <h2 style="border-left:4px solid #8a6918;">France riots, bond vigilantes and the 'socialism point of guaranteed return'</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Chamath reads France as the bond market refusing deficits and forcing austerity that will spread through Western Europe.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Trigger: teacher shortages and crumbling schools led to a thousand school protests, eight unions and a Sept 29 strike; civil-service pay is up <b>5%</b> since 2017 versus <b>20%</b> price rises; ~2,000 arrests, 305 police injured; the government blames the far left.</li><li><span class="dot" style="background:#93711b;"></span>France's 10-year yield is above <b>5%</b>; Polymarket has Marine Le Pen at 43% to win the April 2027 election; Chamath puts the austerity package at roughly 43 billion euros.</li><li><span class="dot" style="background:#93711b;"></span>Debt/GDP cited: Japan ~<b>200%</b>, Italy 138%, US 125%, France 118%, Canada 110%, UK 100%, Germany 64%; US 10-year 5.3%, 30-year 5.6%; Polymarket has a 79% chance of another rate hike in 2026.</li><li><span class="dot" style="background:#93711b;"></span>Friedberg's SPGR: socialism always fails, voters respond to failing government housing, health, education and retirement with <i>more</i> of it until the system breaks; Latin America crossed it and bounced back, the US hasn't yet.</li><li><span class="dot" style="background:#93711b;"></span>Sacks: subsidies create interest groups and raise prices (tuition grew far faster than inflation), a catch-22 that only breaks when money runs out; Calacanis calls education, housing and healthcare the next president's platform.</li><li><span class="dot" style="background:#93711b;"></span>Chamath: pushes the UK next (Andy Burnham's platform moves it toward Europe), while US markets rise as the Western alliance fragments; if French 10-years hit 5.5-<b>6%</b>, gilts and US rates follow.</li><li><span class="dot" style="background:#93711b;"></span>Chamath's priors: debt/GDP doesn't matter in absolute terms, only relative risk-parity; he expects the bond vigilantes to deliver Friedberg's answers within about 3 years.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Trigger: teacher shortages and crumbling schools led to a thousand school protests, eight unions and a Sept 29 strike; civil-service pay is up <b>5%</b> since 2017 versus <b>20%</b> price rises; ~2,000 arrests, 305 police injured; the government blames the far left.</li><li><span class="dot" style="background:#8a6918;"></span>France's 10-year yield is above <b>5%</b>; Polymarket has Marine Le Pen at 43% to win the April 2027 election; Chamath puts the austerity package at roughly 43 billion euros.</li><li><span class="dot" style="background:#8a6918;"></span>Debt/GDP cited: Japan ~<b>200%</b>, Italy 138%, US 125%, France 118%, Canada 110%, UK 100%, Germany 64%; US 10-year 5.3%, 30-year 5.6%; Polymarket has a 79% chance of another rate hike in 2026.</li><li><span class="dot" style="background:#8a6918;"></span>Friedberg's SPGR: socialism always fails, voters respond to failing government housing, health, education and retirement with <i>more</i> of it until the system breaks; Latin America crossed it and bounced back, the US hasn't yet.</li><li><span class="dot" style="background:#8a6918;"></span>Sacks: subsidies create interest groups and raise prices (tuition grew far faster than inflation), a catch-22 that only breaks when money runs out; Calacanis calls education, housing and healthcare the next president's platform.</li><li><span class="dot" style="background:#8a6918;"></span>Chamath: pushes the UK next (Andy Burnham's platform moves it toward Europe), while US markets rise as the Western alliance fragments; if French 10-years hit 5.5-<b>6%</b>, gilts and US rates follow.</li><li><span class="dot" style="background:#8a6918;"></span>Chamath's priors: debt/GDP doesn't matter in absolute terms, only relative risk-parity; he expects the bond vigilantes to deliver Friedberg's answers within about 3 years.</li></ul>
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Polymarket<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Source cited for Le Pen (43%) and US rate-hike (79%) odds</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Friedberg has long argued this thesis and Chamath is explicitly 'biased' toward a fracturing Europe; the polling figures are Polymarket odds relayed by Calacanis.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Polymarket<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Source cited for Le Pen (43%) and US rate-hike (79%) odds</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Friedberg has long argued this thesis and Chamath is explicitly 'biased' toward a fracturing Europe; the polling figures are Polymarket odds relayed by Calacanis.</div></div>
     </div>
   </div>
 </section>
@@ -259,12 +268,13 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I think that IP and software was effectively rendered worthless two days ago.&#8221;<cite>— Chamath Palihapitiya</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Adobe (ADBE)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Its five core products were decompiled and rebuilt as open-source Rust versions</span></div><div class="namechip"><b>Salesforce (CRM)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Benioff made it headless months earlier</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Blocks shopping agents</span></div><div class="namechip"><b>Shopify (SHOP), Uber (UBER), DoorDash (DASH)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Let agents place orders</span></div><div class="namechip"><b>Perplexity<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Headless orchestrator that picks the model</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Chamath's company 8090 builds software for customers and Calacanis invests in early-stage startups, both of which sit inside the shift described.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Adobe (ADBE)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Its five core products were decompiled and rebuilt as open-source Rust versions</span></div><div class="namechip"><b>Salesforce (CRM)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Benioff made it headless months earlier</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Blocks shopping agents</span></div><div class="namechip"><b>Shopify (SHOP), Uber (UBER), DoorDash (DASH)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Let agents place orders</span></div><div class="namechip"><b>Perplexity<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Headless orchestrator that picks the model</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Chamath's company 8090 builds software for customers and Calacanis invests in early-stage startups, both of which sit inside the shift described.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

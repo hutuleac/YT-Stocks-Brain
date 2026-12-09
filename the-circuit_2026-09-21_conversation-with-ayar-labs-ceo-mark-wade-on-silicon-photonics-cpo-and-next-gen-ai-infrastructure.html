@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="interconnect-wall">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -165,24 +174,24 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Large-scale AI data centers are limited in their revenue scaling by the performance of the interconnect in their compute systems.&#8221;<cite>— Mark Wade</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Ayar Labs<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · IPO path tied to 2028-2029 ramp</span></b><span>Private silicon-photonics optical I/O chiplet maker (2, 4, then 8 Tbps chiplets); fabless.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Wade is the CEO and co-founder of Ayar Labs, a private company with equity from NVIDIA, AMD, Intel and TSMC; the market-size and timing claims are his own.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Wade is the CEO and co-founder of Ayar Labs, a private company with equity from NVIDIA, AMD, Intel and TSMC; the market-size and timing claims are his own.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="why-optics-hard">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Structural critique</span>
+    <span class="badge" style="background:#8a6918;">Structural critique</span>
     <span class="theme-status">MANUFACTURING COMPLEXITY</span><span class="ttag">semis</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Optics is hard because every layer is hard and they must all work together</h2>
+  <h2 style="border-left:4px solid #8a6918;">Optics is hard because every layer is hard and they must all work together</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Difficult on difficult: advanced CMOS plus advanced packaging plus a new photonics process plus fiber and lasers.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Telecom had specialized firms per domain (laser, DSP, optical device); AI scale-up needs all of it integrated into one product.</li><li><span class="dot" style="background:#93711b;"></span>Ayar's optical engine = a leading-edge <b>3nm</b> EIC with hundreds of millions of transistors, built via TSMC's COUPE process.</li><li><span class="dot" style="background:#93711b;"></span>Adds to already-scarce CoWoS-class, multi-reticle advanced packages; then an optical connector must attach to the package.</li><li><span class="dot" style="background:#93711b;"></span>Foundry photonics wafer "just isn't that hard": silicon waveguides, silicon nitride, germanium detectors; <b>fiber attach</b> is the hardest piece.</li><li><span class="dot" style="background:#93711b;"></span>Current crunch points: laser manufacturing, production test architecture and wafer/assembly-level testing.</li><li><span class="dot" style="background:#93711b;"></span>Wade is building a digital-twin manufacturing model with coding agents (a DAG with lazy evaluation) to optimize test policy across <b>five test insertions</b>.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Telecom had specialized firms per domain (laser, DSP, optical device); AI scale-up needs all of it integrated into one product.</li><li><span class="dot" style="background:#8a6918;"></span>Ayar's optical engine = a leading-edge <b>3nm</b> EIC with hundreds of millions of transistors, built via TSMC's COUPE process.</li><li><span class="dot" style="background:#8a6918;"></span>Adds to already-scarce CoWoS-class, multi-reticle advanced packages; then an optical connector must attach to the package.</li><li><span class="dot" style="background:#8a6918;"></span>Foundry photonics wafer "just isn't that hard": silicon waveguides, silicon nitride, germanium detectors; <b>fiber attach</b> is the hardest piece.</li><li><span class="dot" style="background:#8a6918;"></span>Current crunch points: laser manufacturing, production test architecture and wafer/assembly-level testing.</li><li><span class="dot" style="background:#8a6918;"></span>Wade is building a digital-twin manufacturing model with coding agents (a DAG with lazy evaluation) to optimize test policy across <b>five test insertions</b>.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;If you want to build things in this area, you have to be a bit masochistic.&#8221;<cite>— Mark Wade</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;If you want to build things in this area, you have to be a bit masochistic.&#8221;<cite>— Mark Wade</cite></div>
       
       
     </div>
@@ -202,26 +211,26 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;A photonics chip is nowhere near the final product form factor.&#8221;<cite>— Mark Wade</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>TSMC (TSM)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Number one foundry; COUPE process used for Ayar's wafers; equity investor.</span></div><div class="namechip"><b>Tower Semiconductor (TSEM), GlobalFoundries (GFS)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Raised by Ben as alleged photonics leaders vs TSMC; Wade says their photonics chips fit pluggables/NPO.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Wade is TSMC-invested (TSMC is an equity investor in Ayar) and speaks for a company whose chips are made on the process under debate.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>TSMC (TSM)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Number one foundry; COUPE process used for Ayar's wafers; equity investor.</span></div><div class="namechip"><b>Tower Semiconductor (TSEM), GlobalFoundries (GFS)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Raised by Ben as alleged photonics leaders vs TSMC; Wade says their photonics chips fit pluggables/NPO.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Wade is TSMC-invested (TSMC is an equity investor in Ayar) and speaks for a company whose chips are made on the process under debate.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="timeline-customers">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Forward timeline</span>
+    <span class="badge" style="background:#8a6918;">Forward timeline</span>
     <span class="theme-status">2027-28 STOPGAP · 2028-2031 ADOPTION</span><span class="ttag">ai-infra</span><span class="ttag">semis</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">A chaotic 2027-28, then CPO rolls out 2028-2031</h2>
+  <h2 style="border-left:4px solid #8a6918;">A chaotic 2027-28, then CPO rolls out 2028-2031</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Leading GPU vendors adopt first; others follow once optical I/O is treated like HBM integration.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Short term: not in high-volume production, so customers scramble for <b>2027 or 2028 stopgaps</b>; everyone optimizes for time to the first revenue-generating token.</li><li><span class="dot" style="background:#93711b;"></span>Wade expects exciting leading-edge GPU announcements in <b>2028-2029</b>, proliferation to the rest of the accelerator community in <b>2029-2031</b>.</li><li><span class="dot" style="background:#93711b;"></span>Beyond <b>2030</b>, optics simplifies into a foundry-delivered advanced feature, ending the pluggable vs board-integrated vs co-packaged chaos.</li><li><span class="dot" style="background:#93711b;"></span>ASIC-service route: close ties to <b>MediaTek, Alchip and GUC</b> let hyperscaler and startup accelerators integrate Ayar's engine at near-zero risk.</li><li><span class="dot" style="background:#93711b;"></span>Jensen laid out a CPO switch roadmap at GTC, which prompted sell-side coverage on CPO for the first time.</li><li><span class="dot" style="background:#93711b;"></span>Ben: we are far from giant clusters functioning as one computer; everyone is making trade-offs now.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Short term: not in high-volume production, so customers scramble for <b>2027 or 2028 stopgaps</b>; everyone optimizes for time to the first revenue-generating token.</li><li><span class="dot" style="background:#8a6918;"></span>Wade expects exciting leading-edge GPU announcements in <b>2028-2029</b>, proliferation to the rest of the accelerator community in <b>2029-2031</b>.</li><li><span class="dot" style="background:#8a6918;"></span>Beyond <b>2030</b>, optics simplifies into a foundry-delivered advanced feature, ending the pluggable vs board-integrated vs co-packaged chaos.</li><li><span class="dot" style="background:#8a6918;"></span>ASIC-service route: close ties to <b>MediaTek, Alchip and GUC</b> let hyperscaler and startup accelerators integrate Ayar's engine at near-zero risk.</li><li><span class="dot" style="background:#8a6918;"></span>Jensen laid out a CPO switch roadmap at GTC, which prompted sell-side coverage on CPO for the first time.</li><li><span class="dot" style="background:#8a6918;"></span>Ben: we are far from giant clusters functioning as one computer; everyone is making trade-offs now.</li></ul>
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · 2028-2029</span></b><span>Investor in Ayar; Jensen showed a CPO switch roadmap at GTC.</span></div><div class="namechip"><b>AMD<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Ayar investor; among leading GPU customers.</span></div><div class="namechip"><b>Intel (INTC)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Ayar investor; leading-edge GPU/foundry partner.</span></div><div class="namechip"><b>MediaTek, Alchip, GUC<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>ASIC service partners that bring Ayar's optical engine to hyperscaler accelerators.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · 2028-2029</span></b><span>Investor in Ayar; Jensen showed a CPO switch roadmap at GTC.</span></div><div class="namechip"><b>AMD<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Ayar investor; among leading GPU customers.</span></div><div class="namechip"><b>Intel (INTC)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Ayar investor; leading-edge GPU/foundry partner.</span></div><div class="namechip"><b>MediaTek, Alchip, GUC<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>ASIC service partners that bring Ayar's optical engine to hyperscaler accelerators.</span></div></div>
       
     </div>
   </div>
@@ -240,12 +249,13 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Wiwynn<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Rack-scale infrastructure maker; new strategic investor in Ayar.</span></div><div class="namechip"><b>Neuberger Berman<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Long-only fund that led Ayar's Series E.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Ayar is private; valuation, revenue and the IPO timeline are management's own statements and no figures were given.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Wiwynn<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Rack-scale infrastructure maker; new strategic investor in Ayar.</span></div><div class="namechip"><b>Neuberger Berman<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Long-only fund that led Ayar's Series E.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Ayar is private; valuation, revenue and the IPO timeline are management's own statements and no figures were given.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="china-open-source-no-crack">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -164,7 +173,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;The reality is like Anthropic and OpenAI, they're playing a whole different game. No one will compare from a model perspective to where they are.&#8221;<cite>— Dan Ives</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Read as structurally insulated from Chinese open-source competition by its data/enterprise moat; recently settled a $1.5B authors' copyright case.</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Llama cited as America's one real open-source swing, which Ives implies underperformed expectations ('back to the drawing board').</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Comfortable with open-source proliferation since cheaper/more numerous models grow overall chip demand.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Read as structurally insulated from Chinese open-source competition by its data/enterprise moat; recently settled a $1.5B authors' copyright case.</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Llama cited as America's one real open-source swing, which Ives implies underperformed expectations ('back to the drawing board').</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Comfortable with open-source proliferation since cheaper/more numerous models grow overall chip demand.</span></div></div>
       
     </div>
   </div>
@@ -172,17 +181,17 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="fat-ai-model-fracture">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">WATCHING — stack fracturing thesis vs. 'model eats everything' bulls</span><span class="ttag">ai-infra</span><span class="ttag">software</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">No 'Fat AI Model': the Stack Is Fracturing Into Models, Infrastructure, and Specialized Apps</h2>
+  <h2 style="border-left:4px solid #8a6918;">No 'Fat AI Model': the Stack Is Fracturing Into Models, Infrastructure, and Specialized Apps</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>Ives borrows crypto's discredited 'fat protocol' thesis as a warning:</b> the bet that a handful of frontier models will capture nearly all AI value is, in his view, the same mistake crypto investors made betting value would concentrate at the base-layer protocol instead of spreading to applications.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Draws the direct parallel: crypto's 'fat protocol thesis' (value accrues to Bitcoin/Ethereum-style base layers) didn't play out — value spread into applications and infrastructure instead, and he expects the same fracture in AI rather than a handful of labs 'eating the whole stack.'</li><li><span class="dot" style="background:#93711b;"></span>Cites Sierra (Bret Taylor's company) publishing an engineering blog describing roughly 20 different models routed per query as the emerging pattern — a query might best be answered by Claude, ChatGPT, Kimi K3, or something else, decided by a model router rather than a single default model.</li><li><span class="dot" style="background:#93711b;"></span>Argues this makes the model router itself the new 'general purpose' layer, while individual models get super-specialized — proprietary data, agentic file systems, memory systems, and workflow-specific tuning become the real differentiator between two companies using the identical underlying model.</li><li><span class="dot" style="background:#93711b;"></span>Rejects the earlier PR-driven fear that AI would 'eat everyone's lunch' (including cybersecurity) — says cybersecurity budgets will likely double because of AI, not shrink, and expects a wave of disintermediated SaaS ('SaaS apocalypse') alongside genuinely new company formation, not a winner-take-all outcome.</li><li><span class="dot" style="background:#93711b;"></span>Sees Anthropic's own revenue growth deceleration as healthy evidence of this fracture already happening — competition and more players is bullish for the ecosystem even if it dents any single company's growth rate.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Draws the direct parallel: crypto's 'fat protocol thesis' (value accrues to Bitcoin/Ethereum-style base layers) didn't play out — value spread into applications and infrastructure instead, and he expects the same fracture in AI rather than a handful of labs 'eating the whole stack.'</li><li><span class="dot" style="background:#8a6918;"></span>Cites Sierra (Bret Taylor's company) publishing an engineering blog describing roughly 20 different models routed per query as the emerging pattern — a query might best be answered by Claude, ChatGPT, Kimi K3, or something else, decided by a model router rather than a single default model.</li><li><span class="dot" style="background:#8a6918;"></span>Argues this makes the model router itself the new 'general purpose' layer, while individual models get super-specialized — proprietary data, agentic file systems, memory systems, and workflow-specific tuning become the real differentiator between two companies using the identical underlying model.</li><li><span class="dot" style="background:#8a6918;"></span>Rejects the earlier PR-driven fear that AI would 'eat everyone's lunch' (including cybersecurity) — says cybersecurity budgets will likely double because of AI, not shrink, and expects a wave of disintermediated SaaS ('SaaS apocalypse') alongside genuinely new company formation, not a winner-take-all outcome.</li><li><span class="dot" style="background:#8a6918;"></span>Sees Anthropic's own revenue growth deceleration as healthy evidence of this fracture already happening — competition and more players is bullish for the ecosystem even if it dents any single company's growth rate.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I just don't see that world happening — I see it being very much fractured, and I think that's good because it ultimately creates better performance, better applications, and lower cost for the customer.&#8221;<cite>— Dan Ives</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I just don't see that world happening — I see it being very much fractured, and I think that's good because it ultimately creates better performance, better applications, and lower cost for the customer.&#8221;<cite>— Dan Ives</cite></div>
       
       
     </div>
@@ -202,27 +211,27 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;I just think the biggest bottleneck in this country is energy. I don't even think there's a debate.&#8221;<cite>— Dan Ives</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Micron (MU)<span class="stance" style="background:#93711b;">UNCERTAIN · Low</span></b><span>Named among memory players whose stock charts 'look like cartoons' — Ives flags the group as possibly overdone near-term despite a genuine multi-year supply shortage.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Ives concedes some data-center concerns (water use, cooling, noise) are legitimate and deserve vetting — his objection is to blanket political moratoriums, not to any scrutiny at all.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Micron (MU)<span class="stance" style="background:#8a6918;">UNCERTAIN · Low</span></b><span>Named among memory players whose stock charts 'look like cartoons' — Ives flags the group as possibly overdone near-term despite a genuine multi-year supply shortage.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Ives concedes some data-center concerns (water use, cooling, noise) are legitimate and deserve vetting — his objection is to blanket political moratoriums, not to any scrutiny at all.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="mag7-capex-bet">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">WATCHING — 18-24 month window to prove monetization</span><span class="ttag">finance</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Mag 7 Free Cash Flow Is Falling Off a Cliff to Fund Semis — Ives Calls It a Decade-Long Bet</h2>
+  <h2 style="border-left:4px solid #8a6918;">Mag 7 Free Cash Flow Is Falling Off a Cliff to Fund Semis — Ives Calls It a Decade-Long Bet</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>Ives frames the Mag 7 capex-vs-free-cash-flow chart</b> (cash flow collapsing while semiconductor revenue explodes in the opposite direction) as a deliberate multi-decade bet, comparable to Apple's 2008 iPhone bet or Microsoft's early cloud pivot, not reckless overspending.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Companies are making '10-year, 20-year bets,' financed partly through debt and equity raises, because their own enterprise conversations show them what the demand pipeline actually looks like — Oracle is called out as the 'poster child' for taking on debt against <b>$300B</b>+ in OpenAI-related deal commitments and getting punished for it in its stock.</li><li><span class="dot" style="background:#93711b;"></span>Draws historical parallels for gut-check periods: Nvidia doubling down on AI in 2022 despite being 'a gaming GPU company'; Apple releasing the iPhone into the 2008 financial crisis when critics said to refocus on core products; Microsoft's Satya Nadella pushing into cloud when critics said to stick to Windows.</li><li><span class="dot" style="background:#93711b;"></span>His test for whether the bet is wrong: by this point in the cycle, companies would already be seeing warning signs (no ROI, pullback signals) — instead he cites Palantir, Snowflake, and Databricks as evidence enterprises are increasingly seeing real ROI from AI spend, which is why capex keeps climbing rather than getting cut.</li><li><span class="dot" style="background:#93711b;"></span>Expects 'gut check moments' to continue around Chinese models and the capex debate, but says the second half of the year is when monetization bets need to start showing results across hyperscalers, software, and the broader stack — the actual test of the thesis.</li><li><span class="dot" style="background:#93711b;"></span>Disagrees with the view that Mag 7/big tech has become less important relative to idiosyncratic memory and chip names — argues hyperscalers remain the biggest ultimate winners in the AI buildout, not just the suppliers underneath them.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Companies are making '10-year, 20-year bets,' financed partly through debt and equity raises, because their own enterprise conversations show them what the demand pipeline actually looks like — Oracle is called out as the 'poster child' for taking on debt against <b>$300B</b>+ in OpenAI-related deal commitments and getting punished for it in its stock.</li><li><span class="dot" style="background:#8a6918;"></span>Draws historical parallels for gut-check periods: Nvidia doubling down on AI in 2022 despite being 'a gaming GPU company'; Apple releasing the iPhone into the 2008 financial crisis when critics said to refocus on core products; Microsoft's Satya Nadella pushing into cloud when critics said to stick to Windows.</li><li><span class="dot" style="background:#8a6918;"></span>His test for whether the bet is wrong: by this point in the cycle, companies would already be seeing warning signs (no ROI, pullback signals) — instead he cites Palantir, Snowflake, and Databricks as evidence enterprises are increasingly seeing real ROI from AI spend, which is why capex keeps climbing rather than getting cut.</li><li><span class="dot" style="background:#8a6918;"></span>Expects 'gut check moments' to continue around Chinese models and the capex debate, but says the second half of the year is when monetization bets need to start showing results across hyperscalers, software, and the broader stack — the actual test of the thesis.</li><li><span class="dot" style="background:#8a6918;"></span>Disagrees with the view that Mag 7/big tech has become less important relative to idiosyncratic memory and chip names — argues hyperscalers remain the biggest ultimate winners in the AI buildout, not just the suppliers underneath them.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;This is it's building the Las Vegas. It's like we're in Vegas 1955 building the strip. That's essentially what we're doing.&#8221;<cite>— Dan Ives</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;This is it's building the Las Vegas. It's like we're in Vegas 1955 building the strip. That's essentially what we're doing.&#8221;<cite>— Dan Ives</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Oracle (ORCL)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Named as the 'poster child' for AI capex risk — took on significant debt against $300B+ of OpenAI-linked deal commitments; stock got hit as a result.</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Cited as the 2022 example of a company making a bet ('gaming GPU company' pivoting hard into AI) that looks obvious only in hindsight.</span></div><div class="namechip"><b>Palantir (PLTR)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Cited as evidence enterprises are seeing real AI ROI, supporting continued capex.</span></div><div class="namechip"><b>Snowflake (SNOW)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Cited alongside Palantir and Databricks as proof points of enterprise AI ROI.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Ives' own north star for validation (H2 monetization proof) hasn't happened yet as of this conversation — this is a call to watch for, not a result already confirmed.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Ives' own north star for validation (H2 monetization proof) hasn't happened yet as of this conversation — this is a call to watch for, not a result already confirmed.</div></div>
     </div>
   </div>
 </section>
@@ -246,6 +255,7 @@ html.dark .namechip .stance{color:#fff;}
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

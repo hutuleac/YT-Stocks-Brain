@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="hayes-debt-collision">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -164,8 +173,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Yeah, cuz the collision is within 18 months.&#8221;<cite>— Arthur Hayes</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · within 18 months</span></b><span>Hayes: "the OG", crypto's beta in a money-printing bailout.</span></div><div class="namechip"><b>Gold<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · within 18 months</span></b><span>Hayes: the other asset to own when money gets printed.</span></div><div class="namechip"><b>Ethereum (ETH)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Hayes: "maybe" outperforms alongside Bitcoin; host cites the Aug 19 golden cross.</span></div><div class="namechip"><b>OpenAI, Anthropic<span class="stance" style="background:#93711b;">UNCERTAIN · Medium · late 2027-early 2028</span></b><span>Signed for trillions of compute payable on delivery; the funding crunch in his collision.</span></div><div class="namechip"><b>SpaceX (SPCX)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Named alongside OpenAI and Anthropic as a large compute buyer.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Hayes is pitching his own token (Flop) in the same breath as the agent-payments thesis, and the host links a farming page for it.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · within 18 months</span></b><span>Hayes: "the OG", crypto's beta in a money-printing bailout.</span></div><div class="namechip"><b>Gold<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · within 18 months</span></b><span>Hayes: the other asset to own when money gets printed.</span></div><div class="namechip"><b>Ethereum (ETH)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Hayes: "maybe" outperforms alongside Bitcoin; host cites the Aug 19 golden cross.</span></div><div class="namechip"><b>OpenAI, Anthropic<span class="stance" style="background:#8a6918;">UNCERTAIN · Medium · late 2027-early 2028</span></b><span>Signed for trillions of compute payable on delivery; the funding crunch in his collision.</span></div><div class="namechip"><b>SpaceX (SPCX)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Named alongside OpenAI and Anthropic as a large compute buyer.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Hayes is pitching his own token (Flop) in the same breath as the agent-payments thesis, and the host links a farming page for it.</div></div>
     </div>
   </div>
 </section>
@@ -184,26 +193,26 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;I think that investing and spirituality are going to merge into one.&#8221;<cite>— Murad</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Murad's own portfolio is memecoin-heavy; this is a thesis he's positioned for.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Murad's own portfolio is memecoin-heavy; this is a thesis he's positioned for.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="quantum-privacy">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">BITCOIN QUANTUM TIMELINE ~2030</span><span class="ttag">crypto</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Quantum and AI attacks put Bitcoin's upgrade clock and Zcash's privacy pitch center stage</h2>
+  <h2 style="border-left:4px solid #8a6918;">Quantum and AI attacks put Bitcoin's upgrade clock and Zcash's privacy pitch center stage</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">A quantum warning from Justin Drake soured the mood; Bitcoin's slow consensus makes 2030 tight, and privacy projects pitch themselves as the answer.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Justin Drake's viral tweet warning people to prepare for a quantum break day "really did dampen the mood".</li><li><span class="dot" style="background:#93711b;"></span>Muneeb Ali (Stacks): Bitcoin devs got early access to Anthropic's <b>Mythos</b> model in private beta and audited Bitcoin Core with it; it came out clean.</li><li><span class="dot" style="background:#93711b;"></span>Ali: upgrades take ~2 years to ship (SegWit, Taproot) and migrating coins another ~2 years on Bitcoin's bandwidth, so starting now already reaches the <b>2030</b> window; the community is split on whether to act.</li><li><span class="dot" style="background:#93711b;"></span>Ali's plan: fork a proof-of-concept Bitcoin with quantum signatures to show the market their size; a 2013 holder, he'll <b>start exiting BTC</b> if there's no progress by 2028.</li><li><span class="dot" style="background:#93711b;"></span>Cypherpunk Technologies (Winklevoss-backed, CIO Will McEvoy): owns ~<b>2%</b> of Zcash supply and mines just under 20% of the network; AI pointed at public ledgers makes private assets necessary.</li><li><span class="dot" style="background:#93711b;"></span>McEvoy: Zcash is cheaper, faster, private and quantum-resistant Bitcoin with easier-to-coordinate dev teams; worth <b>10%</b>, maybe 20%, of BTC vs ~2% today. Next stop ZCON in Cancun.</li><li><span class="dot" style="background:#93711b;"></span>Floor sightings: Cardano's Midnight privacy layer.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Justin Drake's viral tweet warning people to prepare for a quantum break day "really did dampen the mood".</li><li><span class="dot" style="background:#8a6918;"></span>Muneeb Ali (Stacks): Bitcoin devs got early access to Anthropic's <b>Mythos</b> model in private beta and audited Bitcoin Core with it; it came out clean.</li><li><span class="dot" style="background:#8a6918;"></span>Ali: upgrades take ~2 years to ship (SegWit, Taproot) and migrating coins another ~2 years on Bitcoin's bandwidth, so starting now already reaches the <b>2030</b> window; the community is split on whether to act.</li><li><span class="dot" style="background:#8a6918;"></span>Ali's plan: fork a proof-of-concept Bitcoin with quantum signatures to show the market their size; a 2013 holder, he'll <b>start exiting BTC</b> if there's no progress by 2028.</li><li><span class="dot" style="background:#8a6918;"></span>Cypherpunk Technologies (Winklevoss-backed, CIO Will McEvoy): owns ~<b>2%</b> of Zcash supply and mines just under 20% of the network; AI pointed at public ledgers makes private assets necessary.</li><li><span class="dot" style="background:#8a6918;"></span>McEvoy: Zcash is cheaper, faster, private and quantum-resistant Bitcoin with easier-to-coordinate dev teams; worth <b>10%</b>, maybe 20%, of BTC vs ~2% today. Next stop ZCON in Cancun.</li><li><span class="dot" style="background:#8a6918;"></span>Floor sightings: Cardano's Midnight privacy layer.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;if our progress doesn't move in the next 2 years by 2028 I will start exiting my Bitcoin positions.&#8221;<cite>— Muneeb Ali</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Zcash (ZEC)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Pitched as private, quantum-resistant Bitcoin worth 10-20% of BTC's value.</span></div><div class="namechip"><b>Cypherpunk Technologies<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>First public company focused on privacy; ~2% of ZEC supply, &lt;20% of hashrate.</span></div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#93711b;">UNCERTAIN · Medium · by 2028</span></b><span>Muneeb Ali: quantum migration already tight for 2030; conditional exit if no progress by 2028.</span></div><div class="namechip"><b>Stacks (STX)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Muneeb Ali's Bitcoin layer project.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Cypherpunk is the largest Zcash miner and holds ~2% of supply, so its valuation target is its own book.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;if our progress doesn't move in the next 2 years by 2028 I will start exiting my Bitcoin positions.&#8221;<cite>— Muneeb Ali</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Zcash (ZEC)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Pitched as private, quantum-resistant Bitcoin worth 10-20% of BTC's value.</span></div><div class="namechip"><b>Cypherpunk Technologies<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>First public company focused on privacy; ~2% of ZEC supply, &lt;20% of hashrate.</span></div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#8a6918;">UNCERTAIN · Medium · by 2028</span></b><span>Muneeb Ali: quantum migration already tight for 2030; conditional exit if no progress by 2028.</span></div><div class="namechip"><b>Stacks (STX)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Muneeb Ali's Bitcoin layer project.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Cypherpunk is the largest Zcash miner and holds ~2% of supply, so its valuation target is its own book.</div></div>
     </div>
   </div>
 </section>
@@ -222,7 +231,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Robinhood (HOOD)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Its Arbitrum-built chain is the breakout tokenization launch of the cycle.</span></div><div class="namechip"><b>Arbitrum (ARB)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · 2 years</span></b><span>Stack behind Robinhood chain; token holders get 10% of its fees.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Goldfeder is co-founder of the platform he's forecasting; the host credits Robinhood chain with starting the bull market.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Goldfeder is co-founder of the platform he's forecasting; the host credits Robinhood chain with starting the bull market.</div></div>
     </div>
   </div>
 </section>
@@ -240,12 +249,13 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Ondo Finance<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Tokenized T-bills and 600+ equities with RFQ, TradFi-sourced liquidity.</span></div><div class="namechip"><b>BlackRock (BLK)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Now partnering with Ondo.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Ondo Finance<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Tokenized T-bills and 600+ equities with RFQ, TradFi-sourced liquidity.</span></div><div class="namechip"><b>BlackRock (BLK)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Now partnering with Ondo.</span></div></div>
       
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

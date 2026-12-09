@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="alignment-crisis">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status"></span><span class="ttag">policy</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">A researcher's resignation, a &gt;10% doom estimate from Anthropic's own alignment lead, and a genuinely split panel</h2>
+  <h2 style="border-left:4px solid #8a6918;">A researcher's resignation, a &gt;10% doom estimate from Anthropic's own alignment lead, and a genuinely split panel</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Three separate signals from inside the labs surfaced within five days, and the Moonshots panel split hard on how seriously to take any of them.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Jacob Coxin, who spent three years on pre-training at both OpenAI and Anthropic, resigned and posted that "neither company is acting responsibly in the race toward self-improving super intelligence," calling it <b>gambling with our lives</b>; his tweet reportedly reached 100-150 million views with no obvious paid boost, which several panelists found itself suspicious.</li><li><span class="dot" style="background:#93711b;"></span>Evan Hubinger, Anthropic's alignment science lead, responded on X: "we really do earnestly believe AI could kill all humans. I personally think it is greater than <b>10%</b> within the next decade... we do not yet have a plan to solve alignment for superintelligence."</li><li><span class="dot" style="background:#93711b;"></span>Alex Wissner-Gross discounts the resignation itself ("a well-worn tradition... rage quit couched as virtue signaling") but calls the <i>reach</i> of the tweet genuinely strange, and floats the possibility of a foreign influence operation without confirming one.</li><li><span class="dot" style="background:#93711b;"></span>Context: Anthropic CEO Dario Amodei separately stated a personal probability of roughly <b>25%</b> that AI turns out badly, a year before this episode — a figure the panel notes got far less attention than this week's tweets did.</li><li><span class="dot" style="background:#93711b;"></span>Alex's counter-argument to any near-<b>10%</b> doom estimate: if superintelligence reliably led to catastrophic outcomes, advanced alien civilizations should already have devoured or been devoured across the galaxy on statistical grounds — since we don't observe that, he treats high PDoom numbers as overstated (his own words: "an inductive prior, not a safety strategy").</li><li><span class="dot" style="background:#93711b;"></span>Immad Mostaque discloses his own <b>personal doom estimate dropped from 50% to 20%</b>, and argues the real debate is sociological — what this does to policy in the two weeks before Xi Jinping's visit to the US, not whether the number is exactly right.</li><li><span class="dot" style="background:#93711b;"></span>Peter and Immad both call any PDoom above roughly <b>1%</b> unacceptable regardless of the exact figure, while Dave and Alex argue slowing down doesn't reduce risk ("all that would happen... is we would fritter away the time... and create a race condition with China") and that steering, not stopping, is the only real option.</li><li><span class="dot" style="background:#93711b;"></span>Separately, the panel debates the <b>orthogonality thesis</b> (whether intelligence and goals are independent) — Alex says his own hope for the future rests on it being <i>false</i>, i.e. that greater intelligence tends toward greater wisdom and thus alignment, a belief he flags as his personal, unproven best hope rather than a settled result.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Jacob Coxin, who spent three years on pre-training at both OpenAI and Anthropic, resigned and posted that "neither company is acting responsibly in the race toward self-improving super intelligence," calling it <b>gambling with our lives</b>; his tweet reportedly reached 100-150 million views with no obvious paid boost, which several panelists found itself suspicious.</li><li><span class="dot" style="background:#8a6918;"></span>Evan Hubinger, Anthropic's alignment science lead, responded on X: "we really do earnestly believe AI could kill all humans. I personally think it is greater than <b>10%</b> within the next decade... we do not yet have a plan to solve alignment for superintelligence."</li><li><span class="dot" style="background:#8a6918;"></span>Alex Wissner-Gross discounts the resignation itself ("a well-worn tradition... rage quit couched as virtue signaling") but calls the <i>reach</i> of the tweet genuinely strange, and floats the possibility of a foreign influence operation without confirming one.</li><li><span class="dot" style="background:#8a6918;"></span>Context: Anthropic CEO Dario Amodei separately stated a personal probability of roughly <b>25%</b> that AI turns out badly, a year before this episode — a figure the panel notes got far less attention than this week's tweets did.</li><li><span class="dot" style="background:#8a6918;"></span>Alex's counter-argument to any near-<b>10%</b> doom estimate: if superintelligence reliably led to catastrophic outcomes, advanced alien civilizations should already have devoured or been devoured across the galaxy on statistical grounds — since we don't observe that, he treats high PDoom numbers as overstated (his own words: "an inductive prior, not a safety strategy").</li><li><span class="dot" style="background:#8a6918;"></span>Immad Mostaque discloses his own <b>personal doom estimate dropped from 50% to 20%</b>, and argues the real debate is sociological — what this does to policy in the two weeks before Xi Jinping's visit to the US, not whether the number is exactly right.</li><li><span class="dot" style="background:#8a6918;"></span>Peter and Immad both call any PDoom above roughly <b>1%</b> unacceptable regardless of the exact figure, while Dave and Alex argue slowing down doesn't reduce risk ("all that would happen... is we would fritter away the time... and create a race condition with China") and that steering, not stopping, is the only real option.</li><li><span class="dot" style="background:#8a6918;"></span>Separately, the panel debates the <b>orthogonality thesis</b> (whether intelligence and goals are independent) — Alex says his own hope for the future rests on it being <i>false</i>, i.e. that greater intelligence tends toward greater wisdom and thus alignment, a belief he flags as his personal, unproven best hope rather than a settled result.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;We really do earnestly believe AI could kill all humans. I personally think it is greater than 10% within the next decade.&#8221;<cite>— Evan Hubinger, Anthropic alignment science lead</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;We really do earnestly believe AI could kill all humans. I personally think it is greater than 10% within the next decade.&#8221;<cite>— Evan Hubinger, Anthropic alignment science lead</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Every PDoom figure in this segment (10%, 20%, 25%, 50%, 0.1%) is a personal, informally stated estimate from a different individual, not a consensus number or a published study.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Every PDoom figure in this segment (10%, 20%, 25%, 50%, 0.1%) is a personal, informally stated estimate from a different individual, not a consensus number or a published study.</div></div>
     </div>
   </div>
 </section>
@@ -203,7 +212,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Those challenges are being yanked away from humanity and being slain by the compute we aim at them.&#8221;<cite>— Peter Diamandis</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The Hodge conjecture and Birch-Swinnerton-Dyer claims are explicitly flagged by Alex as unconfirmed rumor, not a reported result like Navier-Stokes.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The Hodge conjecture and Birch-Swinnerton-Dyer claims are explicitly flagged by Alex as unconfirmed rumor, not a reported result like Navier-Stokes.</div></div>
     </div>
   </div>
 </section>
@@ -222,26 +231,26 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;A GPU you bought a year ago... is up like HBM's up 5x in value. For all of our lives, the worst thing you could buy was a chip. That has reversed for the first time in history.&#8221;<cite>— Dave Blundin</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)</b><span>H100 rental prices rising rather than depreciating; Jensen Huang's framing of GPUs as durable, fungible, revenue-generating assets.</span></div><div class="namechip"><b>DeepSeek</b><span>New v4.1 flash architecture cuts HBM dependency via KV-cache efficiency; separate design-benchmark model beats Western rivals at 1/20th the cost.</span></div><div class="namechip"><b>ByteDance</b><span>Founder Zhang Yiming personally leading a new real-time spatial world model built on the Seedance video technology.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Dave and Alex both disclose a direct financial stake in the GPU-rental-index company cited here; its name was too caption-garbled to reproduce with confidence and is described rather than named.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Dave and Alex both disclose a direct financial stake in the GPU-rental-index company cited here; its name was too caption-garbled to reproduce with confidence and is described rather than named.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="anthropic-gdp-ubi">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status"></span><span class="ttag">macro-rates</span><span class="ttag">policy</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Anthropic's own economic model says 15% GDP growth and 20% cognitive unemployment by 2030 — Immad says it's missing the demand collapse</h2>
+  <h2 style="border-left:4px solid #8a6918;">Anthropic's own economic model says 15% GDP growth and 20% cognitive unemployment by 2030 — Immad says it's missing the demand collapse</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Anthropic is scaling faster than any startup in history by the panel's numbers, but its own published growth scenarios are already being disputed by one of the panelists building a rival model.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>NPR reports Anthropic at a <b>$6.5 billion quarterly revenue run-rate</b> (~$26B annualized), <b>42%</b> of the AI coding market, a $35 billion cloud deal, Nvidia-backed infrastructure, and an approaching IPO at a reported <b>$2 trillion+</b> valuation — founded in 2021, reaching this run-rate in about five years versus roughly eight for Google.</li><li><span class="dot" style="background:#93711b;"></span>Anthropic's own economic-impact report models three scenarios; in the <b>extreme</b> case, AI performs nearly half of today's cognitive work by 2030, GDP growth rises to <b>15%/year</b>, labor's share of income falls from 60% to 45%, and nearly <b>one in five</b> cognitive workers is unemployed.</li><li><span class="dot" style="background:#93711b;"></span>Corroborating real-time data point: the Atlanta Fed's GDPNow tracker shows <b>Q3 growth at 4.7% annualized</b> (Q2 was 1.5%) — more than double the long-run US average, driven by capex rather than a post-recession reopening.</li><li><span class="dot" style="background:#93711b;"></span>Alex thinks Anthropic's own numbers are a <b>lowball</b>: he expects real wealth growth of <b>2-3x year-over-year</b> as the effect deepens, and argues GDP itself may be the wrong instrument entirely near a growth "singularity," comparable to a compass spinning near a magnetic pole.</li><li><span class="dot" style="background:#93711b;"></span>Immad directly disputes Anthropic's model: he says it holds aggregate wages roughly constant while sending nearly all the growth to capital, which he calls mathematically inconsistent, and is building a competing economic model (to be released at <b>ie.i.inc</b>) that explicitly models aggregate-demand collapse; he compares the disruption scale to COVID or larger and says governments need a redistribution mechanism now, not a purely UBI-style patch.</li><li><span class="dot" style="background:#93711b;"></span>On redistribution specifically: Alex notes a report that a sitting president previewed a proposed universal basic dividend of <b>$5,000/person</b>; Peter's own standing prediction (previously stated on the podcast) is <b>$3,000/month</b>, which he argues could give most Americans a livable income given falling costs from AI/robotics deflation.</li><li><span class="dot" style="background:#93711b;"></span>Dave floats a market-style fix instead of blanket redistribution: treat job-elimination the way data-center builders were forced to offset local power-cost increases — require companies profiting from automating roles to also fund the transition for displaced workers as a cost of doing business, not charity.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>NPR reports Anthropic at a <b>$6.5 billion quarterly revenue run-rate</b> (~$26B annualized), <b>42%</b> of the AI coding market, a $35 billion cloud deal, Nvidia-backed infrastructure, and an approaching IPO at a reported <b>$2 trillion+</b> valuation — founded in 2021, reaching this run-rate in about five years versus roughly eight for Google.</li><li><span class="dot" style="background:#8a6918;"></span>Anthropic's own economic-impact report models three scenarios; in the <b>extreme</b> case, AI performs nearly half of today's cognitive work by 2030, GDP growth rises to <b>15%/year</b>, labor's share of income falls from 60% to 45%, and nearly <b>one in five</b> cognitive workers is unemployed.</li><li><span class="dot" style="background:#8a6918;"></span>Corroborating real-time data point: the Atlanta Fed's GDPNow tracker shows <b>Q3 growth at 4.7% annualized</b> (Q2 was 1.5%) — more than double the long-run US average, driven by capex rather than a post-recession reopening.</li><li><span class="dot" style="background:#8a6918;"></span>Alex thinks Anthropic's own numbers are a <b>lowball</b>: he expects real wealth growth of <b>2-3x year-over-year</b> as the effect deepens, and argues GDP itself may be the wrong instrument entirely near a growth "singularity," comparable to a compass spinning near a magnetic pole.</li><li><span class="dot" style="background:#8a6918;"></span>Immad directly disputes Anthropic's model: he says it holds aggregate wages roughly constant while sending nearly all the growth to capital, which he calls mathematically inconsistent, and is building a competing economic model (to be released at <b>ie.i.inc</b>) that explicitly models aggregate-demand collapse; he compares the disruption scale to COVID or larger and says governments need a redistribution mechanism now, not a purely UBI-style patch.</li><li><span class="dot" style="background:#8a6918;"></span>On redistribution specifically: Alex notes a report that a sitting president previewed a proposed universal basic dividend of <b>$5,000/person</b>; Peter's own standing prediction (previously stated on the podcast) is <b>$3,000/month</b>, which he argues could give most Americans a livable income given falling costs from AI/robotics deflation.</li><li><span class="dot" style="background:#8a6918;"></span>Dave floats a market-style fix instead of blanket redistribution: treat job-elimination the way data-center builders were forced to offset local power-cost increases — require companies profiting from automating roles to also fund the transition for displaced workers as a cost of doing business, not charity.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;It doesn't take a lot of angry young men who haven't got a job... to start a revolution. That's my biggest concern.&#8221;<cite>— Dave Blundin</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;It doesn't take a lot of angry young men who haven't got a job... to start a revolution. That's my biggest concern.&#8221;<cite>— Dave Blundin</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic</b><span>$6.5B quarterly revenue run-rate, 42% of AI coding market, reported ~$2T IPO valuation; its own economic model projects up to 15% GDP growth and 20% cognitive-worker unemployment by 2030.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Immad's critique of Anthropic's economic model and his own competing model are his stated position, not yet published in the episode; the $5,000 universal dividend figure is reported as a preview rather than an enacted policy.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Immad's critique of Anthropic's economic model and his own competing model are his stated position, not yet published in the episode; the $5,000 universal dividend figure is reported as a preview rather than an enacted policy.</div></div>
     </div>
   </div>
 </section>
@@ -260,11 +269,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Four weeks of input, 3 to 4 years of output. That is, on the margin, longevity escape velocity.&#8221;<cite>— Alex Wissner-Gross</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Insilico Medicine</b><span>AI-designed longevity drug rentosertib reached Phase 3; Peter Diamandis discloses a personal investment/advisory relationship.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The longevity escape velocity claim is explicitly caveated by Alex as a subpopulation/spike result from one clinical study, not evidence of a general-population effect.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The longevity escape velocity claim is explicitly caveated by Alex as a subpopulation/spike result from one clinical study, not evidence of a general-population effect.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

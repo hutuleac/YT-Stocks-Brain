@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="suckening">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">~$140B RAISED IN ~7 DAYS</span><span class="ttag">ai-infra</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">The 'suckening': $140B of AI raises drain stocks — and lift Apple</h2>
+  <h2 style="border-left:4px solid #8a6918;">The 'suckening': $140B of AI raises drain stocks — and lift Apple</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Mega AI capital raises force higher bond yields that pull money out of chip stocks, and Apple is the reliable beneficiary.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Raises: a Broadcom deal tied to Anthropic (~<b>$40B</b>), one tied to OpenAI, SpaceX $40B, and an Oracle raise still pending — about $140B.</li><li><span class="dot" style="background:#93711b;"></span>SpaceX's 30-year bonds fell ~<b>14.8%</b> below par, lifting the effective yield to ~8%.</li><li><span class="dot" style="background:#93711b;"></span>Pattern: Nvidia, AMD and chip stocks suffer; Apple rallies — it bounced off <b>$332 </b>on the announcements and is up 14 points since.</li><li><span class="dot" style="background:#93711b;"></span>Investors cherry-pick software too: Salesforce, Palantir, and <b>Meta</b>, where he called bounces after the $717 close two days running.</li><li><span class="dot" style="background:#93711b;"></span>Meta's 'Watermelon' code-name frontier model and Muse drove the rally; Muse users are offered the Max plan free for a year — 'really smart by Zuck', since people forget and renew.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Raises: a Broadcom deal tied to Anthropic (~<b>$40B</b>), one tied to OpenAI, SpaceX $40B, and an Oracle raise still pending — about $140B.</li><li><span class="dot" style="background:#8a6918;"></span>SpaceX's 30-year bonds fell ~<b>14.8%</b> below par, lifting the effective yield to ~8%.</li><li><span class="dot" style="background:#8a6918;"></span>Pattern: Nvidia, AMD and chip stocks suffer; Apple rallies — it bounced off <b>$332 </b>on the announcements and is up 14 points since.</li><li><span class="dot" style="background:#8a6918;"></span>Investors cherry-pick software too: Salesforce, Palantir, and <b>Meta</b>, where he called bounces after the $717 close two days running.</li><li><span class="dot" style="background:#8a6918;"></span>Meta's 'Watermelon' code-name frontier model and Muse drove the rally; Muse users are offered the Max plan free for a year — 'really smart by Zuck', since people forget and renew.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Apple loves it when everyone else gets sucked dry of capital.&#8221;<cite>— Kevin Paffrath</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · short term</span></b><span>Rallies whenever AI capital raises hit</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>'Pretty bullish'; called bounces off $717</span></div><div class="namechip"><b>SpaceX (SPCX)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>$40B raise; 30-year bonds ~14.8% below par, ~8% yield</span></div><div class="namechip"><b>Oracle (ORCL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Pending raise</span></div><div class="namechip"><b>Nvidia (NVDA), AMD<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Chip stocks that suffer during the raises</span></div><div class="namechip"><b>Salesforce (CRM), Palantir (PLTR)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Software names investors cherry-pick</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The trade calls come from his paid Alpha report, which he promotes in the video.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Apple loves it when everyone else gets sucked dry of capital.&#8221;<cite>— Kevin Paffrath</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · short term</span></b><span>Rallies whenever AI capital raises hit</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>'Pretty bullish'; called bounces off $717</span></div><div class="namechip"><b>SpaceX (SPCX)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>$40B raise; 30-year bonds ~14.8% below par, ~8% yield</span></div><div class="namechip"><b>Oracle (ORCL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Pending raise</span></div><div class="namechip"><b>Nvidia (NVDA), AMD<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Chip stocks that suffer during the raises</span></div><div class="namechip"><b>Salesforce (CRM), Palantir (PLTR)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Software names investors cherry-pick</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The trade calls come from his paid Alpha report, which he promotes in the video.</div></div>
     </div>
   </div>
 </section>
@@ -184,26 +193,26 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;we're going to move on from this sort of memory shortage to a money shortage&#8221;<cite>— Kevin Paffrath</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Broadcom (AVGO)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Misread CEO comments; vendor financing; 'dirt cheap'</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Chip buyer financed via Broadcom's ~$40B raise</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>$70B vs $50B ARR dispute moved the market</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Vendor financing means Broadcom carries the credit risk on customer receivables.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Vendor financing means Broadcom carries the credit risk on customer receivables.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="rates-cpi">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">CPI DUE OCT 14, 2026</span><span class="ttag">macro-rates</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">10-year peaked at 5.27%; CPI setup is lose-lose</h2>
+  <h2 style="border-left:4px solid #8a6918;">10-year peaked at 5.27%; CPI setup is lose-lose</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Long yields rolling over is bullish, but tomorrow's CPI expectations leave almost no room for a good surprise.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>10-year at <b>5.21%</b>, below his 5.27% peak call made ~3 weeks ago; the slope flattened and is now turning down.</li><li><span class="dot" style="background:#93711b;"></span>2s10s spread at 41bp: 2-year stable, 10-year falling — a 'slightly bullish' flattening as long-run inflation expectations ease near peak oil and CPI.</li><li><span class="dot" style="background:#93711b;"></span>CPI forecast is 'bizarre': headline month-over-month expected high, core anchored so low only ~<b>0.1%</b> or 0 would please.</li><li><span class="dot" style="background:#93711b;"></span>Weekly ADP: 24.75K jobs/week, prior revised from 23.75K to 25.25K, partly from AI construction — keeps him on the bull side.</li><li><span class="dot" style="background:#93711b;"></span>Fed is hiking over geopolitics and AI investment it can't control, risking the labor market; Kevin Warsh's hike re-anchored expectations.</li><li><span class="dot" style="background:#93711b;"></span>Markets price multiple hikes; a weak CPI plus an Iran deal makes it <b>one and done</b> — a 'reverse Volcker' viewer suggests.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>10-year at <b>5.21%</b>, below his 5.27% peak call made ~3 weeks ago; the slope flattened and is now turning down.</li><li><span class="dot" style="background:#8a6918;"></span>2s10s spread at 41bp: 2-year stable, 10-year falling — a 'slightly bullish' flattening as long-run inflation expectations ease near peak oil and CPI.</li><li><span class="dot" style="background:#8a6918;"></span>CPI forecast is 'bizarre': headline month-over-month expected high, core anchored so low only ~<b>0.1%</b> or 0 would please.</li><li><span class="dot" style="background:#8a6918;"></span>Weekly ADP: 24.75K jobs/week, prior revised from 23.75K to 25.25K, partly from AI construction — keeps him on the bull side.</li><li><span class="dot" style="background:#8a6918;"></span>Fed is hiking over geopolitics and AI investment it can't control, risking the labor market; Kevin Warsh's hike re-anchored expectations.</li><li><span class="dot" style="background:#8a6918;"></span>Markets price multiple hikes; a weak CPI plus an Iran deal makes it <b>one and done</b> — a 'reverse Volcker' viewer suggests.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Dude, the expectations for tomorrow's CPI report just suck.&#8221;<cite>— Kevin Paffrath</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Dude, the expectations for tomorrow's CPI report just suck.&#8221;<cite>— Kevin Paffrath</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">He says he'd rather be 'transparent and wrong' and keeps his old calls online; he set a buy-the-dip threshold for paid members only.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He says he'd rather be 'transparent and wrong' and keeps his old calls online; he set a buy-the-dip threshold for paid members only.</div></div>
     </div>
   </div>
 </section>
@@ -222,7 +231,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;the more aggressive this talk gets in public, the closer we are to just finishing some leftover details&#8221;<cite>— Kevin Paffrath</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">He says he's 'willing to be wrong'; no deal means 'massive problems' and a higher 10-year.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He says he's 'willing to be wrong'; no deal means 'massive problems' and a higher 10-year.</div></div>
     </div>
   </div>
 </section>
@@ -246,6 +255,7 @@ html.dark .namechip .stance{color:#fff;}
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

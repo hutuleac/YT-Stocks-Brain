@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="ecb-hormuz-tariffs">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">WATCHING — Hormuz/Red Sea calm not expected to hold</span><span class="ttag">macro-rates</span><span class="ttag">geopolitics</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">ECB Holds Rates While Hormuz and Red Sea Shipping Risk Builds</h2>
+  <h2 style="border-left:4px solid #8a6918;">ECB Holds Rates While Hormuz and Red Sea Shipping Risk Builds</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>The ECB's pause after a prior hike is read as a deliberate wait-and-see move</b>, while renewed America-Iran tension and Houthi threats to a second key strait raise real shipping-cost risk the hosts don't expect to resolve quickly.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>ECB held rates after a prior increase; hosts read this as testing how consumer spending behaves once people return from summer vacations, not evidence Europe is at inflation risk — European consumption is structurally lower than US consumption in their view.</li><li><span class="dot" style="background:#93711b;"></span>Beyond the well-known Strait of Hormuz blockade risk, Houthi forces (backed by Iran) are separately threatening the Bab-el-Mandeb strait and Red Sea shipping — a blockage there would force Asia-Europe trade around Africa and back through Gibraltar, extending transit time and raising shipping insurance costs.</li><li><span class="dot" style="background:#93711b;"></span>Hosts are skeptical the prior America-Iran treaty signing (announced on Trump's birthday) reflects a real de-escalation, and note that America itself is a net oil exporter, so a Hormuz blockage would hurt other states more than the US directly.</li><li><span class="dot" style="background:#93711b;"></span>Frame Ukraine's drone strikes on Russian oil refineries as complementary to this same US strategy — removing alternative trade/energy routes at the same time only the US-controlled route stays viable.</li><li><span class="dot" style="background:#93711b;"></span>Trump's renewed tariff push is read as a forcing mechanism, not just a rhetorical threat: pressuring companies/states that agreed to invest in US production (from the original April 2025 round) to actually follow through and accelerate those facilities before his term ends.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>ECB held rates after a prior increase; hosts read this as testing how consumer spending behaves once people return from summer vacations, not evidence Europe is at inflation risk — European consumption is structurally lower than US consumption in their view.</li><li><span class="dot" style="background:#8a6918;"></span>Beyond the well-known Strait of Hormuz blockade risk, Houthi forces (backed by Iran) are separately threatening the Bab-el-Mandeb strait and Red Sea shipping — a blockage there would force Asia-Europe trade around Africa and back through Gibraltar, extending transit time and raising shipping insurance costs.</li><li><span class="dot" style="background:#8a6918;"></span>Hosts are skeptical the prior America-Iran treaty signing (announced on Trump's birthday) reflects a real de-escalation, and note that America itself is a net oil exporter, so a Hormuz blockage would hurt other states more than the US directly.</li><li><span class="dot" style="background:#8a6918;"></span>Frame Ukraine's drone strikes on Russian oil refineries as complementary to this same US strategy — removing alternative trade/energy routes at the same time only the US-controlled route stays viable.</li><li><span class="dot" style="background:#8a6918;"></span>Trump's renewed tariff push is read as a forcing mechanism, not just a rhetorical threat: pressuring companies/states that agreed to invest in US production (from the original April 2025 round) to actually follow through and accelerate those facilities before his term ends.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;What is happening in the Persian Gulf will not last... as long as the state of Israel and Muslim countries exist, it will not be peaceful.&#8221;<cite>— Valentin Dragu</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;What is happening in the Persian Gulf will not last... as long as the state of Israel and Muslim countries exist, it will not be peaceful.&#8221;<cite>— Valentin Dragu</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Hosts explicitly say they don't know whether the Ukraine conflict or Iran tension resolves before the US midterms — this is a stated hope, not a confident forecast.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Hosts explicitly say they don't know whether the Ukraine conflict or Iran tension resolves before the US midterms — this is a stated hope, not a confident forecast.</div></div>
     </div>
   </div>
 </section>
@@ -184,7 +193,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Google at under $300 is a very big opportunity for the future because it will remain one of the largest companies.&#8221;<cite>— Alex Marian</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · High · 2-3+ years</span></b><span>First negative free cash flow in 10-15 years on heavy AI/cloud capex; hosts call a sub-$300 price 'a very big opportunity' and plan to buy aggressively there.</span></div><div class="namechip"><b>Intel (INTC)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Genuinely good quarter, muted market reaction given negative macro backdrop; benefiting from US government investment.</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#3f6b2e;">OWNS · Medium · 2-3 years</span></b><span>Weaker report attributed to heavy AI/robotics/energy capex; hosts hold the position and expect a drop toward $250 before 'explosive growth again.'</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The Google buy-below-$300 plan is explicitly tied to their community reopening and to a specific (moderate-dynamic) risk profile — not a blanket recommendation for all investors.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The Google buy-below-$300 plan is explicitly tied to their community reopening and to a specific (moderate-dynamic) risk profile — not a blanket recommendation for all investors.</div></div>
     </div>
   </div>
 </section>
@@ -202,27 +211,27 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;We are not in the capital market to fall in love with a company or a CEO.&#8221;<cite>— Valentin Dragu</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>IBM (IBM)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · High</span></b><span>Weak quarter versus inflated expectations; hosts call the rally overextended quantum-computing hype and would avoid it at any price.</span></div><div class="namechip"><b>Oracle (ORCL)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · High</span></b><span>Down ~64% on $150B+ debt and negative free cash flow; hosts call it a genuine meltdown, already exited their own position near the highs, and see further downside risk toward $70-80.</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#93711b;">WATCHING · Medium</span></b><span>Flagged as a much better-positioned alternative to Oracle if it corrects below $170.</span></div><div class="namechip"><b>AMD<span class="stance" style="background:#93711b;">WATCHING · Medium</span></b><span>Flagged as a better-positioned alternative to Oracle if it corrects toward $450 or lower.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Hosts say Oracle's real danger isn't just further downside (they cite $70-80 as plausible) but the risk of the stock staying depressed for a long time — a scenario that wears down holders into selling at a loss.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>IBM (IBM)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · High</span></b><span>Weak quarter versus inflated expectations; hosts call the rally overextended quantum-computing hype and would avoid it at any price.</span></div><div class="namechip"><b>Oracle (ORCL)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · High</span></b><span>Down ~64% on $150B+ debt and negative free cash flow; hosts call it a genuine meltdown, already exited their own position near the highs, and see further downside risk toward $70-80.</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#8a6918;">WATCHING · Medium</span></b><span>Flagged as a much better-positioned alternative to Oracle if it corrects below $170.</span></div><div class="namechip"><b>AMD<span class="stance" style="background:#8a6918;">WATCHING · Medium</span></b><span>Flagged as a better-positioned alternative to Oracle if it corrects toward $450 or lower.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Hosts say Oracle's real danger isn't just further downside (they cite $70-80 as plausible) but the risk of the stock staying depressed for a long time — a scenario that wears down holders into selling at a loss.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="chinese-ai-cost-pressure">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">WATCHING — possible semiconductor-sector correction ahead</span><span class="ttag">ai-infra</span><span class="ttag">geopolitics</span><span class="ttag">semis</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Kimi K3 and China's Lower-Cost AI Models Pressure US Compute Economics</h2>
+  <h2 style="border-left:4px solid #8a6918;">Kimi K3 and China's Lower-Cost AI Models Pressure US Compute Economics</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>Kimi K3 is framed as the first genuinely competitive Chinese model since DeepSeek</b>, arriving with a fraction of US AI capex — which the hosts read as good for competitive pressure on US labs, even while it raises questions about semiconductor investment cycles.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>US AI capex runs into the hundreds of billions versus tens of billions reported by Chinese labs for comparable models — hosts explicitly flag the Chinese figures as unverifiable self-reported data given the state-influenced system behind them.</li><li><span class="dot" style="background:#93711b;"></span>Cites investor Chamath Palihapitiya's public cost comparison ('barrel of intelligence' analogy): Anthropic priced around <b>$26, </b>OpenAI around $21, Google around $1.50, Meta around $1, with Chinese models around $0.50 for comparable compute — a roughly 40-50x cost gap in the cited figures.</li><li><span class="dot" style="background:#93711b;"></span>Risk flagged for current chip-heavy infrastructure bets: today's Nvidia-based buildouts could become technologically outdated once more efficient chips (cites Elon Musk's new Terafab facility as one such bet) arrive, raising the question of how costly it would be to retrofit entirely different hardware and networking.</li><li><span class="dot" style="background:#93711b;"></span>Expects a semiconductor-sector correction and consolidation phase (roughly 6-12 months) before a renewed growth cycle on Nvidia, Broadcom, AMD and peers — framed as a normal cycle pause, not a broken thesis.</li><li><span class="dot" style="background:#93711b;"></span>Net framing is explicitly positive for US investors: Chinese competition forces American labs to become more efficient and cost-competitive rather than resting on an unchallenged lead, and hosts expect an intensifying US-China race across both AI and space.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>US AI capex runs into the hundreds of billions versus tens of billions reported by Chinese labs for comparable models — hosts explicitly flag the Chinese figures as unverifiable self-reported data given the state-influenced system behind them.</li><li><span class="dot" style="background:#8a6918;"></span>Cites investor Chamath Palihapitiya's public cost comparison ('barrel of intelligence' analogy): Anthropic priced around <b>$26, </b>OpenAI around $21, Google around $1.50, Meta around $1, with Chinese models around $0.50 for comparable compute — a roughly 40-50x cost gap in the cited figures.</li><li><span class="dot" style="background:#8a6918;"></span>Risk flagged for current chip-heavy infrastructure bets: today's Nvidia-based buildouts could become technologically outdated once more efficient chips (cites Elon Musk's new Terafab facility as one such bet) arrive, raising the question of how costly it would be to retrofit entirely different hardware and networking.</li><li><span class="dot" style="background:#8a6918;"></span>Expects a semiconductor-sector correction and consolidation phase (roughly 6-12 months) before a renewed growth cycle on Nvidia, Broadcom, AMD and peers — framed as a normal cycle pause, not a broken thesis.</li><li><span class="dot" style="background:#8a6918;"></span>Net framing is explicitly positive for US investors: Chinese competition forces American labs to become more efficient and cost-competitive rather than resting on an unchallenged lead, and hosts expect an intensifying US-China race across both AI and space.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;What China is doing is good for America and for us [as investors], because it forces Americans to be increasingly efficient and productive.&#8221;<cite>— Valentin Dragu</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;What China is doing is good for America and for us [as investors], because it forces Americans to be increasingly efficient and productive.&#8221;<cite>— Valentin Dragu</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Chinese labs' reported capex figures are explicitly flagged by the hosts as unverified, self-reported numbers from a state-influenced system — not independently audited data.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Chinese labs' reported capex figures are explicitly flagged by the hosts as unverified, self-reported numbers from a state-influenced system — not independently audited data.</div></div>
     </div>
   </div>
 </section>
@@ -241,11 +250,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;It seemed to me that 2025 in Romania was a similar situation [to Greece circa 2012-2014] and it seemed to me that the world wasn't paying attention to it — that's why we were debating it so much here.&#8221;<cite>— Alex Marian</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Hosts explicitly note their earlier Romania-recession warnings didn't play out on the timeline they expected ('it was nowhere to be seen... total joy in the market') — they're repeating the warning while acknowledging their prior timing was off.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Hosts explicitly note their earlier Romania-recession warnings didn't play out on the timeline they expected ('it was nowhere to be seen... total joy in the market') — they're repeating the warning while acknowledging their prior timing was off.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

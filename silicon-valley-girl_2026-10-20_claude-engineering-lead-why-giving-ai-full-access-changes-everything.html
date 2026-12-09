@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="verification">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">Recommendation</span>
@@ -172,19 +181,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="full-access">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Structural critique</span>
+    <span class="badge" style="background:#8a6918;">Structural critique</span>
     <span class="theme-status">AGENT DESIGN</span><span class="ttag">dev-workflow</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Raw data and tools beat data slices, personas and stale skills</h2>
+  <h2 style="border-left:4px solid #8a6918;">Raw data and tools beat data slices, personas and stale skills</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Treat Claude as a generalist with a full view of the business, and document the tools instead of pre-slicing data.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>'Model experience' test: imagine being the model; you'd want raw data, a computer and the freedom to install software and decide yourself.</li><li><span class="dot" style="background:#93711b;"></span>The conveyor-belt story: a year and a half ago he told Claude 'I found another crash, please fix it', then realized he was a conveyor belt; now Claude gets all the crash data and decides what to fix.</li><li><span class="dot" style="background:#93711b;"></span>Upfront setup cost is higher but opens doors; tools should be documented so agents don't ingest the whole dataset.</li><li><span class="dot" style="background:#93711b;"></span>Tool calling has improved (no tool-call loops, knows when to use a tool), so he no longer prioritizes per-project data scoping.</li><li><span class="dot" style="background:#93711b;"></span>Skills: official Anthropic guidance and his own is to be careful, since the halflife of a good skill is short and removing one can improve output.</li><li><span class="dot" style="background:#93711b;"></span>No role personas ('you are an excellent engineer' was a 2024 habit); his projects map to work items, not roles.</li><li><span class="dot" style="background:#93711b;"></span>DeepMind trained a custom math model and harness and won silver at the math Olympiad; four or five months later generalist models won gold, his evidence that generalists win.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>'Model experience' test: imagine being the model; you'd want raw data, a computer and the freedom to install software and decide yourself.</li><li><span class="dot" style="background:#8a6918;"></span>The conveyor-belt story: a year and a half ago he told Claude 'I found another crash, please fix it', then realized he was a conveyor belt; now Claude gets all the crash data and decides what to fix.</li><li><span class="dot" style="background:#8a6918;"></span>Upfront setup cost is higher but opens doors; tools should be documented so agents don't ingest the whole dataset.</li><li><span class="dot" style="background:#8a6918;"></span>Tool calling has improved (no tool-call loops, knows when to use a tool), so he no longer prioritizes per-project data scoping.</li><li><span class="dot" style="background:#8a6918;"></span>Skills: official Anthropic guidance and his own is to be careful, since the halflife of a good skill is short and removing one can improve output.</li><li><span class="dot" style="background:#8a6918;"></span>No role personas ('you are an excellent engineer' was a 2024 habit); his projects map to work items, not roles.</li><li><span class="dot" style="background:#8a6918;"></span>DeepMind trained a custom math model and harness and won silver at the math Olympiad; four or five months later generalist models won gold, his evidence that generalists win.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I think we're kind of over rotating on this agents thing.&#8221;<cite>— Felix Rieseberg</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I think we're kind of over rotating on this agents thing.&#8221;<cite>— Felix Rieseberg</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">He works at Anthropic and recommends Anthropic's own products (Claude desktop app, Projects, Claude Tag); the advice is firsthand but not independent.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He works at Anthropic and recommends Anthropic's own products (Claude desktop app, Projects, Claude Tag); the advice is firsthand but not independent.</div></div>
     </div>
   </div>
 </section>
@@ -222,24 +231,24 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;If all we're doing is like summarize this email for me, you're not really benefiting from the new intelligence.&#8221;<cite>— Felix Rieseberg</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The NASA planet discovery is relayed secondhand and unconfirmed; Felix says he is on shaky ground as no astrophysicist.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The NASA planet discovery is relayed secondhand and unconfirmed; Felix says he is on shaky ground as no astrophysicist.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="empathy-and-careers">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Counterintuitive take</span>
+    <span class="badge" style="background:#8a6918;">Counterintuitive take</span>
     <span class="theme-status">FOUNDERS, SOFTWARE AND HIRING</span><span class="ttag">career</span><span class="ttag">dev-workflow</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Execution is cheap, so empathy and shipped work are the scarce skills</h2>
+  <h2 style="border-left:4px solid #8a6918;">Execution is cheap, so empathy and shipped work are the scarce skills</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">The founder moat hasn't changed: empathy for the person paying; juniors win by building real things.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Single-person or two-person teams can now build billion-dollar companies, but the secret to a good product is still empathy for the user and the use case.</li><li><span class="dot" style="background:#93711b;"></span>'Garbage software' people use only because there's no alternative will go away; he thinks good products win because they solve a need better than users imagined.</li><li><span class="dot" style="background:#93711b;"></span>Legacy-machine opportunity: airports and hotel check-in desks still run clunky, non-graphical software; he jokes about building software for dentist offices; the hard part is the relationship, not the code.</li><li><span class="dot" style="background:#93711b;"></span>Most current AI is low-intelligence cheap models 'at the level of I've read the FAQ page'; top-line intelligence barely applied; MBAs could build software startups.</li><li><span class="dot" style="background:#93711b;"></span>Anthropic isn't hiring junior engineers now, which he says is about the company, not AI capability; juniors are more AI-native and hungry for impact.</li><li><span class="dot" style="background:#93711b;"></span>Advice for new engineers: build a real portfolio, not mocks; memorizing API surfaces is worth less; combining systems is worth more.</li><li><span class="dot" style="background:#93711b;"></span>Hiring: he doesn't care about degrees or school; he picks proven builders over credentialed non-builders.</li><li><span class="dot" style="background:#93711b;"></span>For his 9-month-old daughter: learn early how businesses run and people collaborate, citing University of Waterloo's co-op model vs Germany's math-heavy informatics.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Single-person or two-person teams can now build billion-dollar companies, but the secret to a good product is still empathy for the user and the use case.</li><li><span class="dot" style="background:#8a6918;"></span>'Garbage software' people use only because there's no alternative will go away; he thinks good products win because they solve a need better than users imagined.</li><li><span class="dot" style="background:#8a6918;"></span>Legacy-machine opportunity: airports and hotel check-in desks still run clunky, non-graphical software; he jokes about building software for dentist offices; the hard part is the relationship, not the code.</li><li><span class="dot" style="background:#8a6918;"></span>Most current AI is low-intelligence cheap models 'at the level of I've read the FAQ page'; top-line intelligence barely applied; MBAs could build software startups.</li><li><span class="dot" style="background:#8a6918;"></span>Anthropic isn't hiring junior engineers now, which he says is about the company, not AI capability; juniors are more AI-native and hungry for impact.</li><li><span class="dot" style="background:#8a6918;"></span>Advice for new engineers: build a real portfolio, not mocks; memorizing API surfaces is worth less; combining systems is worth more.</li><li><span class="dot" style="background:#8a6918;"></span>Hiring: he doesn't care about degrees or school; he picks proven builders over credentialed non-builders.</li><li><span class="dot" style="background:#8a6918;"></span>For his 9-month-old daughter: learn early how businesses run and people collaborate, citing University of Waterloo's co-op model vs Germany's math-heavy informatics.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I will always pick someone who's proven themselves to build something amazing over someone who hasn't built something amazing but has an amazing degree.&#8221;<cite>— Felix Rieseberg</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I will always pick someone who's proven themselves to build something amazing over someone who hasn't built something amazing but has an amazing degree.&#8221;<cite>— Felix Rieseberg</cite></div>
       
       
     </div>
@@ -260,11 +269,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;I think we're still in the pre iPhone era, which makes it very exciting for me to work in.&#8221;<cite>— Felix Rieseberg</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Felix says predicting is an occupational hazard and that instinct about the future is 'really tricky'.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Felix says predicting is an occupational hazard and that instinct about the future is 'really tricky'.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

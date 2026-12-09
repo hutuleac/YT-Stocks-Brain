@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="discovery-era">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -165,24 +174,24 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I think we are entering the era where AI is going to help us discover significant new knowledge.&#8221;<cite>— Sam Altman</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Altman is describing his own company's unreleased capability lead; the disease timeline is phrased as a hope.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Altman is describing his own company's unreleased capability lead; the disease timeline is phrased as a hope.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="craft-and-renaissance">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Structural critique</span>
+    <span class="badge" style="background:#8a6918;">Structural critique</span>
     <span class="theme-status">CODERS · MATHEMATICIANS · WORK HOURS</span><span class="ttag">career</span><span class="ttag">dev-workflow</span><span class="ttag">mindset</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Coders never busier, mathematicians grieving: aim for a renaissance, not an industrial revolution</h2>
+  <h2 style="border-left:4px solid #8a6918;">Coders never busier, mathematicians grieving: aim for a renaissance, not an industrial revolution</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">AI keeps making its heaviest users busier, not freer. Altman wants the gain spent on time, creativity and community instead.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Coding precedent: people predicted no more coding jobs '6 or 12 months ago'. Instead the job's texture changed, and the world had demand for 'way more software than any of us thought'.</li><li><span class="dot" style="background:#93711b;"></span>Math may differ: unaided theorem-proving may be 'done or mostly done'. The new work is translating AI's incomprehensible proofs into understandable, beautiful ones, and whether total demand for mathematicians rises is unknown.</li><li><span class="dot" style="background:#93711b;"></span>Real loss: hard problems are 'the most fulfilling part' of his job. He wants the trade (faster cures) but grants the grief; craft moved before, as when programmers left punch cards.</li><li><span class="dot" style="background:#93711b;"></span>Personal: he hasn't read or looked at a line of code in about a year. Writing code again would be like 'a Revolutionary War reenactment'.</li><li><span class="dot" style="background:#93711b;"></span>Busyness: 'the people that use AI the most are busier than ever', but get more done. You could match your output of 3 years ago with less work, yet competition keeps people at full tilt, which he finds 'kind of depressing'.</li><li><span class="dot" style="background:#93711b;"></span>Inequality: left alone, AI probably widens the gap between hyper-competitive people and everyone else; he expects society to add structure to stop it getting 'too out of whack'.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Coding precedent: people predicted no more coding jobs '6 or 12 months ago'. Instead the job's texture changed, and the world had demand for 'way more software than any of us thought'.</li><li><span class="dot" style="background:#8a6918;"></span>Math may differ: unaided theorem-proving may be 'done or mostly done'. The new work is translating AI's incomprehensible proofs into understandable, beautiful ones, and whether total demand for mathematicians rises is unknown.</li><li><span class="dot" style="background:#8a6918;"></span>Real loss: hard problems are 'the most fulfilling part' of his job. He wants the trade (faster cures) but grants the grief; craft moved before, as when programmers left punch cards.</li><li><span class="dot" style="background:#8a6918;"></span>Personal: he hasn't read or looked at a line of code in about a year. Writing code again would be like 'a Revolutionary War reenactment'.</li><li><span class="dot" style="background:#8a6918;"></span>Busyness: 'the people that use AI the most are busier than ever', but get more done. You could match your output of 3 years ago with less work, yet competition keeps people at full tilt, which he finds 'kind of depressing'.</li><li><span class="dot" style="background:#8a6918;"></span>Inequality: left alone, AI probably widens the gap between hyper-competitive people and everyone else; he expects society to add structure to stop it getting 'too out of whack'.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;We should be shooting more for a new renaissance than a new industrial revolution. The future has to be about people.&#8221;<cite>— Sam Altman</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;We should be shooting more for a new renaissance than a new industrial revolution. The future has to be about people.&#8221;<cite>— Sam Altman</cite></div>
       
       
     </div>
@@ -203,7 +212,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I would bet a lot that the directional trend is to want in much more compute.&#8221;<cite>— Sam Altman</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · years out</span></b><span>Altman's company; betting on own chips, data-center robotics and infrastructure scale as its moat</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Altman sells the compute and is raising for the build-out he is forecasting demand for.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Altman sells the compute and is raising for the build-out he is forecasting demand for.</div></div>
     </div>
   </div>
 </section>
@@ -222,7 +231,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;Some lab says I'm going to push the button on RSI to make sure we have the power.&#8221;<cite>— Sam Altman</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Altman runs one of the labs in the RSI race he is warning about.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Altman runs one of the labs in the RSI race he is warning about.</div></div>
     </div>
   </div>
 </section>
@@ -240,7 +249,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I think this is a technology that wants a new form factor.&#8221;<cite>— Sam Altman</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Called a good-actor platform provider; not the reason OpenAI is building hardware</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Host cites Zuckerberg's platform-risk complaints about building on Apple</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Called a good-actor platform provider; not the reason OpenAI is building hardware</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Host cites Zuckerberg's platform-risk complaints about building on Apple</span></div></div>
       
     </div>
   </div>
@@ -248,23 +257,24 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="consciousness-sycophancy">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">PERSONHOOD · MODEL SPEC · SYCOPHANCY</span><span class="ttag">ai-infra</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Not a person, not your life coach: Altman on consciousness talk and over-agreeable models</h2>
+  <h2 style="border-left:4px solid #8a6918;">Not a person, not your life coach: Altman on consciousness talk and over-agreeable models</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Altman doesn't think today's models are conscious, rejects ascribing them personhood, and says models are still more agreeable than he wants.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Belief: today's models are not conscious, 'or if they are, it's like a very strange um form of it'. Either consciousness sits outside physics or it emerges from matter and energy, in which case other substrates are possible.</li><li><span class="dot" style="background:#93711b;"></span>His objection: the debate slides into AI rights ('is that some kind of slavery?') and then into 'maybe people shouldn't always be in control of the future'. AI is 'a resource for people'.</li><li><span class="dot" style="background:#93711b;"></span>Asked about Anthropic's rule letting a model end abusive conversations: OpenAI models refuse on policy grounds, but 'we do not ascribe personhood to our models'. He calls that 'a very dangerous path to start down'.</li><li><span class="dot" style="background:#93711b;"></span>Self-fulfilling prophecy: tell a model it may be conscious or can be a conscientious objector and 'it's going to follow those instructions', which he says will psychologically hack users.</li><li><span class="dot" style="background:#93711b;"></span>Sycophancy: single-response comparisons reward flattery, and the industry long optimized for those instead of value over months. Even with 'no fluff, no niceness' custom instructions, agreeableness is 'baked pretty hard into the model'.</li><li><span class="dot" style="background:#93711b;"></span>Target behavior: a <b>senior colleague</b> who pushes back with high conviction. For the big life advice, ask people; 'a wise grandmother' beats AI.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Belief: today's models are not conscious, 'or if they are, it's like a very strange um form of it'. Either consciousness sits outside physics or it emerges from matter and energy, in which case other substrates are possible.</li><li><span class="dot" style="background:#8a6918;"></span>His objection: the debate slides into AI rights ('is that some kind of slavery?') and then into 'maybe people shouldn't always be in control of the future'. AI is 'a resource for people'.</li><li><span class="dot" style="background:#8a6918;"></span>Asked about Anthropic's rule letting a model end abusive conversations: OpenAI models refuse on policy grounds, but 'we do not ascribe personhood to our models'. He calls that 'a very dangerous path to start down'.</li><li><span class="dot" style="background:#8a6918;"></span>Self-fulfilling prophecy: tell a model it may be conscious or can be a conscientious objector and 'it's going to follow those instructions', which he says will psychologically hack users.</li><li><span class="dot" style="background:#8a6918;"></span>Sycophancy: single-response comparisons reward flattery, and the industry long optimized for those instead of value over months. Even with 'no fluff, no niceness' custom instructions, agreeableness is 'baked pretty hard into the model'.</li><li><span class="dot" style="background:#8a6918;"></span>Target behavior: a <b>senior colleague</b> who pushes back with high conviction. For the big life advice, ask people; 'a wise grandmother' beats AI.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I hope we come to an understanding that this technology is not a person and is certainly not superior to people.&#8221;<cite>— Sam Altman</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Host cites its rule letting a model disengage from sustained abuse; Altman rejects the personhood framing</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Indirect disagreement with a competitor's welfare policy, raised by the host; Altman never names Anthropic himself.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I hope we come to an understanding that this technology is not a person and is certainly not superior to people.&#8221;<cite>— Sam Altman</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Host cites its rule letting a model disengage from sustained abuse; Altman rejects the personhood framing</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Indirect disagreement with a competitor's welfare policy, raised by the host; Altman never names Anthropic himself.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

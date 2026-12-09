@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="skip-recruiting">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">Recommendation</span>
@@ -191,19 +200,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="ai-not-replace">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Structural critique</span>
+    <span class="badge" style="background:#8a6918;">Structural critique</span>
     <span class="theme-status"></span><span class="ttag">career</span><span class="ttag">dev-workflow</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">"AI Replaces Jobs" Is the Wrong Frame, He Argues</h2>
+  <h2 style="border-left:4px solid #8a6918;">"AI Replaces Jobs" Is the Wrong Frame, He Argues</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Shishir rejects "replace" as zero-sum thinking, and reaches for a construction analogy and a 50-year marketing case study to make the point.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Analogy: electric drills didn't kill construction jobs — they let the industry build skyscrapers, and net construction employment rose</li><li><span class="dot" style="background:#93711b;"></span>Marketing case study: <i>Mad Men</i>-era agencies made one ad a year with one jingle for a small client roster; digital marketing forced a shift to producing <b>millions</b> of ad variants, which changed who got hired — systems thinkers, not solo creative geniuses</li><li><span class="dot" style="background:#93711b;"></span>On today's junior marketers who worry Claude replaces their storytelling job: he disagrees — the underlying skill (coming up with a great idea) hasn't disappeared, only the volume expectation changed, since AI can expand one idea into hundreds of variants but can't originate the idea itself</li><li><span class="dot" style="background:#93711b;"></span>That shift also demands a new skill: judging which of the hundred AI-generated variants is actually good, which he says is itself learned through repeated practice, not innate taste</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Analogy: electric drills didn't kill construction jobs — they let the industry build skyscrapers, and net construction employment rose</li><li><span class="dot" style="background:#8a6918;"></span>Marketing case study: <i>Mad Men</i>-era agencies made one ad a year with one jingle for a small client roster; digital marketing forced a shift to producing <b>millions</b> of ad variants, which changed who got hired — systems thinkers, not solo creative geniuses</li><li><span class="dot" style="background:#8a6918;"></span>On today's junior marketers who worry Claude replaces their storytelling job: he disagrees — the underlying skill (coming up with a great idea) hasn't disappeared, only the volume expectation changed, since AI can expand one idea into hundreds of variants but can't originate the idea itself</li><li><span class="dot" style="background:#8a6918;"></span>That shift also demands a new skill: judging which of the hundred AI-generated variants is actually good, which he says is itself learned through repeated practice, not innate taste</li></ul>
     </div>
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">This is his own framing, not a neutral academic claim — and it's also the framing that best justifies the AI-agent product his company sells (see the agent-stack theme below).</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">This is his own framing, not a neutral academic claim — and it's also the framing that best justifies the AI-agent product his company sells (see the agent-stack theme below).</div></div>
     </div>
   </div>
 </section>
@@ -229,19 +238,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="agent-stack">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Product demo (self-interested)</span>
+    <span class="badge" style="background:#8a6918;">Product demo (self-interested)</span>
     <span class="theme-status"></span><span class="ttag">software</span><span class="ttag">dev-workflow</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Inside Grammarly/Superhuman Go's Agent Stack — Chat, To-Do, and "Help"</h2>
+  <h2 style="border-left:4px solid #8a6918;">Inside Grammarly/Superhuman Go's Agent Stack — Chat, To-Do, and "Help"</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Grammarly quietly became one of the highest-volume AI products in the world, and Shishir just split it into a general agent platform.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Grammarly processes <b>100 billion+</b> LLM queries per week — over 3,000 requests per active user per day — across roughly 1 million distinct app surfaces daily (web, desktop, mobile)</li><li><span class="dot" style="background:#93711b;"></span>Three weeks before this recording, Superhuman split the product: Grammarly keeps its grammar-agent role, while a new product, <i>Superhuman Go</i>, opens the same underlying infrastructure (his "AI superhighway" metaphor) to custom agents</li><li><span class="dot" style="background:#93711b;"></span>His framing of three AI product metaphors: <i>chat</i> (a conversational agent you have to open and prompt), <i>to-do</i> (checklist automation), and the one he thinks is underused — <i>help</i> (an agent that acts unprompted, inside your existing tools)</li><li><span class="dot" style="background:#93711b;"></span>Demoed agents: a fact-checker that silently verifies claims as he types (catching a wrong quarterly-revenue figure before sending), a "placeholder filler" that auto-completes his own bracketed notes-to-self using connected mail/calendar/docs, and a calendar agent that flags scheduling conflicts across two separate email threads</li><li><span class="dot" style="background:#93711b;"></span>A publishing customer replaced roughly a dozen journals' worth of manual review departments (legal, fact-check, brand, sourcing — 16 teams) with one agent stack that runs checks continuously as a reporter writes, instead of at the end</li><li><span class="dot" style="background:#93711b;"></span>Users on this "help" model send thousands of requests a day versus roughly 10/day for a typical heavy ChatGPT or Claude user, because the agent acts without being asked</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Grammarly processes <b>100 billion+</b> LLM queries per week — over 3,000 requests per active user per day — across roughly 1 million distinct app surfaces daily (web, desktop, mobile)</li><li><span class="dot" style="background:#8a6918;"></span>Three weeks before this recording, Superhuman split the product: Grammarly keeps its grammar-agent role, while a new product, <i>Superhuman Go</i>, opens the same underlying infrastructure (his "AI superhighway" metaphor) to custom agents</li><li><span class="dot" style="background:#8a6918;"></span>His framing of three AI product metaphors: <i>chat</i> (a conversational agent you have to open and prompt), <i>to-do</i> (checklist automation), and the one he thinks is underused — <i>help</i> (an agent that acts unprompted, inside your existing tools)</li><li><span class="dot" style="background:#8a6918;"></span>Demoed agents: a fact-checker that silently verifies claims as he types (catching a wrong quarterly-revenue figure before sending), a "placeholder filler" that auto-completes his own bracketed notes-to-self using connected mail/calendar/docs, and a calendar agent that flags scheduling conflicts across two separate email threads</li><li><span class="dot" style="background:#8a6918;"></span>A publishing customer replaced roughly a dozen journals' worth of manual review departments (legal, fact-check, brand, sourcing — 16 teams) with one agent stack that runs checks continuously as a reporter writes, instead of at the end</li><li><span class="dot" style="background:#8a6918;"></span>Users on this "help" model send thousands of requests a day versus roughly 10/day for a typical heavy ChatGPT or Claude user, because the agent acts without being asked</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Help is: an agent that comes to where I work before I ask anything, and helps me out of the blue.&#8221;<cite>— Shishir Mehrotra</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Help is: an agent that comes to where I work before I ask anything, and helps me out of the blue.&#8221;<cite>— Shishir Mehrotra</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">This is a live product demo from the company's own CEO, not an independent test — treat the usage stats and workflow claims as vendor-reported.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">This is a live product demo from the company's own CEO, not an independent test — treat the usage stats and workflow claims as vendor-reported.</div></div>
     </div>
   </div>
 </section>
@@ -265,6 +274,7 @@ html.dark .namechip .stance{color:#fff;}
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

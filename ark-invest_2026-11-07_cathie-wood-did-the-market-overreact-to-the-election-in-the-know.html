@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="midterms">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -165,7 +174,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;what we got wrong was thinking that the Iran war would be over quickly&#8221;<cite>— Cathie Wood</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The 7%/9% GDP path is ARK's house forecast and Wood concedes it sounds ridiculous; the midterm pattern is her hope that past is prologue, not a promise.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The 7%/9% GDP path is ARK's house forecast and Wood concedes it sounds ridiculous; the midterm pattern is her hope that past is prologue, not a promise.</div></div>
     </div>
   </div>
 </section>
@@ -183,7 +192,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;we all have to do a better job of calling headlines out when they are so slanted to one side and it's usually negative because that's what gets the clicks&#8221;<cite>— Cathie Wood</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Cited with Amazon as running data centers on effectively recycled water.</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Cited with Meta as running data centers on effectively recycled water.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Cited with Amazon as running data centers on effectively recycled water.</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Cited with Meta as running data centers on effectively recycled water.</span></div></div>
       
     </div>
   </div>
@@ -191,19 +200,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="credit-check">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Watching</span>
+    <span class="badge" style="background:#8a6918;">Watching</span>
     <span class="theme-status">NO SYSTEMIC SIGNAL — NEOCLOUD STRESS</span><span class="ttag">finance</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Credit check: hyperscaler and CoreWeave CDS are the stress, banks are calm</h2>
+  <h2 style="border-left:4px solid #8a6918;">Credit check: hyperscaler and CoreWeave CDS are the stress, banks are calm</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">The CDS market shows AI-buildout stress concentrated in CoreWeave, not a systemic break.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>High-yield CDS a little elevated, not even at a new high and nowhere near the COVID heart attack.</li><li><span class="dot" style="background:#93711b;"></span>Hyperscaler CDS exist only recently, as investors fear the giants turned from huge free-cash-flow generators to FCF-negative; they now sit where investment-grade CDS were at COVID's worst.</li><li><span class="dot" style="background:#93711b;"></span>The election slightly improved hyperscaler CDS — markets expect states and cities to slow the buildout; she thinks the worst is in.</li><li><span class="dot" style="background:#93711b;"></span>CoreWeave CDS above 1,000 vs ~300 for high yield, even though its contracts are mainly with hyperscalers; as a <b>neocloud</b>, a data-center slowdown is its entire business.</li><li><span class="dot" style="background:#93711b;"></span>Bank CDS show a small pickup, nothing like 2008, the European sovereign debt crisis or COVID; the high-yield chart says the same.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>High-yield CDS a little elevated, not even at a new high and nowhere near the COVID heart attack.</li><li><span class="dot" style="background:#8a6918;"></span>Hyperscaler CDS exist only recently, as investors fear the giants turned from huge free-cash-flow generators to FCF-negative; they now sit where investment-grade CDS were at COVID's worst.</li><li><span class="dot" style="background:#8a6918;"></span>The election slightly improved hyperscaler CDS — markets expect states and cities to slow the buildout; she thinks the worst is in.</li><li><span class="dot" style="background:#8a6918;"></span>CoreWeave CDS above 1,000 vs ~300 for high yield, even though its contracts are mainly with hyperscalers; as a <b>neocloud</b>, a data-center slowdown is its entire business.</li><li><span class="dot" style="background:#8a6918;"></span>Bank CDS show a small pickup, nothing like 2008, the European sovereign debt crisis or COVID; the high-yield chart says the same.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;we've probably seen the worst in those credit default swaps&#8221;<cite>— Cathie Wood</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;we've probably seen the worst in those credit default swaps&#8221;<cite>— Cathie Wood</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>CoreWeave (CRWV)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>CDS above 1,000; contracts backed by hyperscalers should be good money and spreads should settle as markets calm.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Her CoreWeave view rests on hyperscaler contracts holding; she concedes the market doesn't believe it and that a slowdown hits its whole business.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Her CoreWeave view rests on hyperscaler contracts holding; she concedes the market doesn't believe it and that a slowdown hits its whole business.</div></div>
     </div>
   </div>
 </section>
@@ -221,8 +230,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;the rest spend $15 per month per employee. That's how early we are in this cycle.&#8221;<cite>— Cathie Wood</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Ramp<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Fintech whose corporate-spend data on frontier-model costs and AI-intensive hiring anchors ARK's adoption read.</span></div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Latest to push staff toward lower price-performance models for tasks that don't need top performance.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Ramp's top tier skews to tech and venture-backed companies, the spenders most exposed if funding tightens.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Ramp<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Fintech whose corporate-spend data on frontier-model costs and AI-intensive hiring anchors ARK's adoption read.</span></div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Latest to push staff toward lower price-performance models for tasks that don't need top performance.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Ramp's top tier skews to tech and venture-backed companies, the spenders most exposed if funding tightens.</div></div>
     </div>
   </div>
 </section>
@@ -240,8 +249,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;we're seeing a shifting around of technology favoring the frontier labs and so OpenAI and Anthropic have had incredible success and we think they will continue to do so&#8221;<cite>— Cathie Wood</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Frontier lab that has stolen the show with Anthropic; Dots assistant.</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Frontier-lab winner; Duet assistant.</span></div><div class="namechip"><b>SpaceX (SPCX)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>SpaceX AI to succeed more than people understand via orbital compute.</span></div><div class="namechip"><b>Google (GOOGL)<span class="stance" style="background:#93711b;">UNCERTAIN · Low</span></b><span>Gemini in the pack but has not performed as well as OpenAI and Anthropic; we shall see.</span></div><div class="namechip"><b>ServiceNow (NOW)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Fell 27% in a day despite pitching itself as AI's execution layer.</span></div><div class="namechip"><b>Atlassian (TEAM)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Latest SaaSpocalypse casualty this week.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Robot and robotaxi sizes are ARK's own research; she isn't sure she has the Instincts name right.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Frontier lab that has stolen the show with Anthropic; Dots assistant.</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Frontier-lab winner; Duet assistant.</span></div><div class="namechip"><b>SpaceX (SPCX)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>SpaceX AI to succeed more than people understand via orbital compute.</span></div><div class="namechip"><b>Google (GOOGL)<span class="stance" style="background:#8a6918;">UNCERTAIN · Low</span></b><span>Gemini in the pack but has not performed as well as OpenAI and Anthropic; we shall see.</span></div><div class="namechip"><b>ServiceNow (NOW)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Fell 27% in a day despite pitching itself as AI's execution layer.</span></div><div class="namechip"><b>Atlassian (TEAM)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Latest SaaSpocalypse casualty this week.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Robot and robotaxi sizes are ARK's own research; she isn't sure she has the Instincts name right.</div></div>
     </div>
   </div>
 </section>
@@ -260,11 +269,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;this software deflation is understated. It's probably much larger.&#8221;<cite>— Cathie Wood</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Gold<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Below $4,000 from ~$5,600; expected to keep falling as inflation risks fade under Warsh.</span></div><div class="namechip"><b>Oil<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Expected to fall fairly significantly as transportation electrifies.</span></div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Expected to keep rising relative to gold; no stable correlation with gold since 2019.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The gold call is conditional on Warsh doing what ARK expects; DRAM is the inflation exception she concedes.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The gold call is conditional on Warsh doing what ARK expects; DRAM is the inflation exception she concedes.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

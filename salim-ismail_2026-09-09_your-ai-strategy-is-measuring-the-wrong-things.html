@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="opinion-first-culture">
   <div class="theme-badgerow">
     <span class="badge" style="background:#a23f22;">Structural critique</span>
@@ -172,38 +181,38 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="three-fake-ai-metrics">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Structural critique</span>
+    <span class="badge" style="background:#8a6918;">Structural critique</span>
     <span class="theme-status">"TOKEN MAXING"</span><span class="ttag">dev-workflow</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Seats, Spend, and Task Speed Are the Three Metrics Everyone Tracks — and All Three Are Wrong</h2>
+  <h2 style="border-left:4px solid #8a6918;">Seats, Spend, and Task Speed Are the Three Metrics Everyone Tracks — and All Three Are Wrong</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Every AI metric he hears from client companies measures <i>effort</i>, not whether the organization actually got faster, cheaper, or better.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span><b>Seats</b>: how many employees have a license/are weekly-active — a measure of software distribution, tells you nothing about whether the company works differently.</li><li><span class="dot" style="background:#93711b;"></span><b>Spend</b>: token consumption as a badge of AI adoption — he's seen companies run internal leaderboards on token burn, which is literally paying a bonus for burning inference (<b>"Goodhart's law with a budget line"</b>).</li><li><span class="dot" style="background:#93711b;"></span><b>Task speed</b>: the most seductive because it's real — a report that took 3 days now takes 20 minutes — but the actual question is whether <i>cycle time</i> changed, or whether the faster report just sits in an approval queue for the same 9 days it always did.</li><li><span class="dot" style="background:#93711b;"></span>He gives his own org as the example: people send him work much faster now, but <i>he's</i> the bottleneck reading/processing it, so overall decision cycle time hasn't moved even though individual output sped up — "token maxing": high visible individual productivity, flat results at the firm level.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span><b>Seats</b>: how many employees have a license/are weekly-active — a measure of software distribution, tells you nothing about whether the company works differently.</li><li><span class="dot" style="background:#8a6918;"></span><b>Spend</b>: token consumption as a badge of AI adoption — he's seen companies run internal leaderboards on token burn, which is literally paying a bonus for burning inference (<b>"Goodhart's law with a budget line"</b>).</li><li><span class="dot" style="background:#8a6918;"></span><b>Task speed</b>: the most seductive because it's real — a report that took 3 days now takes 20 minutes — but the actual question is whether <i>cycle time</i> changed, or whether the faster report just sits in an approval queue for the same 9 days it always did.</li><li><span class="dot" style="background:#8a6918;"></span>He gives his own org as the example: people send him work much faster now, but <i>he's</i> the bottleneck reading/processing it, so overall decision cycle time hasn't moved even though individual output sped up — "token maxing": high visible individual productivity, flat results at the firm level.</li></ul>
     </div>
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">He frames this as observed pattern across "almost every organization" he talks to, not a formal survey — treat as anecdotal client-conversation evidence, not a study.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He frames this as observed pattern across "almost every organization" he talks to, not a formal survey — treat as anecdotal client-conversation evidence, not a study.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="coordination-tax-study">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Preprint evidence</span>
+    <span class="badge" style="background:#8a6918;">Preprint evidence</span>
     <span class="theme-status">2026 PREPRINT, UNREPLICATED</span><span class="ttag">dev-workflow</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">A John Hopkins Preprint Found 74% of Workflows Need No Coordination at All</h2>
+  <h2 style="border-left:4px solid #8a6918;">A John Hopkins Preprint Found 74% of Workflows Need No Coordination at All</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">A study on where organizational coordination is actually necessary found most of it is avoidable — and avoidable coordination still imposes a real, measurable tax where it happens anyway.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Study by a researcher he names as Haran Jou at John Hopkins (published as a 2026 preprint) examined which workflows across a large group of organizations actually require coordination — meetings, handoffs, alignment calls before something can move.</li><li><span class="dot" style="background:#93711b;"></span>Finding: roughly <b>74%</b> of the workflows examined were <i>monotonic</i> — they could run forward without any back-and-forth coordination.</li><li><span class="dot" style="background:#93711b;"></span>Where coordination was avoidable but happened anyway, it imposed a tax of <b>24%-57%</b> of the work on that workflow.</li><li><span class="dot" style="background:#93711b;"></span>He flags the caveat himself: it's a preprint on a sample, will get replicated, numbers may move — but calls that the point: <b>"it's an evidentiary claim which means it can be checked and revised and argued with. You cannot check a vibe."</b></li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Study by a researcher he names as Haran Jou at John Hopkins (published as a 2026 preprint) examined which workflows across a large group of organizations actually require coordination — meetings, handoffs, alignment calls before something can move.</li><li><span class="dot" style="background:#8a6918;"></span>Finding: roughly <b>74%</b> of the workflows examined were <i>monotonic</i> — they could run forward without any back-and-forth coordination.</li><li><span class="dot" style="background:#8a6918;"></span>Where coordination was avoidable but happened anyway, it imposed a tax of <b>24%-57%</b> of the work on that workflow.</li><li><span class="dot" style="background:#8a6918;"></span>He flags the caveat himself: it's a preprint on a sample, will get replicated, numbers may move — but calls that the point: <b>"it's an evidentiary claim which means it can be checked and revised and argued with. You cannot check a vibe."</b></li></ul>
     </div>
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Preprint, not peer-reviewed; author name and institution are from auto-captions and may be misheard/misspelled — treat the specific name as approximate, the 74%/24-57% figures as his stated reading of the study.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Preprint, not peer-reviewed; author name and institution are from auto-captions and may be misheard/misspelled — treat the specific name as approximate, the 74%/24-57% figures as his stated reading of the study.</div></div>
     </div>
   </div>
 </section>
@@ -241,21 +250,21 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">He directly discloses the conflict: "I'm not going to pretend this is charity. We build a business on the far side of this work, and some of you will end up working with us" — the tool is a funnel into his consulting practice, by his own statement.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He directly discloses the conflict: "I'm not going to pretend this is charity. We build a business on the far side of this work, and some of you will end up working with us" — the tool is a funnel into his consulting practice, by his own statement.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="three-question-test">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Self-diagnostic</span>
+    <span class="badge" style="background:#8a6918;">Self-diagnostic</span>
     <span class="theme-status">RUN IN ~4 MINUTES</span><span class="ttag">dev-workflow</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">The Three-Question Test: Leaderboard, Geometry, Latency</h2>
+  <h2 style="border-left:4px solid #8a6918;">The Three-Question Test: Leaderboard, Geometry, Latency</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">A single "yes" on any of these three questions caps an organization below L3 no matter how much it's spending on AI.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span><b>Leaderboard question</b>: are you formally or informally rewarding anyone for an input — usage, tokens, pilots, agents deployed? A yes means you're paying for the appearance of transformation.</li><li><span class="dot" style="background:#93711b;"></span><b>Geometry question</b>: do your agents sit one-per-department inside the existing org chart, reporting into the structure you already had? A yes means, in his phrase, <b>"you've electrified the old factory"</b> — put a motor on every machine and left the drive shaft running down the ceiling.</li><li><span class="dot" style="background:#93711b;"></span><b>Latency question</b>: are individual tasks measurably faster while end-to-end cycle time is unchanged? A yes means you've moved the queue, not removed the problem.</li><li><span class="dot" style="background:#93711b;"></span>His framing: three yeses (or three honest "I don't knows") is transformation theater, and none of the three failures is fixable by buying another tool — each is a decision-architecture problem.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span><b>Leaderboard question</b>: are you formally or informally rewarding anyone for an input — usage, tokens, pilots, agents deployed? A yes means you're paying for the appearance of transformation.</li><li><span class="dot" style="background:#8a6918;"></span><b>Geometry question</b>: do your agents sit one-per-department inside the existing org chart, reporting into the structure you already had? A yes means, in his phrase, <b>"you've electrified the old factory"</b> — put a motor on every machine and left the drive shaft running down the ceiling.</li><li><span class="dot" style="background:#8a6918;"></span><b>Latency question</b>: are individual tasks measurably faster while end-to-end cycle time is unchanged? A yes means you've moved the queue, not removed the problem.</li><li><span class="dot" style="background:#8a6918;"></span>His framing: three yeses (or three honest "I don't knows") is transformation theater, and none of the three failures is fixable by buying another tool — each is a decision-architecture problem.</li></ul>
     </div>
     <div class="theme-side">
       
@@ -265,6 +274,7 @@ html.dark .namechip .stance{color:#fff;}
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="who-pays">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">7TH EDITION, NEW SPEND DATA</span><span class="ttag">software</span><span class="ttag">consumer</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Consumer AI is a power-user game: 4.5% pay, and the top 1% spend $93 a month</h2>
+  <h2 style="border-left:4px solid #8a6918;">Consumer AI is a power-user game: 4.5% pay, and the top 1% spend $93 a month</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Usage is broad but revenue is narrow, and the data now shows who the spenders are and what they buy.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Report method: added revenue ranking for the first time using card-spend data (consumers only, no enterprise or SMB); only <b>11 new products</b> this edition, the fewest ever.</li><li><span class="dot" style="background:#93711b;"></span>Of the 50 products ranked on spend, <b>29</b> were on neither traffic list.</li><li><span class="dot" style="background:#93711b;"></span>About half of Americans report using AI and ~25% think they interact with it near-daily, but only ~<b>4.5%</b> of US consumers pay (some sources say 2-2.5%), roughly doubled in a year.</li><li><span class="dot" style="background:#93711b;"></span>Inside that <b>4.5%</b>, the top 10% of payers generate more than half of revenue, the top 1% about 20%, and the bottom 50% about 16%.</li><li><span class="dot" style="background:#93711b;"></span>The top <b>1%</b> spend $93/month on personal cards; the median payer spends $25.</li><li><span class="dot" style="background:#93711b;"></span>Top spenders over-index on builder tools: n8n, Granola, Higgsfield, Manus; a host frames <b>$900</b>/month as a sign of "making", not just productivity.</li><li><span class="dot" style="background:#93711b;"></span>Olivia Moore (consumer AI maximalist) says she does <i>not</i> want the 4.5% to simply expand: ~85% of the web list monetizes via subscriptions, ~62% via credits or extra usage, only ~13% via ads or other models.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Report method: added revenue ranking for the first time using card-spend data (consumers only, no enterprise or SMB); only <b>11 new products</b> this edition, the fewest ever.</li><li><span class="dot" style="background:#8a6918;"></span>Of the 50 products ranked on spend, <b>29</b> were on neither traffic list.</li><li><span class="dot" style="background:#8a6918;"></span>About half of Americans report using AI and ~25% think they interact with it near-daily, but only ~<b>4.5%</b> of US consumers pay (some sources say 2-2.5%), roughly doubled in a year.</li><li><span class="dot" style="background:#8a6918;"></span>Inside that <b>4.5%</b>, the top 10% of payers generate more than half of revenue, the top 1% about 20%, and the bottom 50% about 16%.</li><li><span class="dot" style="background:#8a6918;"></span>The top <b>1%</b> spend $93/month on personal cards; the median payer spends $25.</li><li><span class="dot" style="background:#8a6918;"></span>Top spenders over-index on builder tools: n8n, Granola, Higgsfield, Manus; a host frames <b>$900</b>/month as a sign of "making", not just productivity.</li><li><span class="dot" style="background:#8a6918;"></span>Olivia Moore (consumer AI maximalist) says she does <i>not</i> want the 4.5% to simply expand: ~85% of the web list monetizes via subscriptions, ~62% via credits or extra usage, only ~13% via ads or other models.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Most people aren't looking to save time. They're looking for ways to spend their time.&#8221;<cite>— Eugenia Kuyda (quoted by Olivia Moore)</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Most people aren't looking to save time. They're looking for ways to spend their time.&#8221;<cite>— Eugenia Kuyda (quoted by Olivia Moore)</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">a16z invests in consumer AI companies, and the hosts cite portfolio-company founders and products as examples; the paying-user share comes from a panel plus other sources with a wide range.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">a16z invests in consumer AI companies, and the hosts cite portfolio-company founders and products as examples; the paying-user share comes from a panel plus other sources with a wide range.</div></div>
     </div>
   </div>
 </section>
@@ -183,8 +192,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Muse assistant: strong tech-community launch, ~5M US/Canada downloads vs ~16M for Threads in the same window.</span></div><div class="namechip"><b>Instinct AI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>iMessage personal assistant; ~100K users, 10% day-over-day growth, &gt;$1,000 average first-month spend.</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Does not allow Muse to browse and purchase on its site.</span></div><div class="namechip"><b>Shopify (SHOP)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>One of Muse's purchasing partnerships.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Instinct's figures are company-announced; the 10%-per-day growth and card-connect rates are not independently shown here.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Muse assistant: strong tech-community launch, ~5M US/Canada downloads vs ~16M for Threads in the same window.</span></div><div class="namechip"><b>Instinct AI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>iMessage personal assistant; ~100K users, 10% day-over-day growth, &gt;$1,000 average first-month spend.</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Does not allow Muse to browse and purchase on its site.</span></div><div class="namechip"><b>Shopify (SHOP)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>One of Muse's purchasing partnerships.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Instinct's figures are company-announced; the 10%-per-day growth and card-connect rates are not independently shown here.</div></div>
     </div>
   </div>
 </section>
@@ -210,19 +219,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="labs-vs-specialists">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">CHATGPT LEADS, CLAUDE PASSES GEMINI ON PAID</span><span class="ttag">software</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">ChatGPT leads, Claude passed Gemini in paid subscribers, and specialists hold niches</h2>
+  <h2 style="border-left:4px solid #8a6918;">ChatGPT leads, Claude passed Gemini in paid subscribers, and specialists hold niches</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Below ChatGPT, rankings keep shifting; specialists survive where labs lack focus, and agent-friendly creative tools get a tailwind.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>ChatGPT is ~6x Claude and ~2x Gemini on web traffic and has ~3x the US paid consumer subscribers of Gemini or Claude.</li><li><span class="dot" style="background:#93711b;"></span>Surprise from the US spender panel: <b>Claude passed Gemini</b> in paid subscribers despite Gemini's larger install base and Google distribution.</li><li><span class="dot" style="background:#93711b;"></span>Anthropic's no-ads stance shows up in mix: ~<b>7.5%</b> of its subscribers are on the $100+/month Max plan versus ~1% for ChatGPT and Gemini.</li><li><span class="dot" style="background:#93711b;"></span>Drivers cited for Claude: recent launches (Claude Design), press from the Department of War episode back in February; Anthropic skipped an image/video model yet users generate images and video via coding.</li><li><span class="dot" style="background:#93711b;"></span>Audio is where labs under-invest: ElevenLabs and Suno rank near the top of traffic and spend; Suno ran away with music partly because labs avoid its IP headaches.</li><li><span class="dot" style="background:#93711b;"></span>Images/video: OpenAI Images 2.0 and Google's Nano Banana/Veo took mainstream traffic from standalone generators; Midjourney fell off the traffic list but is back on revenue for power users; Chinese video models have a training-data advantage.</li><li><span class="dot" style="background:#93711b;"></span>Agent-friendly creative tools should see tailwinds as agents tool-call out to them; bespoke interfaces (Figma-style) hold value beyond the model.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>ChatGPT is ~6x Claude and ~2x Gemini on web traffic and has ~3x the US paid consumer subscribers of Gemini or Claude.</li><li><span class="dot" style="background:#8a6918;"></span>Surprise from the US spender panel: <b>Claude passed Gemini</b> in paid subscribers despite Gemini's larger install base and Google distribution.</li><li><span class="dot" style="background:#8a6918;"></span>Anthropic's no-ads stance shows up in mix: ~<b>7.5%</b> of its subscribers are on the $100+/month Max plan versus ~1% for ChatGPT and Gemini.</li><li><span class="dot" style="background:#8a6918;"></span>Drivers cited for Claude: recent launches (Claude Design), press from the Department of War episode back in February; Anthropic skipped an image/video model yet users generate images and video via coding.</li><li><span class="dot" style="background:#8a6918;"></span>Audio is where labs under-invest: ElevenLabs and Suno rank near the top of traffic and spend; Suno ran away with music partly because labs avoid its IP headaches.</li><li><span class="dot" style="background:#8a6918;"></span>Images/video: OpenAI Images 2.0 and Google's Nano Banana/Veo took mainstream traffic from standalone generators; Midjourney fell off the traffic list but is back on revenue for power users; Chinese video models have a training-data advantage.</li><li><span class="dot" style="background:#8a6918;"></span>Agent-friendly creative tools should see tailwinds as agents tool-call out to them; bespoke interfaces (Figma-style) hold value beyond the model.</li></ul>
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Claude passed Gemini in US paid subscribers; no-ads, 7.5% of subscribers on $100+ plans.</span></div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Gemini trails ChatGPT ~2x on web and now Claude on paid subscribers; Nano Banana and Veo lead image/video traffic.</span></div><div class="namechip"><b>ElevenLabs<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Voice/audio specialist near the top of traffic and spend.</span></div><div class="namechip"><b>Suno<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Music generation leader running away from the labs.</span></div><div class="namechip"><b>Midjourney<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Fell off traffic rankings but ranks on revenue for power users who want taste.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">a16z is a stated investor in several named companies; Claude-over-Gemini is from a US spender panel only, not global data.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Claude passed Gemini in US paid subscribers; no-ads, 7.5% of subscribers on $100+ plans.</span></div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Gemini trails ChatGPT ~2x on web and now Claude on paid subscribers; Nano Banana and Veo lead image/video traffic.</span></div><div class="namechip"><b>ElevenLabs<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Voice/audio specialist near the top of traffic and spend.</span></div><div class="namechip"><b>Suno<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Music generation leader running away from the labs.</span></div><div class="namechip"><b>Midjourney<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Fell off traffic rankings but ranks on revenue for power users who want taste.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">a16z is a stated investor in several named companies; Claude-over-Gemini is from a US spender panel only, not global data.</div></div>
     </div>
   </div>
 </section>
@@ -241,11 +250,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Almost everything we've seen in consumer AI is save time, and that spend time, those end up often actually being amongst the biggest companies if not the biggest ones.&#8221;<cite>— Olivia Moore</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Both speakers work at an investor in consumer AI startups (a16z); the thesis favors startups.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Both speakers work at an investor in consumer AI startups (a16z); the thesis favors startups.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

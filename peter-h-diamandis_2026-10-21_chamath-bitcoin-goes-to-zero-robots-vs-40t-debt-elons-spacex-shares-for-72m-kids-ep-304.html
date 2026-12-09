@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="anthropic-fund">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">ANNOUNCED — SUBJECT TO STOCKHOLDER APPROVAL</span><span class="ttag">ai-infra</span><span class="ttag">policy</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Anthropic's Public Benefit Fund: sincere philanthropy or a snub to universal basic equity?</h2>
+  <h2 style="border-left:4px solid #8a6918;">Anthropic's Public Benefit Fund: sincere philanthropy or a snub to universal basic equity?</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Anthropic is parking 5% of its equity in a private fund ahead of a $1.5-2T IPO; the panel splits on what it signals.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span><b>5%</b> committed now, plus another 2% at board discretion for every 50% value increase above a baseline — in place of executive escalator awards.</li><li><span class="dot" style="background:#93711b;"></span>At a <b>$1.5</b>-2T IPO, 5% is ~$75-100B; with the 7 co-founders' 80% equity pledge and ~half of employees pledging with a match, ~20% of the company (~$300-400B) is earmarked for public good, vs the OpenAI Foundation's $130-365B.</li><li><span class="dot" style="background:#93711b;"></span>X reactions: Elon (give shares directly to the public), Andrew Curran ("self-directed UBI"), Brad Gerstner (extraordinary gift, but warns of foundation wealth concentration), Palmer Luckey ("USAID 2.0").</li><li><span class="dot" style="background:#93711b;"></span>Chamath: they walk the walk — but large philanthropic bursts rarely produce quantifiable outcomes; the question is their fail-safe. He calls the <b>Giving Pledge</b> a scam he turned down a decade ago; Dave notes Warren Buffett recently bailed on it.</li><li><span class="dot" style="background:#93711b;"></span>Alex: a "hyper-tithe" (<b>5%</b> mirrors the US foundation payout rule); keeping it private instead of seeding a sovereign wealth fund or Trump accounts reads as a snub to universal basic equity — what's missing is what labs get in return (light-touch regulation, which starts to smell like a safety cartel).</li><li><span class="dot" style="background:#93711b;"></span>Dave: the <b>2%</b>-per-50% board vote makes it a brutal board to sit on (dilution vs public pressure); Dario's 1% stake and super-voting reclassification are now meme fodder ahead of the IPO.</li><li><span class="dot" style="background:#93711b;"></span>Tax angle: Alex says the US has no muscle for taxing and distributing equity; Chamath would tax capital far more punitively and labor at zero, which also gates central-bank money printing. Alex: concentrated wealth in a few labs makes a wealth tax newly practical.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span><b>5%</b> committed now, plus another 2% at board discretion for every 50% value increase above a baseline — in place of executive escalator awards.</li><li><span class="dot" style="background:#8a6918;"></span>At a <b>$1.5</b>-2T IPO, 5% is ~$75-100B; with the 7 co-founders' 80% equity pledge and ~half of employees pledging with a match, ~20% of the company (~$300-400B) is earmarked for public good, vs the OpenAI Foundation's $130-365B.</li><li><span class="dot" style="background:#8a6918;"></span>X reactions: Elon (give shares directly to the public), Andrew Curran ("self-directed UBI"), Brad Gerstner (extraordinary gift, but warns of foundation wealth concentration), Palmer Luckey ("USAID 2.0").</li><li><span class="dot" style="background:#8a6918;"></span>Chamath: they walk the walk — but large philanthropic bursts rarely produce quantifiable outcomes; the question is their fail-safe. He calls the <b>Giving Pledge</b> a scam he turned down a decade ago; Dave notes Warren Buffett recently bailed on it.</li><li><span class="dot" style="background:#8a6918;"></span>Alex: a "hyper-tithe" (<b>5%</b> mirrors the US foundation payout rule); keeping it private instead of seeding a sovereign wealth fund or Trump accounts reads as a snub to universal basic equity — what's missing is what labs get in return (light-touch regulation, which starts to smell like a safety cartel).</li><li><span class="dot" style="background:#8a6918;"></span>Dave: the <b>2%</b>-per-50% board vote makes it a brutal board to sit on (dilution vs public pressure); Dario's 1% stake and super-voting reclassification are now meme fodder ahead of the IPO.</li><li><span class="dot" style="background:#8a6918;"></span>Tax angle: Alex says the US has no muscle for taxing and distributing equity; Chamath would tax capital far more punitively and labor at zero, which also gates central-bank money printing. Alex: concentrated wealth in a few labs makes a wealth tax newly practical.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I think that these guys kind of uh, walk the walk and talk the talk. I I don't think that there's something nefarious there.&#8221;<cite>— Chamath Palihapitiya</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>5% Public Benefit Fund plus founder/employee pledges, ~20% of equity; IPO pending</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>OpenAI Foundation valued at $130-365B as the comparison</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Fund is subject to stockholder approval and is controlled by the for-profit company itself; Salim calls philanthropy a scarcity-era response that doesn't fix an archaic labor-tax base.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I think that these guys kind of uh, walk the walk and talk the talk. I I don't think that there's something nefarious there.&#8221;<cite>— Chamath Palihapitiya</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>5% Public Benefit Fund plus founder/employee pledges, ~20% of equity; IPO pending</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>OpenAI Foundation valued at $130-365B as the comparison</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Fund is subject to stockholder approval and is controlled by the for-profit company itself; Salim calls philanthropy a scarcity-era response that doesn't fix an archaic labor-tax base.</div></div>
     </div>
   </div>
 </section>
@@ -183,8 +192,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I think that this is really the better version of the giving pledge.&#8221;<cite>— Chamath Palihapitiya</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX (SPCX)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>One share per US kid via Trump accounts; merger committees with Tesla</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#93711b;">WATCHING · Low</span></b><span>Special committee formed to discuss a SpaceX merger</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Elon's own target (SpaceX worth 1-10 quadrillion dollars) is what makes the gift meaningful — Dave: "maybe he's right, maybe he's wrong." Peter hopes for a lock-up; none announced.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX (SPCX)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>One share per US kid via Trump accounts; merger committees with Tesla</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#8a6918;">WATCHING · Low</span></b><span>Special committee formed to discuss a SpaceX merger</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Elon's own target (SpaceX worth 1-10 quadrillion dollars) is what makes the gift meaningful — Dave: "maybe he's right, maybe he's wrong." Peter hopes for a lock-up; none announced.</div></div>
     </div>
   </div>
 </section>
@@ -202,27 +211,27 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I do think that we have achieved AGI. It cannot diffuse. And the reason it cannot diffuse has nothing to do with the technology. It has everything to do with the build-up.&#8221;<cite>— Chamath Palihapitiya</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Power cost was ~10% vs ~90% to Nvidia, set to invert; Span deal</span></div><div class="namechip"><b>Nscale<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Two coolant leaks; Microsoft exited via liquidated damages</span></div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Exited the Nscale deal after repeated leaks</span></div><div class="namechip"><b>Oklahoma Gas and Electric<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Dictates co-op terms, blocking northern build-outs</span></div><div class="namechip"><b>Span<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Nvidia deal: home battery + storage + GPU unit</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Chamath owns ~6 GW of the assets he's arguing are scarce. Alex disputes the demand side: OpenAI's consumer push on reasoning tokens flopped, and distillation keeps shrinking models' energy footprint.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Power cost was ~10% vs ~90% to Nvidia, set to invert; Span deal</span></div><div class="namechip"><b>Nscale<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Two coolant leaks; Microsoft exited via liquidated damages</span></div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Exited the Nscale deal after repeated leaks</span></div><div class="namechip"><b>Oklahoma Gas and Electric<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Dictates co-op terms, blocking northern build-outs</span></div><div class="namechip"><b>Span<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Nvidia deal: home battery + storage + GPU unit</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Chamath owns ~6 GW of the assets he's arguing are scarce. Alex disputes the demand side: OpenAI's consumer push on reasoning tokens flopped, and distillation keeps shrinking models' energy footprint.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="money-debt">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">US DEBT ~$40T AS OF OCT 5</span><span class="ttag">macro-rates</span><span class="ttag">robotics</span><span class="ttag">health</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Watts replace money, and AI and robots make the $40T debt matter less</h2>
+  <h2 style="border-left:4px solid #8a6918;">Watts replace money, and AI and robots make the $40T debt matter less</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Elon says money becomes irrelevant and the deficit can't be cut from within government; the panel argues growth and deflation shrink the debt's denominator instead.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Elon (Isaacson, on <i>Builders</i>): currency will be measured in power, wattage and tonnage; at orders of magnitude beyond Earth's economy, meeting human wants is trivial.</li><li><span class="dot" style="background:#93711b;"></span>Chamath: fiat can only be debased so far; value shifts to energy-backed units — crypto tokens representing access to data centers, power plants, turbines, gas. "Saving" becomes owning local compute that joins pools. Alex: 30 years out it'll be unrecognizable — he doubts energy (Kardashev) is the final unit; Dave: wattage and tonnage dominate the next 30 years.</li><li><span class="dot" style="background:#93711b;"></span>Debt: ~<b>$40T</b> on Oct 5, up $2.44T in a year (~$7.5B/day), ~$3B/day in interest. Peter's four levers: GDP growth, revenue, cheaper government (healthcare), and goods deflation.</li><li><span class="dot" style="background:#93711b;"></span>Jack Clark (at the IMF in Bangkok): Anthropic's internal models project US GDP of <b>$44T</b> by 2030 vs $30T today, ~9-10% a year vs the 2-3% historical average.</li><li><span class="dot" style="background:#93711b;"></span>Chamath: AI makes the debt "not that important"; next-gen GLP-3s (retatrutide) plus cancer vaccines could push healthcare under <b>10%</b> of GDP and roughly halve its cost — the real issue is waste (upcoding), not fraud. GLP-1s reportedly slow aging by 9%.</li><li><span class="dot" style="background:#93711b;"></span>Alex: entitlements and defense drive the debt; automation could act like a "sleight of hand" rebasing (Britannica → Wikipedia) that erases a good chunk of the increase. Salim: it's a denominator argument; debt is the world's biggest issue (see France).</li><li><span class="dot" style="background:#93711b;"></span>Elon's growth calls drift: double-digit growth in 12-18 months and triple-digit in 5 years (last December), then 10x the economy in 10 years (March). Dave: AGI arriving 8-10 years early is why Elon pivoted from DOGE to xAI and buying every Vera Rubin chip.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Elon (Isaacson, on <i>Builders</i>): currency will be measured in power, wattage and tonnage; at orders of magnitude beyond Earth's economy, meeting human wants is trivial.</li><li><span class="dot" style="background:#8a6918;"></span>Chamath: fiat can only be debased so far; value shifts to energy-backed units — crypto tokens representing access to data centers, power plants, turbines, gas. "Saving" becomes owning local compute that joins pools. Alex: 30 years out it'll be unrecognizable — he doubts energy (Kardashev) is the final unit; Dave: wattage and tonnage dominate the next 30 years.</li><li><span class="dot" style="background:#8a6918;"></span>Debt: ~<b>$40T</b> on Oct 5, up $2.44T in a year (~$7.5B/day), ~$3B/day in interest. Peter's four levers: GDP growth, revenue, cheaper government (healthcare), and goods deflation.</li><li><span class="dot" style="background:#8a6918;"></span>Jack Clark (at the IMF in Bangkok): Anthropic's internal models project US GDP of <b>$44T</b> by 2030 vs $30T today, ~9-10% a year vs the 2-3% historical average.</li><li><span class="dot" style="background:#8a6918;"></span>Chamath: AI makes the debt "not that important"; next-gen GLP-3s (retatrutide) plus cancer vaccines could push healthcare under <b>10%</b> of GDP and roughly halve its cost — the real issue is waste (upcoding), not fraud. GLP-1s reportedly slow aging by 9%.</li><li><span class="dot" style="background:#8a6918;"></span>Alex: entitlements and defense drive the debt; automation could act like a "sleight of hand" rebasing (Britannica → Wikipedia) that erases a good chunk of the increase. Salim: it's a denominator argument; debt is the world's biggest issue (see France).</li><li><span class="dot" style="background:#8a6918;"></span>Elon's growth calls drift: double-digit growth in 12-18 months and triple-digit in 5 years (last December), then 10x the economy in 10 years (March). Dave: AGI arriving 8-10 years early is why Elon pivoted from DOGE to xAI and buying every Vera Rubin chip.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;the only way we're going to solve the national debt is with AI and robots. We're not going to solve it by trying to save our way there.&#8221;<cite>— Elon Musk (clip)</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;the only way we're going to solve the national debt is with AI and robots. We're not going to solve it by trying to save our way there.&#8221;<cite>— Elon Musk (clip)</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Peter fears civil unrest forcing $2-3k/month "COVID checks"; Chamath's half-joking answer is retatrutide for everyone. Dave: Europe has worse debt and no AI lever; Chamath says countries without a resource to trade with the two ASI powers (US, China) become vassal states.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Peter fears civil unrest forcing $2-3k/month "COVID checks"; Chamath's half-joking answer is retatrutide for everyone. Dave: Europe has worse debt and no AI lever; Chamath says countries without a resource to trade with the two ASI powers (US, China) become vassal states.</div></div>
     </div>
   </div>
 </section>
@@ -240,8 +249,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;We're not going to control the AIs or the SIs. We're going to merge with them. That's the solution.&#8221;<cite>— Alex Wissner-Gross</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Engineer arrested for allegedly bugging an executive conference room</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The espionage charges are allegations, not findings; OpenAI reports no evidence of unauthorized access.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Engineer arrested for allegedly bugging an executive conference room</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The espionage charges are allegations, not findings; OpenAI reports no evidence of unauthorized access.</div></div>
     </div>
   </div>
 </section>
@@ -259,12 +268,13 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;I just think it's capped and then I think eventually it gets hacked and then it goes to zero.&#8221;<cite>— Chamath Palihapitiya</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · High</span></b><span>Capped, then hacked, then zero</span></div><div class="namechip"><b>Digital Currency Group<span class="stance" style="background:#3f6b2e;">OWNS · Medium · long-term</span></b><span>Chamath's equity stake, his only crypto exposure</span></div><div class="namechip"><b>Groq<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Chamath's first check; Nvidia $20B licensing deal</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Chamath owns the power assets he favors and still holds Bitcoin exposure via DCG equity while calling it a zero.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · High</span></b><span>Capped, then hacked, then zero</span></div><div class="namechip"><b>Digital Currency Group<span class="stance" style="background:#3f6b2e;">OWNS · Medium · long-term</span></b><span>Chamath's equity stake, his only crypto exposure</span></div><div class="namechip"><b>Groq<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Chamath's first check; Nvidia $20B licensing deal</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Chamath owns the power assets he favors and still holds Bitcoin exposure via DCG equity while calling it a zero.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

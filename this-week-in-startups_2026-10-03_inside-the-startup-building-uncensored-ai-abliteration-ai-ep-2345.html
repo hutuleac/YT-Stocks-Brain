@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="abliteration-business">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">Founder pitch</span>
@@ -164,46 +173,46 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Maybe some people feel like these use cases shouldn't be unblocked, but those professionals seem to be super happy about it.&#8221;<cite>— Devin Thomas</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Abliteration AI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Abliterated open-weight models plus a customer-defined guardrail layer; Fortune 500 inbound in the last month.</span></div><div class="namechip"><b>Hugging Face<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Jason's example of a defender locked out of the attacker's best model.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Keeps its latest model for itself; publicly disclosed that its crawler accessed others' systems.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Every customer claim here is the founder's own, made on a friendly show. Jason met Devin through his Founder University and Launch Festival, so the host has a relationship with the company.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Abliteration AI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Abliterated open-weight models plus a customer-defined guardrail layer; Fortune 500 inbound in the last month.</span></div><div class="namechip"><b>Hugging Face<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Jason's example of a defender locked out of the attacker's best model.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Keeps its latest model for itself; publicly disclosed that its crawler accessed others' systems.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Every customer claim here is the founder's own, made on a friendly show. Jason met Devin through his Founder University and Launch Festival, so the host has a relationship with the company.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="how-it-works-liability">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">USER-LIABILITY MODEL — POST WHITE HOUSE ACCORD</span><span class="ttag">ai-infra</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Remove the refusal neurons, re-add policy as a separate model, and put liability on the user</h2>
+  <h2 style="border-left:4px solid #8a6918;">Remove the refusal neurons, re-add policy as a separate model, and put liability on the user</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Abliteration surgically edits the parameters behind refusals, then runs a tiny guardrail model in front that each customer configures. Devin calls it an 'inversion of control'.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Built on interpretability work: knowledge is <b>localized in clusters of neurons</b> (in a 27B or 32B-parameter model, say), so they find the parameters responsible for refusals and modify as few as possible to avoid hurting performance.</li><li><span class="dot" style="background:#93711b;"></span>Two layers: an unrestricted knowledge model plus a small <b>policy/safety model</b> that runs in milliseconds, so customers can set stricter or looser guardrails per area without adding much latency.</li><li><span class="dot" style="background:#93711b;"></span>Default policies cover <b>CSAM and self-harm</b>. Jason notes every platform since Usenet, Gopher, AOL and early Wikipedia landed on the same fix: show the suicide-hotline number.</li><li><span class="dot" style="background:#93711b;"></span>Liability: the product isn't free, so Stripe signup leaves a paper trail. They provide 'information in, information out' with no agent layer, and Devin's analogy is that the hammer maker isn't liable for an assault. Jason adds that the hardware store and the paper bag aren't either.</li><li><span class="dot" style="background:#93711b;"></span>Jason ties this to last week's White House accord: police yourselves, and courts, government action and civil suits remain the remedies for misuse.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Built on interpretability work: knowledge is <b>localized in clusters of neurons</b> (in a 27B or 32B-parameter model, say), so they find the parameters responsible for refusals and modify as few as possible to avoid hurting performance.</li><li><span class="dot" style="background:#8a6918;"></span>Two layers: an unrestricted knowledge model plus a small <b>policy/safety model</b> that runs in milliseconds, so customers can set stricter or looser guardrails per area without adding much latency.</li><li><span class="dot" style="background:#8a6918;"></span>Default policies cover <b>CSAM and self-harm</b>. Jason notes every platform since Usenet, Gopher, AOL and early Wikipedia landed on the same fix: show the suicide-hotline number.</li><li><span class="dot" style="background:#8a6918;"></span>Liability: the product isn't free, so Stripe signup leaves a paper trail. They provide 'information in, information out' with no agent layer, and Devin's analogy is that the hammer maker isn't liable for an assault. Jason adds that the hardware store and the paper bag aren't either.</li><li><span class="dot" style="background:#8a6918;"></span>Jason ties this to last week's White House accord: police yourselves, and courts, government action and civil suits remain the remedies for misuse.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;If someone goes and takes a hammer and hits someone with it, right? Like the creator of the hammer is not necessarily liable in that case.&#8221;<cite>— Devin Thomas</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Stripe<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Payment signup used as the paper trail on who uses the unrestricted models.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Devin hedges the legal position himself ('at least our understanding'). Who carries liability for unrestricted models is unsettled law, and a Stripe signup 'doesn't obviously stop a bad actor', in his own words.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;If someone goes and takes a hammer and hits someone with it, right? Like the creator of the hammer is not necessarily liable in that case.&#8221;<cite>— Devin Thomas</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Stripe<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Payment signup used as the paper trail on who uses the unrestricted models.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Devin hedges the legal position himself ('at least our understanding'). Who carries liability for unrestricted models is unsettled law, and a Stripe signup 'doesn't obviously stop a bad actor', in his own words.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="china-gap-compute">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">FOUNDER ESTIMATE — CHINA ~3 MONTHS BEHIND FRONTIER</span><span class="ttag">ai-infra</span><span class="ttag">semis</span><span class="ttag">geopolitics</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">The 'frontier' window is shrinking to months, and the GPU shortage is real</h2>
+  <h2 style="border-left:4px solid #8a6918;">The 'frontier' window is shrinking to months, and the GPU shortage is real</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Devin says Chinese open models went from a year behind to about three months, which raises a commoditization question for highly valued labs.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Anthropic published a blog on how cyber-capable <b>GLM 5.3</b> is, especially abliterated versions like Abliteration's. Devin says that's the source of 'some of the outrage in the industry'.</li><li><span class="dot" style="background:#93711b;"></span>He dislikes the term 'frontier models' because it implies a fixed ranking where the window never closes. Rising <b>commoditization</b> risk means users may not tell models apart outside edge cases.</li><li><span class="dot" style="background:#93711b;"></span>On lab hacking stories: 'if it bleeds, it leads'. Flashy hacks double as capability demos, while white-hat work gets ignored. Some of the stories are old incidents reported late.</li><li><span class="dot" style="background:#93711b;"></span>Benchmarks like <b>Exploit Gym</b> reward models for how far they push an exploit (levels 1-4), which competes with a 'stop and tell someone' reward. Devin calls it an industry-wide engineering problem.</li><li><span class="dot" style="background:#93711b;"></span>Devin's theory: labs with huge research headcounts produce people 'looking for things to do'. Jason likens it to driving a Model S at 170 mph on the autobahn: the car is fine until a tire blows.</li><li><span class="dot" style="background:#93711b;"></span>Compute: they outgrew their capacity and users complained it was slow, and partners have since helped. Devin 'used to think that the GPU shortage was fake' until he hit it at scale.</li><li><span class="dot" style="background:#93711b;"></span>Adoption: Devin cites an <b>a16z</b> report that a large share of businesses still haven't adopted AI. Jason sees it in his ~20-person venture firm, where the top 20% of people use 90% of the tokens and the bottom half use none.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Anthropic published a blog on how cyber-capable <b>GLM 5.3</b> is, especially abliterated versions like Abliteration's. Devin says that's the source of 'some of the outrage in the industry'.</li><li><span class="dot" style="background:#8a6918;"></span>He dislikes the term 'frontier models' because it implies a fixed ranking where the window never closes. Rising <b>commoditization</b> risk means users may not tell models apart outside edge cases.</li><li><span class="dot" style="background:#8a6918;"></span>On lab hacking stories: 'if it bleeds, it leads'. Flashy hacks double as capability demos, while white-hat work gets ignored. Some of the stories are old incidents reported late.</li><li><span class="dot" style="background:#8a6918;"></span>Benchmarks like <b>Exploit Gym</b> reward models for how far they push an exploit (levels 1-4), which competes with a 'stop and tell someone' reward. Devin calls it an industry-wide engineering problem.</li><li><span class="dot" style="background:#8a6918;"></span>Devin's theory: labs with huge research headcounts produce people 'looking for things to do'. Jason likens it to driving a Model S at 170 mph on the autobahn: the car is fine until a tire blows.</li><li><span class="dot" style="background:#8a6918;"></span>Compute: they outgrew their capacity and users complained it was slow, and partners have since helped. Devin 'used to think that the GPU shortage was fake' until he hit it at scale.</li><li><span class="dot" style="background:#8a6918;"></span>Adoption: Devin cites an <b>a16z</b> report that a large share of businesses still haven't adopted AI. Jason sees it in his ~20-person venture firm, where the top 20% of people use 90% of the tokens and the bottom half use none.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I actually used to kind of think that the GPU shortage was fake, but now I've experienced it.&#8221;<cite>— Devin Thomas</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Published a blog on the cyber capability of GLM 5.3 and its abliterated versions.</span></div><div class="namechip"><b>Andreessen Horowitz<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>a16z report: a large share of businesses still haven't adopted AI.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The three-month gap is Devin's own estimate, and he sells products built on exactly those Chinese open models.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I actually used to kind of think that the GPU shortage was fake, but now I've experienced it.&#8221;<cite>— Devin Thomas</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Published a blog on the cyber capability of GLM 5.3 and its abliterated versions.</span></div><div class="namechip"><b>Andreessen Horowitz<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>a16z report: a large share of businesses still haven't adopted AI.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The three-month gap is Devin's own estimate, and he sells products built on exactly those Chinese open models.</div></div>
     </div>
   </div>
 </section>
@@ -222,7 +231,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;I don't buy that the billable hour goes away. I just think humans move upstream and do more important work.&#8221;<cite>— Jason Calacanis</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The caller is building something in this space and Jason may have invested ('we may have thrown a little cash his way').</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The caller is building something in this space and Jason may have invested ('we may have thrown a little cash his way').</div></div>
     </div>
   </div>
 </section>
@@ -240,12 +249,13 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;What can I eliminate from risk? And as I eliminate risk from this story, then my valuation goes up.&#8221;<cite>— Jason Calacanis</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>ByteDance<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Seedance video models power AI micro-drama pipelines; also flagged for IP-spewing image models.</span></div><div class="namechip"><b>TikTok<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Runs PineDrama, a dedicated micro-drama app with multiple monetization options.</span></div><div class="namechip"><b>Snap (SNAP)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Passed on Lon's micro-drama pitch years ago.</span></div><div class="namechip"><b>Marvel<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Let Andy Park and his ~30-person animation team go; Jason calls it getting rid of 'the soul'.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>ByteDance<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Seedance video models power AI micro-drama pipelines; also flagged for IP-spewing image models.</span></div><div class="namechip"><b>TikTok<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Runs PineDrama, a dedicated micro-drama app with multiple monetization options.</span></div><div class="namechip"><b>Snap (SNAP)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Passed on Lon's micro-drama pitch years ago.</span></div><div class="namechip"><b>Marvel<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Let Andy Park and his ~30-person animation team go; Jason calls it getting rid of 'the soul'.</span></div></div>
       
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

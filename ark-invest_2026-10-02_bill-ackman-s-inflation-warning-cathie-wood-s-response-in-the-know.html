@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="ackman-rebuttal">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -165,7 +174,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;We think we're back into a situation where the market is working and this Fed I think is going to be very good for all of us.&#8221;<cite>— Cathie Wood</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Wood paraphrases Ackman's tweet only briefly; his full argument isn't shown.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Wood paraphrases Ackman's tweet only briefly; his full argument isn't shown.</div></div>
     </div>
   </div>
 </section>
@@ -184,7 +193,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Headline PCE at 3.4% is still well above the 2% target, and the Fed had been talking hawkish until this report.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Headline PCE at 3.4% is still well above the 2% target, and the Fed had been talking hawkish until this report.</div></div>
     </div>
   </div>
 </section>
@@ -202,8 +211,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;This is a technology revolution and we think it's bigger than the industrial revolution.&#8221;<cite>— Cathie Wood</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Run rate from $20B to $70B despite collapsing inference prices.</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>$65B run rate reported for July; likely higher now, neck and neck with OpenAI.</span></div><div class="namechip"><b>xAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Named (as SpaceX AI) among the companies riding AI volume growth.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">ARK's funds are concentrated in the innovation platforms this forecast depends on.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Run rate from $20B to $70B despite collapsing inference prices.</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>$65B run rate reported for July; likely higher now, neck and neck with OpenAI.</span></div><div class="namechip"><b>xAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Named (as SpaceX AI) among the companies riding AI volume growth.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">ARK's funds are concentrated in the innovation platforms this forecast depends on.</div></div>
     </div>
   </div>
 </section>
@@ -222,7 +231,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Kalshi<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Prediction market ARK is partnering with; its DXY market called the dollar's rebound.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">ARK partners with Kalshi and plans more economic markets with it.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">ARK partners with Kalshi and plans more economic markets with it.</div></div>
     </div>
   </div>
 </section>
@@ -241,25 +250,25 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Gold<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · High</span></b><span>Peaked when Warsh was named Fed chair; expected to keep falling.</span></div><div class="namechip"><b>Oil<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · High</span></b><span>Demand peaking as transport electrifies; target $30-35.</span></div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Bitcoin-to-gold has turned up; near-zero to negative correlation with gold.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">ARK holds Bitcoin exposure in its funds.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">ARK holds Bitcoin exposure in its funds.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="rolling-recession">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Mixed</span>
+    <span class="badge" style="background:#8a6918;">Mixed</span>
     <span class="theme-status">EMPLOYMENT FRIDAY — MANUFACTURING OUT, HOUSING STUCK</span><span class="ttag">macro-rates</span><span class="ttag">consumer</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Through the rolling recession: factories recover, housing and autos don't</h2>
+  <h2 style="border-left:4px solid #8a6918;">Through the rolling recession: factories recover, housing and autos don't</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Inverted curves no longer guarantee recession; the economy rotated through sector slumps without a full one.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Industrial-revolution curves were inverted &gt;<b>60%</b> of the time by ~100bp; post-1913 inversions meant recession, but after the Fed's 22-24-fold hike in 16 months only housing, manufacturing, small business and lower-income consumers slumped.</li><li><span class="dot" style="background:#93711b;"></span>Payrolls much weaker than expected, household employment +400k+, flat year over year; unemployment <b>4.2%</b>, but 9.9% for 16-24 year olds.</li><li><span class="dot" style="background:#93711b;"></span>Sentiment terrible (Michigan, now Conference Board); diesel ~<b>$6.50</b>; hourly earnings +0.1% (3% YoY), likely tech-job mix shift — she expects a labor shortage later.</li><li><span class="dot" style="background:#93711b;"></span>Housing: existing sales "still in a recession," mortgages above <b>7%</b>, new-home inventory near all-time highs, builders cutting prices; savings rate low.</li><li><span class="dot" style="background:#93711b;"></span>Manufacturing is out of recession; non-defense capex ex-aircraft is booming after a long base since the tech-telecom bust.</li><li><span class="dot" style="background:#93711b;"></span>Trade deficit widening (imports +<b>2.8%</b>, exports -2.2%) — the flip side is a capital surplus and more foreign direct investment.</li><li><span class="dot" style="background:#93711b;"></span>Autos: China builds 30-35M a year but consumption fell from ~30M to ~19M; US sales below 16M in September — Uber/Lyft affordability means secular peak.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Industrial-revolution curves were inverted &gt;<b>60%</b> of the time by ~100bp; post-1913 inversions meant recession, but after the Fed's 22-24-fold hike in 16 months only housing, manufacturing, small business and lower-income consumers slumped.</li><li><span class="dot" style="background:#8a6918;"></span>Payrolls much weaker than expected, household employment +400k+, flat year over year; unemployment <b>4.2%</b>, but 9.9% for 16-24 year olds.</li><li><span class="dot" style="background:#8a6918;"></span>Sentiment terrible (Michigan, now Conference Board); diesel ~<b>$6.50</b>; hourly earnings +0.1% (3% YoY), likely tech-job mix shift — she expects a labor shortage later.</li><li><span class="dot" style="background:#8a6918;"></span>Housing: existing sales "still in a recession," mortgages above <b>7%</b>, new-home inventory near all-time highs, builders cutting prices; savings rate low.</li><li><span class="dot" style="background:#8a6918;"></span>Manufacturing is out of recession; non-defense capex ex-aircraft is booming after a long base since the tech-telecom bust.</li><li><span class="dot" style="background:#8a6918;"></span>Trade deficit widening (imports +<b>2.8%</b>, exports -2.2%) — the flip side is a capital surplus and more foreign direct investment.</li><li><span class="dot" style="background:#8a6918;"></span>Autos: China builds 30-35M a year but consumption fell from ~30M to ~19M; US sales below 16M in September — Uber/Lyft affordability means secular peak.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Go out, start your own company with AI, no employees, solve a problem, keep interviewing, and you'll go to the head of the class.&#8221;<cite>— Cathie Wood, to new graduates</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Uber (UBER)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Ride-hailing affordability cited as a reason US auto sales have peaked.</span></div><div class="namechip"><b>Lyft (LYFT)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Cited alongside Uber for the auto-sales peak.</span></div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Go out, start your own company with AI, no employees, solve a problem, keep interviewing, and you'll go to the head of the class.&#8221;<cite>— Cathie Wood, to new graduates</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Uber (UBER)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Ride-hailing affordability cited as a reason US auto sales have peaked.</span></div><div class="namechip"><b>Lyft (LYFT)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Cited alongside Uber for the auto-sales peak.</span></div></div>
       
     </div>
   </div>
@@ -267,23 +276,24 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="debt-credit-ai-policy">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">WATCH — HYPERSCALER CDS WIDENING</span><span class="ttag">finance</span><span class="ttag">policy</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Debt fears overdone, but hyperscaler credit is starting to crack</h2>
+  <h2 style="border-left:4px solid #8a6918;">Debt fears overdone, but hyperscaler credit is starting to crack</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Government debt and systemic credit look less dire than headlines say; the new stress point is AI capex financed with debt.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Deficit in the mid-5s % of GDP; she agrees with <b>Scott Bessent</b> it reaches 3% by the end of this term, as under Reagan and then Clinton.</li><li><span class="dot" style="background:#93711b;"></span><b>$40T</b> of government debt exceeds GDP, but debt-to-equity (balance sheet vs. balance sheet) is nearer historic lows; she still wants spending cut, defense excepted.</li><li><span class="dot" style="background:#93711b;"></span>Bank CDS very low — no systemic risk even with private credit "in a difficult moment"; high-yield spreads low with a small uptick.</li><li><span class="dot" style="background:#93711b;"></span>Hyperscalers, long "cash fortresses," now tap debt markets; their CDS are deteriorating, high-yield names more than investment grade — neoclouds a big part, Oracle possibly too.</li><li><span class="dot" style="background:#93711b;"></span>AI equities have decoupled from Kalshi odds of Republicans keeping Congress — losing it would only mean gridlock.</li><li><span class="dot" style="background:#93711b;"></span>AI policy: Trump scrapped Biden's AI executive order; after the Hugging Face incident and recent hacks, the line is self-regulate, with LLM companies liable if something goes badly wrong.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Deficit in the mid-5s % of GDP; she agrees with <b>Scott Bessent</b> it reaches 3% by the end of this term, as under Reagan and then Clinton.</li><li><span class="dot" style="background:#8a6918;"></span><b>$40T</b> of government debt exceeds GDP, but debt-to-equity (balance sheet vs. balance sheet) is nearer historic lows; she still wants spending cut, defense excepted.</li><li><span class="dot" style="background:#8a6918;"></span>Bank CDS very low — no systemic risk even with private credit "in a difficult moment"; high-yield spreads low with a small uptick.</li><li><span class="dot" style="background:#8a6918;"></span>Hyperscalers, long "cash fortresses," now tap debt markets; their CDS are deteriorating, high-yield names more than investment grade — neoclouds a big part, Oracle possibly too.</li><li><span class="dot" style="background:#8a6918;"></span>AI equities have decoupled from Kalshi odds of Republicans keeping Congress — losing it would only mean gridlock.</li><li><span class="dot" style="background:#8a6918;"></span>AI policy: Trump scrapped Biden's AI executive order; after the Hugging Face incident and recent hacks, the line is self-regulate, with LLM companies liable if something goes badly wrong.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Government spending is taxation, period, either now or in the future or through inflation.&#8221;<cite>— Cathie Wood</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Oracle (ORCL)<span class="stance" style="background:#93711b;">UNCERTAIN · Low</span></b><span>Possibly among the names pushing hyperscaler credit spreads wider.</span></div><div class="namechip"><b>Hugging Face<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>A security incident there sparked this week's AI-regulation debate.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">She isn't sure whether Oracle was actually downgraded.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Government spending is taxation, period, either now or in the future or through inflation.&#8221;<cite>— Cathie Wood</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Oracle (ORCL)<span class="stance" style="background:#8a6918;">UNCERTAIN · Low</span></b><span>Possibly among the names pushing hyperscaler credit spreads wider.</span></div><div class="namechip"><b>Hugging Face<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>A security incident there sparked this week's AI-regulation debate.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">She isn't sure whether Oracle was actually downgraded.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

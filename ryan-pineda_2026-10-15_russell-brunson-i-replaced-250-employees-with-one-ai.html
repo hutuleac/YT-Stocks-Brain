@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="ai-box">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">High conviction</span>
+    <span class="badge" style="background:#8a6918;">High conviction</span>
     <span class="theme-status">PEAK ~500 STAFF — UNDER 100 NOW</span><span class="ttag">software</span><span class="ttag">career</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">One AI box runs the company: 250 support staff and 100+ developers replaced</h2>
+  <h2 style="border-left:4px solid #8a6918;">One AI box runs the company: 250 support staff and 100+ developers replaced</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Todd Dickerson built an AI "box" on OpenClaw that Brunson says now runs most of ClickFunnels, and staff were told to manage AI agents or leave.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Headcount: ~500 at peak, <b>under 100</b> now and "still optimizing". Without the box they would need 350-400.</li><li><span class="dot" style="background:#93711b;"></span>In January the ClickFunnels team was flown to Canton, Georgia and told to <b>10x productivity</b> with AI tools or leave; the coaching side got the same message a month ago. "You should not be writing copy."</li><li><span class="dot" style="background:#93711b;"></span><b>Myron Golden's four levels of value</b>: muscle (caps ~$60-70k), management (~$100-150k), communication (no ceiling), imagination. Using ChatGPT or Claude to do 3x more task work drops you back to muscle; the move is managing 10 agents, then skilled agents, then imagining.</li><li><span class="dot" style="background:#93711b;"></span>The FHL AI offer: <b>$150,000</b> to set up the box and sub-agents for your business, vs. the usual $25,000 FHL coaching. He needed 20 sales and sold ~31 with 5-6 pending (~$4.5M).</li><li><span class="dot" style="background:#93711b;"></span>Ryan's pushback, echoing an Alex Hormozi video: doing more tasks isn't making more money. Brunson says it's "definitely making more" but hard to quantify. The revenue-tied uses are VSLs, ad creative and Overskill; the rest is speed (contracts back in an hour, not a week).</li><li><span class="dot" style="background:#93711b;"></span>His assistant replaced an eight-person book-publishing division with one Overskill app she runs in about an hour a week.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Headcount: ~500 at peak, <b>under 100</b> now and "still optimizing". Without the box they would need 350-400.</li><li><span class="dot" style="background:#8a6918;"></span>In January the ClickFunnels team was flown to Canton, Georgia and told to <b>10x productivity</b> with AI tools or leave; the coaching side got the same message a month ago. "You should not be writing copy."</li><li><span class="dot" style="background:#8a6918;"></span><b>Myron Golden's four levels of value</b>: muscle (caps ~$60-70k), management (~$100-150k), communication (no ceiling), imagination. Using ChatGPT or Claude to do 3x more task work drops you back to muscle; the move is managing 10 agents, then skilled agents, then imagining.</li><li><span class="dot" style="background:#8a6918;"></span>The FHL AI offer: <b>$150,000</b> to set up the box and sub-agents for your business, vs. the usual $25,000 FHL coaching. He needed 20 sales and sold ~31 with 5-6 pending (~$4.5M).</li><li><span class="dot" style="background:#8a6918;"></span>Ryan's pushback, echoing an Alex Hormozi video: doing more tasks isn't making more money. Brunson says it's "definitely making more" but hard to quantify. The revenue-tied uses are VSLs, ad creative and Overskill; the rest is speed (contracts back in an hour, not a week).</li><li><span class="dot" style="background:#8a6918;"></span>His assistant replaced an eight-person book-publishing division with one Overskill app she runs in about an hour a week.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;It's like yeah, you're three times more more valuable doing the worst possible thing you could possibly doing in their company.&#8221;<cite>— Russell Brunson</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;It's like yeah, you're three times more more valuable doing the worst possible thing you could possibly doing in their company.&#8221;<cite>— Russell Brunson</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>ClickFunnels<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Brunson's company; AI box cut staff from ~500 to under 100</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The headcount figures come in the same breath as a pitch: the $150,000 offer sells this exact setup.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The headcount figures come in the same breath as a pitch: the $150,000 offer sells this exact setup.</div></div>
     </div>
   </div>
 </section>
@@ -183,8 +192,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;So I think one big SAS that that answers everybody's questions is going to be dead.&#8221;<cite>— Russell Brunson</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Overskill<span class="stance" style="background:#3f6b2e;">OWNS · High · 2-year run, then sell</span></b><span>Brunson's new "software that builds software" company; already "insanely profitable"</span></div><div class="namechip"><b>Salesforce (CRM)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Historic analogy: SaaS at $100/mo wrecked $500k CRM installs</span></div><div class="namechip"><b>HubSpot (HUBS)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Named as the big sales CRM in the custom-vs-SaaS discussion</span></div><div class="namechip"><b>Stripe<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>ClickFunnels processed $14.1B through it for a share</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Brunson owns Overskill and ClickFunnels, so he sells into both sides of the build-it-yourself shift he describes.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Overskill<span class="stance" style="background:#3f6b2e;">OWNS · High · 2-year run, then sell</span></b><span>Brunson's new "software that builds software" company; already "insanely profitable"</span></div><div class="namechip"><b>Salesforce (CRM)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Historic analogy: SaaS at $100/mo wrecked $500k CRM installs</span></div><div class="namechip"><b>HubSpot (HUBS)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Named as the big sales CRM in the custom-vs-SaaS discussion</span></div><div class="namechip"><b>Stripe<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>ClickFunnels processed $14.1B through it for a share</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Brunson owns Overskill and ClickFunnels, so he sells into both sides of the build-it-yourself shift he describes.</div></div>
     </div>
   </div>
 </section>
@@ -210,17 +219,17 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="events-virtual">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">LIVE SEMINARS LOSING TO VIRTUAL</span><span class="ttag">consumer</span><span class="ttag">career</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Virtual challenges on YouTube beat live seminars</h2>
+  <h2 style="border-left:4px solid #8a6918;">Virtual challenges on YouTube beat live seminars</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Both hosts are done with big live seminars: they cost millions, one bad pitch loses six months, and a virtual challenge makes far more.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>FHL10 cost ~<b>$7M</b> to produce and launch; run as a challenge, Brunson estimates ~20x the return. This FHL broke even on tickets at the Fontainebleau, where the built-in stage saved the usual ~$3M setup. Ryan says last year's WealthCon was his last.</li><li><span class="dot" style="background:#93711b;"></span>Side Hustle Summit with Iman's team: just under <b>2M registered</b>, 203,000 active at peak on day one. International traffic converted worse but cost so little that <b>ROAS</b> was higher than anywhere else. ClickFunnels has mostly stayed in the UK and Australia, since its $97 a month is a year's income in some countries.</li><li><span class="dot" style="background:#93711b;"></span>They ran it 100% on <b>YouTube, not Zoom</b>: 35,000 new subscribers after day one, and Brunson guesses ~500,000 over the campaign. Brunson added 90,000 Instagram followers that week. "I don't think I'll ever use Zoom again."</li><li><span class="dot" style="background:#93711b;"></span>4,500 unique ad creatives: five scripts x 15 hooks x 3-4 CTAs, re-shot across sets and in a car. AI's role is writing the hooks and scripts.</li><li><span class="dot" style="background:#93711b;"></span>Iman's team launches every 90 days, buys traffic for ~3 weeks and floods content the rest of the time, so ad costs drop each cycle. Brunson's longest-running offer was ClickFunnels (~7 years); Jeff Walker has run Product Launch Formula one week a year for 20+ years.</li><li><span class="dot" style="background:#93711b;"></span>Live risks: a guru switched his talk to an anti-pitch right before Ryan's pitch and texted attendees about "five more spots"; a remote speaker pitched a cheaper version of Brunson's offer by QR code. At FHL a friend booked <b>$600,000 </b>of sales in the back room on a $1,000 ticket.</li><li><span class="dot" style="background:#93711b;"></span>Brunson's flops: a <b>$2,000 </b>FHL offer before Tony Robbins' keynote that didn't break even; a $497 offer in Atlanta to ~3,000 people in 9,000 chairs that sold ~30; a Salt Lake slot where his demo video failed to load; and an early ClickFunnels webinar for Australia at ~4 a.m. where three people showed up.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>FHL10 cost ~<b>$7M</b> to produce and launch; run as a challenge, Brunson estimates ~20x the return. This FHL broke even on tickets at the Fontainebleau, where the built-in stage saved the usual ~$3M setup. Ryan says last year's WealthCon was his last.</li><li><span class="dot" style="background:#8a6918;"></span>Side Hustle Summit with Iman's team: just under <b>2M registered</b>, 203,000 active at peak on day one. International traffic converted worse but cost so little that <b>ROAS</b> was higher than anywhere else. ClickFunnels has mostly stayed in the UK and Australia, since its $97 a month is a year's income in some countries.</li><li><span class="dot" style="background:#8a6918;"></span>They ran it 100% on <b>YouTube, not Zoom</b>: 35,000 new subscribers after day one, and Brunson guesses ~500,000 over the campaign. Brunson added 90,000 Instagram followers that week. "I don't think I'll ever use Zoom again."</li><li><span class="dot" style="background:#8a6918;"></span>4,500 unique ad creatives: five scripts x 15 hooks x 3-4 CTAs, re-shot across sets and in a car. AI's role is writing the hooks and scripts.</li><li><span class="dot" style="background:#8a6918;"></span>Iman's team launches every 90 days, buys traffic for ~3 weeks and floods content the rest of the time, so ad costs drop each cycle. Brunson's longest-running offer was ClickFunnels (~7 years); Jeff Walker has run Product Launch Formula one week a year for 20+ years.</li><li><span class="dot" style="background:#8a6918;"></span>Live risks: a guru switched his talk to an anti-pitch right before Ryan's pitch and texted attendees about "five more spots"; a remote speaker pitched a cheaper version of Brunson's offer by QR code. At FHL a friend booked <b>$600,000 </b>of sales in the back room on a $1,000 ticket.</li><li><span class="dot" style="background:#8a6918;"></span>Brunson's flops: a <b>$2,000 </b>FHL offer before Tony Robbins' keynote that didn't break even; a $497 offer in Atlanta to ~3,000 people in 9,000 chairs that sold ~30; a Salt Lake slot where his demo video failed to load; and an early ClickFunnels webinar for Australia at ~4 a.m. where three people showed up.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I'm not like super bullish on big live seminars anymore.&#8221;<cite>— Ryan Pineda</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I'm not like super bullish on big live seminars anymore.&#8221;<cite>— Ryan Pineda</cite></div>
       
       
     </div>
@@ -260,7 +269,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>M19<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Ryan's golf mastermind: 500+ members, 15 of 30 non-members converted in Austin</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">M19 is Ryan's company and is advertised in the episode.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">M19 is Ryan's company and is advertised in the episode.</div></div>
     </div>
   </div>
 </section>
@@ -279,11 +288,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;I have zero stocks.&#8221;<cite>— Russell Brunson</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">His own caveat: books only return if you sell, and he's a hoarder, so "this is just a sunk cost".</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">His own caveat: books only return if you sell, and he's a hoarder, so "this is just a sunk cost".</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

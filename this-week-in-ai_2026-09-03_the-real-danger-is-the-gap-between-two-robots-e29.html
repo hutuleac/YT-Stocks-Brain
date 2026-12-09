@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,40 +159,41 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="openclaw-multiplayer">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">RELEASED THIS WEEK</span><span class="ttag">software</span><span class="ttag">dev-workflow</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">OpenClaw 2.0 bets everything on multiplayer agents</h2>
+  <h2 style="border-left:4px solid #8a6918;">OpenClaw 2.0 bets everything on multiplayer agents</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">OpenClaw rebuilt almost the entire product around one feature: teams sharing one agent without losing context.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span><b>933 people</b> and more than <b>16,000 code changes</b> went into OpenClaw 2.0 — Lon says that's about half of all the code ever written for the project, in one release</li><li><span class="dot" style="background:#93711b;"></span>It set out only to fix the install process and ended up rebuilding setup, browser app, memory, plugins and security</li><li><span class="dot" style="background:#93711b;"></span>Jason's analogy: OpenClaw may be the <i>General Magic</i> or <i>Palm Pilot</i> of this era — proved the concept (skills, personality, persistence) but Grok is the iPhone that's actually simple to use</li><li><span class="dot" style="background:#93711b;"></span>Russ and Billy both say their teams already run on Claude Co-work and Grok, and see multiplayer — not raw capability — as the real gap OpenClaw is chasing</li><li><span class="dot" style="background:#93711b;"></span>The same week: Slack's own team shipped Buzz (a collaborative agent product) and Slack Code — Russ calls OpenClaw 2.0's collaborative features "a little bit Slack-like"</li><li><span class="dot" style="background:#93711b;"></span>Jason frames a bigger split forming inside companies: business users automating work inside Slack vs. developers working in a code harness with "an IRC chat bolted onto it"</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span><b>933 people</b> and more than <b>16,000 code changes</b> went into OpenClaw 2.0 — Lon says that's about half of all the code ever written for the project, in one release</li><li><span class="dot" style="background:#8a6918;"></span>It set out only to fix the install process and ended up rebuilding setup, browser app, memory, plugins and security</li><li><span class="dot" style="background:#8a6918;"></span>Jason's analogy: OpenClaw may be the <i>General Magic</i> or <i>Palm Pilot</i> of this era — proved the concept (skills, personality, persistence) but Grok is the iPhone that's actually simple to use</li><li><span class="dot" style="background:#8a6918;"></span>Russ and Billy both say their teams already run on Claude Co-work and Grok, and see multiplayer — not raw capability — as the real gap OpenClaw is chasing</li><li><span class="dot" style="background:#8a6918;"></span>The same week: Slack's own team shipped Buzz (a collaborative agent product) and Slack Code — Russ calls OpenClaw 2.0's collaborative features "a little bit Slack-like"</li><li><span class="dot" style="background:#8a6918;"></span>Jason frames a bigger split forming inside companies: business users automating work inside Slack vs. developers working in a code harness with "an IRC chat bolted onto it"</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;They may be the general magic. They may be the Palm Pilot of the iPhone era.&#8221;<cite>— Jason Calacanis</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;They may be the general magic. They may be the Palm Pilot of the iPhone era.&#8221;<cite>— Jason Calacanis</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">No one has actually solved multiplayer agents yet — this is the panel's read on OpenClaw 2.0's bet, not a verified result.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">No one has actually solved multiplayer agents yet — this is the panel's read on OpenClaw 2.0's bet, not a verified result.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="gatik-waymo-jobs">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Confirmed event</span>
+    <span class="badge" style="background:#8a6918;">Confirmed event</span>
     <span class="theme-status">GATIK: OPERATING DRIVERLESS · WAYMO: INCIDENT ON CAMERA</span><span class="ttag">robotics</span><span class="ttag">career</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Gatik's $200M round lands the same week Waymo has a bad one on camera</h2>
+  <h2 style="border-left:4px solid #8a6918;">Gatik's $200M round lands the same week Waymo has a bad one on camera</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Driverless trucking is live and funded, but the panel split hard on how fast — and how safely — the rest of autonomy scales.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Gatik raised a <b>$200 million</b> Series D a week ago and runs fully driverless trucks — no safety driver — across Texas (Dallas), Arkansas and Phoenix, with regulatory clearance to commercialize in 29 states</li><li><span class="dot" style="background:#93711b;"></span>Long-time customers Pepsi (since 2022) and Kroger put their own logos on Gatik's trucks; Gatik is asset-light (leasing partners own the trucks) and runs two onboard models — a scene-representation model feeding a reasoning/planning model — on Nvidia hardware, gated by a separate deterministic safety layer that can veto any model output</li><li><span class="dot" style="background:#93711b;"></span>Jason plays footage of a Waymo clipping a car's fender at ~30mph (likely the other car's blind spot, not Waymo's fault) — on top of earlier incidents where a Waymo killed a cat and hit a child in Santa Monica, which forced an operational pause</li><li><span class="dot" style="background:#93711b;"></span>Jason's prediction: AV safety "feels like it's going to be solved in 24 months," at which point self-driving will be undeniably safer than humans — but he pushes back hard when Gotham says driverless and human-driven trucks will coexist "for decades," asking why that gap exists if the tech is already 10x safer</li><li><span class="dot" style="background:#93711b;"></span>Gotham's answer: the bottleneck isn't the technology, it's integrating with slow, traditional supply chains — physical AI's adoption curve is structurally different from digital AI's</li><li><span class="dot" style="background:#93711b;"></span>Jason's proposed fix for the coming jobs fight: require a paid human safety driver for a company's first 1 million rides / 10 million miles (roughly <b>$20</b>-40M to launch one city at ~$40/hr) — a bar only well-capitalized players like Uber, Neuro or Gatik could clear</li><li><span class="dot" style="background:#93711b;"></span>~10 million U.S. driving jobs across Uber, Lyft, DoorDash and trucking face real displacement pressure within 5 years, even though broad corporate AI layoffs haven't materialized yet; historical parallel raised — the tractor existed 50-60 years before it displaced farm labor at scale, once price and reliability caught up</li><li><span class="dot" style="background:#93711b;"></span>Timeline picks when put on the spot: Gotham says 5 years for highway-speed autonomous trucking but 15-20 years (maybe up to 50 for full capability) for home robots, since expectations for home robots are "sky-high"</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Gatik raised a <b>$200 million</b> Series D a week ago and runs fully driverless trucks — no safety driver — across Texas (Dallas), Arkansas and Phoenix, with regulatory clearance to commercialize in 29 states</li><li><span class="dot" style="background:#8a6918;"></span>Long-time customers Pepsi (since 2022) and Kroger put their own logos on Gatik's trucks; Gatik is asset-light (leasing partners own the trucks) and runs two onboard models — a scene-representation model feeding a reasoning/planning model — on Nvidia hardware, gated by a separate deterministic safety layer that can veto any model output</li><li><span class="dot" style="background:#8a6918;"></span>Jason plays footage of a Waymo clipping a car's fender at ~30mph (likely the other car's blind spot, not Waymo's fault) — on top of earlier incidents where a Waymo killed a cat and hit a child in Santa Monica, which forced an operational pause</li><li><span class="dot" style="background:#8a6918;"></span>Jason's prediction: AV safety "feels like it's going to be solved in 24 months," at which point self-driving will be undeniably safer than humans — but he pushes back hard when Gotham says driverless and human-driven trucks will coexist "for decades," asking why that gap exists if the tech is already 10x safer</li><li><span class="dot" style="background:#8a6918;"></span>Gotham's answer: the bottleneck isn't the technology, it's integrating with slow, traditional supply chains — physical AI's adoption curve is structurally different from digital AI's</li><li><span class="dot" style="background:#8a6918;"></span>Jason's proposed fix for the coming jobs fight: require a paid human safety driver for a company's first 1 million rides / 10 million miles (roughly <b>$20</b>-40M to launch one city at ~$40/hr) — a bar only well-capitalized players like Uber, Neuro or Gatik could clear</li><li><span class="dot" style="background:#8a6918;"></span>~10 million U.S. driving jobs across Uber, Lyft, DoorDash and trucking face real displacement pressure within 5 years, even though broad corporate AI layoffs haven't materialized yet; historical parallel raised — the tractor existed 50-60 years before it displaced farm labor at scale, once price and reliability caught up</li><li><span class="dot" style="background:#8a6918;"></span>Timeline picks when put on the spot: Gotham says 5 years for highway-speed autonomous trucking but 15-20 years (maybe up to 50 for full capability) for home robots, since expectations for home robots are "sky-high"</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;One small misstep can take the whole company down.&#8221;<cite>— Gotham Nagi</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;One small misstep can take the whole company down.&#8221;<cite>— Gotham Nagi</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Gatik</b><span>Autonomous regional trucking; $200M Series D, fully driverless across TX/AR/AZ.</span></div><div class="namechip"><b>PepsiCo</b><span>Long-term Gatik customer since 2022, logo on the trucks.</span></div><div class="namechip"><b>Kroger</b><span>Gatik customer, logo on the trucks.</span></div><div class="namechip"><b>Waymo</b><span>Robotaxi footage of a fender-clip incident plus prior cat/child incidents discussed on air.</span></div><div class="namechip"><b>Tesla</b><span>Calacanis's FSD kept steering into his neighbor's driveway for a week before self-correcting; separate near-miss with a semi in an unmarked Austin construction zone.</span></div><div class="namechip"><b>Uber</b><span>Cited as a driving-job category facing displacement pressure and as a well-capitalized player that could afford a phased safety-driver rollout.</span></div><div class="namechip"><b>Lyft</b><span>Cited among driving-job categories facing displacement pressure.</span></div><div class="namechip"><b>DoorDash</b><span>Cited among driving-job categories facing displacement pressure.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The 24-months, 5-years and 15-50-years figures are the panel's own on-air predictions, not confirmed regulatory or company timelines.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The 24-months, 5-years and 15-50-years figures are the panel's own on-air predictions, not confirmed regulatory or company timelines.</div></div>
     </div>
   </div>
 </section>
@@ -210,14 +219,14 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="slack-oracle">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Structural critique</span>
+    <span class="badge" style="background:#8a6918;">Structural critique</span>
     <span class="theme-status">ONGOING</span><span class="ttag">software</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Slack is enterprise AI's default interface — and everything in it is being tracked</h2>
+  <h2 style="border-left:4px solid #8a6918;">Slack is enterprise AI's default interface — and everything in it is being tracked</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Salesforce's Slack has a moat built from years of institutional memory, and Calacanis is building a decision-tracking "Oracle" on top of it.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Salesforce's stock got a rebound after Anthropic's Dario Amodei appeared on its earnings call to talk up their joint enterprise-AI product</li><li><span class="dot" style="background:#93711b;"></span>Panel view: Slack is to enterprise AI what ChatGPT is to consumer AI — years of organizational history and real switching costs make it hard to displace, even against new entrants like Slack's own Buzz or Slack Code</li><li><span class="dot" style="background:#93711b;"></span>Calacanis moved his org to Slack Enterprise+ (~<b>$45</b>/user/month vs. a $15 base tier) specifically for full data access, and is building an internal "Oracle" bot meant to summarize every decision the organization makes, and why</li><li><span class="dot" style="background:#93711b;"></span>He tells his own team plainly that every email and Slack message on a work computer feeds the Oracle — and approvingly cites Zuckerberg's public stance that Meta tracks everything to make people more efficient</li><li><span class="dot" style="background:#93711b;"></span>His observed failure mode: real decisions often happen in private DM side-threads that never reach an AI-readable channel, so the highest-value data isn't where the AI can see it</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Salesforce's stock got a rebound after Anthropic's Dario Amodei appeared on its earnings call to talk up their joint enterprise-AI product</li><li><span class="dot" style="background:#8a6918;"></span>Panel view: Slack is to enterprise AI what ChatGPT is to consumer AI — years of organizational history and real switching costs make it hard to displace, even against new entrants like Slack's own Buzz or Slack Code</li><li><span class="dot" style="background:#8a6918;"></span>Calacanis moved his org to Slack Enterprise+ (~<b>$45</b>/user/month vs. a $15 base tier) specifically for full data access, and is building an internal "Oracle" bot meant to summarize every decision the organization makes, and why</li><li><span class="dot" style="background:#8a6918;"></span>He tells his own team plainly that every email and Slack message on a work computer feeds the Oracle — and approvingly cites Zuckerberg's public stance that Meta tracks everything to make people more efficient</li><li><span class="dot" style="background:#8a6918;"></span>His observed failure mode: real decisions often happen in private DM side-threads that never reach an AI-readable channel, so the highest-value data isn't where the AI can see it</li></ul>
     </div>
     <div class="theme-side">
       
@@ -248,23 +257,24 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="pangram-watermarking">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">ONGOING DEBATE</span><span class="ttag">policy</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Can Pangram actually catch AI writing — and should professors trust it?</h2>
+  <h2 style="border-left:4px solid #8a6918;">Can Pangram actually catch AI writing — and should professors trust it?</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">A viral test on a Stanford professor's own essay reignited the fight over whether AI-detection tools work at all.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>MIT's faculty AI committee told instructors not to rely on AI-writing detectors at all; separately, NYU testing found the US Constitution scored as human-written, but light copy-edits alone pushed detection scores up</li><li><span class="dot" style="background:#93711b;"></span>Viral test: Stanford Law professor Orin Kerr had Claude edit three sentences of his own article — Pangram flagged the page <b>20%</b> AI; after training Claude on his personal writing style and having it draft fresh paragraphs, Pangram flagged the result 100% AI — "It works folks. How much more evidence do you need?"</li><li><span class="dot" style="background:#93711b;"></span>Split take on the panel: Billy is skeptical of detectors and prefers provenance tools instead — a signed revision history, or in-person work that can't be faked; Jason insists detectors work and accuses universities of running "a giant scam" by letting AI-written work slide</li><li><span class="dot" style="background:#93711b;"></span>Anthropic's proposed fix is output watermarking — arranging generated tokens so their own software can flag Claude-written text — but the panel questions its long-term reliability and whether embedding a watermark caps the model's expressive range</li><li><span class="dot" style="background:#93711b;"></span>Panel separately wants opt-in labeling for AI-generated video and images, prompted by a viral fake image (an entire film cast at the Super Bowl) that fooled Jason outright</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>MIT's faculty AI committee told instructors not to rely on AI-writing detectors at all; separately, NYU testing found the US Constitution scored as human-written, but light copy-edits alone pushed detection scores up</li><li><span class="dot" style="background:#8a6918;"></span>Viral test: Stanford Law professor Orin Kerr had Claude edit three sentences of his own article — Pangram flagged the page <b>20%</b> AI; after training Claude on his personal writing style and having it draft fresh paragraphs, Pangram flagged the result 100% AI — "It works folks. How much more evidence do you need?"</li><li><span class="dot" style="background:#8a6918;"></span>Split take on the panel: Billy is skeptical of detectors and prefers provenance tools instead — a signed revision history, or in-person work that can't be faked; Jason insists detectors work and accuses universities of running "a giant scam" by letting AI-written work slide</li><li><span class="dot" style="background:#8a6918;"></span>Anthropic's proposed fix is output watermarking — arranging generated tokens so their own software can flag Claude-written text — but the panel questions its long-term reliability and whether embedding a watermark caps the model's expressive range</li><li><span class="dot" style="background:#8a6918;"></span>Panel separately wants opt-in labeling for AI-generated video and images, prompted by a viral fake image (an entire film cast at the Super Bowl) that fooled Jason outright</li></ul>
     </div>
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">This is an active, unresolved argument on the show — detector accuracy claims here are quoted from the participants, not independently verified.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">This is an active, unresolved argument on the show — detector accuracy claims here are quoted from the participants, not independently verified.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

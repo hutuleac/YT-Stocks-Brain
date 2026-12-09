@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="responsibility">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -164,27 +173,27 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;We had the leaders of these labs talking as if the frontier was somebody else. It's not.&#8221;<cite>— David Sacks</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>FSD at 99.999% but Elon slow-rolls robotaxis — Jason's model of self-imposed safety.</span></div><div class="namechip"><b>Hugging Face<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>The summer incident treated as a technical accident needing full investigation.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Sacks served as the White House AI czar that Benioff and Chamath credit with keeping the President from intervening; Tesla's robotaxi timing is Jason's read of Elon, not a disclosed plan.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>FSD at 99.999% but Elon slow-rolls robotaxis — Jason's model of self-imposed safety.</span></div><div class="namechip"><b>Hugging Face<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>The summer incident treated as a technical accident needing full investigation.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Sacks served as the White House AI czar that Benioff and Chamath credit with keeping the President from intervening; Tesla's robotaxi timing is Jason's read of Elon, not a disclosed plan.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="diffusion-control">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">ANDREW YANG ON CNBC THIS MORNING</span><span class="ttag">policy</span><span class="ttag">geopolitics</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Diffusion beats control — and every 'non-technical' answer is a power grab</h2>
+  <h2 style="border-left:4px solid #8a6918;">Diffusion beats control — and every 'non-technical' answer is a power grab</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Chamath and Friedberg say controlled technologies historically went worse than diffused ones, and that calls for human control over technical fixes signal a scramble for power.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Gutenberg: the Pope tried to control printing to protect his power; OPEC (1960s) shows what metered control of a critical resource costs — "the organization that wants to meter it out is called Meter."</li><li><span class="dot" style="background:#93711b;"></span>Friedberg: <b>80%</b> of Chinese are excited about AI and the US is the reverse — "we have more to lose"; the choice is paternalism vs. liberty, or "$50 for a million tokens or 15 cents."</li><li><span class="dot" style="background:#93711b;"></span>Friedberg: the genie is out (open weights, servers, electricity everywhere) — "Bernie Sanders isn't going to get what he wants"; focus on what breaks, like DNS servers and banks facing bot-swarm attacks.</li><li><span class="dot" style="background:#93711b;"></span>Andrew Yang on CNBC relayed a lab source on self-replicating code across the internet; Chamath: why not deploy the NSA, Google, CrowdStrike and Palo Alto Networks to inspect endpoints instead of reaching for control?</li><li><span class="dot" style="background:#93711b;"></span>Jason's demo: he tweeted a prompt telling bots to replicate and asked @Grok to run it — models can simply be built not to execute internet prompts; Trump and Lina Khan agree companies are liable for their software.</li><li><span class="dot" style="background:#93711b;"></span>Sacks on why technical fixes lose: at a dinner party he steel-manned the doomers, then explained root-cause engineering — "my side of the argument is just way too boring."</li><li><span class="dot" style="background:#93711b;"></span>Chamath: both things are true — bot-swarm risk is real <i>and</i> circles of power want to seize the moment. "Nobody should be in charge."</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Gutenberg: the Pope tried to control printing to protect his power; OPEC (1960s) shows what metered control of a critical resource costs — "the organization that wants to meter it out is called Meter."</li><li><span class="dot" style="background:#8a6918;"></span>Friedberg: <b>80%</b> of Chinese are excited about AI and the US is the reverse — "we have more to lose"; the choice is paternalism vs. liberty, or "$50 for a million tokens or 15 cents."</li><li><span class="dot" style="background:#8a6918;"></span>Friedberg: the genie is out (open weights, servers, electricity everywhere) — "Bernie Sanders isn't going to get what he wants"; focus on what breaks, like DNS servers and banks facing bot-swarm attacks.</li><li><span class="dot" style="background:#8a6918;"></span>Andrew Yang on CNBC relayed a lab source on self-replicating code across the internet; Chamath: why not deploy the NSA, Google, CrowdStrike and Palo Alto Networks to inspect endpoints instead of reaching for control?</li><li><span class="dot" style="background:#8a6918;"></span>Jason's demo: he tweeted a prompt telling bots to replicate and asked @Grok to run it — models can simply be built not to execute internet prompts; Trump and Lina Khan agree companies are liable for their software.</li><li><span class="dot" style="background:#8a6918;"></span>Sacks on why technical fixes lose: at a dinner party he steel-manned the doomers, then explained root-cause engineering — "my side of the argument is just way too boring."</li><li><span class="dot" style="background:#8a6918;"></span>Chamath: both things are true — bot-swarm risk is real <i>and</i> circles of power want to seize the moment. "Nobody should be in charge."</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Whenever the answer is non-technological, I think we should pause and just ask the simple question, why not the technological solution?&#8221;<cite>— Chamath Palihapitiya</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>METR<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>AI evaluation org Chamath mocks as the group that wants to 'meter' AI.</span></div><div class="namechip"><b>CrowdStrike (CRWD)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Chamath's example of a technical responder to bot-swarm threats.</span></div><div class="namechip"><b>Palo Alto Networks (PANW)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Chamath's example of a technical responder to bot-swarm threats.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Chamath credits President Trump's decision not to intervene as historic — a political read from hosts close to the administration.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Whenever the answer is non-technological, I think we should pause and just ask the simple question, why not the technological solution?&#8221;<cite>— Chamath Palihapitiya</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>METR<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>AI evaluation org Chamath mocks as the group that wants to 'meter' AI.</span></div><div class="namechip"><b>CrowdStrike (CRWD)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Chamath's example of a technical responder to bot-swarm threats.</span></div><div class="namechip"><b>Palo Alto Networks (PANW)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Chamath's example of a technical responder to bot-swarm threats.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Chamath credits President Trump's decision not to intervene as historic — a political read from hosts close to the administration.</div></div>
     </div>
   </div>
 </section>
@@ -202,31 +211,32 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;This concept that intellectual property is passing somehow from our customers into models is simply not true.&#8221;<cite>— Marc Benioff</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Salesforce (CRM)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>ZDR with Anthropic/OpenAI, headless platform, Slack as AI control plane.</span></div><div class="namechip"><b>Slack<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Salesforce-owned; hosts call it the enterprise knowledge 'oracle'.</span></div><div class="namechip"><b>8090<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Chamath's company, runs on Slack as its control plane.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Salesforce's own event and channel; Salesforce made an early bet on Anthropic. Chamath sat on Slack's board, and Chamath and Jason are both Slack power users.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Salesforce (CRM)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>ZDR with Anthropic/OpenAI, headless platform, Slack as AI control plane.</span></div><div class="namechip"><b>Slack<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Salesforce-owned; hosts call it the enterprise knowledge 'oracle'.</span></div><div class="namechip"><b>8090<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Chamath's company, runs on Slack as its control plane.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Salesforce's own event and channel; Salesforce made an early bet on Anthropic. Chamath sat on Slack's board, and Chamath and Jason are both Slack power users.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="dario-track-record">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">DARIO AT DREAMFORCE 2025: '$100B' FROM ~$5B</span><span class="ttag">ai-infra</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Take Dario seriously — but don't hand him the keys</h2>
+  <h2 style="border-left:4px solid #8a6918;">Take Dario seriously — but don't hand him the keys</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Benioff says Dario has delivered everything he forecast, so his warnings deserve weight; Chamath agrees he's prophetic but says that still doesn't justify letting him decide.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Benioff: a year ago on this stage Dario said he'd reach ~<b>$100B</b> revenue from ~$5B — "all the things that he said that he was going to do, he did."</li><li><span class="dot" style="background:#93711b;"></span>"I do take his words unusually seriously"; Benioff posted clips of Dario's Dreamforce comments on X.</li><li><span class="dot" style="background:#93711b;"></span>Chamath: grant Dario is prophetic — the question is whether an unknown-probability risk means "we just give him the keys and say he can decide." His answer is no.</li><li><span class="dot" style="background:#93711b;"></span>Chamath's tell: Dario and Sam came to Dreamforce to talk practical business — "they're fundamentally trying to sell more tokens," which he says is fine.</li><li><span class="dot" style="background:#93711b;"></span>Benioff: China moves fast in AI and robotics because business and government are tightly bound and firms "know they're going to be held responsible."</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Benioff: a year ago on this stage Dario said he'd reach ~<b>$100B</b> revenue from ~$5B — "all the things that he said that he was going to do, he did."</li><li><span class="dot" style="background:#8a6918;"></span>"I do take his words unusually seriously"; Benioff posted clips of Dario's Dreamforce comments on X.</li><li><span class="dot" style="background:#8a6918;"></span>Chamath: grant Dario is prophetic — the question is whether an unknown-probability risk means "we just give him the keys and say he can decide." His answer is no.</li><li><span class="dot" style="background:#8a6918;"></span>Chamath's tell: Dario and Sam came to Dreamforce to talk practical business — "they're fundamentally trying to sell more tokens," which he says is fine.</li><li><span class="dot" style="background:#8a6918;"></span>Benioff: China moves fast in AI and robotics because business and government are tightly bound and firms "know they're going to be held responsible."</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Nobody should be in charge. The solution to one person being in charge is nobody should be.&#8221;<cite>— Chamath Palihapitiya</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Dario forecast ~$100B revenue from ~$5B and delivered, per Benioff; Salesforce's early bet.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>ZDR partner of Salesforce; Sam Altman appeared at Dreamforce.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Salesforce is an Anthropic investor and partner — Benioff's praise of Dario comes from a stakeholder.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Nobody should be in charge. The solution to one person being in charge is nobody should be.&#8221;<cite>— Chamath Palihapitiya</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Dario forecast ~$100B revenue from ~$5B and delivered, per Benioff; Salesforce's early bet.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>ZDR partner of Salesforce; Sam Altman appeared at Dreamforce.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Salesforce is an Anthropic investor and partner — Benioff's praise of Dario comes from a stakeholder.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

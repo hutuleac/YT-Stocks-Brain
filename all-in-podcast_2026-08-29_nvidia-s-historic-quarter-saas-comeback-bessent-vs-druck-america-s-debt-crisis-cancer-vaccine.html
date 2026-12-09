@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="nvidia-open-source">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">Confirmed event</span>
@@ -164,8 +173,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;He's now owning the distribution layer for open-source... I think this is actually the huge story.&#8221;<cite>— Jason Calacanis</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Most profitable quarter ever ($60B net profit); bought Hugging Face and Poolside for ~$20B combined to control open-source AI distribution.</span></div><div class="namechip"><b>Hugging Face<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Leading open-source AI model host, acquired by Nvidia for $12B.</span></div><div class="namechip"><b>Poolside<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>AI coding-model startup (Laguna model) acquihired by Nvidia for $6B, ~100 engineers.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Cut its own AMD chip deal and announced the in-house Jalapeno inference chip, reportedly prompting Jensen's open-source push.</span></div><div class="namechip"><b>AMD<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Signed a chip deal with OpenAI that the hosts say provoked Nvidia's open-source acquisition spree.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The exact scope of the Poolside deal (whether Nvidia is acquiring its coding model, its agent harness, or both) was unclear to the hosts from the announcement itself — they say the reporting, not confirmed detail, is what they're reacting to.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Most profitable quarter ever ($60B net profit); bought Hugging Face and Poolside for ~$20B combined to control open-source AI distribution.</span></div><div class="namechip"><b>Hugging Face<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Leading open-source AI model host, acquired by Nvidia for $12B.</span></div><div class="namechip"><b>Poolside<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>AI coding-model startup (Laguna model) acquihired by Nvidia for $6B, ~100 engineers.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Cut its own AMD chip deal and announced the in-house Jalapeno inference chip, reportedly prompting Jensen's open-source push.</span></div><div class="namechip"><b>AMD<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Signed a chip deal with OpenAI that the hosts say provoked Nvidia's open-source acquisition spree.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The exact scope of the Poolside deal (whether Nvidia is acquiring its coding model, its agent harness, or both) was unclear to the hosts from the announcement itself — they say the reporting, not confirmed detail, is what they're reacting to.</div></div>
     </div>
   </div>
 </section>
@@ -183,8 +192,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I do not believe that core systems of record like CRM are going to get ripped and replaced with something vibe coded.&#8221;<cite>— David Sacks</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Salesforce (CRM)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Beat-and-raise quarter, stock up 20%+, integrating Claude as Salesforce's AI front end.</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Its Claude models are becoming the primary AI front-end/interface layer for Salesforce's data and workflows.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Sacks explicitly frames the AI-job-loss narrative the same way — as a 'simplistic extrapolation' that ignores workers adapting to the tools — a stance offered as an opinion, not a settled outcome.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Salesforce (CRM)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Beat-and-raise quarter, stock up 20%+, integrating Claude as Salesforce's AI front end.</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Its Claude models are becoming the primary AI front-end/interface layer for Salesforce's data and workflows.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Sacks explicitly frames the AI-job-loss narrative the same way — as a 'simplistic extrapolation' that ignores workers adapting to the tools — a stance offered as an opinion, not a settled outcome.</div></div>
     </div>
   </div>
 </section>
@@ -203,24 +212,24 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;There is no action that Bessent can take that's actually going to have a meaningful effect on the long end of the curve. We have a fundamental fiscal spending problem.&#8221;<cite>— David Friedberg</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Chamath's 2026-2028 and 2030-2032 breakpoints are his own forward-looking framework stated on the show, not a cited forecast from an outside source — treat them as his personal read, not consensus.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Chamath's 2026-2028 and 2030-2032 breakpoints are his own forward-looking framework stated on the show, not a cited forecast from an outside source — treat them as his personal read, not consensus.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="ai-op-ed-fight">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">LIVE DISAGREEMENT ON THE SHOW</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Should an AI-assisted op-ed disclose it?</h2>
+  <h2 style="border-left:4px solid #8a6918;">Should an AI-assisted op-ed disclose it?</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>Stan Druckenmiller's WSJ op-ed on the bond market flagged as ~90% AI-written triggered a real fight on the show over whether that needed disclosure.</b></p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Calacanis's position: not disclosing that AI generated most of the piece is a betrayal of reader trust, comparable to lip-syncing a live performance — he's fine with AI for proofreading, fact-checking or grammar, but not for producing the actual argument undisclosed.</li><li><span class="dot" style="background:#93711b;"></span>Friedberg's counterargument: no one discloses using Excel, Photoshop filters, a synthesizer, or autotune, and AI is just another tool that magnifies human creativity — he calls the line between 'used AI' and 'didn't' inherently nebulous.</li><li><span class="dot" style="background:#93711b;"></span>Sacks discloses his own standing practice: he runs everything he publishes, including tweets, through AI for fact-checking, line editing, and sharpening the argument.</li><li><span class="dot" style="background:#93711b;"></span>Jacob (referenced as 'trained journalist' in the exchange) guesses Druckenmiller likely dictated his take and had AI draft around it, then edited — not that he had AI generate an opinion from scratch and rubber-stamped it.</li><li><span class="dot" style="background:#93711b;"></span>The group's rough landing point: the take itself is genuinely Druckenmiller's and consistent with decades of his prior public commentary — the disagreement is purely about whether the production method needed a disclosure, not whether the underlying opinion is credible.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Calacanis's position: not disclosing that AI generated most of the piece is a betrayal of reader trust, comparable to lip-syncing a live performance — he's fine with AI for proofreading, fact-checking or grammar, but not for producing the actual argument undisclosed.</li><li><span class="dot" style="background:#8a6918;"></span>Friedberg's counterargument: no one discloses using Excel, Photoshop filters, a synthesizer, or autotune, and AI is just another tool that magnifies human creativity — he calls the line between 'used AI' and 'didn't' inherently nebulous.</li><li><span class="dot" style="background:#8a6918;"></span>Sacks discloses his own standing practice: he runs everything he publishes, including tweets, through AI for fact-checking, line editing, and sharpening the argument.</li><li><span class="dot" style="background:#8a6918;"></span>Jacob (referenced as 'trained journalist' in the exchange) guesses Druckenmiller likely dictated his take and had AI draft around it, then edited — not that he had AI generate an opinion from scratch and rubber-stamped it.</li><li><span class="dot" style="background:#8a6918;"></span>The group's rough landing point: the take itself is genuinely Druckenmiller's and consistent with decades of his prior public commentary — the disagreement is purely about whether the production method needed a disclosure, not whether the underlying opinion is credible.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;If you want to give me your opinion as interpreted through the AI magic guessing word box, you need to tell me.&#8221;<cite>— Jason Calacanis</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;If you want to give me your opinion as interpreted through the AI magic guessing word box, you need to tell me.&#8221;<cite>— Jason Calacanis</cite></div>
       
       
     </div>
@@ -229,42 +238,43 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="china-ai-optimism">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">OPINION, NOT A MEASURED FINDING</span><span class="ttag">geopolitics</span><span class="ttag">robotics</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">China's robot Olympics: real progress, or just very good propaganda?</h2>
+  <h2 style="border-left:4px solid #8a6918;">China's robot Olympics: real progress, or just very good propaganda?</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>China's robot Olympics drew hosts' suspicion as staged PR, but the poll numbers behind it point to a real and, per Sacks, dangerous optimism gap with the US.</b></p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>The hosts openly question whether the crowd reaction and robot mishaps at China's robot Olympics were staged for effect ('this is a scops'), calling the CCP 'brilliant at PR' for getting a stadium to cheer on AI and robotics.</li><li><span class="dot" style="background:#93711b;"></span>Poll cited: over <b>80%</b> of Chinese respondents believe AI will be more beneficial than harmful, versus roughly 30% of Americans polled on the same question.</li><li><span class="dot" style="background:#93711b;"></span>Sacks's framing: the US leads China in every AI-relevant category except optimism, and that pessimism is the single biggest risk of America losing the AI race — because it could drive US regulators to slow down model releases out of caution while China keeps pushing forward.</li><li><span class="dot" style="background:#93711b;"></span>Elon reportedly showed an unpublished Optimus robot demo privately, described by a host as real (not CGI, confirmed by Elon directly) and highly advanced; hosts frame Optimus as potentially Tesla's best-selling product once it ships, while noting the real unsolved problem in robotics is generalizing to novel physical situations the robot wasn't explicitly trained for, not scripted tasks like a race.</li><li><span class="dot" style="background:#93711b;"></span>Sacks describes heavy personal use of Grok's cloud-based agent product ('Grokbot') — hitting his usage limit and upgrading to the ~<b>$200</b>/month tier — praising it as always-on (agents keep running even when the user's computer sleeps), unlike desktop-bound harnesses like OpenClaw or Hermes; he proposes a 'multiplayer mode' letting multiple people and agents share one working room, which he predicts would go viral, and floats the idea of an 'agent swarm' where several specialized agents outperform one generalist.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>The hosts openly question whether the crowd reaction and robot mishaps at China's robot Olympics were staged for effect ('this is a scops'), calling the CCP 'brilliant at PR' for getting a stadium to cheer on AI and robotics.</li><li><span class="dot" style="background:#8a6918;"></span>Poll cited: over <b>80%</b> of Chinese respondents believe AI will be more beneficial than harmful, versus roughly 30% of Americans polled on the same question.</li><li><span class="dot" style="background:#8a6918;"></span>Sacks's framing: the US leads China in every AI-relevant category except optimism, and that pessimism is the single biggest risk of America losing the AI race — because it could drive US regulators to slow down model releases out of caution while China keeps pushing forward.</li><li><span class="dot" style="background:#8a6918;"></span>Elon reportedly showed an unpublished Optimus robot demo privately, described by a host as real (not CGI, confirmed by Elon directly) and highly advanced; hosts frame Optimus as potentially Tesla's best-selling product once it ships, while noting the real unsolved problem in robotics is generalizing to novel physical situations the robot wasn't explicitly trained for, not scripted tasks like a race.</li><li><span class="dot" style="background:#8a6918;"></span>Sacks describes heavy personal use of Grok's cloud-based agent product ('Grokbot') — hitting his usage limit and upgrading to the ~<b>$200</b>/month tier — praising it as always-on (agents keep running even when the user's computer sleeps), unlike desktop-bound harnesses like OpenClaw or Hermes; he proposes a 'multiplayer mode' letting multiple people and agents share one working room, which he predicts would go viral, and floats the idea of an 'agent swarm' where several specialized agents outperform one generalist.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;The US is ahead of China in every category except one, which is optimism. And that is the biggest risk to us winning this AI race against China.&#8221;<cite>— David Sacks</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;The US is ahead of China in every category except one, which is optimism. And that is the biggest risk to us winning this AI race against China.&#8221;<cite>— David Sacks</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Elon reportedly showed hosts an unpublished, advanced Optimus robot demo not yet released publicly.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The Optimus demo and the robot-Olympics 'staged' claim are both secondhand and unverified by the hosts themselves — one is a private demo relayed by a host, the other is the hosts' own speculation about production choices, not a confirmed finding.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The Optimus demo and the robot-Olympics 'staged' claim are both secondhand and unverified by the hosts themselves — one is a private demo relayed by a host, the other is the hosts' own speculation about production choices, not a confirmed finding.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="moderna-cancer-vaccine">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">STOCK TRIPLED ON POSITIVE READOUTS</span><span class="ttag">biotech</span><span class="ttag">health</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Moderna's cancer vaccine breakthrough is real science — and a pricing fight waiting to happen</h2>
+  <h2 style="border-left:4px solid #8a6918;">Moderna's cancer vaccine breakthrough is real science — and a pricing fight waiting to happen</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>Moderna's market cap roughly tripled to $60B on cancer-vaccine data, but Friedberg argues the underlying science is decades-old and publicly funded, making the reported $500,000 price tag a case of regulatory capture.</b></p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Moderna's market cap moved from roughly <b>$20B</b> to $60B on positive readouts from what's being called a cancer vaccine — more precisely a neoantigen immunotherapy, since it treats existing cancer rather than preventing it.</li><li><span class="dot" style="background:#93711b;"></span>The science: sequence a patient's tumor DNA to find a cancer-specific protein 'fingerprint' (neoantigen), then manufacture that protein and reintroduce it to the body so the immune system learns to attack it; melanoma is a prime early target because UV-driven mutations make its DNA signature especially distinctive.</li><li><span class="dot" style="background:#93711b;"></span>Moderna's specific innovation is doing this with mRNA — the patient's own cells manufacture the protein in vivo from a single shot, versus older methods that manufacture the protein outside the body (ex vivo, e.g. via an E. coli bioreactor) and inject it directly; Moderna also holds strong patents on making mRNA safe and non-replicating in the body.</li><li><span class="dot" style="background:#93711b;"></span>Friedberg's frustration: the general neoantigen technique dates to the 1990s and was developed largely through NIH and other public research funding, and clinics already offer custom peptide-based versions of it for roughly <b>$50,000 </b>under 'right to try' rules (he cites Montana specifically) — he expects Moderna's reported $500,000 price and patent position to face both medical-tourism competition (cheaper versions abroad, e.g. South Korea, Japan) and a legitimate ethical question about locking public-funded science behind a single company's patents.</li><li><span class="dot" style="background:#93711b;"></span>Related detail: early detection remains the limiting step for all of this — the Galleri blood test from Grail is named as the relevant early-screening tool.</li><li><span class="dot" style="background:#93711b;"></span>Also mentioned as a separate modality: CAR-T therapy (~<b>$1M</b> cost), which reprograms a patient's own T-cells (e.g. via CRISPR) to hunt a specific cancer protein, and is especially effective for blood cancers like multiple myeloma where cancer cells circulate individually rather than clumping into a tumor.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Moderna's market cap moved from roughly <b>$20B</b> to $60B on positive readouts from what's being called a cancer vaccine — more precisely a neoantigen immunotherapy, since it treats existing cancer rather than preventing it.</li><li><span class="dot" style="background:#8a6918;"></span>The science: sequence a patient's tumor DNA to find a cancer-specific protein 'fingerprint' (neoantigen), then manufacture that protein and reintroduce it to the body so the immune system learns to attack it; melanoma is a prime early target because UV-driven mutations make its DNA signature especially distinctive.</li><li><span class="dot" style="background:#8a6918;"></span>Moderna's specific innovation is doing this with mRNA — the patient's own cells manufacture the protein in vivo from a single shot, versus older methods that manufacture the protein outside the body (ex vivo, e.g. via an E. coli bioreactor) and inject it directly; Moderna also holds strong patents on making mRNA safe and non-replicating in the body.</li><li><span class="dot" style="background:#8a6918;"></span>Friedberg's frustration: the general neoantigen technique dates to the 1990s and was developed largely through NIH and other public research funding, and clinics already offer custom peptide-based versions of it for roughly <b>$50,000 </b>under 'right to try' rules (he cites Montana specifically) — he expects Moderna's reported $500,000 price and patent position to face both medical-tourism competition (cheaper versions abroad, e.g. South Korea, Japan) and a legitimate ethical question about locking public-funded science behind a single company's patents.</li><li><span class="dot" style="background:#8a6918;"></span>Related detail: early detection remains the limiting step for all of this — the Galleri blood test from Grail is named as the relevant early-screening tool.</li><li><span class="dot" style="background:#8a6918;"></span>Also mentioned as a separate modality: CAR-T therapy (~<b>$1M</b> cost), which reprograms a patient's own T-cells (e.g. via CRISPR) to hunt a specific cancer protein, and is especially effective for blood cancers like multiple myeloma where cancer cells circulate individually rather than clumping into a tumor.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I don't think that this technique... should now be patented, FDA approved, and charged half a million dollars for people to get treated for this.&#8221;<cite>— David Friedberg</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Moderna (MRNA)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Market cap roughly tripled to $60B on cancer-vaccine (neoantigen immunotherapy) readouts; reportedly pricing the treatment around $500,000.</span></div><div class="namechip"><b>Grail<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Maker of the Galleri blood test for early cancer detection, referenced as the necessary screening complement to these new therapies.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The $500,000 price point and the $50,000 clinic-based alternative are figures Friedberg cites in conversation, not numbers independently verified in this brief.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I don't think that this technique... should now be patented, FDA approved, and charged half a million dollars for people to get treated for this.&#8221;<cite>— David Friedberg</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Moderna (MRNA)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Market cap roughly tripled to $60B on cancer-vaccine (neoantigen immunotherapy) readouts; reportedly pricing the treatment around $500,000.</span></div><div class="namechip"><b>Grail<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Maker of the Galleri blood test for early cancer detection, referenced as the necessary screening complement to these new therapies.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The $500,000 price point and the $50,000 clinic-based alternative are figures Friedberg cites in conversation, not numbers independently verified in this brief.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

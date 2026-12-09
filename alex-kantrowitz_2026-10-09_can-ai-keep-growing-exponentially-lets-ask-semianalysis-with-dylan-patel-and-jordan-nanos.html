@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="capex-scale">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -165,7 +174,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;We're running out of big numbers.&#8221;<cite>— Jordan Nanos</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Revenue growth still ~2x/yr; revenue approaching $400B, about to cross $500B.</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>10x revenue growth this year to north of $100B.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Paired with Anthropic as the revenue engine behind the capex.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Both guests sell research to the buildout's participants (SemiAnalysis subscriptions); the capex view is theirs.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Both guests sell research to the buildout's participants (SemiAnalysis subscriptions); the capex view is theirs.</div></div>
     </div>
   </div>
 </section>
@@ -184,45 +193,45 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Either I could assume it's a straight line... or it's going to be something sloped where the first year is much less and the last year is much higher.&#8221;<cite>— Dylan Patel</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Solvent; can halt self-build capex while contracts with neoclouds are 5-6 year terms.</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Biggest AI infrastructure builder; AI investments profitable, gross margin up on Bedrock.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">If AI revenue is only $3T in 2031, Patel concedes 'we'll have big problems.' Nanos adds that returns will come from drug discovery, robotics and self-driving, not just coding subscriptions.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">If AI revenue is only $3T in 2031, Patel concedes 'we'll have big problems.' Nanos adds that returns will come from drug discovery, robotics and self-driving, not just coding subscriptions.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="anthropic-ipo">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">ANTHROPIC IPO ON THE WAY</span><span class="ttag">ai-infra</span><span class="ttag">software</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Anthropic at $2T, $10T or $20T: bullish, but the top end is a societal problem</h2>
+  <h2 style="border-left:4px solid #8a6918;">Anthropic at $2T, $10T or $20T: bullish, but the top end is a societal problem</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Patel is bullish enough to see a $10T Anthropic, but says a $20T one implies an AI powerful enough to destabilize society.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>His tweet: you can't invest in the IPO at <b>$2T</b> because it could be zero — or $20T, at which 'we're all' in trouble.</li><li><span class="dot" style="background:#93711b;"></span>$10T would need roughly <b>$1T of revenue</b>, possible in 2028-29; at $20T the multiple would be ~5x sales or less, so $2-4T revenue.</li><li><span class="dot" style="background:#93711b;"></span>Multiples are compressing: Anthropic once raised at ~30x revenue; the IPO is framed around ~20x on ~<b>$100B</b> revenue.</li><li><span class="dot" style="background:#93711b;"></span>Inference gross margin ~<b>75%</b>, matching Salesforce's, reached far faster; near-zero customer acquisition cost vs up to 30% for SaaS.</li><li><span class="dot" style="background:#93711b;"></span>R&amp;D spend is growing slower than revenue; Patel calls an AI lab 'arguably a better business than software.'</li><li><span class="dot" style="background:#93711b;"></span>Nanos is more optimistic: Anthropic could bring a cancer drug to market, as GLP-1s did for Lilly; the road runs through neocloud compute.</li><li><span class="dot" style="background:#93711b;"></span>Pacing the frontier: neither lab can slow down — Dario won't trust Sam, Sam won't trust Dario, and China is not far behind.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>His tweet: you can't invest in the IPO at <b>$2T</b> because it could be zero — or $20T, at which 'we're all' in trouble.</li><li><span class="dot" style="background:#8a6918;"></span>$10T would need roughly <b>$1T of revenue</b>, possible in 2028-29; at $20T the multiple would be ~5x sales or less, so $2-4T revenue.</li><li><span class="dot" style="background:#8a6918;"></span>Multiples are compressing: Anthropic once raised at ~30x revenue; the IPO is framed around ~20x on ~<b>$100B</b> revenue.</li><li><span class="dot" style="background:#8a6918;"></span>Inference gross margin ~<b>75%</b>, matching Salesforce's, reached far faster; near-zero customer acquisition cost vs up to 30% for SaaS.</li><li><span class="dot" style="background:#8a6918;"></span>R&amp;D spend is growing slower than revenue; Patel calls an AI lab 'arguably a better business than software.'</li><li><span class="dot" style="background:#8a6918;"></span>Nanos is more optimistic: Anthropic could bring a cancer drug to market, as GLP-1s did for Lilly; the road runs through neocloud compute.</li><li><span class="dot" style="background:#8a6918;"></span>Pacing the frontier: neither lab can slow down — Dario won't trust Sam, Sam won't trust Dario, and China is not far behind.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Anthropic could even be the first company to be a 10 trillion valuation company in the world.&#8221;<cite>— Dylan Patel</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · 2028-29 for $1T revenue</span></b><span>IPO pending; 75% inference gross margin, compute-profitable.</span></div><div class="namechip"><b>Salesforce (CRM)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Benchmark SaaS margin: ~75% gross margin, up to 30% CAC.</span></div><div class="namechip"><b>Eli Lilly (LLY)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Example of GLP-1 research driving massive returns.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Patel's own $20T scenario is framed as the pessimistic case; Nanos says he is 'not as worried.'</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Anthropic could even be the first company to be a 10 trillion valuation company in the world.&#8221;<cite>— Dylan Patel</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · 2028-29 for $1T revenue</span></b><span>IPO pending; 75% inference gross margin, compute-profitable.</span></div><div class="namechip"><b>Salesforce (CRM)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Benchmark SaaS margin: ~75% gross margin, up to 30% CAC.</span></div><div class="namechip"><b>Eli Lilly (LLY)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Example of GLP-1 research driving massive returns.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Patel's own $20T scenario is framed as the pessimistic case; Nanos says he is 'not as worried.'</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="neocloud-backstops">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">CLUSTERMAX 3.0 · $588B BACKSTOPS</span><span class="ttag">ai-infra</span><span class="ttag">semis</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Nvidia's $588B backstop universe and the uneven quality of neoclouds</h2>
+  <h2 style="border-left:4px solid #8a6918;">Nvidia's $588B backstop universe and the uneven quality of neoclouds</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">SemiAnalysis tracks $588B of off-balance-sheet Nvidia backstops and argues they diversify demand rather than prop up a bubble.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Backstops cover revenue floors, landlord guarantees and leases, and extend to construction, memory suppliers and fab builders; <b>$588B</b> is ~2.5% of US M2.</li><li><span class="dot" style="background:#93711b;"></span>Mechanism: Nvidia signs as investment-grade offtaker; if someone pays more for the GPUs it sells them on rather than using them for internal research.</li><li><span class="dot" style="background:#93711b;"></span>Internal Nvidia research compute is a very small share of its revenue; it publishes more models on Hugging Face than anyone.</li><li><span class="dot" style="background:#93711b;"></span>Neocloud contracts with Meta etc. are 5-6 year terms with fixed hourly rates — not cancellable monthly; only self-build campuses can be paused.</li><li><span class="dot" style="background:#93711b;"></span>Construction is a small share of project cost versus HBM, optics and GPUs.</li><li><span class="dot" style="background:#93711b;"></span>ClusterMax tracks 323 GPU cloud providers; more logos sit in 'unavailable' than in the top four tiers combined.</li><li><span class="dot" style="background:#93711b;"></span>Seller's market means neoclouds prioritize raising money and deploying chips over service quality; security and reliability failures are 'dead simple.'</li><li><span class="dot" style="background:#93711b;"></span>A cluster the team accidentally saw into exposed other clients' storage and Slurm jobs, including one government's security agency.</li><li><span class="dot" style="background:#93711b;"></span>Open-source Chinese models like GLM 5.3 can hack dozens of neoclouds; Ilya Sutskever tweeted a warning ~8 hours after SemiAnalysis's 'most neoclouds suck at security' post.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Backstops cover revenue floors, landlord guarantees and leases, and extend to construction, memory suppliers and fab builders; <b>$588B</b> is ~2.5% of US M2.</li><li><span class="dot" style="background:#8a6918;"></span>Mechanism: Nvidia signs as investment-grade offtaker; if someone pays more for the GPUs it sells them on rather than using them for internal research.</li><li><span class="dot" style="background:#8a6918;"></span>Internal Nvidia research compute is a very small share of its revenue; it publishes more models on Hugging Face than anyone.</li><li><span class="dot" style="background:#8a6918;"></span>Neocloud contracts with Meta etc. are 5-6 year terms with fixed hourly rates — not cancellable monthly; only self-build campuses can be paused.</li><li><span class="dot" style="background:#8a6918;"></span>Construction is a small share of project cost versus HBM, optics and GPUs.</li><li><span class="dot" style="background:#8a6918;"></span>ClusterMax tracks 323 GPU cloud providers; more logos sit in 'unavailable' than in the top four tiers combined.</li><li><span class="dot" style="background:#8a6918;"></span>Seller's market means neoclouds prioritize raising money and deploying chips over service quality; security and reliability failures are 'dead simple.'</li><li><span class="dot" style="background:#8a6918;"></span>A cluster the team accidentally saw into exposed other clients' storage and Slurm jobs, including one government's security agency.</li><li><span class="dot" style="background:#8a6918;"></span>Open-source Chinese models like GLM 5.3 can hack dozens of neoclouds; Ilya Sutskever tweeted a warning ~8 hours after SemiAnalysis's 'most neoclouds suck at security' post.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Most Neoclouds suck at security.&#8221;<cite>— Dylan Patel (title of SemiAnalysis report)</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Backstops $588B; says they diversify its customer base away from 3-4 hyperscalers.</span></div><div class="namechip"><b>CoreWeave (CRWV)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Top ClusterMax tier but locked into long contracts, less able to reprice.</span></div><div class="namechip"><b>Nebius (NBIS)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Top tier; shortest average contract length, so it can reprice upward.</span></div><div class="namechip"><b>Oracle (ORCL)<span class="stance" style="background:#93711b;">UNCERTAIN · Low</span></b><span>Top-tier cluster quality but fixed-margin OpenAI deals, heavy debt and a delayed New Mexico site.</span></div><div class="namechip"><b>Google (GOOGL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>ClusterMax second tier alongside Oracle.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">ClusterMax explicitly measures cluster usability, not stock quality or data-center delivery; Patel warns against using the rankings for debt pricing or stock picks.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Most Neoclouds suck at security.&#8221;<cite>— Dylan Patel (title of SemiAnalysis report)</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Backstops $588B; says they diversify its customer base away from 3-4 hyperscalers.</span></div><div class="namechip"><b>CoreWeave (CRWV)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Top ClusterMax tier but locked into long contracts, less able to reprice.</span></div><div class="namechip"><b>Nebius (NBIS)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Top tier; shortest average contract length, so it can reprice upward.</span></div><div class="namechip"><b>Oracle (ORCL)<span class="stance" style="background:#8a6918;">UNCERTAIN · Low</span></b><span>Top-tier cluster quality but fixed-margin OpenAI deals, heavy debt and a delayed New Mexico site.</span></div><div class="namechip"><b>Google (GOOGL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>ClusterMax second tier alongside Oracle.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">ClusterMax explicitly measures cluster usability, not stock quality or data-center delivery; Patel warns against using the rankings for debt pricing or stock picks.</div></div>
     </div>
   </div>
 </section>
@@ -240,12 +249,13 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;Thomas Kurian won and Demis lost.&#8221;<cite>— Dylan Patel (on Google Cloud vs DeepMind)</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low · next year</span></b><span>Sells TPUs to Anthropic; DeepMind losing relative compute.</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · coming weeks</span></b><span>Holding back Mythos; likely new release before IPO.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">CASUAL MENTION · coming weeks</span></b><span>Holding back newest model; must release given competition.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Anthropic says publicly it is pacing the frontier; others are not slowing. Nanos bets the minimum viable models get released to stay ahead of Chinese rivals.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low · next year</span></b><span>Sells TPUs to Anthropic; DeepMind losing relative compute.</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · coming weeks</span></b><span>Holding back Mythos; likely new release before IPO.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION · coming weeks</span></b><span>Holding back newest model; must release given competition.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Anthropic says publicly it is pacing the frontier; others are not slowing. Nanos bets the minimum viable models get released to stay ahead of Chinese rivals.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

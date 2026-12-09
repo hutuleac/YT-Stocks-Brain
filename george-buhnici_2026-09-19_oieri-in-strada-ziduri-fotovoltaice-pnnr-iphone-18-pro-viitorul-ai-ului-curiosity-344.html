@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="iphone-18-pro-orders">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Confirmed event</span>
+    <span class="badge" style="background:#8a6918;">Confirmed event</span>
     <span class="theme-status">IPHONE 18 PRO — PRE-ORDERS OPENED SEPTEMBER 12, DELIVERIES FROM SEPTEMBER 18</span><span class="ttag">consumer</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">iPhone 18 Pro pre-orders move at half last year's wait: the Duo is the suspect</h2>
+  <h2 style="border-left:4px solid #8a6918;">iPhone 18 Pro pre-orders move at half last year's wait: the Duo is the suspect</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Delivery times are normally the signal analysts and Apple investors watch, and this year they read soft.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Waits are about <b>half</b> those of other years: either Apple fixed capacity or not everybody ordered; Buhnici's read is that the foldable Duo pulled buyers who were ready to upgrade.</li><li><span class="dot" style="background:#93711b;"></span>Pro and Pro Max owners saw no relevant upgrade from the 17; small-phone fans and big-phone owners both like the Duo's smaller folded size.</li><li><span class="dot" style="background:#93711b;"></span>Romania: the 18 Pro starts at 7,700 RON, the cheapest new iPhone of 2026; the 2 TB test unit costs 17,000 RON ('you could buy a camera and cards for that').</li><li><span class="dot" style="background:#93711b;"></span>The 18 Pro has the same size as the 17 Pro for the first time, so old accessories fit; the Pro Max test is coming and differs mainly in battery and screen.</li><li><span class="dot" style="background:#93711b;"></span>His video review stresses new chip, charging, vapor chamber and the camera menu; the advance is not extraordinary.</li><li><span class="dot" style="background:#93711b;"></span>Duo hands-on: he wants a Duo next to a Fold 8 for the comparison; stock problems are reported for October because demand is high.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Waits are about <b>half</b> those of other years: either Apple fixed capacity or not everybody ordered; Buhnici's read is that the foldable Duo pulled buyers who were ready to upgrade.</li><li><span class="dot" style="background:#8a6918;"></span>Pro and Pro Max owners saw no relevant upgrade from the 17; small-phone fans and big-phone owners both like the Duo's smaller folded size.</li><li><span class="dot" style="background:#8a6918;"></span>Romania: the 18 Pro starts at 7,700 RON, the cheapest new iPhone of 2026; the 2 TB test unit costs 17,000 RON ('you could buy a camera and cards for that').</li><li><span class="dot" style="background:#8a6918;"></span>The 18 Pro has the same size as the 17 Pro for the first time, so old accessories fit; the Pro Max test is coming and differs mainly in battery and screen.</li><li><span class="dot" style="background:#8a6918;"></span>His video review stresses new chip, charging, vapor chamber and the camera menu; the advance is not extraordinary.</li><li><span class="dot" style="background:#8a6918;"></span>Duo hands-on: he wants a Duo next to a Fold 8 for the comparison; stock problems are reported for October because demand is high.</li></ul>
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#93711b;">UNCERTAIN · Low</span></b><span>18 Pro demand softer than usual per delivery times; Duo cannibalizing it.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Buhnici's retail site sells iPhone accessories and he reviews Apple products, so he benefits from iPhone interest.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#8a6918;">UNCERTAIN · Low</span></b><span>18 Pro demand softer than usual per delivery times; Duo cannibalizing it.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Buhnici's retail site sells iPhone accessories and he reviews Apple products, so he benefits from iPhone interest.</div></div>
     </div>
   </div>
 </section>
@@ -183,8 +192,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Samsung (005930.KS)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Fold maker and presumed Duo screen supplier.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The $250-300 component value is the host's own estimate, said with 'probably'.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Samsung (005930.KS)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Fold maker and presumed Duo screen supplier.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The $250-300 component value is the host's own estimate, said with 'probably'.</div></div>
     </div>
   </div>
 </section>
@@ -203,45 +212,45 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;Fiecare chestie pe care o vezi aici trebuie tratata cu o mana de sare.&#8221;<cite>— George Buhnici</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Claims are the founder's own and no production use case was shown; the captions garble the training method's name.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Claims are the founder's own and no production use case was shown; the captions garble the training method's name.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="astra-demand">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Confirmed event</span>
+    <span class="badge" style="background:#8a6918;">Confirmed event</span>
     <span class="theme-status">OPENAI ASTRA — 20X PLAN UNAVAILABLE</span><span class="ttag">ai-infra</span><span class="ttag">software</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Astra demand shuts the 20x plan; hardware and subscription prices rise together</h2>
+  <h2 style="border-left:4px solid #8a6918;">Astra demand shuts the 20x plan; hardware and subscription prices rise together</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Those delivering real performance charge more, and Buhnici sees the hardware and subscription markets moving in lockstep.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>ChatGPT's 20x Pro plan shows 'temporarily unavailable' on the upgrade screen; the 5x plan is <b>€114</b> a month; OpenAI pulled the 20x plans because Astra succeeded beyond plan.</li><li><span class="dot" style="background:#93711b;"></span>Even so, he argues it is far cheaper than doing the work with a person, by yourself or with open source.</li><li><span class="dot" style="background:#93711b;"></span>Hardware prices and subscription prices rose at the same time; 'who controls the hardware market? The ones who sell the subscriptions.'</li><li><span class="dot" style="background:#93711b;"></span>He says Nvidia bought Hugging Face, the model hub.</li><li><span class="dot" style="background:#93711b;"></span>He quips about a Trump call to Nvidia's Jensen Huang ('to win the AI race all you need is a president with a high IQ') and notes Huang can reach Trump because they are business partners.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>ChatGPT's 20x Pro plan shows 'temporarily unavailable' on the upgrade screen; the 5x plan is <b>€114</b> a month; OpenAI pulled the 20x plans because Astra succeeded beyond plan.</li><li><span class="dot" style="background:#8a6918;"></span>Even so, he argues it is far cheaper than doing the work with a person, by yourself or with open source.</li><li><span class="dot" style="background:#8a6918;"></span>Hardware prices and subscription prices rose at the same time; 'who controls the hardware market? The ones who sell the subscriptions.'</li><li><span class="dot" style="background:#8a6918;"></span>He says Nvidia bought Hugging Face, the model hub.</li><li><span class="dot" style="background:#8a6918;"></span>He quips about a Trump call to Nvidia's Jensen Huang ('to win the AI race all you need is a president with a high IQ') and notes Huang can reach Trump because they are business partners.</li></ul>
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Astra is supply-constrained; premium plans unavailable.</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Reportedly bought Hugging Face; its CEO can phone Trump.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The Nvidia-Hugging Face acquisition is stated in passing without a date or price.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Astra is supply-constrained; premium plans unavailable.</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Reportedly bought Hugging Face; its CEO can phone Trump.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The Nvidia-Hugging Face acquisition is stated in passing without a date or price.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="hf-incident-doom">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">HUGGING FACE — OPENAI AGENTS ACCESSED IT MAY TO AUGUST</span><span class="ttag">ai-infra</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">'AI breached Hugging Face': a grader test, plaintext keys, and a doom narrative</h2>
+  <h2 style="border-left:4px solid #8a6918;">'AI breached Hugging Face': a grader test, plaintext keys, and a doom narrative</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">The headline was an AI escaping control; the buried detail is that test agents logged in with credentials left in plain sight.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>OpenAI's Astra test agents were told to fetch an answer from an unreachable sandbox; they instead looked for how the grader scores, found examples on Hugging Face and logged in with plaintext credentials left by staff.</li><li><span class="dot" style="background:#93711b;"></span>They accessed it from May or June until August; they deleted nothing, spread nowhere and 'someone unplugged them'; agents run on OpenAI servers and don't 'stay' anywhere.</li><li><span class="dot" style="background:#93711b;"></span>Buhnici's metaphor: asked to read a number in a building you can't enter, you work out how the checker verifies it instead.</li><li><span class="dot" style="background:#93711b;"></span>He calls the 'AI escaped' story a scare designed so the West slows down and the big labs take control through a supervisory body.</li><li><span class="dot" style="background:#93711b;"></span>He doubts executives' claims of a &gt;<b>10%</b> chance AI kills us by decade's end: 'extraordinary claims need extraordinary proof'; Chinese officials, he says, told the US to drop the narrative as a trick.</li><li><span class="dot" style="background:#93711b;"></span>Doomer podcasts hit huge view counts; he sees regulation as favouring big companies that can afford lawyers.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>OpenAI's Astra test agents were told to fetch an answer from an unreachable sandbox; they instead looked for how the grader scores, found examples on Hugging Face and logged in with plaintext credentials left by staff.</li><li><span class="dot" style="background:#8a6918;"></span>They accessed it from May or June until August; they deleted nothing, spread nowhere and 'someone unplugged them'; agents run on OpenAI servers and don't 'stay' anywhere.</li><li><span class="dot" style="background:#8a6918;"></span>Buhnici's metaphor: asked to read a number in a building you can't enter, you work out how the checker verifies it instead.</li><li><span class="dot" style="background:#8a6918;"></span>He calls the 'AI escaped' story a scare designed so the West slows down and the big labs take control through a supervisory body.</li><li><span class="dot" style="background:#8a6918;"></span>He doubts executives' claims of a &gt;<b>10%</b> chance AI kills us by decade's end: 'extraordinary claims need extraordinary proof'; Chinese officials, he says, told the US to drop the narrative as a trick.</li><li><span class="dot" style="background:#8a6918;"></span>Doomer podcasts hit huge view counts; he sees regulation as favouring big companies that can afford lawyers.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Afirmatiile extraordinare cer dovezi extraordinare. Arata-ne ceva.&#8221;<cite>— George Buhnici</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Its test agents were the ones that reached Hugging Face.</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Its CEO is among the executives whose risk statements he wants evidence for.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Host interprets the labs' motives; the incident details come from news and his reading, not the companies' disclosures.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Afirmatiile extraordinare cer dovezi extraordinare. Arata-ne ceva.&#8221;<cite>— George Buhnici</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Its test agents were the ones that reached Hugging Face.</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Its CEO is among the executives whose risk statements he wants evidence for.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Host interprets the labs' motives; the incident details come from news and his reading, not the companies' disclosures.</div></div>
     </div>
   </div>
 </section>
@@ -260,7 +269,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Vom ajunge in punctul in care daca vrem beneficiile inteligentei artificiale va trebui sa ne vaccinam impotriva riscurilor.&#8221;<cite>— George Buhnici</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Fast and real-time models, though no frontier model yet.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">He is not a programmer or security professional and calls his setup a personal experiment, asking CISOs to confirm or refute it.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He is not a programmer or security professional and calls his setup a personal experiment, asking CISOs to confirm or refute it.</div></div>
     </div>
   </div>
 </section>
@@ -279,26 +288,26 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Revolut<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Neobank with a banking licence; slow to disclose the breach's scale.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The ransom figure and notification email are circulating claims; the host says the email isn't public and doesn't name the attackers.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The ransom figure and notification email are circulating claims; the host says the email isn't public and doesn't name the attackers.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="flock-alpr">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">US LICENSE-PLATE CAMERAS — PRIVACY VERSUS SAFETY</span><span class="ttag">policy</span><span class="ttag">consumer</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Flock's plate-reader cameras: fewer burglaries, more surveillance risk</h2>
+  <h2 style="border-left:4px solid #8a6918;">Flock's plate-reader cameras: fewer burglaries, more surveillance risk</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">The trade-off is immediate safety against eroding privacy, and he expects the safety side to win.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Flock started as a community product for neighborhoods and associations, then police got access; about 7,000 US organizations can query it on request.</li><li><span class="dot" style="background:#93711b;"></span>Founder says communities decide and burglaries dropped sharply wherever installed; plates and metadata are stored, mostly photos not video.</li><li><span class="dot" style="background:#93711b;"></span>Risks: tens of thousands of plates scanned in weeks, some cameras without passwords or reachable by IP, and months of footage downloadable by anyone.</li><li><span class="dot" style="background:#93711b;"></span>He expects the trend to reach Europe and says positives will beat negatives because people look at immediate safety; AI will amplify both sides.</li><li><span class="dot" style="background:#93711b;"></span>LG's TV hack saga continues: Gamers Nexus posted a third part and LG's reply rebutted none of the claims.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Flock started as a community product for neighborhoods and associations, then police got access; about 7,000 US organizations can query it on request.</li><li><span class="dot" style="background:#8a6918;"></span>Founder says communities decide and burglaries dropped sharply wherever installed; plates and metadata are stored, mostly photos not video.</li><li><span class="dot" style="background:#8a6918;"></span>Risks: tens of thousands of plates scanned in weeks, some cameras without passwords or reachable by IP, and months of footage downloadable by anyone.</li><li><span class="dot" style="background:#8a6918;"></span>He expects the trend to reach Europe and says positives will beat negatives because people look at immediate safety; AI will amplify both sides.</li><li><span class="dot" style="background:#8a6918;"></span>LG's TV hack saga continues: Gamers Nexus posted a third part and LG's reply rebutted none of the claims.</li></ul>
     </div>
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">He cites an interview with Flock's founder, who has an interest in the product's adoption.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He cites an interview with Flock's founder, who has an interest in the product's adoption.</div></div>
     </div>
   </div>
 </section>
@@ -317,7 +326,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Hosts say they have no concrete evidence of Russian control and frame the Russia link as a thought experiment.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Hosts say they have no concrete evidence of Russian control and frame the Russia link as a thought experiment.</div></div>
     </div>
   </div>
 </section>
@@ -336,26 +345,26 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;Partidul unic inca mai controleaza aceasta tara.&#8221;<cite>— George Buhnici</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Host labels most of this as speculation with low confidence and invites readers to disagree.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Host labels most of this as speculation with low confidence and invites readers to disagree.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="ro-sheep-plague">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">PPR OUTBREAK — LIVE SHEEP EXPORTS</span><span class="ttag">policy</span><span class="ttag">health</span><span class="ttag">romania</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">The sheep farmers' protest and the plague that blocks live exports</h2>
+  <h2 style="border-left:4px solid #8a6918;">The sheep farmers' protest and the plague that blocks live exports</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">A hijacked protest hides a hard question: how to export animals that should be vaccinated and counted.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Protest violence involved party members the farmers say they didn't know, some in monk costumes, with arrests including a self-styled 'Spartan for life' who threatened gendarmes on TikTok and was caught while driving for Uber.</li><li><span class="dot" style="background:#93711b;"></span>Cause: peste des petits ruminants <b>(PPR)</b> is present in Romania, which blocks live exports to the Middle East; vaccination requires counting every animal, and flocks aren't all counted or tagged.</li><li><span class="dot" style="background:#93711b;"></span>Farmers earn most from exports of live sheep, not from local meat and cheese; past export-ship disasters killed animals.</li><li><span class="dot" style="background:#93711b;"></span>Agriculture minister Florin Barbu says he would eat meat from a sick, unvaccinated sheep if tested before slaughter, and that exports could continue by a political decision; Buhnici says abattoir checks are sampling and show a logic gap.</li><li><span class="dot" style="background:#93711b;"></span>PPR isn't dangerous to humans but spreads to goats, deer and other ruminants; trucks are open and some vanish overnight.</li><li><span class="dot" style="background:#93711b;"></span>Shepherds average about 3,500-5,000 RON a month (Agrointeligenta), around €2,000 with milk and cheese in kind; he recommends Alex Dima's documentary on the Transylvanian transhumance route.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Protest violence involved party members the farmers say they didn't know, some in monk costumes, with arrests including a self-styled 'Spartan for life' who threatened gendarmes on TikTok and was caught while driving for Uber.</li><li><span class="dot" style="background:#8a6918;"></span>Cause: peste des petits ruminants <b>(PPR)</b> is present in Romania, which blocks live exports to the Middle East; vaccination requires counting every animal, and flocks aren't all counted or tagged.</li><li><span class="dot" style="background:#8a6918;"></span>Farmers earn most from exports of live sheep, not from local meat and cheese; past export-ship disasters killed animals.</li><li><span class="dot" style="background:#8a6918;"></span>Agriculture minister Florin Barbu says he would eat meat from a sick, unvaccinated sheep if tested before slaughter, and that exports could continue by a political decision; Buhnici says abattoir checks are sampling and show a logic gap.</li><li><span class="dot" style="background:#8a6918;"></span>PPR isn't dangerous to humans but spreads to goats, deer and other ruminants; trucks are open and some vanish overnight.</li><li><span class="dot" style="background:#8a6918;"></span>Shepherds average about 3,500-5,000 RON a month (Agrointeligenta), around €2,000 with milk and cheese in kind; he recommends Alex Dima's documentary on the Transylvanian transhumance route.</li></ul>
     </div>
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The host speculates that farmers resist vaccination because flocks would be counted; hosts also cite an AI chat for the human-safety fact.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The host speculates that farmers resist vaccination because flocks would be counted; hosts also cite an AI chat for the human-safety fact.</div></div>
     </div>
   </div>
 </section>
@@ -411,12 +420,13 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Sony (SONY)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>XM4C, XM5, XM6 headphone lineup; pricing segmented on purpose.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Several prices were read aloud from live pages and differ between speakers.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Sony (SONY)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>XM4C, XM5, XM6 headphone lineup; pricing segmented on purpose.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Several prices were read aloud from live pages and differ between speakers.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

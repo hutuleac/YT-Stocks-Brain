@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="take-two-gta">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -165,7 +174,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I don't play the game, but I play the stock.&#8221;<cite>— Chris Camillo</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Take-Two Interactive (TTWO)<span class="stance" style="background:#3f6b2e;">OWNS · High · GTA VI launch, Nov 2026</span></b><span>Owner of Rockstar; GTA VI launch is the catalyst. Millions in equity; considering a ~$1M options trade; goal of $1M+ profit.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">He traded Take-Two's GTA launches back in 1999 and has a position here; the Netflix-trailer comment sample and 27 minutes of gameplay are his own sentiment read, and he says gameplay depth is 'yet to be determined'.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He traded Take-Two's GTA launches back in 1999 and has a position here; the Netflix-trailer comment sample and 27 minutes of gameplay are his own sentiment read, and he says gameplay depth is 'yet to be determined'.</div></div>
     </div>
   </div>
 </section>
@@ -183,8 +192,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>DoorDash (DASH)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low · GTA launch window</span></b><span>Expected to see heavy GTA-night ordering.</span></div><div class="namechip"><b>Uber (UBER)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low · GTA launch window</span></b><span>Uber Eats probably helped too.</span></div><div class="namechip"><b>Barnes &amp; Noble<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Host's joke short: gaming displaces reading.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">He owns a restaurant group that would benefit from the GTA delivery special he describes.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>DoorDash (DASH)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low · GTA launch window</span></b><span>Expected to see heavy GTA-night ordering.</span></div><div class="namechip"><b>Uber (UBER)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low · GTA launch window</span></b><span>Uber Eats probably helped too.</span></div><div class="namechip"><b>Barnes &amp; Noble<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Host's joke short: gaming displaces reading.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He owns a restaurant group that would benefit from the GTA delivery special he describes.</div></div>
     </div>
   </div>
 </section>
@@ -202,8 +211,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;The Optimus program has been in shambles.&#8221;<cite>— Chris Camillo</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Optimus execution is the only thesis; behind schedule per his intel. Self-driving priced in.</span></div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#93711b;">UNCERTAIN · Low · 5-8 years for a home robot</span></b><span>Not excited; no position. Would get interested if a home-robot program emerged.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Optimus claims come from his own private intel, which he doesn't source; a Tesla fan view on Optimus progress would differ.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Optimus execution is the only thesis; behind schedule per his intel. Self-driving priced in.</span></div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#8a6918;">UNCERTAIN · Low · 5-8 years for a home robot</span></b><span>Not excited; no position. Would get interested if a home-robot program emerged.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Optimus claims come from his own private intel, which he doesn't source; a Tesla fan view on Optimus progress would differ.</div></div>
     </div>
   </div>
 </section>
@@ -222,26 +231,26 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · High · next few months</span></b><span>Exited weekly calls, kept smaller levered stake, adding on dips, big relever planned.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">He is personally long and levered; he says he'll lighten if the news turns structural.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He is personally long and levered; he says he'll lighten if the news turns structural.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="vibes-market">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">MARKET STRUCTURE TAKE</span><span class="ttag">finance</span><span class="ttag">consumer</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">The vibes market: GoPro, Markiplier and why being right early may not pay</h2>
+  <h2 style="border-left:4px solid #8a6918;">The vibes market: GoPro, Markiplier and why being right early may not pay</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Camillo argues today's retail flow trades on narrative, not benchmarks, which breaks the usual 'do the work, get paid' loop.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Hosts argued GTA hype is already priced to infinity; Camillo counters that 'baked in' is never quantified (30M? 40M? 50M units? what year-1 ARPU?).</li><li><span class="dot" style="background:#93711b;"></span>In 1999-2000 traders had structural unit and beat/miss benchmarks; now many buyers and shorts of Take-Two don't know the sell-side unit forecasts.</li><li><span class="dot" style="background:#93711b;"></span>GoPro: 'just vibes'. He bought ~<b>$40K</b> to hedge FOMO and sold for roughly a slight profit.</li><li><span class="dot" style="background:#93711b;"></span>Markiplier disclosed an <b>8.5%</b> GoPro stake when its market cap was ~$60M (roughly $5-8M invested), and it reportedly grew to ~$20M; Camillo reads it as a publicity play.</li><li><span class="dot" style="background:#93711b;"></span>Build-A-Bear: a huge pandemic-era trade for him; he wanted to merge it with collectibles, Crocs-style collabs and limited releases, but didn't want the CEO job again.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Hosts argued GTA hype is already priced to infinity; Camillo counters that 'baked in' is never quantified (30M? 40M? 50M units? what year-1 ARPU?).</li><li><span class="dot" style="background:#8a6918;"></span>In 1999-2000 traders had structural unit and beat/miss benchmarks; now many buyers and shorts of Take-Two don't know the sell-side unit forecasts.</li><li><span class="dot" style="background:#8a6918;"></span>GoPro: 'just vibes'. He bought ~<b>$40K</b> to hedge FOMO and sold for roughly a slight profit.</li><li><span class="dot" style="background:#8a6918;"></span>Markiplier disclosed an <b>8.5%</b> GoPro stake when its market cap was ~$60M (roughly $5-8M invested), and it reportedly grew to ~$20M; Camillo reads it as a publicity play.</li><li><span class="dot" style="background:#8a6918;"></span>Build-A-Bear: a huge pandemic-era trade for him; he wanted to merge it with collectibles, Crocs-style collabs and limited releases, but didn't want the CEO job again.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;The market is dumber than it's ever been because everybody has a strong opinion, but so few people, less than ever, are actually willing to do the real work.&#8221;<cite>— Chris Camillo</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>GoPro (GPRO)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Small ~$40K FOMO trade, sold; meme-style run led by Markiplier's 8.5% stake.</span></div><div class="namechip"><b>Build-A-Bear (BBW)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Past pandemic trade; thinks one hit product moves it and it needs better collabs.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">His own Take-Two position benefits if the vibe-driven crowd catches up to his thesis; he concedes he's 'maybe totally wrong, but informed'.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;The market is dumber than it's ever been because everybody has a strong opinion, but so few people, less than ever, are actually willing to do the real work.&#8221;<cite>— Chris Camillo</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>GoPro (GPRO)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Small ~$40K FOMO trade, sold; meme-style run led by Markiplier's 8.5% stake.</span></div><div class="namechip"><b>Build-A-Bear (BBW)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Past pandemic trade; thinks one hit product moves it and it needs better collabs.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">His own Take-Two position benefits if the vibe-driven crowd catches up to his thesis; he concedes he's 'maybe totally wrong, but informed'.</div></div>
     </div>
   </div>
 </section>
@@ -265,6 +274,7 @@ html.dark .namechip .stance{color:#fff;}
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

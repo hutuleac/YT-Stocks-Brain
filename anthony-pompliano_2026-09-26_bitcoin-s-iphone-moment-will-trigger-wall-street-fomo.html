@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="bitcoin-fundamentals-breakout">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">Medium conviction</span>
@@ -164,8 +173,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;This is not a liquidity debasement trade. This is a fundamental trade.&#8221;<cite>— Jordi Visser</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · 2027</span></b><span>Broke out from the low $60s; $83-87K consolidation, +60% for the quarter; not a fundamentals-story name itself.</span></div><div class="namechip"><b>Solana (SOL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Trading at 121 and up 4% on the day, cited as money moving into the space.</span></div><div class="namechip"><b>Hyperliquid (HYPE)<span class="stance" style="background:#93711b;">WATCHING · Low</span></b><span>Cited for rising trading volume and growth; Jordi is 'doing the homework'.</span></div><div class="namechip"><b>Robinhood (HOOD)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Its chain is cited as a driver of developer interest.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Jordi runs 22V Research, sells token research and a 46-name index, and says he built the business on AI-crypto convergence; his read is also an opinion of a paid analyst.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · 2027</span></b><span>Broke out from the low $60s; $83-87K consolidation, +60% for the quarter; not a fundamentals-story name itself.</span></div><div class="namechip"><b>Solana (SOL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Trading at 121 and up 4% on the day, cited as money moving into the space.</span></div><div class="namechip"><b>Hyperliquid (HYPE)<span class="stance" style="background:#8a6918;">WATCHING · Low</span></b><span>Cited for rising trading volume and growth; Jordi is 'doing the homework'.</span></div><div class="namechip"><b>Robinhood (HOOD)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Its chain is cited as a driver of developer interest.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Jordi runs 22V Research, sells token research and a 46-name index, and says he built the business on AI-crypto convergence; his read is also an opinion of a paid analyst.</div></div>
     </div>
   </div>
 </section>
@@ -183,8 +192,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;You want to be long compute speed. You want to be long crypto speed. You want to be short everything that has friction.&#8221;<cite>— Jordi Visser</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>BlackRock (BLK)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Published an AI-and-crypto paper, put three funds on-chain; has the largest audience and trust.</span></div><div class="namechip"><b>Fidelity, Franklin Templeton (BEN)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Already involved in crypto alongside BlackRock.</span></div><div class="namechip"><b>Morgan Stanley (MS), Bank of America (BAC), Goldman Sachs (GS)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Only forced into crypto this year; no token research coverage.</span></div><div class="namechip"><b>Micron (MU)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>The trade many smart people missed last year; cited as the source of FOMO.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Jordi sells token research and an index (22V Research) and says managers are reaching out about his papers; Pompliano frames institutional readiness as his own read.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>BlackRock (BLK)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Published an AI-and-crypto paper, put three funds on-chain; has the largest audience and trust.</span></div><div class="namechip"><b>Fidelity, Franklin Templeton (BEN)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Already involved in crypto alongside BlackRock.</span></div><div class="namechip"><b>Morgan Stanley (MS), Bank of America (BAC), Goldman Sachs (GS)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Only forced into crypto this year; no token research coverage.</span></div><div class="namechip"><b>Micron (MU)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>The trade many smart people missed last year; cited as the source of FOMO.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Jordi sells token research and an index (22V Research) and says managers are reaching out about his papers; Pompliano frames institutional readiness as his own read.</div></div>
     </div>
   </div>
 </section>
@@ -203,7 +212,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;Agents don't pay vigs. Agents figure out how.&#8221;<cite>— Jordi Visser</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Visa (V), Mastercard (MA)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium · ~5 years</span></b><span>Middlemen that agents will route around; not going out of business but losing the fee in ~5 years.</span></div><div class="namechip"><b>Salesforce (CRM)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Down ~10% YTD vs S&amp;P +12%; used as the SaaS-underperformance example.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Jordi's semiconductor number is his own thematic portfolio; he is a public voice for the trade he describes.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Jordi's semiconductor number is his own thematic portfolio; he is a public voice for the trade he describes.</div></div>
     </div>
   </div>
 </section>
@@ -221,50 +230,51 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;The personal memory, the Jarvis, you know, from Iron Man, it exists now.&#8221;<cite>— Jordi Visser</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Muse agent, gapped up almost 15% Monday; benefit of the doubt on monetization.</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#93711b;">UNCERTAIN · Low</span></b><span>Reportedly blocked Muse; Jordi says silos won't hold.</span></div><div class="namechip"><b>Shopify (SHOP), Instacart (CART), PayPal (PYPL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Named as Muse deals this week.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Expected to rush its own consumer agent.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Jordi uses Muse daily and Pompliano uses Instinct; both are users of the products they praise. The Meta timeline is Jordi's inference from public posts.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Muse agent, gapped up almost 15% Monday; benefit of the doubt on monetization.</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#8a6918;">UNCERTAIN · Low</span></b><span>Reportedly blocked Muse; Jordi says silos won't hold.</span></div><div class="namechip"><b>Shopify (SHOP), Instacart (CART), PayPal (PYPL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Named as Muse deals this week.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Expected to rush its own consumer agent.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Jordi uses Muse daily and Pompliano uses Instinct; both are users of the products they praise. The Meta timeline is Jordi's inference from public posts.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="ai-breakthroughs-jobs">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">PARABOLIC PHASE, PER JORDI</span><span class="ttag">ai-infra</span><span class="ttag">career</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">AI breakthroughs, the 'we underestimated it' line, and the honest jobs message</h2>
+  <h2 style="border-left:4px solid #8a6918;">AI breakthroughs, the 'we underestimated it' line, and the honest jobs message</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Jordi says models reached the steep part of the curve, so it's no time to be bearish — and no time to lie about jobs in either direction.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Situational Awareness, page 71: intelligence goes parabolic, like a child who then outgrows you; he says 'recursive self-improvement' is here and every month brings advances.</li><li><span class="dot" style="background:#93711b;"></span>Noam Brown (OpenAI) on Dwarkesh: 'we underestimated the capabilities of AI — and we won't again,' which Jordi likens to parents underestimating a child; he sees the humans, not rogue AI, as the error in the Hugging Face incident.</li><li><span class="dot" style="background:#93711b;"></span>Breakthroughs: work on Navier-Stokes and Anthropic's CRISPR announcement; half of X biologists call it IPO hype, but Jordi weights a renowned MIT CRISPR figure (featured in The Code Breaker) who called it a breakthrough.</li><li><span class="dot" style="background:#93711b;"></span>Benchmark anecdote: on a driving simulation Jordi says one OpenAI model scored <b>100%</b> and Fable 45% (garbled names), pointing to humanoids and self-driving as the next compute sink.</li><li><span class="dot" style="background:#93711b;"></span>Jobs: 'everyone will lose their jobs' and 'nobody will lose their job' are both dishonest; older people near retirement can relax, but their kids must use AI.</li><li><span class="dot" style="background:#93711b;"></span>Work: 'work' and 'job' are bad words to Jordi; he sees an age of entrepreneurship and says the wealthiest turn money into money, so learn AI, markets and crypto.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Situational Awareness, page 71: intelligence goes parabolic, like a child who then outgrows you; he says 'recursive self-improvement' is here and every month brings advances.</li><li><span class="dot" style="background:#8a6918;"></span>Noam Brown (OpenAI) on Dwarkesh: 'we underestimated the capabilities of AI — and we won't again,' which Jordi likens to parents underestimating a child; he sees the humans, not rogue AI, as the error in the Hugging Face incident.</li><li><span class="dot" style="background:#8a6918;"></span>Breakthroughs: work on Navier-Stokes and Anthropic's CRISPR announcement; half of X biologists call it IPO hype, but Jordi weights a renowned MIT CRISPR figure (featured in The Code Breaker) who called it a breakthrough.</li><li><span class="dot" style="background:#8a6918;"></span>Benchmark anecdote: on a driving simulation Jordi says one OpenAI model scored <b>100%</b> and Fable 45% (garbled names), pointing to humanoids and self-driving as the next compute sink.</li><li><span class="dot" style="background:#8a6918;"></span>Jobs: 'everyone will lose their jobs' and 'nobody will lose their job' are both dishonest; older people near retirement can relax, but their kids must use AI.</li><li><span class="dot" style="background:#8a6918;"></span>Work: 'work' and 'job' are bad words to Jordi; he sees an age of entrepreneurship and says the wealthiest turn money into money, so learn AI, markets and crypto.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;We underestimated the capabilities of AI.&#8221;<cite>— Noam Brown, as quoted by Jordi Visser</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;We underestimated the capabilities of AI.&#8221;<cite>— Noam Brown, as quoted by Jordi Visser</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Jordi describes his own AI-and-crypto business and content; the biologist split is his summary of X; the Noam Brown quote is relayed from a podcast.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Jordi describes his own AI-and-crypto business and content; the biologist split is his summary of X; the Noam Brown quote is relayed from a podcast.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="rates-breadth-oil">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">10Y UP ~100BP; OIL ~$100</span><span class="ttag">macro-rates</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Rates up, breadth breaking and oil at $100: why Jordi stays bullish</h2>
+  <h2 style="border-left:4px solid #8a6918;">Rates up, breadth breaking and oil at $100: why Jordi stays bullish</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Jordi acknowledges rising rates, weak breadth and oil, but says none of it breaks the case and calls bearish framing 'people who don't need to be bullish.'</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Breadth: the Mag 7 are near all-time highs while the Russell 2000 breaks down; the QQQ-over-IWM trade has worked since the iPhone, and Google Trends for 'stock market crash' hit <b>100%</b> last week.</li><li><span class="dot" style="background:#93711b;"></span>Oil: Jordi was in China in May 2008 with oil at <b>$155</b>; now around $100 with far higher household net worth and disposable income, so 'how can oil matter in the long term?' He calls 1970s-style and Smoot-Hawley tariff analogies stale.</li><li><span class="dot" style="background:#93711b;"></span>Closing message: 'we're not going to die,' the doomers are wrong, and using AI improves your life.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Breadth: the Mag 7 are near all-time highs while the Russell 2000 breaks down; the QQQ-over-IWM trade has worked since the iPhone, and Google Trends for 'stock market crash' hit <b>100%</b> last week.</li><li><span class="dot" style="background:#8a6918;"></span>Oil: Jordi was in China in May 2008 with oil at <b>$155</b>; now around $100 with far higher household net worth and disposable income, so 'how can oil matter in the long term?' He calls 1970s-style and Smoot-Hawley tariff analogies stale.</li><li><span class="dot" style="background:#8a6918;"></span>Closing message: 'we're not going to die,' the doomers are wrong, and using AI improves your life.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;We never need to print again.&#8221;<cite>— Jordi Visser</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;We never need to print again.&#8221;<cite>— Jordi Visser</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The household net-worth and debt figures are stated from memory (and slightly garbled in captions); Jordi frames bears as people not making money.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The household net-worth and debt figures are stated from memory (and slightly garbled in captions); Jordi frames bears as people not making money.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

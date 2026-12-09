@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -150,6 +158,7 @@ html.dark .namechip .stance{color:#fff;}
       <div class="card" style="margin-top:16px;"><ol class="snap"><li>Both job seekers and recruiters have weaponized AI, producing a mutual arms race — Jeremy Schifeling says the result is that purely mechanical, AI-driven mass-applying now converts at roughly <b>0%</b>, not 0.01%.</li><li>AI's real-world reliability gap matters: he cites that AI solves about <b>66%</b> of a given task well, leaving a third needing manual correction — and that programmers who felt they were saving 20-30 hours/week with AI were actually measured as 20-30 hours/week <i>slower</i> than expected.</li><li>A referral was worth <b>10x</b> a cold application in 2016; Jeremy now estimates it's worth roughly <b>20x</b> in 2026, because online applicant volume has exploded since.</li><li>Employers benefit too — referred hires are more likely to accept the offer, stay longer, and perform better — which is why some companies (Google, per Jeremy) pay bonuses up to <b>$25,000</b> for a strong referral, and some firms now only accept referred candidates.</li><li>The practical playbook: find shared affinity (alma mater, volunteer group, church, employer), get a warm introduction, then ask for <i>advice</i> rather than pitching yourself — a 'golden question' script does double duty as relationship-building and referral-generation.</li><li>AI is genuinely useful for two narrow jobs — checking your target role/fit and diagnosing resume/JD keyword gaps — but crosses a line the moment it invents accomplishments you didn't actually do.</li><li>Core recommendation: shrink your applicant list and raise your per-application acceptance rate (aim for 1-<b>10%</b>) instead of maximizing volume — quality over quantity, like a diversified portfolio instead of one big bet.</li></ol></div>
     </section>
 
+    
     
 <section class="theme" id="ai-arms-race">
   <div class="theme-badgerow">
@@ -229,17 +238,17 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="where-ai-helps-and-hurts">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Mixed verdict</span>
+    <span class="badge" style="background:#8a6918;">Mixed verdict</span>
     <span class="theme-status">CONTESTED — useful for two jobs, risky beyond them</span><span class="ttag">career</span><span class="ttag">dev-workflow</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Where AI genuinely helps a job search — and exactly where it crosses the line</h2>
+  <h2 style="border-left:4px solid #8a6918;">Where AI genuinely helps a job search — and exactly where it crosses the line</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">AI is a legitimately good fit-checker and gap-analyzer, but the moment it starts inventing your accomplishments, it becomes a liability you'll have to answer for in the interview.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Good use #1 — career-fit check: feed AI your strengths and passions and ask it to recommend roles, similar to the Japanese concept of <i>ikigai</i>; because AI has training data on nearly every job that's ever existed, it might surface a better fit (e.g. a healthcare BI role) than the obvious path (e.g. data scientist).</li><li><span class="dot" style="background:#93711b;"></span>Good use #2 — gap analysis: paste a job description and your resume into ChatGPT/Claude/Perplexity and ask what important keywords are missing — this is exactly what an ATS is doing anyway, so it's a legitimate way to reverse-engineer it.</li><li><span class="dot" style="background:#93711b;"></span>The line gets crossed when someone says "acknowledge all the skills in my experience section and apply right away" — that produces a fabricated accomplishment story that falls apart the moment a future boss asks about it in person.</li><li><span class="dot" style="background:#93711b;"></span>On AI tutoring: tools with a Socratic/learning mode (present in Gemini, GPT, and likely Claude) can guide rather than hand over answers, but Jeremy compares using it well to Odysseus tying himself to the mast — you have to deliberately resist the pull toward instant answers to get real learning value.</li><li><span class="dot" style="background:#93711b;"></span>His mental model for over-trusting fluent AI output: AI is like a sophisticated British accent — precise, assertive, sounds 20 IQ points smarter — while still making intern-level mistakes underneath.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Good use #1 — career-fit check: feed AI your strengths and passions and ask it to recommend roles, similar to the Japanese concept of <i>ikigai</i>; because AI has training data on nearly every job that's ever existed, it might surface a better fit (e.g. a healthcare BI role) than the obvious path (e.g. data scientist).</li><li><span class="dot" style="background:#8a6918;"></span>Good use #2 — gap analysis: paste a job description and your resume into ChatGPT/Claude/Perplexity and ask what important keywords are missing — this is exactly what an ATS is doing anyway, so it's a legitimate way to reverse-engineer it.</li><li><span class="dot" style="background:#8a6918;"></span>The line gets crossed when someone says "acknowledge all the skills in my experience section and apply right away" — that produces a fabricated accomplishment story that falls apart the moment a future boss asks about it in person.</li><li><span class="dot" style="background:#8a6918;"></span>On AI tutoring: tools with a Socratic/learning mode (present in Gemini, GPT, and likely Claude) can guide rather than hand over answers, but Jeremy compares using it well to Odysseus tying himself to the mast — you have to deliberately resist the pull toward instant answers to get real learning value.</li><li><span class="dot" style="background:#8a6918;"></span>His mental model for over-trusting fluent AI output: AI is like a sophisticated British accent — precise, assertive, sounds 20 IQ points smarter — while still making intern-level mistakes underneath.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I think AI is similar to a British accent... despite that sophisticated accent, he makes mistakes at an intern level.&#8221;<cite>— Jeremy Schifeling</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I think AI is similar to a British accent... despite that sophisticated accent, he makes mistakes at an intern level.&#8221;<cite>— Jeremy Schifeling</cite></div>
       
       
     </div>
@@ -265,6 +274,7 @@ html.dark .namechip .stance{color:#fff;}
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

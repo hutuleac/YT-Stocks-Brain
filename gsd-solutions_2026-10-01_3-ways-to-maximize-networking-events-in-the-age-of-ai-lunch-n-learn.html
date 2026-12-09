@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="networking-rules">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">Recommendation</span>
@@ -165,7 +174,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Relationship building is one of the skills that is not going anywhere. It doesn't matter how many AIs are in the middle. It's humans at the two ends of that.&#8221;<cite>— Georgian Gaton</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">She admits follow-up is her weak spot and is building a follow-up system that she teases but doesn't show in this episode.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">She admits follow-up is her weak spot and is building a follow-up system that she teases but doesn't show in this episode.</div></div>
     </div>
   </div>
 </section>
@@ -184,26 +193,26 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">All results are the host's personal experience; she is a repeat user of these tools and gives no outcome numbers beyond conversations per week.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">All results are the host's personal experience; she is a repeat user of these tools and gives no outcome numbers beyond conversations per week.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="muse-business-cards">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Recommendation</span>
+    <span class="badge" style="background:#8a6918;">Recommendation</span>
     <span class="theme-status">TESTED ON FOUR CARDS</span><span class="ttag">dev-workflow</span><span class="ttag">career</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Muse turns a photo of a business card into a spreadsheet row and a drafted follow-up</h2>
+  <h2 style="border-left:4px solid #8a6918;">Muse turns a photo of a business card into a spreadsheet row and a drafted follow-up</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">She sends business-card photos to Meta's Muse, which logs each contact and drafts the follow-up email for her to approve.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Her old process: type cards into a spreadsheet and email each person by hand; then mail merge with custom notes (an hour down to about five minutes); then a VA entering the scanned cards.</li><li><span class="dot" style="background:#93711b;"></span>The goal: as soon as she takes the picture the card is in the sheet and the follow-up is drafted, so she only reviews and says send.</li><li><span class="dot" style="background:#93711b;"></span>She tried a Claude-based build first and found it cumbersome, so she connected her calendar, email and a spreadsheet to Muse instead and it set everything up.</li><li><span class="dot" style="background:#93711b;"></span>Test: she sent four separate images and it worked; next she'll try one photo with about 10 cards at once.</li><li><span class="dot" style="background:#93711b;"></span>She calls Muse (Meta's new AI personal assistant) Jarvis-like and the best she's used at actually getting things done.</li><li><span class="dot" style="background:#93711b;"></span>Next idea: have the AI scan Luma and pick the best events for her goals each week; she thinks someone already has that workflow.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Her old process: type cards into a spreadsheet and email each person by hand; then mail merge with custom notes (an hour down to about five minutes); then a VA entering the scanned cards.</li><li><span class="dot" style="background:#8a6918;"></span>The goal: as soon as she takes the picture the card is in the sheet and the follow-up is drafted, so she only reviews and says send.</li><li><span class="dot" style="background:#8a6918;"></span>She tried a Claude-based build first and found it cumbersome, so she connected her calendar, email and a spreadsheet to Muse instead and it set everything up.</li><li><span class="dot" style="background:#8a6918;"></span>Test: she sent four separate images and it worked; next she'll try one photo with about 10 cards at once.</li><li><span class="dot" style="background:#8a6918;"></span>She calls Muse (Meta's new AI personal assistant) Jarvis-like and the best she's used at actually getting things done.</li><li><span class="dot" style="background:#8a6918;"></span>Next idea: have the AI scan Luma and pick the best events for her goals each week; she thinks someone already has that workflow.</li></ul>
     </div>
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Only four cards tested so far; the host connected her real email and calendar, and the Claude-versus-Muse comparison is told in a separate video she links.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Only four cards tested so far; the host connected her real email and calendar, and the Claude-versus-Muse comparison is told in a separate video she links.</div></div>
     </div>
   </div>
 </section>
@@ -227,6 +236,7 @@ html.dark .namechip .stance{color:#fff;}
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

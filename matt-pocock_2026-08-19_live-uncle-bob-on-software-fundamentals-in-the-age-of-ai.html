@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="steering-vs-deterministic-checks">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Structural critique</span>
+    <span class="badge" style="background:#8a6918;">Structural critique</span>
     <span class="theme-status">PRACTICE SHIFT, DEC 2025-AUG 2026</span><span class="ttag">dev-workflow</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Prompt-based "steering" documents don't hold — deterministic tools in an enforced loop do</h2>
+  <h2 style="border-left:4px solid #8a6918;">Prompt-based "steering" documents don't hold — deterministic tools in an enforced loop do</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Martin's first instinct was to write Claude.md-style instruction documents ("here's how you do TDD, here's what clean code looks like"); he found models treat that content as soft guidance that decays with context length, not as rules.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>His early prompts grew into 5-10 page documents describing TDD and clean-code rules; he says models treat those rules "in the Pirates of the Caribbean sense... more like guidelines."</li><li><span class="dot" style="background:#93711b;"></span>Root cause per his own research: 'lost in the middle' — content at the very start and very end of a context window keeps priority, content in the middle gets effectively ignored as the window grows, no matter how important it was when written.</li><li><span class="dot" style="background:#93711b;"></span>Practical implication he draws: trim the initial prompt to its absolute minimum so it stays in the high-priority zone, then enforce everything else with deterministic tools that run after the fact and don't live in the context window at all.</li><li><span class="dot" style="background:#93711b;"></span>Deterministic tools scale where prompted rules don't: you can "layer them up and up" without them competing for context-window priority the way instructions do.</li><li><span class="dot" style="background:#93711b;"></span>He flags the open question honestly: there is a point where enough automated checks slow the agent down below human speed and "you've lost the game" — he hasn't found that ceiling yet, but currently gets roughly a 2-4x productivity margin over an unconstrained agent.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>His early prompts grew into 5-10 page documents describing TDD and clean-code rules; he says models treat those rules "in the Pirates of the Caribbean sense... more like guidelines."</li><li><span class="dot" style="background:#8a6918;"></span>Root cause per his own research: 'lost in the middle' — content at the very start and very end of a context window keeps priority, content in the middle gets effectively ignored as the window grows, no matter how important it was when written.</li><li><span class="dot" style="background:#8a6918;"></span>Practical implication he draws: trim the initial prompt to its absolute minimum so it stays in the high-priority zone, then enforce everything else with deterministic tools that run after the fact and don't live in the context window at all.</li><li><span class="dot" style="background:#8a6918;"></span>Deterministic tools scale where prompted rules don't: you can "layer them up and up" without them competing for context-window priority the way instructions do.</li><li><span class="dot" style="background:#8a6918;"></span>He flags the open question honestly: there is a point where enough automated checks slow the agent down below human speed and "you've lost the game" — he hasn't found that ceiling yet, but currently gets roughly a 2-4x productivity margin over an unconstrained agent.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;They definitely will soften... they treat those rules in the Pirates of the Caribbean sense. They're more like guidelines.&#8221;<cite>— Robert C. Martin</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;They definitely will soften... they treat those rules in the Pirates of the Caribbean sense. They're more like guidelines.&#8221;<cite>— Robert C. Martin</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Martin frames this as his own limited research into model behavior, not a formal study — the 'lost in the middle' mechanism is presented as his working explanation, not a cited paper.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Martin frames this as his own limited research into model behavior, not a formal study — the 'lost in the middle' mechanism is presented as his working explanation, not a cited paper.</div></div>
     </div>
   </div>
 </section>
@@ -184,7 +193,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;These things are fast, and they are, and if I can constrain them to do a good job, then I am not going to impose my slowness upon them.&#8221;<cite>— Robert C. Martin</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The crap-score threshold of 6 (vs. 4 for humans) is Martin's own experimental guess, arrived at partly by debating the number with agents themselves — which he explicitly says not to trust as a source of truth.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The crap-score threshold of 6 (vs. 4 for humans) is Martin's own experimental guess, arrived at partly by debating the number with agents themselves — which he explicitly says not to trust as a source of truth.</div></div>
     </div>
   </div>
 </section>
@@ -203,26 +212,26 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;It's going to mutate it and it's going to have 100% coverage... it's going to do that work, which takes a good long time.&#8221;<cite>— Robert C. Martin, describing the hardener stage</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Martin distinguishes this from large swarms of many differently-"personified" agents (his phrase: agents with their own email accounts) which Pocock says he's skeptical of — this is a narrow, sequential specialization, not a large autonomous org of agents.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Martin distinguishes this from large swarms of many differently-"personified" agents (his phrase: agents with their own email accounts) which Pocock says he's skeptical of — this is a narrow, sequential specialization, not a large autonomous org of agents.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="context-trajectory">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Structural critique</span>
+    <span class="badge" style="background:#8a6918;">Structural critique</span>
     <span class="theme-status">OBSERVED PATTERN, NOT A CITED STUDY</span><span class="ttag">dev-workflow</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">A context window develops a "trajectory" that contaminates everything after it — the only fix is a clean context</h2>
+  <h2 style="border-left:4px solid #8a6918;">A context window develops a "trajectory" that contaminates everything after it — the only fix is a clean context</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Pocock introduces the term "trajectory": once a session is steered a certain way (e.g., told to test via the UI), every subsequent instruction in that same context window gets pulled toward that same direction regardless of what's actually asked next.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Martin agrees and offers an analogy: a person having a calm chat with a model about brewing coffee, interrupted by someone else's unrelated remark about a soap opera getting pulled into context — from that point on, the model can't fully separate the two threads and coffee answers start drifting toward the soap-opera content.</li><li><span class="dot" style="background:#93711b;"></span>Framed as a specific driver of agent hallucination and misalignment distinct from factual hallucination: the model isn't inventing false facts, it's failing to keep threads in the same context window separated.</li><li><span class="dot" style="background:#93711b;"></span>Practical consequence for the pipeline design above: narrow, short-lived, single-purpose agents keep trajectory clean by construction, because each one only ever sees content relevant to its one job before it's discarded.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Martin agrees and offers an analogy: a person having a calm chat with a model about brewing coffee, interrupted by someone else's unrelated remark about a soap opera getting pulled into context — from that point on, the model can't fully separate the two threads and coffee answers start drifting toward the soap-opera content.</li><li><span class="dot" style="background:#8a6918;"></span>Framed as a specific driver of agent hallucination and misalignment distinct from factual hallucination: the model isn't inventing false facts, it's failing to keep threads in the same context window separated.</li><li><span class="dot" style="background:#8a6918;"></span>Practical consequence for the pipeline design above: narrow, short-lived, single-purpose agents keep trajectory clean by construction, because each one only ever sees content relevant to its one job before it's discarded.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;As long as you can keep the direction of the model unconfused... it's not going to have these crazy hallucinations that people often deal with.&#8221;<cite>— Robert C. Martin</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;As long as you can keep the direction of the model unconfused... it's not going to have these crazy hallucinations that people often deal with.&#8221;<cite>— Robert C. Martin</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">This is offered as a well-known effect Martin has personally observed with models and non-programmers alike, not as a named, citable research result.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">This is offered as a well-known effect Martin has personally observed with models and non-programmers alike, not as a named, citable research result.</div></div>
     </div>
   </div>
 </section>
@@ -248,42 +257,43 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="which-disciplines-transfer-to-agents">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Structural critique</span>
+    <span class="badge" style="background:#8a6918;">Structural critique</span>
     <span class="theme-status">REVISED PRINCIPLE FROM CLEAN CODE ERA</span><span class="ttag">dev-workflow</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Human process disciplines don't automatically transfer to agents — even when the underlying value does</h2>
+  <h2 style="border-left:4px solid #8a6918;">Human process disciplines don't automatically transfer to agents — even when the underlying value does</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Asked what he'd revise from Clean Code for the agent era, Martin draws a sharp line between values (which still apply) and disciplines/behaviors (which were designed around specifically human limitations and shouldn't be force-fit onto agents).</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Strict red-green-refactor test-driven development (write one line of test, one line of code, alternating) is, in his words, a discipline built for human short-term memory limits — he no longer enforces it on agents. Left unconstrained, his agents naturally fall back to writing a whole function then its test (the style he associates with Ousterhout), and he now lets them.</li><li><span class="dot" style="background:#93711b;"></span>General framing he lands on: "it is probably a mistake to impose a human discipline on an agent — it is not a mistake to impose human values on the agent." Values like low complexity and test coverage still apply; the specific human workflow used to get there (strict TDD cadence) does not need to.</li><li><span class="dot" style="background:#93711b;"></span>He also rejects heavy upfront spec-driven development for agents, drawing a direct parallel to 1970s waterfall and the Agile movement's reaction to it: extensive upfront specs sound safe but always fall apart once the agent runs into reality, forcing a stop-rewrite-restart cycle. His own attempt at this the same week as the interview was, in his words, "always a disaster."</li><li><span class="dot" style="background:#93711b;"></span>His alternative is Agile-style iteration: run a story or two, review the resulting architecture, manually intervene if needed, run more stories, repeat — with the expectation that a manual organizing/review step at the end may never fully disappear.</li><li><span class="dot" style="background:#93711b;"></span>Cost-of-change analogy: if changing a house cost a flat <b>$1</b>-5 regardless of when in construction the change happened, no one would pay an architect to front-load a perfect plan — they'd iterate live with the contractor. He argues agentic coding has pushed the cost of software change close enough to zero that the same logic applies, undercutting the case for upfront planning.</li><li><span class="dot" style="background:#93711b;"></span>On "spec-driven development" as a label, Pocock pushes back that its definition is so loose it can describe anything from a one-line Slack request to a full requirements doc; Martin's distinguishing test is whether the specification is persisted and returned to — his own specs are ephemeral by design and get discarded once implemented, with the finished code (plus his open-sourced tools like the CRAP checker and mutation tester) standing in as "the" specification for others to adapt rather than copy directly.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Strict red-green-refactor test-driven development (write one line of test, one line of code, alternating) is, in his words, a discipline built for human short-term memory limits — he no longer enforces it on agents. Left unconstrained, his agents naturally fall back to writing a whole function then its test (the style he associates with Ousterhout), and he now lets them.</li><li><span class="dot" style="background:#8a6918;"></span>General framing he lands on: "it is probably a mistake to impose a human discipline on an agent — it is not a mistake to impose human values on the agent." Values like low complexity and test coverage still apply; the specific human workflow used to get there (strict TDD cadence) does not need to.</li><li><span class="dot" style="background:#8a6918;"></span>He also rejects heavy upfront spec-driven development for agents, drawing a direct parallel to 1970s waterfall and the Agile movement's reaction to it: extensive upfront specs sound safe but always fall apart once the agent runs into reality, forcing a stop-rewrite-restart cycle. His own attempt at this the same week as the interview was, in his words, "always a disaster."</li><li><span class="dot" style="background:#8a6918;"></span>His alternative is Agile-style iteration: run a story or two, review the resulting architecture, manually intervene if needed, run more stories, repeat — with the expectation that a manual organizing/review step at the end may never fully disappear.</li><li><span class="dot" style="background:#8a6918;"></span>Cost-of-change analogy: if changing a house cost a flat <b>$1</b>-5 regardless of when in construction the change happened, no one would pay an architect to front-load a perfect plan — they'd iterate live with the contractor. He argues agentic coding has pushed the cost of software change close enough to zero that the same logic applies, undercutting the case for upfront planning.</li><li><span class="dot" style="background:#8a6918;"></span>On "spec-driven development" as a label, Pocock pushes back that its definition is so loose it can describe anything from a one-line Slack request to a full requirements doc; Martin's distinguishing test is whether the specification is persisted and returned to — his own specs are ephemeral by design and get discarded once implemented, with the finished code (plus his open-sourced tools like the CRAP checker and mutation tester) standing in as "the" specification for others to adapt rather than copy directly.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;It is probably a mistake to impose a human discipline on an agent. It is not a mistake to impose human values on the agent.&#8221;<cite>— Robert C. Martin</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;It is probably a mistake to impose a human discipline on an agent. It is not a mistake to impose human values on the agent.&#8221;<cite>— Robert C. Martin</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Martin explicitly caveats his own long-standing waterfall prediction as one he expects to eventually lose: "that's a prediction I'll probably lose, but still."</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Martin explicitly caveats his own long-standing waterfall prediction as one he expects to eventually lose: "that's a prediction I'll probably lose, but still."</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="learning-strategic-programming">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Structural critique</span>
+    <span class="badge" style="background:#8a6918;">Structural critique</span>
     <span class="theme-status">OPEN QUESTION, NO SETTLED ANSWER OFFERED</span><span class="ttag">dev-workflow</span><span class="ttag">career</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">AI has eaten tactical programming — Martin's tentative path for juniors to still learn strategic programming</h2>
+  <h2 style="border-left:4px solid #8a6918;">AI has eaten tactical programming — Martin's tentative path for juniors to still learn strategic programming</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Using Ousterhout's tactical (ground-level, executing) vs. strategic (directing) programming framing, Pocock asks how newcomers learn strategic skill when agents now do most tactical work; Martin admits he doesn't have a confident answer but sketches a path.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Step 1: a new programmer should still spend real time (he estimates roughly a year, loosely) writing code by hand, specifically so they understand what the agents they'll later direct are actually dealing with.</li><li><span class="dot" style="background:#93711b;"></span>Step 2: when hired into an agent-heavy team, a junior should be treated by the lead engineer the same way an agent is treated — given the same tasks and subjected to the same deterministic tools/checks agents face — and should expect to spend several months "horribly unproductive" while absorbing judgment.</li><li><span class="dot" style="background:#93711b;"></span>Draws a direct parallel to his own decade-old advice that developers who only ever write high-level languages should spend a weekend writing assembly, purely to remove the feeling that lower layers are unexplainable magic; he extends this into a full stack a learner should pass through: binary, assembly, a language like C, a higher-level language like Python, then agent-directed/deterministic-tool work, and only then strategic agent direction under supervision.</li><li><span class="dot" style="background:#93711b;"></span>On how to recognize agent "struggle" (the signal that told him something was wrong back in December): he says he recognized it from having personally been through the same struggle as a programmer — the risk is a true novice won't recognize the pattern the first time they see it.</li><li><span class="dot" style="background:#93711b;"></span>His reading recommendation for developing the strategic "feel": older, now-unfashionable books, naming Tom DeMarco and Ed Yourdon's work and The Pragmatic Programmer by name, while noting some of their specific advice will be dated (many were written in the 1970s-80s) even though the underlying lessons hold.</li><li><span class="dot" style="background:#93711b;"></span>He frames the accelerated agent feedback loop as an upside for learning speed specifically: because agent cycles are so much faster than the old months-long feedback loop on a bad architectural decision, junior engineers today can, in principle, see the consequences of their own mistakes far sooner than developers historically could.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Step 1: a new programmer should still spend real time (he estimates roughly a year, loosely) writing code by hand, specifically so they understand what the agents they'll later direct are actually dealing with.</li><li><span class="dot" style="background:#8a6918;"></span>Step 2: when hired into an agent-heavy team, a junior should be treated by the lead engineer the same way an agent is treated — given the same tasks and subjected to the same deterministic tools/checks agents face — and should expect to spend several months "horribly unproductive" while absorbing judgment.</li><li><span class="dot" style="background:#8a6918;"></span>Draws a direct parallel to his own decade-old advice that developers who only ever write high-level languages should spend a weekend writing assembly, purely to remove the feeling that lower layers are unexplainable magic; he extends this into a full stack a learner should pass through: binary, assembly, a language like C, a higher-level language like Python, then agent-directed/deterministic-tool work, and only then strategic agent direction under supervision.</li><li><span class="dot" style="background:#8a6918;"></span>On how to recognize agent "struggle" (the signal that told him something was wrong back in December): he says he recognized it from having personally been through the same struggle as a programmer — the risk is a true novice won't recognize the pattern the first time they see it.</li><li><span class="dot" style="background:#8a6918;"></span>His reading recommendation for developing the strategic "feel": older, now-unfashionable books, naming Tom DeMarco and Ed Yourdon's work and The Pragmatic Programmer by name, while noting some of their specific advice will be dated (many were written in the 1970s-80s) even though the underlying lessons hold.</li><li><span class="dot" style="background:#8a6918;"></span>He frames the accelerated agent feedback loop as an upside for learning speed specifically: because agent cycles are so much faster than the old months-long feedback loop on a bad architectural decision, junior engineers today can, in principle, see the consequences of their own mistakes far sooner than developers historically could.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;You should spend several months in that state being horribly unproductive but learning a hell of a lot. And by the time you've gone through that gauntlet, maybe you can be trusted to run an agent of your own.&#8221;<cite>— Robert C. Martin</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;You should spend several months in that state being horribly unproductive but learning a hell of a lot. And by the time you've gone through that gauntlet, maybe you can be trusted to run an agent of your own.&#8221;<cite>— Robert C. Martin</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Martin repeatedly flags this section as speculative ("I don't have perfect answers to it because I really don't know") rather than a settled prescription.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Martin repeatedly flags this section as speculative ("I don't have perfect answers to it because I really don't know") rather than a settled prescription.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

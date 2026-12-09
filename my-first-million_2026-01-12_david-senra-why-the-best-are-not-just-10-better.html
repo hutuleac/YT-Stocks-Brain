@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,19 +159,20 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="obsession-over-balance">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Personal story</span>
+    <span class="badge" style="background:#8a6918;">Personal story</span>
     <span class="theme-status">SENRA'S CHOICE, STATED AS CURRENT</span><span class="ttag">mindset</span><span class="ttag">career</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">The best aren't 10% better, so he chooses obsession over balance</h2>
+  <h2 style="border-left:4px solid #8a6918;">The best aren't 10% better, so he chooses obsession over balance</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Senra says he wants to be the best in the world at a narrowly defined thing and no longer pretends to want balance.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Eliud Kipchoge analogy from the host: the world-class athlete looks like a gazelle next to an average person; the best are <b>10, 100 or 1,000 times</b> better than pretty good, which is hard to grasp.</li><li><span class="dot" style="background:#93711b;"></span>He's now past 400 biographies (407 by his count) after almost 10 years of Founders: "hundreds of thousands of pages", so 10,000 hours is long behind him and of course he's changed.</li><li><span class="dot" style="background:#93711b;"></span>Counterexample: Ed Thorp (episode 222), a genius who lived a balanced life: card counting and <i>Beat the Dealer</i>, the first quantitative hedge fund, an early Berkshire investor, a wearable computer with Claude Shannon. He lifted weights because every gym hour is one less day in hospital at 80 or 90, and stopped trading time for money once he had enough.</li><li><span class="dot" style="background:#93711b;"></span>Senra read ~200 such books before admitting that, unlike Thorp, he is not balanced and doesn't want to be. He defines the goal narrowly and feels uncomfortable when not working toward a professional goal.</li><li><span class="dot" style="background:#93711b;"></span>Edwin Land's rule he quotes: anything worth doing is worth doing to excess. His 24 hours are podcasts, health and relationships, which is all he can do.</li><li><span class="dot" style="background:#93711b;"></span>Michael Dell at 19 had <b>$1,000 </b>and planned to compete with IBM, the first company to a $100B market cap; Senra says he too had "delusional self-confidence", and you have to be a little full of yourself to do anything special.</li><li><span class="dot" style="background:#93711b;"></span>On Tim Ferriss' show he let himself stop filtering; a young public-company founder later told him he'd been through the same thing.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Eliud Kipchoge analogy from the host: the world-class athlete looks like a gazelle next to an average person; the best are <b>10, 100 or 1,000 times</b> better than pretty good, which is hard to grasp.</li><li><span class="dot" style="background:#8a6918;"></span>He's now past 400 biographies (407 by his count) after almost 10 years of Founders: "hundreds of thousands of pages", so 10,000 hours is long behind him and of course he's changed.</li><li><span class="dot" style="background:#8a6918;"></span>Counterexample: Ed Thorp (episode 222), a genius who lived a balanced life: card counting and <i>Beat the Dealer</i>, the first quantitative hedge fund, an early Berkshire investor, a wearable computer with Claude Shannon. He lifted weights because every gym hour is one less day in hospital at 80 or 90, and stopped trading time for money once he had enough.</li><li><span class="dot" style="background:#8a6918;"></span>Senra read ~200 such books before admitting that, unlike Thorp, he is not balanced and doesn't want to be. He defines the goal narrowly and feels uncomfortable when not working toward a professional goal.</li><li><span class="dot" style="background:#8a6918;"></span>Edwin Land's rule he quotes: anything worth doing is worth doing to excess. His 24 hours are podcasts, health and relationships, which is all he can do.</li><li><span class="dot" style="background:#8a6918;"></span>Michael Dell at 19 had <b>$1,000 </b>and planned to compete with IBM, the first company to a $100B market cap; Senra says he too had "delusional self-confidence", and you have to be a little full of yourself to do anything special.</li><li><span class="dot" style="background:#8a6918;"></span>On Tim Ferriss' show he let himself stop filtering; a young public-company founder later told him he'd been through the same thing.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Mediocrity is invisible until passion shows up and exposes it.&#8221;<cite>— David Senra</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Mediocrity is invisible until passion shows up and exposes it.&#8221;<cite>— David Senra</cite></div>
       
       
     </div>
@@ -184,7 +193,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;the most important decision you make in your life is the people that you let around you&#8221;<cite>— David Senra</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Senra counts several of these people (Ek, Dell, Jacobs, Kushner) as friends and guests of his own show.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Senra counts several of these people (Ek, Dell, Jacobs, Kushner) as friends and guests of his own show.</div></div>
     </div>
   </div>
 </section>
@@ -203,24 +212,24 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;you go to sleep on a win, you wake up with a loss&#8221;<cite>— David Senra</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Felix Dennis' spending figures are Senra's retelling of Dennis' own book; Senra disputes that dying founders can read their own regrets.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Felix Dennis' spending figures are Senra's retelling of Dennis' own book; Senra disputes that dying founders can read their own regrets.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="pain-revenge-inner-critic">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Personal story</span>
+    <span class="badge" style="background:#8a6918;">Personal story</span>
     <span class="theme-status">SENRA REFLECTING ON WHAT DRIVES HIM</span><span class="ttag">mindset</span><span class="ttag">relationships</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Revenge for being born, a negative inner monologue, and learning as behavior change</h2>
+  <h2 style="border-left:4px solid #8a6918;">Revenge for being born, a negative inner monologue, and learning as behavior change</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">The engine that got him here was pain; he now says it no longer serves him.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Using <i>Tombstone</i>: a person with a "giant hole in their heart" wants revenge for being born. Senra says he wanted professional success to prove he was born in the wrong environment and wouldn't end up like those people.</li><li><span class="dot" style="background:#93711b;"></span>His self-criticism was overtly negative for years and drove him to find a craft; that is done, and Brad Jacobs' second book on reframing negative thoughts helped him see it was never a tool.</li><li><span class="dot" style="background:#93711b;"></span>The host brings <i>The Inner Game of Tennis</i>: Self 1 is the critic, Self 2 the body; practice, keep it simple and don't criticize yourself. The host says he builds businesses because he feels not good enough; Senra says his own drive isn't that.</li><li><span class="dot" style="background:#93711b;"></span>Robert Greene's <i>Human Nature</i>, per the host: assume most people won't change. Senra: "I'm not trying to be most people."</li><li><span class="dot" style="background:#93711b;"></span><i>Deliver Me from Nowhere</i> (Springsteen): pain fueled work ethic, then depression, because his childhood left him unable to keep stable relationships; he changed his behavior, so he learned.</li><li><span class="dot" style="background:#93711b;"></span>The lie Senra told himself, "I don't need anybody else", was a defense mechanism; he shares it publicly despite sometimes thinking he should shut up.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Using <i>Tombstone</i>: a person with a "giant hole in their heart" wants revenge for being born. Senra says he wanted professional success to prove he was born in the wrong environment and wouldn't end up like those people.</li><li><span class="dot" style="background:#8a6918;"></span>His self-criticism was overtly negative for years and drove him to find a craft; that is done, and Brad Jacobs' second book on reframing negative thoughts helped him see it was never a tool.</li><li><span class="dot" style="background:#8a6918;"></span>The host brings <i>The Inner Game of Tennis</i>: Self 1 is the critic, Self 2 the body; practice, keep it simple and don't criticize yourself. The host says he builds businesses because he feels not good enough; Senra says his own drive isn't that.</li><li><span class="dot" style="background:#8a6918;"></span>Robert Greene's <i>Human Nature</i>, per the host: assume most people won't change. Senra: "I'm not trying to be most people."</li><li><span class="dot" style="background:#8a6918;"></span><i>Deliver Me from Nowhere</i> (Springsteen): pain fueled work ethic, then depression, because his childhood left him unable to keep stable relationships; he changed his behavior, so he learned.</li><li><span class="dot" style="background:#8a6918;"></span>The lie Senra told himself, "I don't need anybody else", was a defense mechanism; he shares it publicly despite sometimes thinking he should shut up.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;learning is not memorizing information. Learning is changing your behavior.&#8221;<cite>— David Senra</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;learning is not memorizing information. Learning is changing your behavior.&#8221;<cite>— David Senra</cite></div>
       
       
     </div>
@@ -260,11 +269,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;I don't make media. I'm building relationships.&#8221;<cite>— David Senra</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Senra hosts Founders and a new video show, and his numbers are self-reported; a host mentions making money by promoting their own company on podcasts.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Senra hosts Founders and a new video show, and his numbers are self-reported; a host mentions making money by promoting their own company on podcasts.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

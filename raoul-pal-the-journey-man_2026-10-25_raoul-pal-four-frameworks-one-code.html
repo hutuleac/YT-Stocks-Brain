@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="everything-code">
   <div class="theme-badgerow">
     <span class="badge" style="background:#a23f22;">High conviction</span>
@@ -172,19 +181,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="track-record">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Track record</span>
+    <span class="badge" style="background:#8a6918;">Track record</span>
     <span class="theme-status">CALLS MEASURED FROM CALL TO BEST POINT</span><span class="ttag">macro-rates</span><span class="ttag">finance</span><span class="ttag">crypto</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">21 years of GMI calls, hits and misses, all traced back to liquidity and the dollar</h2>
+  <h2 style="border-left:4px solid #8a6918;">21 years of GMI calls, hits and misses, all traced back to liquidity and the dollar</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Every call shown is measured from call to its best point, and he includes the misses to rebut cherry-picking.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Aug 2007 "ignore the talk about containment" → short banks; KBW Bank Index fell <b>82%</b>.</li><li><span class="dot" style="background:#93711b;"></span>2009 was his worst year: "I overruled my own framework and went with emotions."</li><li><span class="dot" style="background:#93711b;"></span>2011 Europe blew up with no contagion because the printer stepped in — first real proof of debasement's power; the euro fell <b>35%</b> from 148.</li><li><span class="dot" style="background:#93711b;"></span>Sept 2011: moved <b>90%</b> of liquid net worth into dollars, switched GMI billing to dollars, built a house in the Cayman Islands; dollar index rose 54%.</li><li><span class="dot" style="background:#93711b;"></span>2015 short oil (WTI −45%) as the dollar exploded on QE removal; March 2020 called $42 → $20 and "could literally go to zero" — WTI settled at <b>−$37.63</b> on April 20.</li><li><span class="dot" style="background:#93711b;"></span>Early 2018 bond-bull call against consensus (yields fail around 3-<b>3.2%</b>); long-dated Treasuries rose 44%.</li><li><span class="dot" style="background:#93711b;"></span>Oct 2024 "next 12 months likely to be wild" banana-zone call <b>failed</b>: shutdown cut US liquidity, the Iran war lifted rates and the dollar, pushing crypto into a mid-cycle bear — he calls it a hiatus.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Aug 2007 "ignore the talk about containment" → short banks; KBW Bank Index fell <b>82%</b>.</li><li><span class="dot" style="background:#8a6918;"></span>2009 was his worst year: "I overruled my own framework and went with emotions."</li><li><span class="dot" style="background:#8a6918;"></span>2011 Europe blew up with no contagion because the printer stepped in — first real proof of debasement's power; the euro fell <b>35%</b> from 148.</li><li><span class="dot" style="background:#8a6918;"></span>Sept 2011: moved <b>90%</b> of liquid net worth into dollars, switched GMI billing to dollars, built a house in the Cayman Islands; dollar index rose 54%.</li><li><span class="dot" style="background:#8a6918;"></span>2015 short oil (WTI −45%) as the dollar exploded on QE removal; March 2020 called $42 → $20 and "could literally go to zero" — WTI settled at <b>−$37.63</b> on April 20.</li><li><span class="dot" style="background:#8a6918;"></span>Early 2018 bond-bull call against consensus (yields fail around 3-<b>3.2%</b>); long-dated Treasuries rose 44%.</li><li><span class="dot" style="background:#8a6918;"></span>Oct 2024 "next 12 months likely to be wild" banana-zone call <b>failed</b>: shutdown cut US liquidity, the Iran war lifted rates and the dollar, pushing crypto into a mid-cycle bear — he calls it a hiatus.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Just because I've been very, very right recently, doesn't mean I can't be spectacularly wrong.&#8221;<cite>— Raoul Pal (April 2020)</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Just because I've been very, very right recently, doesn't mean I can't be spectacularly wrong.&#8221;<cite>— Raoul Pal (April 2020)</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Every return is measured to the best point after the call, not to an exit, so the figures are the ceiling of each trade. He runs paid research (GMI, Real Vision), which this track record markets.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Every return is measured to the best point after the call, not to an exit, so the figures are the ceiling of each trade. He runs paid research (GMI, Real Vision), which this track record markets.</div></div>
     </div>
   </div>
 </section>
@@ -203,7 +212,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Exponentials don't feel like growth. They feel like instability.&#8221;<cite>— Raoul Pal</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Nov 2013 call at ~$200 ("worth zero or a truly outstanding amount") +456%; Jan 2020 call +720%; priced on Metcalfe's law</span></div><div class="namechip"><b>Ethereum (ETH)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Jan 2020 call up 3,455% to its best point; crypto priced on adoption</span></div><div class="namechip"><b>Sui (SUI)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Jan 2024 call up 555%; blockchains are coordination substrates, not companies</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">He says GMI has not settled on the final Exponential Age index calculation, and the doubling pace is slower than a year ago.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He says GMI has not settled on the final Exponential Age index calculation, and the doubling pace is slower than a year ago.</div></div>
     </div>
   </div>
 </section>
@@ -221,8 +230,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I used to say 2030 to 2032. I can't see past it. I think 2030 is now spot-on.&#8221;<cite>— Raoul Pal</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>1M+ robots, flat human headcount since 2021</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>~a quarter of big-five tech profit on ~2% of the headcount</span></div><div class="namechip"><b>Microsoft (MSFT), Google (GOOGL), Meta (META)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Net income up ~5x with the group since 2019 on ~85% more staff</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">He flags that weak hiring is partly lower immigration and that the productivity turn is still early in aggregate data; debt-to-GDP doesn't fall until productivity picks up, roughly the next 5 years.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>1M+ robots, flat human headcount since 2021</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>~a quarter of big-five tech profit on ~2% of the headcount</span></div><div class="namechip"><b>Microsoft (MSFT), Google (GOOGL), Meta (META)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Net income up ~5x with the group since 2019 on ~85% more staff</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He flags that weak hiring is partly lower immigration and that the productivity turn is still early in aggregate data; debt-to-GDP doesn't fall until productivity picks up, roughly the next 5 years.</div></div>
     </div>
   </div>
 </section>
@@ -240,12 +249,13 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;If the robots are coming for our jobs, then we had bloody well better own the robots.&#8221;<cite>— Raoul Pal</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Ribbit Capital<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Source of the "token factories" framing he endorses</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">He concedes the self-confirming risk: "I see the universal code everywhere because I built a framework that is very good at seeing the universal code everywhere." The close points to his book and Real Vision membership.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Ribbit Capital<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Source of the "token factories" framing he endorses</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He concedes the self-confirming risk: "I see the universal code everywhere because I built a framework that is very good at seeing the universal code everywhere." The close points to his book and Real Vision membership.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

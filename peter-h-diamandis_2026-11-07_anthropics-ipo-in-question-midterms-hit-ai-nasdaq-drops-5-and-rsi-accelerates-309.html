@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="midterms-data-centers">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">DEMS SWEEP · DATA CENTERS ON THE BALLOT</span><span class="ttag">policy</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Midterms turn data centers into the binding constraint</h2>
+  <h2 style="border-left:4px solid #8a6918;">Midterms turn data centers into the binding constraint</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Community and political resistance may now limit AI infrastructure more than chips or capital — and the buildout shifts to states that want it.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Salim: the vote was driven mainly by war, inflation and tariffs, but <b>56%</b> opposed big tech and data centers; Goldman Sachs estimates 45% of planned US buildout could face restrictions.</li><li><span class="dot" style="background:#93711b;"></span>Dave: first time he's seen a technical topic dominate an election — a senator wants a moratorium; the big news is <b>Texas</b>, while Elon put Colossus in Tennessee.</li><li><span class="dot" style="background:#93711b;"></span>Dave: Democrats are attacking tech firms that historically backed them — and those firms now own the media, unlike Big Oil.</li><li><span class="dot" style="background:#93711b;"></span>Alex's grand bargain: states with powered land should ask hyperscalers for free school lunches, county medical care or tax rebates "before it all just moves to orbit".</li><li><span class="dot" style="background:#93711b;"></span>Industry response: Elon calls orbital data centers attractive; OpenAI's community compact on energy costs and its CFO says no slowdown; Google's <b>$17B</b> Wyoming data center; Meta warns of construction challenges.</li><li><span class="dot" style="background:#93711b;"></span>Dave: Canada has the best per-capita power in North America (Eric Schmidt has said so for two years); projects started now come online around the next election.</li><li><span class="dot" style="background:#93711b;"></span>Salim: European energy CEOs he met in Madrid weren't even looking at building more generation; one Spanish party now wants to keep nuclear running.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Salim: the vote was driven mainly by war, inflation and tariffs, but <b>56%</b> opposed big tech and data centers; Goldman Sachs estimates 45% of planned US buildout could face restrictions.</li><li><span class="dot" style="background:#8a6918;"></span>Dave: first time he's seen a technical topic dominate an election — a senator wants a moratorium; the big news is <b>Texas</b>, while Elon put Colossus in Tennessee.</li><li><span class="dot" style="background:#8a6918;"></span>Dave: Democrats are attacking tech firms that historically backed them — and those firms now own the media, unlike Big Oil.</li><li><span class="dot" style="background:#8a6918;"></span>Alex's grand bargain: states with powered land should ask hyperscalers for free school lunches, county medical care or tax rebates "before it all just moves to orbit".</li><li><span class="dot" style="background:#8a6918;"></span>Industry response: Elon calls orbital data centers attractive; OpenAI's community compact on energy costs and its CFO says no slowdown; Google's <b>$17B</b> Wyoming data center; Meta warns of construction challenges.</li><li><span class="dot" style="background:#8a6918;"></span>Dave: Canada has the best per-capita power in North America (Eric Schmidt has said so for two years); projects started now come online around the next election.</li><li><span class="dot" style="background:#8a6918;"></span>Salim: European energy CEOs he met in Madrid weren't even looking at building more generation; one Spanish party now wants to keep nuclear running.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;the flops must flow&#8221;<cite>— Alex Wissner-Gross</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Goldman Sachs (GS)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>45% of planned buildout could face restrictions</span></div><div class="namechip"><b>SpaceX (SPCX)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>3.6 GW on Earth, targeting 13 GW by end of next year; orbital compute</span></div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>$17B Wyoming data center</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Community compact to cover energy costs</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Warned of construction challenges</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Alex calls space compute almost a foregone conclusion; Dave says best case it's a couple percent of compute in two years.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;the flops must flow&#8221;<cite>— Alex Wissner-Gross</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Goldman Sachs (GS)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>45% of planned buildout could face restrictions</span></div><div class="namechip"><b>SpaceX (SPCX)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>3.6 GW on Earth, targeting 13 GW by end of next year; orbital compute</span></div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>$17B Wyoming data center</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Community compact to cover energy costs</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Warned of construction challenges</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Alex calls space compute almost a foregone conclusion; Dave says best case it's a couple percent of compute in two years.</div></div>
     </div>
   </div>
 </section>
@@ -183,8 +192,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Fell 9.3% after the election</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>IPO roadshow under valuation pressure</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Dave notes Dario is now in a quiet period, so the lab can't say much publicly.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Fell 9.3% after the election</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>IPO roadshow under valuation pressure</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Dave notes Dario is now in a quiet period, so the lab can't say much publicly.</div></div>
     </div>
   </div>
 </section>
@@ -203,7 +212,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;We're at super intelligence escape velocity at this point&#8221;<cite>— Alex Wissner-Gross</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Salim notes full autonomous RSI is unproven and Rome argues diminishing returns.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Salim notes full autonomous RSI is unproven and Rome argues diminishing returns.</div></div>
     </div>
   </div>
 </section>
@@ -229,19 +238,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="compute-scarcity">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">COMPUTE SOLD OUT FOR YEARS</span><span class="ttag">ai-infra</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Compute sold out — the case for a right to compute</h2>
+  <h2 style="border-left:4px solid #8a6918;">Compute sold out — the case for a right to compute</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">A few buyers have reserved nearly all chips and capacity, starving startups, and the panel fears a nuclear-style 50-year freeze.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Dave: Google, Anthropic and xAI have reserved basically all compute and chips for years — TSMC's capacity would be locked up if it did multi-year deals; "almost like Rockefeller era again".</li><li><span class="dot" style="background:#93711b;"></span>Salim: a pilot client was told by a cloud it wasn't big enough as a customer.</li><li><span class="dot" style="background:#93711b;"></span>Dave: his NVL72 (72 GB300 GPUs) comes online Feb 1, only via an inside contact; neoclouds are having a rough month, but <b>Modal</b> is "just killing it".</li><li><span class="dot" style="background:#93711b;"></span>Alex: restricted supply should push compute prices up, a healthy signal toward offshore, underwater, underground or space; GPUs regulated like uranium would be the nightmare.</li><li><span class="dot" style="background:#93711b;"></span>Dave: a bakery without AI faces a 30-<b>50%</b> operating-margin disadvantage; he cites Michael Saylor's Ayn Rand award speech on being cut off by Google, Apple and Microsoft.</li><li><span class="dot" style="background:#93711b;"></span>Alex's "Frontier Liberation Front": keeping the frontier competitive matters more than any single lab, given the safety cartel risk.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Dave: Google, Anthropic and xAI have reserved basically all compute and chips for years — TSMC's capacity would be locked up if it did multi-year deals; "almost like Rockefeller era again".</li><li><span class="dot" style="background:#8a6918;"></span>Salim: a pilot client was told by a cloud it wasn't big enough as a customer.</li><li><span class="dot" style="background:#8a6918;"></span>Dave: his NVL72 (72 GB300 GPUs) comes online Feb 1, only via an inside contact; neoclouds are having a rough month, but <b>Modal</b> is "just killing it".</li><li><span class="dot" style="background:#8a6918;"></span>Alex: restricted supply should push compute prices up, a healthy signal toward offshore, underwater, underground or space; GPUs regulated like uranium would be the nightmare.</li><li><span class="dot" style="background:#8a6918;"></span>Dave: a bakery without AI faces a 30-<b>50%</b> operating-margin disadvantage; he cites Michael Saylor's Ayn Rand award speech on being cut off by Google, Apple and Microsoft.</li><li><span class="dot" style="background:#8a6918;"></span>Alex's "Frontier Liberation Front": keeping the frontier competitive matters more than any single lab, given the safety cartel risk.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;you don't want to get deplatformed from all the GPUs&#8221;<cite>— Dave Blundin</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>xAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Among the buyers reserving compute for years</span></div><div class="namechip"><b>TSMC (TSM)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Capacity effectively spoken for</span></div><div class="namechip"><b>Modal<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Huge growth, buying all compute it can</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Alex and Dave flag a financial interest in the GPU-access discussion (disclosure cut off mid-sentence).</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;you don't want to get deplatformed from all the GPUs&#8221;<cite>— Dave Blundin</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>xAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Among the buyers reserving compute for years</span></div><div class="namechip"><b>TSMC (TSM)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Capacity effectively spoken for</span></div><div class="namechip"><b>Modal<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Huge growth, buying all compute it can</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Alex and Dave flag a financial interest in the GPU-access discussion (disclosure cut off mid-sentence).</div></div>
     </div>
   </div>
 </section>
@@ -260,11 +269,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>StarCloud<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Part of the orbital compute layer</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Alex discloses a financial interest in a space-compute company he names alongside StarCloud.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Alex discloses a financial interest in a space-compute company he names alongside StarCloud.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

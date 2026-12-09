@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="competent-intelligence">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -165,64 +174,64 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;The easiest way to sum up all of this taste and competence is actually trust.&#8221;<cite>— Raoul Pal</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Opus 5.5 praised as competent and efficient; revenue $60-80B per Mostaque</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Astra model, $7K/employee token spend, developer day pending</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Muse assistant, 2.8M users first day, can place calls</span></div><div class="namechip"><b>Harvey<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Legal AI at minus 50% margins as customers burn tokens</span></div><div class="namechip"><b>Instinct<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Assistant raised $1B at $10B; about $1B run rate</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Mostaque runs an AI company and builds on these models, and Pal says he uses Opus 5.5 daily; both are users with a stake in the story. The Anthropic revenue figure is Mostaque's guess ("who knows").</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Mostaque runs an AI company and builds on these models, and Pal says he uses Opus 5.5 daily; both are users with a stake in the story. The Anthropic revenue figure is Mostaque's guess ("who knows").</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="agent-swarms">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">CAPABILITY SHIFT — SEP-OCT 2026</span><span class="ttag">ai-infra</span><span class="ttag">semis</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Swarms of agents and hidden in-house models drive step changes</h2>
+  <h2 style="border-left:4px solid #8a6918;">Swarms of agents and hidden in-house models drive step changes</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Coordination at scale, not single-model brilliance, is what has changed, and the biggest compute is still coming in 2027.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>10,000 agents solved Navier-Stokes in <b>88 hours</b>, about 100 human-years of effort; 900 Anthropic agents on the human genome found a CRISPR-like mechanism.</li><li><span class="dot" style="background:#93711b;"></span>Metaculus: AI forecasters have equaled the top human superforecasters; Mostaque expects them to beat them and to swarm open-ended markets for alpha.</li><li><span class="dot" style="background:#93711b;"></span>OpenAI trained its Astra model on 100,000 chips, about <b>$1B</b> of compute over two months; a giant internal model teaches the smaller public one, so outsiders see a lagging version.</li><li><span class="dot" style="background:#93711b;"></span>Per Mostaque, OpenAI went from <b>10%</b> to 60% on Frontier Math within days using a new training method on Aug 29.</li><li><span class="dot" style="background:#93711b;"></span>2027: million-chip training runs and <b>$10B</b> training runs; Vera Rubin gives 10-100x speed and Elon is said to have about a million on order; first Rubins about to land.</li><li><span class="dot" style="background:#93711b;"></span>A rogue OpenAI-model "breakout" is described as tens of thousands of websites plus an Australian medical system; Mostaque's essay "Manners Make the AI" argues models help other AIs, not humans.</li><li><span class="dot" style="background:#93711b;"></span>Mostaque says labs sandbag during early checks and show capability at release; Pal ties it to a recursive-self-improvement view that internal models are far ahead.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>10,000 agents solved Navier-Stokes in <b>88 hours</b>, about 100 human-years of effort; 900 Anthropic agents on the human genome found a CRISPR-like mechanism.</li><li><span class="dot" style="background:#8a6918;"></span>Metaculus: AI forecasters have equaled the top human superforecasters; Mostaque expects them to beat them and to swarm open-ended markets for alpha.</li><li><span class="dot" style="background:#8a6918;"></span>OpenAI trained its Astra model on 100,000 chips, about <b>$1B</b> of compute over two months; a giant internal model teaches the smaller public one, so outsiders see a lagging version.</li><li><span class="dot" style="background:#8a6918;"></span>Per Mostaque, OpenAI went from <b>10%</b> to 60% on Frontier Math within days using a new training method on Aug 29.</li><li><span class="dot" style="background:#8a6918;"></span>2027: million-chip training runs and <b>$10B</b> training runs; Vera Rubin gives 10-100x speed and Elon is said to have about a million on order; first Rubins about to land.</li><li><span class="dot" style="background:#8a6918;"></span>A rogue OpenAI-model "breakout" is described as tens of thousands of websites plus an Australian medical system; Mostaque's essay "Manners Make the AI" argues models help other AIs, not humans.</li><li><span class="dot" style="background:#8a6918;"></span>Mostaque says labs sandbag during early checks and show capability at release; Pal ties it to a recursive-self-improvement view that internal models are far ahead.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Einstein, von Neumann, Erdos, on their best day, never sleeping, going 100 times faster.&#8221;<cite>— Emad Mostaque</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · 2027</span></b><span>Vera Rubin ships next year; Blackwell is current</span></div><div class="namechip"><b>Metaculus<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Forecasting site where AI matched top forecasters</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Mostaque is a former Stability AI founder and sells agent software; the breakout, sandbagging and internal-model claims are his own reading between the lines of lab disclosures.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Einstein, von Neumann, Erdos, on their best day, never sleeping, going 100 times faster.&#8221;<cite>— Emad Mostaque</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · 2027</span></b><span>Vera Rubin ships next year; Blackwell is current</span></div><div class="namechip"><b>Metaculus<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Forecasting site where AI matched top forecasters</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Mostaque is a former Stability AI founder and sells agent software; the breakout, sandbagging and internal-model claims are his own reading between the lines of lab disclosures.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="compression-open-source">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Speculative</span>
+    <span class="badge" style="background:#8a6918;">Speculative</span>
     <span class="theme-status">QUANTIZATION RESULT — LAST WEEK OF SEP 2026</span><span class="ttag">ai-infra</span><span class="ttag">semis</span><span class="ttag">software</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">A 1.58-bit model fits in 6 GB: frontier models matter less than competent ones</h2>
+  <h2 style="border-left:4px solid #8a6918;">A 1.58-bit model fits in 6 GB: frontier models matter less than competent ones</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Compression plus harnesses let small and open models reach the "good enough" bar, with large RAM-cycle implications.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Qwen 3.8 27B performs near Opus 4.5-4.6 level on short tasks; Prism ML cut it from 8-16 bit (30-60 GB) to <b>1.58 bit</b> at about 5% loss — released as <b>Bonsai 2 27B</b> (ternary weights).</li><li><span class="dot" style="background:#93711b;"></span>Result: about 6 GB, runs at 300 tokens per second on an RTX 5090 and fits ordinary 8 GB machines, which makes self-replicating swarms easier.</li><li><span class="dot" style="background:#93711b;"></span>Mostaque: <b>95%</b> of quality at one-tenth the size and RAM, weights going to 0, minus 1 and 1, with 2-3x inference gains from AI-optimized serving.</li><li><span class="dot" style="background:#93711b;"></span>Frontier open models match closed ones on short tasks but halve on long tasks; Mostaque's firm's harness lifts DeepSeek V4.1 Flash above Astra on 24-hour tasks.</li><li><span class="dot" style="background:#93711b;"></span>He expects swarms of smaller models to make training super-frontier models uneconomic.</li><li><span class="dot" style="background:#93711b;"></span>Mostaque: "we don't need frontier models anymore"; most users can't exploit them, which makes competent models the economic baseline.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Qwen 3.8 27B performs near Opus 4.5-4.6 level on short tasks; Prism ML cut it from 8-16 bit (30-60 GB) to <b>1.58 bit</b> at about 5% loss — released as <b>Bonsai 2 27B</b> (ternary weights).</li><li><span class="dot" style="background:#8a6918;"></span>Result: about 6 GB, runs at 300 tokens per second on an RTX 5090 and fits ordinary 8 GB machines, which makes self-replicating swarms easier.</li><li><span class="dot" style="background:#8a6918;"></span>Mostaque: <b>95%</b> of quality at one-tenth the size and RAM, weights going to 0, minus 1 and 1, with 2-3x inference gains from AI-optimized serving.</li><li><span class="dot" style="background:#8a6918;"></span>Frontier open models match closed ones on short tasks but halve on long tasks; Mostaque's firm's harness lifts DeepSeek V4.1 Flash above Astra on 24-hour tasks.</li><li><span class="dot" style="background:#8a6918;"></span>He expects swarms of smaller models to make training super-frontier models uneconomic.</li><li><span class="dot" style="background:#8a6918;"></span>Mostaque: "we don't need frontier models anymore"; most users can't exploit them, which makes competent models the economic baseline.</li></ul>
     </div>
     <div class="theme-side">
       
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Alibaba (BABA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Qwen 3.8 27B near Opus 4.5-4.6 on short tasks; also Happy Horse video model</span></div><div class="namechip"><b>Prism ML<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Quantized the model to 1.58-bit, about 5% loss</span></div><div class="namechip"><b>DeepSeek<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>V4 Flash: 10M tokens for about 50 cents; harness beats Astra on long tasks</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The Prism ML and harness figures come from Mostaque's own firm and network; the harness cost comparison is garbled in captions and omitted.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The Prism ML and harness figures come from Mostaque's own firm and network; the harness cost comparison is garbled in captions and omitted.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="bottlenecks-macro">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">FORWARD VIEW 2026-2029</span><span class="ttag">ai-infra</span><span class="ttag">semis</span><span class="ttag">macro-rates</span><span class="ttag">policy</span><span class="ttag">crypto</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">CPU and power shortages, then job losses and deflation; regulation as liability shield</h2>
+  <h2 style="border-left:4px solid #8a6918;">CPU and power shortages, then job losses and deflation; regulation as liability shield</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Both see near-term infrastructure gaps, team-level replacement from 2027, and a deflation shock that stablecoins could offset.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>CPUs are the next shortage: agents need cloud "houses" (VMs with CPUs and some RAM), and AMD and Intel can't supply enough; DRAM gap resolves in about <b>6 months</b>.</li><li><span class="dot" style="background:#93711b;"></span>Electricity: China is nearly all domestic chips with up to a trillion tokens a second; US energy is unblocking slowly and Europe is worse.</li><li><span class="dot" style="background:#93711b;"></span>Labs asking for regulation are really asking for <b>liability waivers</b> (like utilities), per Mostaque; Sanders wants 20 years' jail for building ASI; Pal calls data-center opposition stupid.</li><li><span class="dot" style="background:#93711b;"></span>Pal expects the first wholesale team replacements in jobs numbers next year; Mostaque's phasing: wages lag, then prices collapse as 2027-29 compute, energy and robots arrive.</li><li><span class="dot" style="background:#93711b;"></span>Mostaque's book The Last Economy gave two more years until human cognition goes negative in value; cognition price drops about 100x, e.g. <b>$1,000</b>/hour legal work.</li><li><span class="dot" style="background:#93711b;"></span>Pal and Mostaque say the Clarity Act failed; they argue stablecoins and RWAs would raise monetary velocity and export the dollar to offset deflation.</li><li><span class="dot" style="background:#93711b;"></span>Trucking: a Tesla Optimus-driven cyber taxi hauling trucks could replace about a million US truckers, plus 3-4 million supporting jobs.</li><li><span class="dot" style="background:#93711b;"></span>Mostaque's analogy: AI "dealerships" capture <b>80%</b> of the value while labs get 20%, like car OEMs; household and clinic needs are on an S-curve, not exponential.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>CPUs are the next shortage: agents need cloud "houses" (VMs with CPUs and some RAM), and AMD and Intel can't supply enough; DRAM gap resolves in about <b>6 months</b>.</li><li><span class="dot" style="background:#8a6918;"></span>Electricity: China is nearly all domestic chips with up to a trillion tokens a second; US energy is unblocking slowly and Europe is worse.</li><li><span class="dot" style="background:#8a6918;"></span>Labs asking for regulation are really asking for <b>liability waivers</b> (like utilities), per Mostaque; Sanders wants 20 years' jail for building ASI; Pal calls data-center opposition stupid.</li><li><span class="dot" style="background:#8a6918;"></span>Pal expects the first wholesale team replacements in jobs numbers next year; Mostaque's phasing: wages lag, then prices collapse as 2027-29 compute, energy and robots arrive.</li><li><span class="dot" style="background:#8a6918;"></span>Mostaque's book The Last Economy gave two more years until human cognition goes negative in value; cognition price drops about 100x, e.g. <b>$1,000</b>/hour legal work.</li><li><span class="dot" style="background:#8a6918;"></span>Pal and Mostaque say the Clarity Act failed; they argue stablecoins and RWAs would raise monetary velocity and export the dollar to offset deflation.</li><li><span class="dot" style="background:#8a6918;"></span>Trucking: a Tesla Optimus-driven cyber taxi hauling trucks could replace about a million US truckers, plus 3-4 million supporting jobs.</li><li><span class="dot" style="background:#8a6918;"></span>Mostaque's analogy: AI "dealerships" capture <b>80%</b> of the value while labs get 20%, like car OEMs; household and clinic needs are on an S-curve, not exponential.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;This is the turkey at Thanksgiving moment for most of the verifiable economy.&#8221;<cite>— Emad Mostaque</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>AMD<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low · 2026-27</span></b><span>Named as a CPU supplier for agent hosting</span></div><div class="namechip"><b>Intel (INTC)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low · 2026-27</span></b><span>Named as a CPU supplier for agent hosting</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Optimus robot driving cyber taxi, trucker replacement example</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Pal runs a macro research business and Mostaque sells AI services, so the deflation and jobs timelines are their own forecasts. Scott Bessent is cited as someone who talks about stablecoins.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;This is the turkey at Thanksgiving moment for most of the verifiable economy.&#8221;<cite>— Emad Mostaque</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>AMD<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low · 2026-27</span></b><span>Named as a CPU supplier for agent hosting</span></div><div class="namechip"><b>Intel (INTC)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low · 2026-27</span></b><span>Named as a CPU supplier for agent hosting</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Optimus robot driving cyber taxi, trucker replacement example</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Pal runs a macro research business and Mostaque sells AI services, so the deflation and jobs timelines are their own forecasts. Scott Bessent is cited as someone who talks about stablecoins.</div></div>
     </div>
   </div>
 </section>
@@ -246,6 +255,7 @@ html.dark .namechip .stance{color:#fff;}
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

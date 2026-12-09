@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="capital-tiers">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -164,65 +173,65 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;if somebody wants to work at the frontier of AI I mostly tell them to work at anthropic and open AI which is the easiest bet&#8221;<cite>— Nathan Lambert</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Frontier leader; created the reasoning paradigm; willing to spend on 'impossible' bets</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Frontier leader; coding focus led to the Claude Code revenue explosion</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Did a full org reset, 'on a positive trajectory again'</span></div><div class="namechip"><b>Moonshot AI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Chinese lab that open-sources to get known in the US market</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Lambert runs an open-model nonprofit and Li invests in both frontier labs and startups, so both have a stake in the 'many winners' outcome.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Frontier leader; created the reasoning paradigm; willing to spend on 'impossible' bets</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Frontier leader; coding focus led to the Claude Code revenue explosion</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Did a full org reset, 'on a positive trajectory again'</span></div><div class="namechip"><b>Moonshot AI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Chinese lab that open-sources to get known in the US market</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Lambert runs an open-model nonprofit and Li invests in both frontier labs and startups, so both have a stake in the 'many winners' outcome.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="distillation">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">DISTILLATION WORTH 'A FEW MONTHS', WITH WIDE ERROR BARS</span><span class="ttag">geopolitics</span><span class="ttag">policy</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">China's real gap is compute, not talent; distillation is a smaller lever than the discourse claims</h2>
+  <h2 style="border-left:4px solid #8a6918;">China's real gap is compute, not talent; distillation is a smaller lever than the discourse claims</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Lambert estimates distillation buys Chinese labs a few months and argues policy against it would do more harm than good.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Li: the open-to-frontier lag has shrunk to roughly <b>2-3 months</b>, pushing labs to hide top models behind first-party products.</li><li><span class="dot" style="background:#93711b;"></span>Talent is equal: '20 to 30 companies' build good models. Compute is the gap, and distillation is a way to spend money for compute-equivalent outputs.</li><li><span class="dot" style="background:#93711b;"></span>The SFT/RLHF era let you train on a strong model's completions; the RL-environment era is hard to map onto that. Open post-training builders are still stuck using an <b>outdated Qwen</b> teacher.</li><li><span class="dot" style="background:#93711b;"></span>What gives him pause: Claude proxies in China with many accounts, Kimi serving Claude in its products, Chinese firms using OpenAI/Anthropic outputs 'at a vast scale'.</li><li><span class="dot" style="background:#93711b;"></span>Visible reasoning tokens in APIs can't be protected; product-only or enterprise-agreement access would make it 'way harder'. He opposes KYC and government action over a <b>terms-of-service</b> breach.</li><li><span class="dot" style="background:#93711b;"></span>Li's steelman for the labs: a <b>flywheel</b> of parked compute, then revenue, then fresh capital, ending in an IPO. Fast open catch-up threatens it, and a weak OpenAI/Anthropic IPO is 'bad for everyone else'.</li><li><span class="dot" style="background:#93711b;"></span>Nvidia's Jensen Huang, cited by Li: distilling rivals' products is 'called competition'.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Li: the open-to-frontier lag has shrunk to roughly <b>2-3 months</b>, pushing labs to hide top models behind first-party products.</li><li><span class="dot" style="background:#8a6918;"></span>Talent is equal: '20 to 30 companies' build good models. Compute is the gap, and distillation is a way to spend money for compute-equivalent outputs.</li><li><span class="dot" style="background:#8a6918;"></span>The SFT/RLHF era let you train on a strong model's completions; the RL-environment era is hard to map onto that. Open post-training builders are still stuck using an <b>outdated Qwen</b> teacher.</li><li><span class="dot" style="background:#8a6918;"></span>What gives him pause: Claude proxies in China with many accounts, Kimi serving Claude in its products, Chinese firms using OpenAI/Anthropic outputs 'at a vast scale'.</li><li><span class="dot" style="background:#8a6918;"></span>Visible reasoning tokens in APIs can't be protected; product-only or enterprise-agreement access would make it 'way harder'. He opposes KYC and government action over a <b>terms-of-service</b> breach.</li><li><span class="dot" style="background:#8a6918;"></span>Li's steelman for the labs: a <b>flywheel</b> of parked compute, then revenue, then fresh capital, ending in an IPO. Fast open catch-up threatens it, and a weak OpenAI/Anthropic IPO is 'bad for everyone else'.</li><li><span class="dot" style="background:#8a6918;"></span>Nvidia's Jensen Huang, cited by Li: distilling rivals' products is 'called competition'.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I just think like you're going to cause more harm than good if you do anything about distillation because they're not going to stop.&#8221;<cite>— Nathan Lambert</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Moonshot AI<span class="stance" style="background:#93711b;">UNCERTAIN · Low</span></b><span>Kimi was serving Claude inside its products, which raises distillation questions</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Jensen Huang's 'that's called competition' framing of distillation</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Lambert says the error bars are 'very big'; his few-months estimate rests on open literature, not on what Chinese labs do internally.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I just think like you're going to cause more harm than good if you do anything about distillation because they're not going to stop.&#8221;<cite>— Nathan Lambert</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Moonshot AI<span class="stance" style="background:#8a6918;">UNCERTAIN · Low</span></b><span>Kimi was serving Claude inside its products, which raises distillation questions</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Jensen Huang's 'that's called competition' framing of distillation</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Lambert says the error bars are 'very big'; his few-months estimate rests on open literature, not on what Chinese labs do internally.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="open-economy">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Mixed</span>
+    <span class="badge" style="background:#8a6918;">Mixed</span>
     <span class="theme-status">OPEN ECONOMY = SLOWER, BUT ENDS IN OWNED WEIGHTS</span><span class="ttag">software</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Closed labs win the fast markets; the open-model economy builds slower around fine-tunes and private data</h2>
+  <h2 style="border-left:4px solid #8a6918;">Closed labs win the fast markets; the open-model economy builds slower around fine-tunes and private data</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Frontier labs will serve the cheapest intelligence per watt where demand is highest, but they can't do everything, which leaves room for many winners.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Coding is 'the story of the year': revenue went from zero to <b>$100B</b> and is likely to grow.</li><li><span class="dot" style="background:#93711b;"></span>The open stack is split across builders, inference companies and post-training companies, so customer signal doesn't flow back to the model builder and economies of scale are missing.</li><li><span class="dot" style="background:#93711b;"></span>Enterprises with private data go to firms like <b>Thinking Machines</b> or Prime Intellect to fine-tune, and end up with weights they own, no terms and conditions, on their own hardware.</li><li><span class="dot" style="background:#93711b;"></span>Li's evidence: Decagon and Harvey-style post-training-as-a-service works on Kimi K3 or GLM. <b>Cursor's</b> SQLite rewrite showed Composer + a frontier planner matched two frontier models at far lower cost.</li><li><span class="dot" style="background:#93711b;"></span>Harnesses reached equilibrium: closed labs didn't become 'Apple' because users run models in many harnesses. Agent swarms (a 'coordination system', not a harness) will come from OpenAI/Anthropic first, then open labs copy the shape.</li><li><span class="dot" style="background:#93711b;"></span>Lab secrecy is weaker than labs think. Ideas travel 'one beer' in Silicon Valley; <b>SSI</b> is the impressive exception.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Coding is 'the story of the year': revenue went from zero to <b>$100B</b> and is likely to grow.</li><li><span class="dot" style="background:#8a6918;"></span>The open stack is split across builders, inference companies and post-training companies, so customer signal doesn't flow back to the model builder and economies of scale are missing.</li><li><span class="dot" style="background:#8a6918;"></span>Enterprises with private data go to firms like <b>Thinking Machines</b> or Prime Intellect to fine-tune, and end up with weights they own, no terms and conditions, on their own hardware.</li><li><span class="dot" style="background:#8a6918;"></span>Li's evidence: Decagon and Harvey-style post-training-as-a-service works on Kimi K3 or GLM. <b>Cursor's</b> SQLite rewrite showed Composer + a frontier planner matched two frontier models at far lower cost.</li><li><span class="dot" style="background:#8a6918;"></span>Harnesses reached equilibrium: closed labs didn't become 'Apple' because users run models in many harnesses. Agent swarms (a 'coordination system', not a harness) will come from OpenAI/Anthropic first, then open labs copy the shape.</li><li><span class="dot" style="background:#8a6918;"></span>Lab secrecy is weaker than labs think. Ideas travel 'one beer' in Silicon Valley; <b>SSI</b> is the impressive exception.</li></ul>
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Thinking Machines<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Enterprise fine-tuning destination; post-training business model suits open weights</span></div><div class="namechip"><b>Prime Intellect<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Destination for enterprise fine-tuning of open models</span></div><div class="namechip"><b>Cursor<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>SQLite rewrite: Composer as executor was as good as and far cheaper than a two-frontier-model setup</span></div><div class="namechip"><b>Decagon<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Startup fine-tuning open models (Li)</span></div><div class="namechip"><b>Harvey<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Startup fine-tuning open models (Li)</span></div><div class="namechip"><b>SSI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>The one lab that actually keeps secrets</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Lambert: 'I don't really know what's going to happen... it's too early to know' whether cheap open models eat into the fast-takeoff market.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Thinking Machines<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Enterprise fine-tuning destination; post-training business model suits open weights</span></div><div class="namechip"><b>Prime Intellect<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Destination for enterprise fine-tuning of open models</span></div><div class="namechip"><b>Cursor<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>SQLite rewrite: Composer as executor was as good as and far cheaper than a two-frontier-model setup</span></div><div class="namechip"><b>Decagon<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Startup fine-tuning open models (Li)</span></div><div class="namechip"><b>Harvey<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Startup fine-tuning open models (Li)</span></div><div class="namechip"><b>SSI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>The one lab that actually keeps secrets</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Lambert: 'I don't really know what's going to happen... it's too early to know' whether cheap open models eat into the fast-takeoff market.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="data-environments">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">BILLIONS ON RL ENVIRONMENTS, QUALITY STILL LOW</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Outside math and code, frontier progress is bought data and RL environments, much of it flawed</h2>
+  <h2 style="border-left:4px solid #8a6918;">Outside math and code, frontier progress is bought data and RL environments, much of it flawed</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">In non-verifiable domains (biology, healthcare, legal) labs climb by buying data, and that will take years and a lot of capital per sector.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>OpenAI started hiring and buying robotics data <b>six to eight months</b> before its model got good at robotics; they'll call it 'generalization magic'. Li's counterpoint: it may come from computer use (spatial reasoning).</li><li><span class="dot" style="background:#93711b;"></span>Math is the exception: models beat specialized systems by scaling general reasoning, without specialized datasets.</li><li><span class="dot" style="background:#93711b;"></span>Research budgets on environments run to <b>billions of dollars</b>: 'these numbers are crazy', but labs see the training signal.</li><li><span class="dot" style="background:#93711b;"></span>Corner-cutting vendors cause <b>reward hacking</b>, e.g. a test file left empty so the model games the reward. Vendors spend more time on world building and revenue than on model behavior.</li><li><span class="dot" style="background:#93711b;"></span>Weak opsec: overseas contractors working through intermediaries upload data to GitHub. Chinese labs buy the same RL environment about six months later.</li><li><span class="dot" style="background:#93711b;"></span>Serving costs: if big models halve in price every <b>8 months for 3 years</b>, cost hits ~1% in about four years. Open question: Jevons paradox margins, or shrinking revenue?</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>OpenAI started hiring and buying robotics data <b>six to eight months</b> before its model got good at robotics; they'll call it 'generalization magic'. Li's counterpoint: it may come from computer use (spatial reasoning).</li><li><span class="dot" style="background:#8a6918;"></span>Math is the exception: models beat specialized systems by scaling general reasoning, without specialized datasets.</li><li><span class="dot" style="background:#8a6918;"></span>Research budgets on environments run to <b>billions of dollars</b>: 'these numbers are crazy', but labs see the training signal.</li><li><span class="dot" style="background:#8a6918;"></span>Corner-cutting vendors cause <b>reward hacking</b>, e.g. a test file left empty so the model games the reward. Vendors spend more time on world building and revenue than on model behavior.</li><li><span class="dot" style="background:#8a6918;"></span>Weak opsec: overseas contractors working through intermediaries upload data to GitHub. Chinese labs buy the same RL environment about six months later.</li><li><span class="dot" style="background:#8a6918;"></span>Serving costs: if big models halve in price every <b>8 months for 3 years</b>, cost hits ~1% in about four years. Open question: Jevons paradox margins, or shrinking revenue?</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;the numbers are too big, the quality is bad, but on the other hand, the labs are improving very fast and know how to onboard it.&#8221;<cite>— Nathan Lambert</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Bought robotics data months before its robotics gains; drastic price cuts</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Lambert expects the data industry to take 'a few years' to move to higher-quality, higher-ROI suppliers; labs are pulling some of it in-house to avoid signal leaks.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;the numbers are too big, the quality is bad, but on the other hand, the labs are improving very fast and know how to onboard it.&#8221;<cite>— Nathan Lambert</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Bought robotics data months before its robotics gains; drastic price cuts</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Lambert expects the data industry to take 'a few years' to move to higher-quality, higher-ROI suppliers; labs are pulling some of it in-house to avoid signal leaks.</div></div>
     </div>
   </div>
 </section>
@@ -240,8 +249,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I think this pays so much dividends to everybody that stands to profit more than I do.&#8221;<cite>— Nathan Lambert</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Hugging Face<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Named as another org that could openly document RSI</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Lambert is the founder; this is his own launch pitch.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Hugging Face<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Named as another org that could openly document RSI</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Lambert is the founder; this is his own launch pitch.</div></div>
     </div>
   </div>
 </section>
@@ -259,12 +268,13 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;I don't think that it's necessarily going to be this like fast takeoff when the models build themselves. It's human human bottlenecks.&#8221;<cite>— Nathan Lambert</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#93711b;">WATCHING · Low</span></b><span>Rumored to release a new open-weight model again</span></div><div class="namechip"><b>Thinking Machines<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Inkling, then a second model, plus Tinker; 'off the ground'</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Lambert: 'we don't know exactly what it'll go from here'. Li says she'll send him lab defectors worried about exactly this.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#8a6918;">WATCHING · Low</span></b><span>Rumored to release a new open-weight model again</span></div><div class="namechip"><b>Thinking Machines<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Inkling, then a second model, plus Tinker; 'off the ground'</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Lambert: 'we don't know exactly what it'll go from here'. Li says she'll send him lab defectors worried about exactly this.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

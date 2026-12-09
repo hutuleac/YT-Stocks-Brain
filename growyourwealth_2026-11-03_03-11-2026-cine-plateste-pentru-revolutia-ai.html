@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,59 +159,60 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="rotation-not-crash">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">NASDAQ -1.07% · DOW +0.41% · MIDTERMS TODAY</span><span class="ttag">macro-rates</span><span class="ttag">finance</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">A rotation, not a crash: capital turns selective and funding costs start to matter</h2>
+  <h2 style="border-left:4px solid #8a6918;">A rotation, not a crash: capital turns selective and funding costs start to matter</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">The author reads the Nasdaq slide as rotation toward defensives and a buying window, while admitting the crash risk he sees over 3-4 years.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Nov 2 closes: S&amp;P 500 <b>7,541.40</b> (-0.51%), Nasdaq Composite 25,164.32 (-1.07%), Dow 51,983.98 (+0.41%), Russell 2000 2,805.88 (-0.21%); the Dow finishing green while the Nasdaq corrects is the rotation signal.</li><li><span class="dot" style="background:#93711b;"></span>US 10Y near <b>4.88%</b> (a two-month low) and Brent near $104 on reported US-Iran talks; yields falling did not rescue Growth, which he reads as falling on financing worries and slowdown fears rather than easing inflation.</li><li><span class="dot" style="background:#93711b;"></span>A durable oil détente could ease inflation and rate-hike pressure, but a negotiation headline is not a normalized energy market; he tracks oil daily as a first-line macro indicator.</li><li><span class="dot" style="background:#93711b;"></span>Flows: US equity funds -<b>$6.7B</b> in the week to Oct 28 (biggest outflow since mid-September, after +$5.1B and +$13B); global equity funds +$10.2B, a sixth straight inflow week though slower than $25.1B and $19.8B, Asia leading with $9.9B and Europe $4.5B.</li><li><span class="dot" style="background:#93711b;"></span>Today's US midterms could shift Congress; a divided Congress may slow fiscal and legislative change, Democratic gains could change expectations on AI regulation, energy, health and spending, and the effect depends on what was already priced in.</li><li><span class="dot" style="background:#93711b;"></span>Scenarios: positive (AMD beats, Oracle stabilizes) targets the Nasdaq back above 25,400-25,500; base case is consolidation with brutal dispersion; negative (AMD disappoints) risks losing 25,000.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Nov 2 closes: S&amp;P 500 <b>7,541.40</b> (-0.51%), Nasdaq Composite 25,164.32 (-1.07%), Dow 51,983.98 (+0.41%), Russell 2000 2,805.88 (-0.21%); the Dow finishing green while the Nasdaq corrects is the rotation signal.</li><li><span class="dot" style="background:#8a6918;"></span>US 10Y near <b>4.88%</b> (a two-month low) and Brent near $104 on reported US-Iran talks; yields falling did not rescue Growth, which he reads as falling on financing worries and slowdown fears rather than easing inflation.</li><li><span class="dot" style="background:#8a6918;"></span>A durable oil détente could ease inflation and rate-hike pressure, but a negotiation headline is not a normalized energy market; he tracks oil daily as a first-line macro indicator.</li><li><span class="dot" style="background:#8a6918;"></span>Flows: US equity funds -<b>$6.7B</b> in the week to Oct 28 (biggest outflow since mid-September, after +$5.1B and +$13B); global equity funds +$10.2B, a sixth straight inflow week though slower than $25.1B and $19.8B, Asia leading with $9.9B and Europe $4.5B.</li><li><span class="dot" style="background:#8a6918;"></span>Today's US midterms could shift Congress; a divided Congress may slow fiscal and legislative change, Democratic gains could change expectations on AI regulation, energy, health and spending, and the effect depends on what was already priced in.</li><li><span class="dot" style="background:#8a6918;"></span>Scenarios: positive (AMD beats, Oracle stabilizes) targets the Nasdaq back above 25,400-25,500; base case is consolidation with brutal dispersion; negative (AMD disappoints) risks losing 25,000.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Banii nu au fugit din actiuni. Au fugit din America.&#8221;<cite>— GrowYourWealth</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Banii nu au fugit din actiuni. Au fugit din America.&#8221;<cite>— GrowYourWealth</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">He runs the GYW and GYW500 portfolios and is a buyer on this dip; his own portfolio took broad corrections over the last two to three weeks.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He runs the GYW and GYW500 portfolios and is a buyer on this dip; his own portfolio took broad corrections over the last two to three weeks.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="oracle-financing">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">High conviction</span>
+    <span class="badge" style="background:#8a6918;">High conviction</span>
     <span class="theme-status">ORCL -8.8% · $20B RAISE · OFFERS CLOSE NOV 4</span><span class="ttag">ai-infra</span><span class="ttag">software</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Oracle's $20B raise: huge AI opportunity, balance-sheet bill due now</h2>
+  <h2 style="border-left:4px solid #8a6918;">Oracle's $20B raise: huge AI opportunity, balance-sheet bill due now</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Oracle must build OCI capacity before revenue arrives, so the market charged for the funding at once; the author bought anyway, in tranches.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Raise of ~<b>$20B</b>: ~$10B equity (86,206,897 shares at $116) and ~$10B bonds, longest maturity 2046 at an 8.65% coupon; net proceeds ~$9.9B and $10B, close expected Nov 4 subject to customary conditions.</li><li><span class="dot" style="background:#93711b;"></span>Price: ORCL closed <b>$139.56, </b>then $130.67 on Fri Oct 30, then fell 8.8% on Monday to near $118.</li><li><span class="dot" style="background:#93711b;"></span>Management targets (not guarantees): over <b>$225B</b> revenue in fiscal 2030, more than triple today's size; free cash flow positive in H2 FY2028; at least $30B FCF in FY2029.</li><li><span class="dot" style="background:#93711b;"></span>Balance sheet: ~<b>$125.3B</b> of borrowings at Aug 31 plus ~$288B of lease commitments, mostly data centers and not yet fully on the balance sheet; he warns the two shouldn't be added mechanically.</li><li><span class="dot" style="background:#93711b;"></span>Levels for Nov 3: support <b>$116</b> (the issue price), then $114-115; resistance $122-126, then $129-131. The offer price is not a guaranteed floor.</li><li><span class="dot" style="background:#93711b;"></span>He tracks three indicators only: free cash flow, cost of debt, and OCI revenue realized versus capex.</li><li><span class="dot" style="background:#93711b;"></span>He bought for the long horizon and his trust in Larry Ellison's ability to raise capital, and urges staged buying.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Raise of ~<b>$20B</b>: ~$10B equity (86,206,897 shares at $116) and ~$10B bonds, longest maturity 2046 at an 8.65% coupon; net proceeds ~$9.9B and $10B, close expected Nov 4 subject to customary conditions.</li><li><span class="dot" style="background:#8a6918;"></span>Price: ORCL closed <b>$139.56, </b>then $130.67 on Fri Oct 30, then fell 8.8% on Monday to near $118.</li><li><span class="dot" style="background:#8a6918;"></span>Management targets (not guarantees): over <b>$225B</b> revenue in fiscal 2030, more than triple today's size; free cash flow positive in H2 FY2028; at least $30B FCF in FY2029.</li><li><span class="dot" style="background:#8a6918;"></span>Balance sheet: ~<b>$125.3B</b> of borrowings at Aug 31 plus ~$288B of lease commitments, mostly data centers and not yet fully on the balance sheet; he warns the two shouldn't be added mechanically.</li><li><span class="dot" style="background:#8a6918;"></span>Levels for Nov 3: support <b>$116</b> (the issue price), then $114-115; resistance $122-126, then $129-131. The offer price is not a guaranteed floor.</li><li><span class="dot" style="background:#8a6918;"></span>He tracks three indicators only: free cash flow, cost of debt, and OCI revenue realized versus capex.</li><li><span class="dot" style="background:#8a6918;"></span>He bought for the long horizon and his trust in Larry Ellison's ability to raise capital, and urges staged buying.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;pretul ofertei nu este un suport garantat&#8221;<cite>— GrowYourWealth</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;pretul ofertei nu este un suport garantat&#8221;<cite>— GrowYourWealth</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Oracle (ORCL)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · High · multi-year</span></b><span>~$20B equity-plus-bond raise; bought 100 + 100 shares near $118.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The author holds ORCL (his own buys), and the figures are as he reports them from Monday's filings.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The author holds ORCL (his own buys), and the figures are as he reports them from Monday's filings.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="spcx-tesla-asts">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Speculative</span>
+    <span class="badge" style="background:#8a6918;">Speculative</span>
     <span class="theme-status">SPCX $134.72 · MERGER TALK · ASTS-AT&amp;T HANDOVER</span><span class="ttag">space</span><span class="ttag">ai-infra</span><span class="ttag">robotics</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">SpaceX stabilizes, Tesla merger speculation, and ASTS's first satellite handover</h2>
+  <h2 style="border-left:4px solid #8a6918;">SpaceX stabilizes, Tesla merger speculation, and ASTS's first satellite handover</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">SPCX's AI spending makes its financing look more like Oracle's, while ASTS posts a real technical milestone.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>SPCX closed Fri Oct 30 at <b>$134.72</b> (-6.37%) and recovered ~3.36% on Monday to about $139.24; the open question is whether current profits can fund new AI projects without excess financing.</li><li><span class="dot" style="background:#93711b;"></span>Levels: support <b>$134</b>-136 then $130; resistance $140-142 then $145; above $142 improves the short-term setup, below $134 means selling pressure continues.</li><li><span class="dot" style="background:#93711b;"></span>Piper Sandler says a SpaceX-Tesla merger is more likely than not, as both reportedly formed independent special committees; Musk would keep over <b>70%</b> of the votes in most scenarios.</li><li><span class="dot" style="background:#93711b;"></span>ASTS and AT&amp;T reported the first successful handoff of an active cellular connection from a terrestrial network to satellite on an unmodified phone, via AST's BlueBird satellites with Ericsson and Nokia network tech; next step is real-world beta tests before a possible commercial launch.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>SPCX closed Fri Oct 30 at <b>$134.72</b> (-6.37%) and recovered ~3.36% on Monday to about $139.24; the open question is whether current profits can fund new AI projects without excess financing.</li><li><span class="dot" style="background:#8a6918;"></span>Levels: support <b>$134</b>-136 then $130; resistance $140-142 then $145; above $142 improves the short-term setup, below $134 means selling pressure continues.</li><li><span class="dot" style="background:#8a6918;"></span>Piper Sandler says a SpaceX-Tesla merger is more likely than not, as both reportedly formed independent special committees; Musk would keep over <b>70%</b> of the votes in most scenarios.</li><li><span class="dot" style="background:#8a6918;"></span>ASTS and AT&amp;T reported the first successful handoff of an active cellular connection from a terrestrial network to satellite on an unmodified phone, via AST's BlueBird satellites with Ericsson and Nokia network tech; next step is real-world beta tests before a possible commercial launch.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Pana la semnatura insa, ramane o ipoteza, iar eu nu construiesc pozitii pe ipoteze.&#8221;<cite>— GrowYourWealth</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX (SPCX)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · Medium</span></b><span>Bought a tranche; AI build-out may start to resemble Oracle's financing mechanics.</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#93711b;">WATCHING · Low</span></b><span>Possible SpaceX combination per Piper Sandler.</span></div><div class="namechip"><b>AST SpaceMobile (ASTS)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>First terrestrial-to-satellite handover with AT&amp;T on a standard phone.</span></div><div class="namechip"><b>AT&amp;T (T)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Partner in the handover test; beta tests next.</span></div><div class="namechip"><b>Nokia (NOK)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Supplied network technology for the test.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">He holds SPCX and ASTS (his portfolios); the merger view is Piper Sandler's, which he treats as a hypothesis until signed.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Pana la semnatura insa, ramane o ipoteza, iar eu nu construiesc pozitii pe ipoteze.&#8221;<cite>— GrowYourWealth</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX (SPCX)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · Medium</span></b><span>Bought a tranche; AI build-out may start to resemble Oracle's financing mechanics.</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#8a6918;">WATCHING · Low</span></b><span>Possible SpaceX combination per Piper Sandler.</span></div><div class="namechip"><b>AST SpaceMobile (ASTS)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>First terrestrial-to-satellite handover with AT&amp;T on a standard phone.</span></div><div class="namechip"><b>AT&amp;T (T)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Partner in the handover test; beta tests next.</span></div><div class="namechip"><b>Nokia (NOK)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Supplied network technology for the test.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He holds SPCX and ASTS (his portfolios); the merger view is Piper Sandler's, which he treats as a hypothesis until signed.</div></div>
     </div>
   </div>
 </section>
@@ -221,27 +230,27 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;nu as construi pozitii mari cu o seara inainte de earnings&#8221;<cite>— GrowYourWealth</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Palantir (PLTR)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Revenue +96% to ~$2.31B; commercial passed government in the US.</span></div><div class="namechip"><b>AMD<span class="stance" style="background:#93711b;">WATCHING · Low · Q3 print</span></b><span>Q3 earnings tonight; fell 10.88% on Oct 30.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Palantir is a long-held thesis of the author's portfolio; the AMD view is a risk stance, not a position.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Palantir (PLTR)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Revenue +96% to ~$2.31B; commercial passed government in the US.</span></div><div class="namechip"><b>AMD<span class="stance" style="background:#8a6918;">WATCHING · Low · Q3 print</span></b><span>Q3 earnings tonight; fell 10.88% on Oct 30.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Palantir is a long-held thesis of the author's portfolio; the AMD view is a risk stance, not a position.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="anthropic-ipo-pricing">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">WSJ · IPO $1.5-1.6T vs ~$2T HOPED</span><span class="ttag">ai-infra</span><span class="ttag">software</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Anthropic is pressed to price its IPO lower, with $895B of compute commitments</h2>
+  <h2 style="border-left:4px solid #8a6918;">Anthropic is pressed to price its IPO lower, with $895B of compute commitments</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">He calls the pattern the same as Oracle's: huge growth paid for with huge commitments.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Per the Wall Street Journal, institutional investors are pushing for a <b>$1.5-1.6T</b> valuation at the November IPO versus earlier expectations near $2T.</li><li><span class="dot" style="background:#93711b;"></span>Q3 revenue <b>$17B</b> versus $11.6B in Q2, even after ~$600M of customer discounts.</li><li><span class="dot" style="background:#93711b;"></span>Disclosed purchase and lease commitments for AI compute of <b>$895.4B</b>, of which $447.5B expected before 2031 and most of the rest running to 2045.</li><li><span class="dot" style="background:#93711b;"></span>Investor meetings could start next week with trading possibly before Thanksgiving; final valuation, size and price are not set.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Per the Wall Street Journal, institutional investors are pushing for a <b>$1.5-1.6T</b> valuation at the November IPO versus earlier expectations near $2T.</li><li><span class="dot" style="background:#8a6918;"></span>Q3 revenue <b>$17B</b> versus $11.6B in Q2, even after ~$600M of customer discounts.</li><li><span class="dot" style="background:#8a6918;"></span>Disclosed purchase and lease commitments for AI compute of <b>$895.4B</b>, of which $447.5B expected before 2031 and most of the rest running to 2045.</li><li><span class="dot" style="background:#8a6918;"></span>Investor meetings could start next week with trading possibly before Thanksgiving; final valuation, size and price are not set.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Aceeasi poveste ca la Oracle, doar cu alte nume pe factura.&#8221;<cite>— GrowYourWealth</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">WATCHING · Low · November IPO</span></b><span>IPO valuation pressure; $895.4B of compute commitments.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Figures are WSJ's as relayed by the author.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Aceeasi poveste ca la Oracle, doar cu alte nume pe factura.&#8221;<cite>— GrowYourWealth</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">WATCHING · Low · November IPO</span></b><span>IPO valuation pressure; $895.4B of compute commitments.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Figures are WSJ's as relayed by the author.</div></div>
     </div>
   </div>
 </section>
@@ -260,11 +269,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;Lichiditatea nu este capital nefolosit.&#8221;<cite>— GrowYourWealth</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Broadcom (AVGO)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>AI accelerators and networking; risk of customer capex cuts.</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>AI spend versus ad performance and cash flow.</span></div><div class="namechip"><b>Nebius (NBIS)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · Medium</span></b><span>Same funding problem as Oracle; bought a tranche.</span></div><div class="namechip"><b>SoFi (SOFI)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Recent results supported investor interest.</span></div><div class="namechip"><b>Robinhood (HOOD)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Trading activity and crypto revenue; risk-appetite sensitive.</span></div><div class="namechip"><b>Rocket Lab (RKLB)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Space contracts and Neutron timeline; execution risk.</span></div><div class="namechip"><b>Ondas (ONDS)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · Low</span></b><span>High volatility, prudent sizing; bought a tranche.</span></div><div class="namechip"><b>Centrus Energy (LEU)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Nuclear fuel demand and capacity expansion.</span></div><div class="namechip"><b>IREN<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>AI infrastructure, power cost and Bitcoin exposure.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">These are the author's own holdings (GYW portfolios), so the notes are an owner's watch-points, not outside analysis.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">These are the author's own holdings (GYW portfolios), so the notes are an owner's watch-points, not outside analysis.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

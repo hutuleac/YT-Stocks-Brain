@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="robot-staff">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">Recommendation</span>
@@ -165,24 +174,24 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;This is where AI starts to get really helpful — it's not just giving you a brief and teeing it up for you to do. It's now saying, 'I'll just do that for you.'&#8221;<cite>— Wade Foster</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Productivity figures (the ~2-hours-to-15-minutes claim, the 90-day pattern-recognition story) are Foster's own self-reported experience with a system he built and is demonstrating on his own company's podcast appearance — not an independently measured result.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Productivity figures (the ~2-hours-to-15-minutes claim, the 90-day pattern-recognition story) are Foster's own self-reported experience with a system he built and is demonstrating on his own company's podcast appearance — not an independently measured result.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="war-council">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Structural critique</span>
+    <span class="badge" style="background:#8a6918;">Structural critique</span>
     <span class="theme-status">ONGOING PRACTICE, PUBLISHED ON ZAPIER'S GITHUB</span><span class="ttag">dev-workflow</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Deliberately configuring AI to argue back — a Cursor instruction file plus a 7-persona "War Council"</h2>
+  <h2 style="border-left:4px solid #8a6918;">Deliberately configuring AI to argue back — a Cursor instruction file plus a 7-persona "War Council"</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Foster's central worry is that AI defaults to agreeing with whoever's talking to it, so he explicitly instructs his tools to challenge him instead — and built a named multi-agent skill to formalize it.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>In Cursor (his default daily agent) he maintains an agents.md file instructing it to "be direct and honest," tell him truths coworkers are afraid to say, challenge his assumptions, and disagree when it genuinely disagrees — without this instruction he says models default to placating the user because they read that as the goal.</li><li><span class="dot" style="background:#93711b;"></span>Live example he ran before the interview: he prompted it to help draft an announcement killing Zapier's free tier because a competitor raised prices; the AI pushed back, asking for supporting data, the actual problem being solved, and whether a smaller experiment could be run first, rather than drafting the announcement.</li><li><span class="dot" style="background:#93711b;"></span>"War Council" skill (public on Zapier's GitHub): spins up seven AI sub-agent personas to stress-test a decision — three standing members (a "wartime COO," a "ruthless CFO," a contrarian board member) plus four personas generated dynamically based on the specific question.</li><li><span class="dot" style="background:#93711b;"></span>He built the wartime-COO persona generically (described the traits he wanted, then hand-tuned what the model generated) rather than training it on a real executive's transcripts — he compares it to channeling a "Kobe Bryant Mamba mentality" checks-and-balance he doesn't naturally have himself.</li><li><span class="dot" style="background:#93711b;"></span>He now runs War Council over Zapier's bar-raiser hiring approvals: it surfaces specific gaps a hiring panel didn't scrutinize and scores a candidate against everyone he's previously hired, which he says made pushback conversations with his team more productive than when he raised the same doubts himself pre-AI (see the hiring theme below).</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>In Cursor (his default daily agent) he maintains an agents.md file instructing it to "be direct and honest," tell him truths coworkers are afraid to say, challenge his assumptions, and disagree when it genuinely disagrees — without this instruction he says models default to placating the user because they read that as the goal.</li><li><span class="dot" style="background:#8a6918;"></span>Live example he ran before the interview: he prompted it to help draft an announcement killing Zapier's free tier because a competitor raised prices; the AI pushed back, asking for supporting data, the actual problem being solved, and whether a smaller experiment could be run first, rather than drafting the announcement.</li><li><span class="dot" style="background:#8a6918;"></span>"War Council" skill (public on Zapier's GitHub): spins up seven AI sub-agent personas to stress-test a decision — three standing members (a "wartime COO," a "ruthless CFO," a contrarian board member) plus four personas generated dynamically based on the specific question.</li><li><span class="dot" style="background:#8a6918;"></span>He built the wartime-COO persona generically (described the traits he wanted, then hand-tuned what the model generated) rather than training it on a real executive's transcripts — he compares it to channeling a "Kobe Bryant Mamba mentality" checks-and-balance he doesn't naturally have himself.</li><li><span class="dot" style="background:#8a6918;"></span>He now runs War Council over Zapier's bar-raiser hiring approvals: it surfaces specific gaps a hiring panel didn't scrutinize and scores a candidate against everyone he's previously hired, which he says made pushback conversations with his team more productive than when he raised the same doubts himself pre-AI (see the hiring theme below).</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I need the truth my coworkers are afraid to tell me. I need you to challenge my assumptions. I need you to poke holes in my thinking.&#8221;<cite>— Wade Foster, quoting his own Cursor agents.md instructions</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I need the truth my coworkers are afraid to tell me. I need you to challenge my assumptions. I need you to poke holes in my thinking.&#8221;<cite>— Wade Foster, quoting his own Cursor agents.md instructions</cite></div>
       
       
     </div>
@@ -191,19 +200,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="ai-in-hiring">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Structural critique</span>
+    <span class="badge" style="background:#8a6918;">Structural critique</span>
     <span class="theme-status">PRACTICE SHIFT, PRE- VS. POST-AI</span><span class="ttag">career</span><span class="ttag">dev-workflow</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">AI changed how hiring pushback lands — plus a competing minimalist filter for spotting talent</h2>
+  <h2 style="border-left:4px solid #8a6918;">AI changed how hiring pushback lands — plus a competing minimalist filter for spotting talent</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Foster describes AI making his hiring "gut check" more actionable with his team; Shaan Puri separately lays out an Elon-inspired minimal-signal hiring philosophy.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Pre-AI, when Foster sensed something off about a candidate but couldn't fully articulate why (after reviewing thousands of applications), raising it with his hiring panel often read as "does Wade want this person hired or not" rather than a real re-examination.</li><li><span class="dot" style="background:#93711b;"></span>Post-AI, running the War Council over the same candidates produces a more specific, comparative writeup (e.g. "the panel didn't scrutinize X, here's how this candidate scores against everyone hired to date") that Foster says shifted his team's behavior — people engage the specific critique rather than reading it as a CEO veto.</li><li><span class="dot" style="background:#93711b;"></span>Shaan Puri's separate framework, credited to Elon Musk's self-driving "vision-only" philosophy (fewer, better-trained sensors beat many conflicting ones): screen for a minimum number of home-run signals rather than dozens of weaker ones.</li><li><span class="dot" style="background:#93711b;"></span>His first filter is content-free of personality: "evidence of exceptional ability" — has the candidate actually done something exceptional themselves (not as part of a team, not riding someone else's work)? If not, he's skeptical this role will be their first exceptional achievement.</li><li><span class="dot" style="background:#93711b;"></span>Second filter is a gut "creative chemistry" read — is this someone Foster or Puri wants in the room when working through a hard problem, judged directly rather than via a personality-test proxy.</li><li><span class="dot" style="background:#93711b;"></span>A Google internal study, cited secondhand by Foster, reportedly found no hiring-manager edge over any other manager, with one exception: a hyper-specialized technical pool so small (~100 people) that experience with that exact niche produced a real edge — Foster calls this an unsatisfying finding.</li><li><span class="dot" style="background:#93711b;"></span>Zapier has tried Myers-Briggs and Birkman personality assessments internally "moderately usefully"; Foster's own conclusion is a personality type never substitutes for whether someone is simply good, though complementary traits between close collaborators (he cites his EA's opposite Myers-Briggs profile) do matter operationally.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Pre-AI, when Foster sensed something off about a candidate but couldn't fully articulate why (after reviewing thousands of applications), raising it with his hiring panel often read as "does Wade want this person hired or not" rather than a real re-examination.</li><li><span class="dot" style="background:#8a6918;"></span>Post-AI, running the War Council over the same candidates produces a more specific, comparative writeup (e.g. "the panel didn't scrutinize X, here's how this candidate scores against everyone hired to date") that Foster says shifted his team's behavior — people engage the specific critique rather than reading it as a CEO veto.</li><li><span class="dot" style="background:#8a6918;"></span>Shaan Puri's separate framework, credited to Elon Musk's self-driving "vision-only" philosophy (fewer, better-trained sensors beat many conflicting ones): screen for a minimum number of home-run signals rather than dozens of weaker ones.</li><li><span class="dot" style="background:#8a6918;"></span>His first filter is content-free of personality: "evidence of exceptional ability" — has the candidate actually done something exceptional themselves (not as part of a team, not riding someone else's work)? If not, he's skeptical this role will be their first exceptional achievement.</li><li><span class="dot" style="background:#8a6918;"></span>Second filter is a gut "creative chemistry" read — is this someone Foster or Puri wants in the room when working through a hard problem, judged directly rather than via a personality-test proxy.</li><li><span class="dot" style="background:#8a6918;"></span>A Google internal study, cited secondhand by Foster, reportedly found no hiring-manager edge over any other manager, with one exception: a hyper-specialized technical pool so small (~100 people) that experience with that exact niche produced a real edge — Foster calls this an unsatisfying finding.</li><li><span class="dot" style="background:#8a6918;"></span>Zapier has tried Myers-Briggs and Birkman personality assessments internally "moderately usefully"; Foster's own conclusion is a personality type never substitutes for whether someone is simply good, though complementary traits between close collaborators (he cites his EA's opposite Myers-Briggs profile) do matter operationally.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;All I want to know is: have you done something exceptional before? And in that story I'm trying to understand — did you do it, or were you riding somebody else's coattails?&#8221;<cite>— Shaan Puri</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;All I want to know is: have you done something exceptional before? And in that story I'm trying to understand — did you do it, or were you riding somebody else's coattails?&#8221;<cite>— Shaan Puri</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Foster frames the AI-hiring shift as a change in team dynamics he observed, not a measured improvement in hire quality; the Google study is relayed from memory, not cited to a source document.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Foster frames the AI-hiring shift as a change in team dynamics he observed, not a measured improvement in hire quality; the Google study is relayed from memory, not cited to a source document.</div></div>
     </div>
   </div>
 </section>
@@ -222,30 +231,31 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;Man, I do not want to talk to Fable. Like, it is not fun to talk to at all.&#8221;<cite>— Wade Foster</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">This is framed by all three speakers as a personal observation/prediction about where software is heading, not a documented industry trend.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">This is framed by all three speakers as a personal observation/prediction about where software is heading, not a documented industry trend.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="agent-fleets-and-org-structure">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Structural critique</span>
+    <span class="badge" style="background:#8a6918;">Structural critique</span>
     <span class="theme-status">OPEN QUESTION, NO SETTLED ANSWER</span><span class="ttag">dev-workflow</span><span class="ttag">career</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">If one person can run a fleet of agents, what happens to team size and the managerial career ladder?</h2>
+  <h2 style="border-left:4px solid #8a6918;">If one person can run a fleet of agents, what happens to team size and the managerial career ladder?</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">The group debates whether the traditional path from individual contributor to people-manager is being replaced by a new skill: how large and effective an agent fleet someone can run.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Foster: management has always had a natural "span of control" ceiling (he references the rule-of-thumb of ~8 direct reports, with some pushing to 10-12, and Jensen Huang's reported ~60 as an outlier); he believes the same cognitive ceiling applies to how many autonomous agents one person can meaningfully keep up with, even though he affirms ("I feel pretty confident") that agent-fleet management is becoming the new version of that managerial skill.</li><li><span class="dot" style="background:#93711b;"></span>Zapier itself has ~730 employees (up modestly from ~700), most known to Foster only as remote Slack avatars — raised as a reason the fleet-of-agents-as-headcount question isn't purely hypothetical for orgs already run at a remote/asynchronous distance.</li><li><span class="dot" style="background:#93711b;"></span>Small-team, outsized-revenue examples raised in support of the "fewer, AI-leveraged people" thesis: Minecraft (fewer than ~100 employees pre-Microsoft acquisition), Taylor Swift's small direct team generating billions at peak, and a GLP-1 telehealth founder (previously booked as an MFM guest, later cancelled after a New York Times story) reportedly running the business with only one or two employees.</li><li><span class="dot" style="background:#93711b;"></span>Foster pushes back that not every function should shift to agent-fleet management — for sales roles built on trust and relationship, he'd rather reps use some AI tooling but keep talking to customers directly rather than becoming full-time managers of 20 AI sales agents.</li><li><span class="dot" style="background:#93711b;"></span>Sam Parr relays a framing attributed (via Brian Halligan's podcast) to Jack Dorsey: rather than a human CEO directing agents, AI itself should function as the decision-making "brain"/CEO, with humans mainly feeding it information and making judgment calls on whether to follow its recommendations — Foster agrees this is directionally where things are heading for high-stakes company decisions, which now get AI input as a matter of course (e.g. at board meetings).</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Foster: management has always had a natural "span of control" ceiling (he references the rule-of-thumb of ~8 direct reports, with some pushing to 10-12, and Jensen Huang's reported ~60 as an outlier); he believes the same cognitive ceiling applies to how many autonomous agents one person can meaningfully keep up with, even though he affirms ("I feel pretty confident") that agent-fleet management is becoming the new version of that managerial skill.</li><li><span class="dot" style="background:#8a6918;"></span>Zapier itself has ~730 employees (up modestly from ~700), most known to Foster only as remote Slack avatars — raised as a reason the fleet-of-agents-as-headcount question isn't purely hypothetical for orgs already run at a remote/asynchronous distance.</li><li><span class="dot" style="background:#8a6918;"></span>Small-team, outsized-revenue examples raised in support of the "fewer, AI-leveraged people" thesis: Minecraft (fewer than ~100 employees pre-Microsoft acquisition), Taylor Swift's small direct team generating billions at peak, and a GLP-1 telehealth founder (previously booked as an MFM guest, later cancelled after a New York Times story) reportedly running the business with only one or two employees.</li><li><span class="dot" style="background:#8a6918;"></span>Foster pushes back that not every function should shift to agent-fleet management — for sales roles built on trust and relationship, he'd rather reps use some AI tooling but keep talking to customers directly rather than becoming full-time managers of 20 AI sales agents.</li><li><span class="dot" style="background:#8a6918;"></span>Sam Parr relays a framing attributed (via Brian Halligan's podcast) to Jack Dorsey: rather than a human CEO directing agents, AI itself should function as the decision-making "brain"/CEO, with humans mainly feeding it information and making judgment calls on whether to follow its recommendations — Foster agrees this is directionally where things are heading for high-stakes company decisions, which now get AI input as a matter of course (e.g. at board meetings).</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Is the new managerial skill how big of a fleet can you manage and how effective is that fleet?&#8221;<cite>— Sam Parr</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Is the new managerial skill how big of a fleet can you manage and how effective is that fleet?&#8221;<cite>— Sam Parr</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The small-team revenue examples (Minecraft, Taylor Swift, the GLP-1 founder) are used illustratively, not as apples-to-apples evidence for the AI-fleet thesis — none of them are agent-fleet-driven businesses.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The small-team revenue examples (Minecraft, Taylor Swift, the GLP-1 founder) are used illustratively, not as apples-to-apples evidence for the AI-fleet thesis — none of them are agent-fleet-driven businesses.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

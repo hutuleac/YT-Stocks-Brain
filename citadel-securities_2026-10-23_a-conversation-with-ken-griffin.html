@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="ai-work">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">Positive view</span>
@@ -172,19 +181,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="gpu-overcapacity">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">SEMIS' LONGEST LOSING STREAK SINCE THE GFC</span><span class="ttag">ai-infra</span><span class="ttag">semis</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">The AI trade grows discerning: GPU overcapacity, chip useful life and token bills</h2>
+  <h2 style="border-left:4px solid #8a6918;">The AI trade grows discerning: GPU overcapacity, chip useful life and token bills</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">After two years of "buy them all", investors are asking how long choke-point margins last and whether GPU supply will outrun demand.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Old playbook: buy the hyperscalers, the chip companies, and Korean/Taiwanese/Japanese suppliers "I've never even heard of 5 years ago"; gatekeepers like Microsoft and AWS earn the rents.</li><li><span class="dot" style="background:#93711b;"></span>Supply-constrained DRAM and MLCC margins are extreme; investors now look 2-3 years out to ask how long that lasts.</li><li><span class="dot" style="background:#93711b;"></span>GPUs are like airline seats — very low marginal cost — so overcapacity sends pricing into free fall, as the 2000 fiber build-out did to telecom prices.</li><li><span class="dot" style="background:#93711b;"></span>Useful life is the second worry: 5-6-year-old GPUs earn extraordinary pricing now, which "probably doesn't persist for another 5 or 6 years".</li><li><span class="dot" style="background:#93711b;"></span>Corporate America is learning which work needs top-priced Anthropic/OpenAI models and which runs on open-source at a fraction of the cost — a lot of waste in some areas.</li><li><span class="dot" style="background:#93711b;"></span>Host cites a WSJ report of ~<b>$750B</b> of planned spending in Anthropic's S-1; the open question is whether Anthropic becomes a must-have (e.g. cancer cures in pharma) with pricing power to match.</li><li><span class="dot" style="background:#93711b;"></span>Bubbles: "almost certainly bubbles within this moment"; transformations come wrapped in bubbles (railroads, internet) and the survivors lead for decades — "I just wish I'd kept my Amazon stock".</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Old playbook: buy the hyperscalers, the chip companies, and Korean/Taiwanese/Japanese suppliers "I've never even heard of 5 years ago"; gatekeepers like Microsoft and AWS earn the rents.</li><li><span class="dot" style="background:#8a6918;"></span>Supply-constrained DRAM and MLCC margins are extreme; investors now look 2-3 years out to ask how long that lasts.</li><li><span class="dot" style="background:#8a6918;"></span>GPUs are like airline seats — very low marginal cost — so overcapacity sends pricing into free fall, as the 2000 fiber build-out did to telecom prices.</li><li><span class="dot" style="background:#8a6918;"></span>Useful life is the second worry: 5-6-year-old GPUs earn extraordinary pricing now, which "probably doesn't persist for another 5 or 6 years".</li><li><span class="dot" style="background:#8a6918;"></span>Corporate America is learning which work needs top-priced Anthropic/OpenAI models and which runs on open-source at a fraction of the cost — a lot of waste in some areas.</li><li><span class="dot" style="background:#8a6918;"></span>Host cites a WSJ report of ~<b>$750B</b> of planned spending in Anthropic's S-1; the open question is whether Anthropic becomes a must-have (e.g. cancer cures in pharma) with pricing power to match.</li><li><span class="dot" style="background:#8a6918;"></span>Bubbles: "almost certainly bubbles within this moment"; transformations come wrapped in bubbles (railroads, internet) and the survivors lead for decades — "I just wish I'd kept my Amazon stock".</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I think this market is actually experiencing people doing research.&#8221;<cite>— Ken Griffin</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">UNCERTAIN · Low</span></b><span>Pricing power hinges on becoming a must-have; corporate bills under scrutiny</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">UNCERTAIN · Low</span></b><span>Top-priced models companies are rationing against open-source</span></div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Named as a gatekeeper to foundation models in the old AI trade</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>AWS as gatekeeper; dot-com-era stock he wishes he'd kept</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The host cites Ray Dalio (bubble), Howard Marks ("bubble watch") and the BIS (dot-com echoes) on the other side; Griffin doesn't call the overall market a bubble.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I think this market is actually experiencing people doing research.&#8221;<cite>— Ken Griffin</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">UNCERTAIN · Low</span></b><span>Pricing power hinges on becoming a must-have; corporate bills under scrutiny</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">UNCERTAIN · Low</span></b><span>Top-priced models companies are rationing against open-source</span></div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Named as a gatekeeper to foundation models in the old AI trade</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>AWS as gatekeeper; dot-com-era stock he wishes he'd kept</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The host cites Ray Dalio (bubble), Howard Marks ("bubble watch") and the BIS (dot-com echoes) on the other side; Griffin doesn't call the overall market a bubble.</div></div>
     </div>
   </div>
 </section>
@@ -202,8 +211,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;The reason that people love that answer is it actually washes your hands of accountability.&#8221;<cite>— Ken Griffin</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Situational Awareness<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>AI-themed fund whose portfolio Citadel bought overnight; up for the year</span></div><div class="namechip"><b>Morgan Stanley (MS)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Its 2008 Japanese funding saved the system Citadel depended on</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Griffin is describing a trade Citadel profited from as a holistic solution for the seller.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Situational Awareness<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>AI-themed fund whose portfolio Citadel bought overnight; up for the year</span></div><div class="namechip"><b>Morgan Stanley (MS)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Its 2008 Japanese funding saved the system Citadel depended on</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Griffin is describing a trade Citadel profited from as a holistic solution for the seller.</div></div>
     </div>
   </div>
 </section>
@@ -222,30 +231,31 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;I hate to say it, but I've been right. It's been pro-inflation.&#8221;<cite>— Ken Griffin</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Griffin is a major Republican donor, was Illinois' largest taxpayer (his firm ~2% of state income tax) and has public feuds with Pritzker and New York's mayor.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Griffin is a major Republican donor, was Illinois' largest taxpayer (his firm ~2% of state income tax) and has public feuds with Pritzker and New York's mayor.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="grow-out-of-debt">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">High conviction</span>
+    <span class="badge" style="background:#8a6918;">High conviction</span>
     <span class="theme-status">BOND MARKET SPEAKING — WASHINGTON "NOT YET" LISTENING</span><span class="ttag">macro-rates</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Growth is the only way out of $40T of debt — and the bond market is already warning</h2>
+  <h2 style="border-left:4px solid #8a6918;">Growth is the only way out of $40T of debt — and the bond market is already warning</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Griffin's fiscal plan puts productivity first, then education, entitlement reform and skilled immigration; without it, inflation rises, the dollar weakens and living standards fall.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Pandemic spending as a share of GDP matched what the US spent to win World War II — "the cost of us sitting on our couches".</li><li><span class="dot" style="background:#93711b;"></span>2018 tax cuts were "spot-on"; renewing them a year and change ago lacked fiscal space — Republicans' hands are "dirtier with the tax cuts" than with spending.</li><li><span class="dot" style="background:#93711b;"></span>With <b>$40 trillion</b> of federal debt (he said "deficit"), crowding out is back: high 30-year yields and expensive mortgages.</li><li><span class="dot" style="background:#93711b;"></span>Priority one, "grow the damn economy": data centers in America plus fusion, fission, batteries and robotics; push Europe to grow too — France's working-hour limits while the US funds its defense "doesn't work".</li><li><span class="dot" style="background:#93711b;"></span>Two, fix schools: 53 Illinois schools had not one child at grade level; Eva Moskowitz's Success Academies works.</li><li><span class="dot" style="background:#93711b;"></span>Three, a Simpson-Bowles-style up-down vote on entitlements, including working 1-3 more years before Social Security. Four, give foreign graduates (15-<b>20%</b> of elite schools) a green card with their degree.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Pandemic spending as a share of GDP matched what the US spent to win World War II — "the cost of us sitting on our couches".</li><li><span class="dot" style="background:#8a6918;"></span>2018 tax cuts were "spot-on"; renewing them a year and change ago lacked fiscal space — Republicans' hands are "dirtier with the tax cuts" than with spending.</li><li><span class="dot" style="background:#8a6918;"></span>With <b>$40 trillion</b> of federal debt (he said "deficit"), crowding out is back: high 30-year yields and expensive mortgages.</li><li><span class="dot" style="background:#8a6918;"></span>Priority one, "grow the damn economy": data centers in America plus fusion, fission, batteries and robotics; push Europe to grow too — France's working-hour limits while the US funds its defense "doesn't work".</li><li><span class="dot" style="background:#8a6918;"></span>Two, fix schools: 53 Illinois schools had not one child at grade level; Eva Moskowitz's Success Academies works.</li><li><span class="dot" style="background:#8a6918;"></span>Three, a Simpson-Bowles-style up-down vote on entitlements, including working 1-3 more years before Social Security. Four, give foreign graduates (15-<b>20%</b> of elite schools) a green card with their degree.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;We're going to see higher inflation. We're going to see the dollar weaken, and we're going to see our standard of living fall.&#8221;<cite>— Ken Griffin</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;We're going to see higher inflation. We're going to see the dollar weaken, and we're going to see our standard of living fall.&#8221;<cite>— Ken Griffin</cite></div>
       
       
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

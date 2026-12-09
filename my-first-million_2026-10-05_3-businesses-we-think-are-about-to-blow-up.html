@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="oxytocin">
   <div class="theme-badgerow">
     <span class="badge" style="background:#65695f;">Speculative</span>
@@ -164,27 +173,27 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;I would try to end the tragedy of divorce with oxytocin doping for marriage counseling.&#8221;<cite>— Palmer Luckey</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Hims &amp; Hers (HIMS)<span class="stance" style="background:#93711b;">WATCHING · Low · 12 months</span></b><span>Telehealth brand the host imagines may start selling oxytocin.</span></div><div class="namechip"><b>BlueChew<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Erectile-dysfunction subscription brand named as a possible oxytocin seller.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The hosts' own caveat: not disproven but not proven, small samples, no known safety profile. Their signal is forum chatter plus marketing packaging, not clinical data.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Hims &amp; Hers (HIMS)<span class="stance" style="background:#8a6918;">WATCHING · Low · 12 months</span></b><span>Telehealth brand the host imagines may start selling oxytocin.</span></div><div class="namechip"><b>BlueChew<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Erectile-dysfunction subscription brand named as a possible oxytocin seller.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The hosts' own caveat: not disproven but not proven, small samples, no known safety profile. Their signal is forum chatter plus marketing packaging, not clinical data.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="fringe-to-mainstream">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Pattern claim</span>
+    <span class="badge" style="background:#8a6918;">Pattern claim</span>
     <span class="theme-status">HOSTS' TRACK RECORD AND PRECEDENTS</span><span class="ttag">health</span><span class="ttag">biotech</span><span class="ttag">consumer</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Fringe health ideas go mainstream faster than people expect</h2>
+  <h2 style="border-left:4px solid #8a6918;">Fringe health ideas go mainstream faster than people expect</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">The hosts' edge is spotting biohacks early (GLP-1s, TRT, IVF), and they argue social acceptance shifts quickly once the first product lands.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Their prior early calls: GLP-1s before Ozempic reached market, TRT businesses (they invested in one that worked), sperm freezing, and IVF, where the open idea is a trusted chain, "the <b>Chick-fil-A of IVF</b>".</li><li><span class="dot" style="background:#93711b;"></span>Peptides: a friend's BPC-157 "Wolverine stack" for an Achilles injury sounded crazy years ago; peptides are now "shockingly common".</li><li><span class="dot" style="background:#93711b;"></span><b>Eli Lilly (LLY)</b> just bought a psychedelics company (captions render it "Atea Beckley") for roughly $2.8-3B, called the biggest psychedelic acquisition ever; psychedelics went from "tripping" to a PTSD intervention among smart friends.</li><li><span class="dot" style="background:#93711b;"></span>The GLP-1 precedent: "there's no magic pill for weight loss" used to be a saying; now there is one, so a pill for bonding sounds less far-fetched.</li><li><span class="dot" style="background:#93711b;"></span>Feelings are framed as a chemical brain state with a conscious readout, so safely nudging the chemistry is a real product category.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Their prior early calls: GLP-1s before Ozempic reached market, TRT businesses (they invested in one that worked), sperm freezing, and IVF, where the open idea is a trusted chain, "the <b>Chick-fil-A of IVF</b>".</li><li><span class="dot" style="background:#8a6918;"></span>Peptides: a friend's BPC-157 "Wolverine stack" for an Achilles injury sounded crazy years ago; peptides are now "shockingly common".</li><li><span class="dot" style="background:#8a6918;"></span><b>Eli Lilly (LLY)</b> just bought a psychedelics company (captions render it "Atea Beckley") for roughly $2.8-3B, called the biggest psychedelic acquisition ever; psychedelics went from "tripping" to a PTSD intervention among smart friends.</li><li><span class="dot" style="background:#8a6918;"></span>The GLP-1 precedent: "there's no magic pill for weight loss" used to be a saying; now there is one, so a pill for bonding sounds less far-fetched.</li><li><span class="dot" style="background:#8a6918;"></span>Feelings are framed as a chemical brain state with a conscious readout, so safely nudging the chemistry is a real product category.</li></ul>
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Eli Lilly (LLY)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Acquirer of a psychedelics company for ~$2.8-3B; also the GLP-1 maker the hosts reference.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The hosts say outright they will "have to look back in 12 months and see if we were on that or not".</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Eli Lilly (LLY)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Acquirer of a psychedelics company for ~$2.8-3B; also the GLP-1 maker the hosts reference.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The hosts say outright they will "have to look back in 12 months and see if we were on that or not".</div></div>
     </div>
   </div>
 </section>
@@ -202,8 +211,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;The real banana is you figure out how to sell a commodity financial service, but people will have some preferential attachment to you because you are the community.&#8221;<cite>— MFM host</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Knights of Columbus<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Catholic fraternal order with ~$30B assets that sells life insurance to members.</span></div><div class="namechip"><b>Good Sam<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>RV-owner membership monetized through RV insurance and discounts.</span></div><div class="namechip"><b>USCCCA<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Concealed-carry membership with training and legal-defense insurance, ~$400M revenue; a host was a member.</span></div><div class="namechip"><b>AARP<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Licenses its brand to a health-insurance partner and earns billions.</span></div><div class="namechip"><b>UnitedHealth (UNH)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Health-insurance partner behind AARP's plans (named as "United").</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Host would not touch health insurance itself ("very messy"); the cleaner version is a licensed-brand partnership with an insurer.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Knights of Columbus<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Catholic fraternal order with ~$30B assets that sells life insurance to members.</span></div><div class="namechip"><b>Good Sam<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>RV-owner membership monetized through RV insurance and discounts.</span></div><div class="namechip"><b>USCCCA<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Concealed-carry membership with training and legal-defense insurance, ~$400M revenue; a host was a member.</span></div><div class="namechip"><b>AARP<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Licenses its brand to a health-insurance partner and earns billions.</span></div><div class="namechip"><b>UnitedHealth (UNH)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Health-insurance partner behind AARP's plans (named as "United").</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Host would not touch health insurance itself ("very messy"); the cleaner version is a licensed-brand partnership with an insurer.</div></div>
     </div>
   </div>
 </section>
@@ -222,30 +231,31 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Angel Studios<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Values-based studio, ~$450M ARR, ~3M members, member-voted content.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The host interviewed the founder, who was introduced through a barbecue contact; the revenue and viewership figures are the founder's, not independently cited.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The host interviewed the founder, who was introduced through a barbecue contact; the revenue and viewership figures are the founder's, not independently cited.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="a24-movie-economics">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Framework</span>
+    <span class="badge" style="background:#8a6918;">Framework</span>
     <span class="theme-status">MOVIES ARE A HARD BUSINESS</span><span class="ttag">consumer</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">A24 as a reaction to the action, and why movie math is brutal</h2>
+  <h2 style="border-left:4px solid #8a6918;">A24 as a reaction to the action, and why movie math is brutal</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Studios chased safe four-quadrant sequels, which left cheap, edgy indie films and guerrilla marketing for A24, but even a hit returns only about 2-3x.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Framework: great business ideas are the <b>reaction to the action</b>: Facebook's permanent photos produced Snapchat; abundant calories produced GLP-1s; endless screens produced screen-time-limiting apps and bricks.</li><li><span class="dot" style="background:#93711b;"></span>Four quadrants (male/female, under/over 30): studios fund Spider-Man 7 and Harry Potter (HBO is putting ~<b>$1B</b> into the new series) because they hit all four; that left unproven scripts uncompetitively cheap for A24.</li><li><span class="dot" style="background:#93711b;"></span>A24's marketing: Kevin James ran a fake painter-teacher Instagram, then sat at the Super Bowl in a tuxedo holding flowers with 10 empty seats beside him and paid influencers nearby; Timothée Chalamet's trailer was a fake leaked Zoom recording.</li><li><span class="dot" style="background:#93711b;"></span>One host's example hit: <b>$14M to make + $40M marketing = $54M</b>, $250M box office, 50% to theaters = ~$125M, about a 2.3x return that must cover ~6 flops.</li><li><span class="dot" style="background:#93711b;"></span>Shooting takes only ~30-37 days; marketing spend rivals or beats production for films and big video games (the host suggests GTA).</li><li><span class="dot" style="background:#93711b;"></span>Why films get made: "Have you ever met a billionaire who doesn't want to make a movie?"; a film write-off requires production to actually start, so <b>$1M</b> in might give a ~$300K write-off and still a likely loss.</li><li><span class="dot" style="background:#93711b;"></span>Book analogy: Mark Manson's book sold ~20M copies and, per his story, outsold Hillary Clinton and carried the publisher's profit year; hits drive everything in creative businesses.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Framework: great business ideas are the <b>reaction to the action</b>: Facebook's permanent photos produced Snapchat; abundant calories produced GLP-1s; endless screens produced screen-time-limiting apps and bricks.</li><li><span class="dot" style="background:#8a6918;"></span>Four quadrants (male/female, under/over 30): studios fund Spider-Man 7 and Harry Potter (HBO is putting ~<b>$1B</b> into the new series) because they hit all four; that left unproven scripts uncompetitively cheap for A24.</li><li><span class="dot" style="background:#8a6918;"></span>A24's marketing: Kevin James ran a fake painter-teacher Instagram, then sat at the Super Bowl in a tuxedo holding flowers with 10 empty seats beside him and paid influencers nearby; Timothée Chalamet's trailer was a fake leaked Zoom recording.</li><li><span class="dot" style="background:#8a6918;"></span>One host's example hit: <b>$14M to make + $40M marketing = $54M</b>, $250M box office, 50% to theaters = ~$125M, about a 2.3x return that must cover ~6 flops.</li><li><span class="dot" style="background:#8a6918;"></span>Shooting takes only ~30-37 days; marketing spend rivals or beats production for films and big video games (the host suggests GTA).</li><li><span class="dot" style="background:#8a6918;"></span>Why films get made: "Have you ever met a billionaire who doesn't want to make a movie?"; a film write-off requires production to actually start, so <b>$1M</b> in might give a ~$300K write-off and still a likely loss.</li><li><span class="dot" style="background:#8a6918;"></span>Book analogy: Mark Manson's book sold ~20M copies and, per his story, outsold Hillary Clinton and carried the publisher's profit year; hits drive everything in creative businesses.</li></ul>
     </div>
     <div class="theme-side">
       
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>A24<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Indie studio built on cheap, differentiated films and stunt marketing; its film <i>Prime Time</i> (Chris Hansen story) was seen by a host.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The host says this is an oversimplification of A24's story and that the 2.3x figure is one filmmaker's single example.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The host says this is an oversimplification of A24's story and that the 2.3x figure is one filmmaker's single example.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

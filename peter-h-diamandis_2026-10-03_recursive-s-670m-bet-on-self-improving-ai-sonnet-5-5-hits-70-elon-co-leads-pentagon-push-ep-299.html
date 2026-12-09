@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="eureka-machine">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -165,7 +174,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Biology is a better fit for AI because what calculus did for physics, understanding micro individualized separated phenomena, neural nets are great at combining all these little things.&#8221;<cite>— Richard Socher</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Lila Sciences<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Scientific-superintelligence startup (Peter is an investor) running a million square feet of robotic lab space to 1,000x the rate of discovery; Socher 'absolutely loves it'.</span></div><div class="namechip"><b>Parallel Bio<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Lymph-node organoids on a dish; FDA approval to skip animal trials; more predictive than mice.</span></div><div class="namechip"><b>Tahoe Therapeutics<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Massive single-cell perturbation studies, the data layer for biology's bitter lesson.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Peter is a seed investor in Recursive and an investor in Lila Sciences, and Socher's AIX Ventures backs several companies he praises; the praise sits next to those stakes.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Peter is a seed investor in Recursive and an investor in Lila Sciences, and Socher's AIX Ventures backs several companies he praises; the praise sits next to those stakes.</div></div>
     </div>
   </div>
 </section>
@@ -183,8 +192,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Neuralink<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>First scaling-law studies for pre-training foundation models on implant data; high temporal resolution, per patient.</span></div><div class="namechip"><b>Liquid AI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Founded after reverse-engineering the C. elegans brain, then productizing the efficient network (Dave).</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Alex says Brain It is a March result presented as breaking news this week; Dave's efficiency range is his own speculation, not from the study.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Neuralink<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>First scaling-law studies for pre-training foundation models on implant data; high temporal resolution, per patient.</span></div><div class="namechip"><b>Liquid AI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Founded after reverse-engineering the C. elegans brain, then productizing the efficient network (Dave).</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Alex says Brain It is a March result presented as breaking news this week; Dave's efficiency range is his own speculation, not from the study.</div></div>
     </div>
   </div>
 </section>
@@ -210,38 +219,38 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="tavus-griffin">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">LAUNCHED — NOT YET RELEASED PUBLICLY</span><span class="ttag">software</span><span class="ttag">consumer</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Tavus Griffin passes the video Turing test, and the test itself flips</h2>
+  <h2 style="border-left:4px solid #8a6918;">Tavus Griffin passes the video Turing test, and the test itself flips</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">A full-duplex video avatar fooled 48% of people, but the panel cares more about usefulness and scams than about the mimicry.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Tavus says <b>48%</b> of people talking to a Griffin avatar on live video thought it was human; earlier systems scored <b>3%</b>. Fully duplex (listens while talking) and ranked first on Nvidia's benchmark for full-duplex AI video.</li><li><span class="dot" style="background:#93711b;"></span>Tavus pitches a tutor for every student and an elder-care companion, but says it needs safety work before public release because it can be mistaken for a person.</li><li><span class="dot" style="background:#93711b;"></span>Salim: the useful question is whether it can do real work, like digital coworkers on Zoom; Alex: the long-run endpoint is end-to-end generated pixels, a <i>magic mirror</i>, and a service-sector job wave replaced by a face and a voice. He urges US labs to compete with Chinese video models.</li><li><span class="dot" style="background:#93711b;"></span>Socher: scale "know your use case" beyond KYC; he cites the case where fakes of five executives on Zoom got a <b>$20M</b> wire. Zoom and Hangouts need detection countermeasures.</li><li><span class="dot" style="background:#93711b;"></span>Socher's <i>anti-Turing test</i>: you now spot AI by asking something no human could do, like a 50,000-line web app in 10 seconds. Alex's joke: ask it a CBRN question.</li><li><span class="dot" style="background:#93711b;"></span>Peter and Alex urge recording grandparents on video and audio to build future avatars (Alex adds cryopreservation); Alex also floats an Einstein-style test, rediscovering E=mc² from pre-1910 information.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Tavus says <b>48%</b> of people talking to a Griffin avatar on live video thought it was human; earlier systems scored <b>3%</b>. Fully duplex (listens while talking) and ranked first on Nvidia's benchmark for full-duplex AI video.</li><li><span class="dot" style="background:#8a6918;"></span>Tavus pitches a tutor for every student and an elder-care companion, but says it needs safety work before public release because it can be mistaken for a person.</li><li><span class="dot" style="background:#8a6918;"></span>Salim: the useful question is whether it can do real work, like digital coworkers on Zoom; Alex: the long-run endpoint is end-to-end generated pixels, a <i>magic mirror</i>, and a service-sector job wave replaced by a face and a voice. He urges US labs to compete with Chinese video models.</li><li><span class="dot" style="background:#8a6918;"></span>Socher: scale "know your use case" beyond KYC; he cites the case where fakes of five executives on Zoom got a <b>$20M</b> wire. Zoom and Hangouts need detection countermeasures.</li><li><span class="dot" style="background:#8a6918;"></span>Socher's <i>anti-Turing test</i>: you now spot AI by asking something no human could do, like a 50,000-line web app in 10 seconds. Alex's joke: ask it a CBRN question.</li><li><span class="dot" style="background:#8a6918;"></span>Peter and Alex urge recording grandparents on video and audio to build future avatars (Alex adds cryopreservation); Alex also floats an Einstein-style test, rediscovering E=mc² from pre-1910 information.</li></ul>
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Tavus<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Griffin: first claimed to pass the video Turing test (48% fooled); fully duplex; held back for safety work.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Alex notes the Tavus details come from the company's own announcement and the model is neither out nor open source.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Tavus<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Griffin: first claimed to pass the video Turing test (48% fooled); fully duplex; held back for safety work.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Alex notes the Tavus details come from the company's own announcement and the model is neither out nor open source.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="rsi-asi">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">RECURSIVE — $670M RAISED</span><span class="ttag">ai-infra</span><span class="ttag">software</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Recursive self-improvement is near; ASI is "several decades" away, says the guy building it</h2>
+  <h2 style="border-left:4px solid #8a6918;">Recursive self-improvement is near; ASI is "several decades" away, says the guy building it</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Socher says weak RSI exists now and take-off arrives next year, but physical constraints push strong ASI out by decades, a timeline Alex and Peter reject.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Raise: <b>$670M</b> from Google Ventures, Greycroft, Nvidia and AMD plus <b>$410M</b> of AWS compute (Alex puts his compute spend near <b>$450M</b>). you.com is valued above <b>$1.5B</b>; he earlier founded MetaMind (sold to Salesforce).</li><li><span class="dot" style="background:#93711b;"></span>This year "AI can code," closing the loop. Today's labs use <b>weak RSI</b> with humans embedded; Recursive wants humans only setting rewards, environment and goals, with open-ended evolutionary search combining interestingly different ideas.</li><li><span class="dot" style="background:#93711b;"></span>Strong RSI needs ideation, implementation and validation done by AI in inner loops, plus an outer open-ended process. Jason Weston (Meta) lists five self-improvement axes (parameters, data, objective, architecture, code/harness); no one has cracked all of them, since labs still hire thousands of engineers.</li><li><span class="dot" style="background:#93711b;"></span>ASI definition: beyond all of humanity across <b>10 spaces of intelligence</b> (perception, communication, social, creative, speed, metacognition, math reasoning...), including some choice over what to work on. Elon's version: as smart as all humans combined.</li><li><span class="dot" style="background:#93711b;"></span>Socher: ASI in that sense takes <b>several decades</b>; narrow superintelligence (programming, math, closed games) comes in a few years. A 2-nm ASML-class machine takes more than 2 years to build even with a perfect blueprint.</li><li><span class="dot" style="background:#93711b;"></span>Alex: connecting AI to the physical world is the easy part, and he doesn't buy the 20-year timeline; he guesses a free-electron-laser rival to ASML in 3 years. Peter agrees; Salim notes a singularity means you cannot see past it.</li><li><span class="dot" style="background:#93711b;"></span>End state: Socher says it would be hubris to know. World knowledge will not separate cleanly from the reasoning core, since humans (and models) need memorized concepts to be creative; separate search layers like you.com will sit alongside.</li><li><span class="dot" style="background:#93711b;"></span>Alex also tracks the nanoGPT speedrun record falling from about 60-70s to about 40s; Socher teases another update "in a few days."</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Raise: <b>$670M</b> from Google Ventures, Greycroft, Nvidia and AMD plus <b>$410M</b> of AWS compute (Alex puts his compute spend near <b>$450M</b>). you.com is valued above <b>$1.5B</b>; he earlier founded MetaMind (sold to Salesforce).</li><li><span class="dot" style="background:#8a6918;"></span>This year "AI can code," closing the loop. Today's labs use <b>weak RSI</b> with humans embedded; Recursive wants humans only setting rewards, environment and goals, with open-ended evolutionary search combining interestingly different ideas.</li><li><span class="dot" style="background:#8a6918;"></span>Strong RSI needs ideation, implementation and validation done by AI in inner loops, plus an outer open-ended process. Jason Weston (Meta) lists five self-improvement axes (parameters, data, objective, architecture, code/harness); no one has cracked all of them, since labs still hire thousands of engineers.</li><li><span class="dot" style="background:#8a6918;"></span>ASI definition: beyond all of humanity across <b>10 spaces of intelligence</b> (perception, communication, social, creative, speed, metacognition, math reasoning...), including some choice over what to work on. Elon's version: as smart as all humans combined.</li><li><span class="dot" style="background:#8a6918;"></span>Socher: ASI in that sense takes <b>several decades</b>; narrow superintelligence (programming, math, closed games) comes in a few years. A 2-nm ASML-class machine takes more than 2 years to build even with a perfect blueprint.</li><li><span class="dot" style="background:#8a6918;"></span>Alex: connecting AI to the physical world is the easy part, and he doesn't buy the 20-year timeline; he guesses a free-electron-laser rival to ASML in 3 years. Peter agrees; Salim notes a singularity means you cannot see past it.</li><li><span class="dot" style="background:#8a6918;"></span>End state: Socher says it would be hubris to know. World knowledge will not separate cleanly from the reasoning core, since humans (and models) need memorized concepts to be creative; separate search layers like you.com will sit alongside.</li><li><span class="dot" style="background:#8a6918;"></span>Alex also tracks the nanoGPT speedrun record falling from about 60-70s to about 40s; Socher teases another update "in a few days."</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I would argue that something isn't super intelligent if it cannot choose to some degree what it works on.&#8221;<cite>— Richard Socher</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Recursive<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Socher's recursive self-improvement startup; $670M raise plus $410M AWS compute; Peter is a seed investor.</span></div><div class="namechip"><b>Salesforce (CRM)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Acquired Socher's MetaMind; he became chief scientist.</span></div><div class="namechip"><b>ASML (ASML)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Socher: its EUV machines are the physical bottleneck to self-modifying hardware; Alex: a free-electron-laser rival in about 3 years.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Socher runs the company selling recursive self-improvement, and Peter is a seed investor; Alex asks him to resist spinning a frontier lab out of you.com for equity engineering.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I would argue that something isn't super intelligent if it cannot choose to some degree what it works on.&#8221;<cite>— Richard Socher</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Recursive<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Socher's recursive self-improvement startup; $670M raise plus $410M AWS compute; Peter is a seed investor.</span></div><div class="namechip"><b>Salesforce (CRM)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Acquired Socher's MetaMind; he became chief scientist.</span></div><div class="namechip"><b>ASML (ASML)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Socher: its EUV machines are the physical bottleneck to self-modifying hardware; Alex: a free-electron-laser rival in about 3 years.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Socher runs the company selling recursive self-improvement, and Peter is a seed investor; Alex asks him to resist spinning a frontier lab out of you.com for equity engineering.</div></div>
     </div>
   </div>
 </section>
@@ -260,26 +269,26 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;Reward hacking is a real issue and AIs are very smart and they will find a solution to get to what you said you wanted, but maybe not what you meant.&#8221;<cite>— Richard Socher</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Socher: its constitution 'didn't work' on cyber; Dave: Dario's Mythos reversal was a comms wake-up call; liability could end public frontier releases.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Socher's company builds recursive self-improvement, the thing the bill would criminalize.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Socher's company builds recursive self-improvement, the thing the bill would criminalize.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="models-compute">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">GEMINI 4 ARGON AND SONNET 5.5 — THIS WEEK</span><span class="ttag">ai-infra</span><span class="ttag">semis</span><span class="ttag">software</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Gemini 4 Argon is top three, Sonnet 5.5 is a strange release, and GPUs keep getting pricier</h2>
+  <h2 style="border-left:4px solid #8a6918;">Gemini 4 Argon is top three, Sonnet 5.5 is a strange release, and GPUs keep getting pricier</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Intelligence per token got cheaper this week, yet buyers are bidding compute up.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span><b>Gemini 4 Argon</b> (first Gemini 4; output limit up from 64K to <b>1M</b> tokens) follows a Gemini 3.5 Pro that was promised in June and never shipped. Alex: top three after Anthropic and OpenAI, off the cost-performance convex hull, benchmarks "mildly cherry-picked," strongest on low hallucination.</li><li><span class="dot" style="background:#93711b;"></span>Alex's theory: Google is compute-scarce, with a fight between Cloud, Search/Ads and DeepMind, and Gemini must also power the one box in Search; Google is also rediscovering a paid Search API. Socher: Google doesn't need superintelligence, most Search and Gmail work doesn't.</li><li><span class="dot" style="background:#93711b;"></span><b>Sonnet 5.5</b> jumped from 10% to <b>70%</b> on Terminal Bench 4.0, beating Opus 5.5 (<b>66.4%</b>) for half the price, and is the first Sonnet launched with cyber safeguards. Alex: on cost per attempt it scores below Opus 5.5, "I do not plan to use Sonnet 5.5."</li><li><span class="dot" style="background:#93711b;"></span>Dave's theory: orchestration vendors pair Opus 5.5 with cheaper Kimi K3 or Qwen sub-models at a third of the price; Anthropic is closing that gap against China (about <b>three months</b> behind). Palantir's Alex Karp pushes the opposite: don't depend on one vendor.</li><li><span class="dot" style="background:#93711b;"></span>Compute: Socher says H100 prices, even for 7-year-old chips, have risen again; Dave's December B300 NVL72 order at <b>$3M</b> was resold to a buyer at <b>$5M</b>. People are locking in clusters now; Socher expects supply in about <b>2 years</b> and no crash, with prices fluctuating like electricity.</li><li><span class="dot" style="background:#93711b;"></span>Half-life of models keeps shrinking, so Salim says the edge is how you metabolize new models, not access.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span><b>Gemini 4 Argon</b> (first Gemini 4; output limit up from 64K to <b>1M</b> tokens) follows a Gemini 3.5 Pro that was promised in June and never shipped. Alex: top three after Anthropic and OpenAI, off the cost-performance convex hull, benchmarks "mildly cherry-picked," strongest on low hallucination.</li><li><span class="dot" style="background:#8a6918;"></span>Alex's theory: Google is compute-scarce, with a fight between Cloud, Search/Ads and DeepMind, and Gemini must also power the one box in Search; Google is also rediscovering a paid Search API. Socher: Google doesn't need superintelligence, most Search and Gmail work doesn't.</li><li><span class="dot" style="background:#8a6918;"></span><b>Sonnet 5.5</b> jumped from 10% to <b>70%</b> on Terminal Bench 4.0, beating Opus 5.5 (<b>66.4%</b>) for half the price, and is the first Sonnet launched with cyber safeguards. Alex: on cost per attempt it scores below Opus 5.5, "I do not plan to use Sonnet 5.5."</li><li><span class="dot" style="background:#8a6918;"></span>Dave's theory: orchestration vendors pair Opus 5.5 with cheaper Kimi K3 or Qwen sub-models at a third of the price; Anthropic is closing that gap against China (about <b>three months</b> behind). Palantir's Alex Karp pushes the opposite: don't depend on one vendor.</li><li><span class="dot" style="background:#8a6918;"></span>Compute: Socher says H100 prices, even for 7-year-old chips, have risen again; Dave's December B300 NVL72 order at <b>$3M</b> was resold to a buyer at <b>$5M</b>. People are locking in clusters now; Socher expects supply in about <b>2 years</b> and no crash, with prices fluctuating like electricity.</li><li><span class="dot" style="background:#8a6918;"></span>Half-life of models keeps shrinking, so Salim says the edge is how you metabolize new models, not access.</li></ul>
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Google (GOOGL)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Gemini 4 Argon back in top three but off the cost frontier; low hallucination; internal compute fight (Alex).</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">UNCERTAIN · Low</span></b><span>Sonnet 5.5 at 70% on Terminal Bench 4.0, half the cost of Opus 5.5 but worse per attempt (Alex).</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low · next few months</span></b><span>GB200/B300 NVL72 and H100 prices rising; also invested in Recursive.</span></div><div class="namechip"><b>Palantir (PLTR)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Alex Karp pushing enterprises to control their own models instead of leaning on Anthropic.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Alex's Google read is his own inference from private chats; Dave's orchestration pitch came from a vendor meeting.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Google (GOOGL)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Gemini 4 Argon back in top three but off the cost frontier; low hallucination; internal compute fight (Alex).</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">UNCERTAIN · Low</span></b><span>Sonnet 5.5 at 70% on Terminal Bench 4.0, half the cost of Opus 5.5 but worse per attempt (Alex).</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low · next few months</span></b><span>GB200/B300 NVL72 and H100 prices rising; also invested in Recursive.</span></div><div class="namechip"><b>Palantir (PLTR)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Alex Karp pushing enterprises to control their own models instead of leaning on Anthropic.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Alex's Google read is his own inference from private chats; Dave's orchestration pitch came from a vendor meeting.</div></div>
     </div>
   </div>
 </section>
@@ -297,7 +306,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Released a decisions API at Dev Day, co-opting the decision-model idea within weeks.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Released a decisions API at Dev Day, co-opting the decision-model idea within weeks.</span></div></div>
       
     </div>
   </div>
@@ -305,19 +314,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="project-meridian">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Confirmed event</span>
+    <span class="badge" style="background:#8a6918;">Confirmed event</span>
     <span class="theme-status">ANNOUNCED AT QUANTICO — FINDINGS DUE IN 120 DAYS</span><span class="ttag">geopolitics</span><span class="ttag">robotics</span><span class="ttag">space</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Project Meridian: Musk and Luckey co-lead a 120-day future-warfare push</h2>
+  <h2 style="border-left:4px solid #8a6918;">Project Meridian: Musk and Luckey co-lead a 120-day future-warfare push</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">The Pentagon effort is about fielding weapons from Earth to beyond the moon, and it comes with a new autonomous-warfare command.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Defense Secretary Pete Hegseth announced it at Quantico; co-led by <b>Elon Musk</b> and <b>Palmer Luckey</b> with <b>Newt Gingrich</b>, overseen by Pentagon CTO Emil Michael. Hegseth: it is "not about developing new strategies or new policies" but fielding weapons "from the Earth to beyond the moon."</li><li><span class="dot" style="background:#93711b;"></span>Peter notes SpaceX and Anduril both hold multi-billion defense contracts and Anduril builds autonomous weapons.</li><li><span class="dot" style="background:#93711b;"></span>Alex: alongside it, a project stands up the Department of War's first <b>autonomous warfare command</b> (Auto WarCom), a four-star functional combatant command. The language covers "subterranean depths to the cislunar frontier", two underserved domains with peacetime upside.</li><li><span class="dot" style="background:#93711b;"></span>Socher keeps humans in the loop for lethal decisions and warns against wiring AI to nuclear codes; Dave opposes autonomous field weapons but says Luckey makes a rational case; Salim: "you can't fight exponential technology with linear procurement."</li><li><span class="dot" style="background:#93711b;"></span>Peter: Russia and Ukraine each make about <b>10 million drones</b> this year, versus about half a million in the war's first two years; about <b>10,000 drones a month</b> cross the Mexico border. Luckey: undersea systems can't call home, so they hunt autonomously.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Defense Secretary Pete Hegseth announced it at Quantico; co-led by <b>Elon Musk</b> and <b>Palmer Luckey</b> with <b>Newt Gingrich</b>, overseen by Pentagon CTO Emil Michael. Hegseth: it is "not about developing new strategies or new policies" but fielding weapons "from the Earth to beyond the moon."</li><li><span class="dot" style="background:#8a6918;"></span>Peter notes SpaceX and Anduril both hold multi-billion defense contracts and Anduril builds autonomous weapons.</li><li><span class="dot" style="background:#8a6918;"></span>Alex: alongside it, a project stands up the Department of War's first <b>autonomous warfare command</b> (Auto WarCom), a four-star functional combatant command. The language covers "subterranean depths to the cislunar frontier", two underserved domains with peacetime upside.</li><li><span class="dot" style="background:#8a6918;"></span>Socher keeps humans in the loop for lethal decisions and warns against wiring AI to nuclear codes; Dave opposes autonomous field weapons but says Luckey makes a rational case; Salim: "you can't fight exponential technology with linear procurement."</li><li><span class="dot" style="background:#8a6918;"></span>Peter: Russia and Ukraine each make about <b>10 million drones</b> this year, versus about half a million in the war's first two years; about <b>10,000 drones a month</b> cross the Mexico border. Luckey: undersea systems can't call home, so they hunt autonomously.</li></ul>
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Multi-billion defense contracts; Musk co-leads Meridian.</span></div><div class="namechip"><b>Anduril<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Multi-billion defense contracts, builds autonomous weapons; Luckey co-leads Meridian.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Elon's SpaceX and Luckey's Anduril both hold defense contracts the commission could influence.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Multi-billion defense contracts; Musk co-leads Meridian.</span></div><div class="namechip"><b>Anduril<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Multi-billion defense contracts, builds autonomous weapons; Luckey co-leads Meridian.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Elon's SpaceX and Luckey's Anduril both hold defense contracts the commission could influence.</div></div>
     </div>
   </div>
 </section>
@@ -341,6 +350,7 @@ html.dark .namechip .stance{color:#fff;}
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

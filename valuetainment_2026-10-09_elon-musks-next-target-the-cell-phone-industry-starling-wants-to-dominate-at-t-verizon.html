@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="spectrum-deal-selloff">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Confirmed event</span>
+    <span class="badge" style="background:#8a6918;">Confirmed event</span>
     <span class="theme-status">SPACEX LOW-BAND SPECTRUM DEAL — OCT 2026</span><span class="ttag">space</span><span class="ttag">consumer</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">SpaceX buys ~$8B of low-band spectrum and the three US carriers fall about 7% each</h2>
+  <h2 style="border-left:4px solid #8a6918;">SpaceX buys ~$8B of low-band spectrum and the three US carriers fall about 7% each</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">The market read the deal as SpaceX becoming a phone carrier, not just a coverage add-on.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Deal: roughly <b>$8B</b> of nationwide <b>800 MHz</b> low-band spectrum from <b>Grain Management</b>, giving SpaceX up to 14 MHz of paired spectrum.</li><li><span class="dot" style="background:#93711b;"></span>It sits on top of ~<b>$19.6B</b> of earlier spectrum purchases tied to EchoStar and FCC approval for a <b>15,000-satellite</b> Gen 2 Starlink mobile constellation.</li><li><span class="dot" style="background:#93711b;"></span>Stock reaction: Verizon <b>-7.3%</b>, AT&amp;T <b>-7.8%</b>, T-Mobile <b>-7%</b>.</li><li><span class="dot" style="background:#93711b;"></span>Tom: what 'freaked everybody out' was the line that spectrum would be coupled to an <b>advanced terrestrial deployment</b> — Grain's own legal advisor flagged service from both space and Earth.</li><li><span class="dot" style="background:#93711b;"></span>Tom's reading: if a building is too deep for Starlink from outside, the terrestrial side fills the gap, so it's a blanket from space plus gap-filling in cities.</li><li><span class="dot" style="background:#93711b;"></span>Why the drop went beyond today's earnings: stocks price current business plus future speculation; the <b>7%</b> is lost future business (he contrasts Nvidia rising on a future chip sale to Google, 9,000 chips).</li><li><span class="dot" style="background:#93711b;"></span>Panel notes it's service first: no phone has been announced, and rivals today are terrestrial networks while satellite phones have been niche emergency tools.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Deal: roughly <b>$8B</b> of nationwide <b>800 MHz</b> low-band spectrum from <b>Grain Management</b>, giving SpaceX up to 14 MHz of paired spectrum.</li><li><span class="dot" style="background:#8a6918;"></span>It sits on top of ~<b>$19.6B</b> of earlier spectrum purchases tied to EchoStar and FCC approval for a <b>15,000-satellite</b> Gen 2 Starlink mobile constellation.</li><li><span class="dot" style="background:#8a6918;"></span>Stock reaction: Verizon <b>-7.3%</b>, AT&amp;T <b>-7.8%</b>, T-Mobile <b>-7%</b>.</li><li><span class="dot" style="background:#8a6918;"></span>Tom: what 'freaked everybody out' was the line that spectrum would be coupled to an <b>advanced terrestrial deployment</b> — Grain's own legal advisor flagged service from both space and Earth.</li><li><span class="dot" style="background:#8a6918;"></span>Tom's reading: if a building is too deep for Starlink from outside, the terrestrial side fills the gap, so it's a blanket from space plus gap-filling in cities.</li><li><span class="dot" style="background:#8a6918;"></span>Why the drop went beyond today's earnings: stocks price current business plus future speculation; the <b>7%</b> is lost future business (he contrasts Nvidia rising on a future chip sale to Google, 9,000 chips).</li><li><span class="dot" style="background:#8a6918;"></span>Panel notes it's service first: no phone has been announced, and rivals today are terrestrial networks while satellite phones have been niche emergency tools.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;He is trying to literally become your phone company.&#8221;<cite>— Patrick Bet-David</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX (SPCX)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Buying ~$8B of 800 MHz spectrum; Starlink mobile constellation approved for 15,000 satellites.</span></div><div class="namechip"><b>Verizon (VZ)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Fell 7.3% on the news; 'shivering' per the panel.</span></div><div class="namechip"><b>AT&amp;T (T)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Fell 7.8% on the news; panelists' own carrier with dead zones.</span></div><div class="namechip"><b>T-Mobile (TMUS)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Fell 7%; its older spectrum is part of the 'terrestrial' angle discussed.</span></div><div class="namechip"><b>EchoStar (SATS)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Source of ~$19.6B of earlier SpaceX spectrum purchases.</span></div><div class="namechip"><b>Grain Management<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Seller of the ~$8B low-band spectrum.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The panel offers no stated position in SpaceX or the carriers. The host plugs his own consulting and merchandise in the video; those segments are excluded.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;He is trying to literally become your phone company.&#8221;<cite>— Patrick Bet-David</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX (SPCX)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Buying ~$8B of 800 MHz spectrum; Starlink mobile constellation approved for 15,000 satellites.</span></div><div class="namechip"><b>Verizon (VZ)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Fell 7.3% on the news; 'shivering' per the panel.</span></div><div class="namechip"><b>AT&amp;T (T)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Fell 7.8% on the news; panelists' own carrier with dead zones.</span></div><div class="namechip"><b>T-Mobile (TMUS)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Fell 7%; its older spectrum is part of the 'terrestrial' angle discussed.</span></div><div class="namechip"><b>EchoStar (SATS)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Source of ~$19.6B of earlier SpaceX spectrum purchases.</span></div><div class="namechip"><b>Grain Management<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Seller of the ~$8B low-band spectrum.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The panel offers no stated position in SpaceX or the carriers. The host plugs his own consulting and merchandise in the video; those segments are excluded.</div></div>
     </div>
   </div>
 </section>
@@ -184,26 +193,26 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The poll is the panel's own YouTube audience, not a market survey.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The poll is the panel's own YouTube audience, not a market survey.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="tesla-phone-flywheel">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Speculative</span>
+    <span class="badge" style="background:#8a6918;">Speculative</span>
     <span class="theme-status">TESLA PHONE AND THE MUSK FLYWHEEL</span><span class="ttag">consumer</span><span class="ttag">robotics</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">A Tesla phone at 70% odds, and Musk's flywheel versus Apple's</h2>
+  <h2 style="border-left:4px solid #8a6918;">A Tesla phone at 70% odds, and Musk's flywheel versus Apple's</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Tom thinks a Tesla phone is 'on the bench', and the panel sees Musk assembling a flywheel that could pass Apple and Amazon.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Patrick's sequencing analogy: Tesla built chargers everywhere, then rivals needed them; carrier first, then a phone.</li><li><span class="dot" style="background:#93711b;"></span>Tom: <b>70% and rising</b> that a Tesla phone ships; he points to a seen prototype and says it's 'not a teaser'.</li><li><span class="dot" style="background:#93711b;"></span>Patrick: this is embarrassing for <b>Apple</b>, which 'stayed on the phone side'; its cadence is Watch 2015, AirPods 2016, Vision Pro 2024, Home Hub in 2026 ('hardly a major category').</li><li><span class="dot" style="background:#93711b;"></span>Flywheel (Adam's AI-built diagram): SpaceX launches, Starlink connects, the mobile company connects phones, AI supplies intelligence, leading to revenue and scale.</li><li><span class="dot" style="background:#93711b;"></span>Patrick's ranking today: Apple's flywheel #1, <b>Amazon #2</b>; Musk's could pass both quickly; Disney was top-10 but slipping.</li><li><span class="dot" style="background:#93711b;"></span>A client he met on a call spent two hours in a Tesla on full self-drive — Patrick's example of lock-in (Tesla + Starlink + phone + car).</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Patrick's sequencing analogy: Tesla built chargers everywhere, then rivals needed them; carrier first, then a phone.</li><li><span class="dot" style="background:#8a6918;"></span>Tom: <b>70% and rising</b> that a Tesla phone ships; he points to a seen prototype and says it's 'not a teaser'.</li><li><span class="dot" style="background:#8a6918;"></span>Patrick: this is embarrassing for <b>Apple</b>, which 'stayed on the phone side'; its cadence is Watch 2015, AirPods 2016, Vision Pro 2024, Home Hub in 2026 ('hardly a major category').</li><li><span class="dot" style="background:#8a6918;"></span>Flywheel (Adam's AI-built diagram): SpaceX launches, Starlink connects, the mobile company connects phones, AI supplies intelligence, leading to revenue and scale.</li><li><span class="dot" style="background:#8a6918;"></span>Patrick's ranking today: Apple's flywheel #1, <b>Amazon #2</b>; Musk's could pass both quickly; Disney was top-10 but slipping.</li><li><span class="dot" style="background:#8a6918;"></span>A client he met on a call spent two hours in a Tesla on full self-drive — Patrick's example of lock-in (Tesla + Starlink + phone + car).</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Elon is expanding his flywheel... somebody who owns a Tesla, buy Starlink, buy a phone. The phone talks to the car.&#8221;<cite>— Patrick Bet-David</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Panel sees a Tesla phone at ~70% odds and self-drive lock-in for its flywheel.</span></div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#93711b;">UNCERTAIN · Low</span></b><span>Seen as strongest flywheel today but stuck on the phone side; slow new categories.</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Ranked #2 flywheel (Amazon retail plus AWS).</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Example of a stock rising on future sales (9,000 chips to Google).</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Tom's 70% is a gut estimate; no Tesla phone has been announced.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Elon is expanding his flywheel... somebody who owns a Tesla, buy Starlink, buy a phone. The phone talks to the car.&#8221;<cite>— Patrick Bet-David</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Panel sees a Tesla phone at ~70% odds and self-drive lock-in for its flywheel.</span></div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#8a6918;">UNCERTAIN · Low</span></b><span>Seen as strongest flywheel today but stuck on the phone side; slow new categories.</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Ranked #2 flywheel (Amazon retail plus AWS).</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Example of a stock rising on future sales (9,000 chips to Google).</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Tom's 70% is a gut estimate; no Tesla phone has been announced.</div></div>
     </div>
   </div>
 </section>
@@ -222,11 +231,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;He is slowly becoming the world leader of all presidents.&#8221;<cite>— Patrick Bet-David</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The chief-of-staff account is Patrick's second-hand anecdote with no name given; the panel presents it as opinion.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The chief-of-staff account is Patrick's second-hand anecdote with no name given; the panel presents it as opinion.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

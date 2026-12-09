@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="boom-canaries">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -165,40 +174,40 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>QQQ<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · High</span></b><span>Bought the dip near 700; Oct 16 $712 calls went ~$12 to $44.</span></div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Quietly breaking out; price target $562.</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Breakout above 227, now ~237.</span></div><div class="namechip"><b>Marvell (MRVL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Breaking out of the 266 line he watched.</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Rise seen as early in a bigger run.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">He sells a paid research membership built around these trade calls and says his audience was told of calls like the QQQ October 16 calls, which went from about $12 to $44.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He sells a paid research membership built around these trade calls and says his audience was told of calls like the QQQ October 16 calls, which went from about $12 to $44.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="yields-credit">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">10-YEAR ~5.32%; 2S10S NEAR 50 BPS</span><span class="ttag">macro-rates</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Yields keep climbing: 'nervous but not fearful'</h2>
+  <h2 style="border-left:4px solid #8a6918;">Yields keep climbing: 'nervous but not fearful'</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">A steepening yield slope the stock market ignores raises risk, but he reads it as caution rather than a collapse signal.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>His ideal ceiling for the 10-year was about 5.27%; the 2s10s spread back near <b>50 bps</b> is what Academy Securities calls shock territory (above it from Liberation Day to the original ceasefire without a shock).</li><li><span class="dot" style="background:#93711b;"></span>High-yield spreads have widened but are not higher than 2022; the nominal 10-year level makes them riskier now.</li><li><span class="dot" style="background:#93711b;"></span>Academy sees no Treasury bears: retail is buying TLT with the largest inflows since late 2024 even as TLT is below its ~78 line, last lost in Oct-Nov 2023.</li><li><span class="dot" style="background:#93711b;"></span>Bearish forces for bonds: oil, deficit, long-term Treasury issuance, global sovereign issuance, corporate supply.</li><li><span class="dot" style="background:#93711b;"></span>Alphabet's ~<b>6.5%</b> three-year preferred converting at roughly $440 versus a ~$340 stock, which he calls a bad deal because of the premium.</li><li><span class="dot" style="background:#93711b;"></span>Sellers like Saudi Arabia, Japan and Europe may be raising cash to fund their own needs and AI buildouts, not turning bearish on <b>5.3%</b>.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>His ideal ceiling for the 10-year was about 5.27%; the 2s10s spread back near <b>50 bps</b> is what Academy Securities calls shock territory (above it from Liberation Day to the original ceasefire without a shock).</li><li><span class="dot" style="background:#8a6918;"></span>High-yield spreads have widened but are not higher than 2022; the nominal 10-year level makes them riskier now.</li><li><span class="dot" style="background:#8a6918;"></span>Academy sees no Treasury bears: retail is buying TLT with the largest inflows since late 2024 even as TLT is below its ~78 line, last lost in Oct-Nov 2023.</li><li><span class="dot" style="background:#8a6918;"></span>Bearish forces for bonds: oil, deficit, long-term Treasury issuance, global sovereign issuance, corporate supply.</li><li><span class="dot" style="background:#8a6918;"></span>Alphabet's ~<b>6.5%</b> three-year preferred converting at roughly $440 versus a ~$340 stock, which he calls a bad deal because of the premium.</li><li><span class="dot" style="background:#8a6918;"></span>Sellers like Saudi Arabia, Japan and Europe may be raising cash to fund their own needs and AI buildouts, not turning bearish on <b>5.3%</b>.</li></ul>
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>TLT<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Retail inflows highest since late 2024 while below ~78 support.</span></div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium · to summer 2029</span></b><span>Raised a ~6.5% convertible preferred; he calls the conversion premium a bad deal.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The Treasury-supply and retail-TLT read comes from Academy Securities, which Kevin cites approvingly; the preferred-stock opinion is his own.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>TLT<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Retail inflows highest since late 2024 while below ~78 support.</span></div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium · to summer 2029</span></b><span>Raised a ~6.5% convertible preferred; he calls the conversion premium a bad deal.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The Treasury-supply and retail-TLT read comes from Academy Securities, which Kevin cites approvingly; the preferred-stock opinion is his own.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="copper-gold">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">COPPER-TO-GOLD RATIO TURNING</span><span class="ttag">macro-rates</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Copper-to-gold reverses a five-year downtrend; gold in a long bear market?</h2>
+  <h2 style="border-left:4px solid #8a6918;">Copper-to-gold reverses a five-year downtrend; gold in a long bear market?</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">He reads the ratio's turn as economic boom rather than gold weakness alone, and calls the top in gold.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>The 5-year downtrend in the ratio was driven by gold rising; the recent uptrend is driven by copper and economic strength.</li><li><span class="dot" style="background:#93711b;"></span>He predicted on Jan 30 that gold's top was in because Kevin Warsh is not a 'money printer' Fed chair.</li><li><span class="dot" style="background:#93711b;"></span>Calls an <b>eight-year bear market</b> for gold with Warsh at the Fed; gold is a fear metal.</li><li><span class="dot" style="background:#93711b;"></span>If copper keeps rising the ratio could go substantially higher even with gold flat; if copper stalls, gold can fall; either way the spread widens.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>The 5-year downtrend in the ratio was driven by gold rising; the recent uptrend is driven by copper and economic strength.</li><li><span class="dot" style="background:#8a6918;"></span>He predicted on Jan 30 that gold's top was in because Kevin Warsh is not a 'money printer' Fed chair.</li><li><span class="dot" style="background:#8a6918;"></span>Calls an <b>eight-year bear market</b> for gold with Warsh at the Fed; gold is a fear metal.</li><li><span class="dot" style="background:#8a6918;"></span>If copper keeps rising the ratio could go substantially higher even with gold flat; if copper stalls, gold can fall; either way the spread widens.</li></ul>
     </div>
     <div class="theme-side">
       
@@ -227,6 +236,7 @@ html.dark .namechip .stance{color:#fff;}
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

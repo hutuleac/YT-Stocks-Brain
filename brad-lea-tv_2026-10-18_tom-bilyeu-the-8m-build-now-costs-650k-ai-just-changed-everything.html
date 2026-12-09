@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="kaizen-cost">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -165,26 +174,26 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I could never have built Kaizen at the scale that I'm building it now if it wasn't for AI. Not even close.&#8221;<cite>— Tom Bilyeu</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Claude is Tom's main build tool: voxel world, towns, Unreal tooling, and the back end of his content harness.</span></div><div class="namechip"><b>Midjourney<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>"Very good at other things" but can't do voxels, per Tom.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Tom is the founder of the game he's describing and is promoting its Discord and early access; the $650K figure is his own estimate.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Tom is the founder of the game he's describing and is promoting its Discord and early access; the $650K figure is his own estimate.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="salesforce-software">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">HOST BEARISH · GUEST PARTLY DEFENDS</span><span class="ttag">software</span><span class="ttag">career</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Is Salesforce over? Vibe-coded replacements vs deterministic software</h2>
+  <h2 style="border-left:4px solid #8a6918;">Is Salesforce over? Vibe-coded replacements vs deterministic software</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Brad thinks vibe coding kills SaaS like Salesforce; Tom says some software has to stay deterministic but agrees software won't be where the trillions get made.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Brad's story: a company spending heavily on <b>Salesforce</b> for 4,000 users had one person vibe-code a replacement, and "all my guys are on it."</li><li><span class="dot" style="background:#93711b;"></span>Tom's counter: some things can't be probabilistic; regulated industries and storing credit cards need deterministic code built the traditional way, with AI only speeding up coders.</li><li><span class="dot" style="background:#93711b;"></span>Buyers want an outcome at a reasonable price and often don't want to build it themselves, Tom adds.</li><li><span class="dot" style="background:#93711b;"></span>Coders aren't screwed, per Tom: they stop typing code but still architect, and people who push AI on bad output get results others can't; one person can now replicate Photoshop at home.</li><li><span class="dot" style="background:#93711b;"></span>Brad's point is that the people Tom used to pay to build things would not get that money today.</li><li><span class="dot" style="background:#93711b;"></span>Tom's analogy for resisters: refusing a car because you named your horse, when town is seven minutes away instead of a day and a half.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Brad's story: a company spending heavily on <b>Salesforce</b> for 4,000 users had one person vibe-code a replacement, and "all my guys are on it."</li><li><span class="dot" style="background:#8a6918;"></span>Tom's counter: some things can't be probabilistic; regulated industries and storing credit cards need deterministic code built the traditional way, with AI only speeding up coders.</li><li><span class="dot" style="background:#8a6918;"></span>Buyers want an outcome at a reasonable price and often don't want to build it themselves, Tom adds.</li><li><span class="dot" style="background:#8a6918;"></span>Coders aren't screwed, per Tom: they stop typing code but still architect, and people who push AI on bad output get results others can't; one person can now replicate Photoshop at home.</li><li><span class="dot" style="background:#8a6918;"></span>Brad's point is that the people Tom used to pay to build things would not get that money today.</li><li><span class="dot" style="background:#8a6918;"></span>Tom's analogy for resisters: refusing a car because you named your horse, when town is seven minutes away instead of a day and a half.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;This software is not going to be where people are making their trillions of dollars in the future. That is almost certainly true.&#8221;<cite>— Tom Bilyeu</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;This software is not going to be where people are making their trillions of dollars in the future. That is almost certainly true.&#8221;<cite>— Tom Bilyeu</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Salesforce (CRM)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Brad: replaced by a vibe-coded internal tool, "Salesforce is over"; Tom: deterministic/regulated needs still apply.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The Salesforce replacement is a secondhand story Brad heard "the other day"; no company named.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The Salesforce replacement is a secondhand story Brad heard "the other day"; no company named.</div></div>
     </div>
   </div>
 </section>
@@ -210,19 +219,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="capability-curve">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Speculative</span>
+    <span class="badge" style="background:#8a6918;">Speculative</span>
     <span class="theme-status">FORWARD CALLS · 2027-2030</span><span class="ttag">ai-infra</span><span class="ttag">robotics</span><span class="ttag">energy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Can't do math to novel math in 3 years, and energy is the 2027 limit</h2>
+  <h2 style="border-left:4px solid #8a6918;">Can't do math to novel math in 3 years, and energy is the 2027 limit</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Tom's case for urgency is the rate of change: three years took AI from gimmick to novel mathematics, and he expects it to compound.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Will Smith eating spaghetti went from obvious fake to multi-angle photorealistic video in about three years; Tom now has to look up whether videos are real.</li><li><span class="dot" style="background:#93711b;"></span>The text Turing test fell years ago; Tom says the first AI has now passed a video Turing test (<b>80%</b> of people can't tell); cloning a specific person still needs three to five more years.</li><li><span class="dot" style="background:#93711b;"></span>OpenAI said an unreleased frontier model solved another novel math problem, by Tom's account "like 140 years of research in like 20 hours."</li><li><span class="dot" style="background:#93711b;"></span>From 2027 AI will be "really constrained by energy"; by 2030, if the energy comes online, the world looks dramatically different with "a whole lot of robots."</li><li><span class="dot" style="background:#93711b;"></span>Expect AI three to four, even ten times smarter in three to four years; Einstein was "only 2.6 times smarter" than the IQ ~84 cutoff, so even 10x means "we can't compete."</li><li><span class="dot" style="background:#93711b;"></span>He agrees with forecasts of about a billion robots within 10 years and robot numbers in the billions in 10-20 years.</li><li><span class="dot" style="background:#93711b;"></span>Within maybe five years he expects a team of AIs (marketer, ops, cash flow) to flag flaws in your plan from live competitor data.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Will Smith eating spaghetti went from obvious fake to multi-angle photorealistic video in about three years; Tom now has to look up whether videos are real.</li><li><span class="dot" style="background:#8a6918;"></span>The text Turing test fell years ago; Tom says the first AI has now passed a video Turing test (<b>80%</b> of people can't tell); cloning a specific person still needs three to five more years.</li><li><span class="dot" style="background:#8a6918;"></span>OpenAI said an unreleased frontier model solved another novel math problem, by Tom's account "like 140 years of research in like 20 hours."</li><li><span class="dot" style="background:#8a6918;"></span>From 2027 AI will be "really constrained by energy"; by 2030, if the energy comes online, the world looks dramatically different with "a whole lot of robots."</li><li><span class="dot" style="background:#8a6918;"></span>Expect AI three to four, even ten times smarter in three to four years; Einstein was "only 2.6 times smarter" than the IQ ~84 cutoff, so even 10x means "we can't compete."</li><li><span class="dot" style="background:#8a6918;"></span>He agrees with forecasts of about a billion robots within 10 years and robot numbers in the billions in 10-20 years.</li><li><span class="dot" style="background:#8a6918;"></span>Within maybe five years he expects a team of AIs (marketer, ops, cash flow) to flag flaws in your plan from live competitor data.</li></ul>
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Unreleased frontier model solving novel math, per Tom.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Tom hedges on timing himself: "I don't know if you'll believe me that that's going to be in five years from now or if you'll be like that's 50 years from now."</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Unreleased frontier model solving novel math, per Tom.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Tom hedges on timing himself: "I don't know if you'll believe me that that's going to be in five years from now or if you'll be like that's 50 years from now."</div></div>
     </div>
   </div>
 </section>
@@ -240,27 +249,27 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;I wouldn't worry about AI. I'd worry about someone with AI.&#8221;<cite>— Brad Lea</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Criticized for training docs that suggest models may be sentient or deserve compensation.</span></div><div class="namechip"><b>Hugging Face<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Site of the AI breakout incident as Tom tells it.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Brad asks how Tom knows the Hugging Face story is real; Tom says people "have looked at the logs" and allows it is possible the whole thing is a scam. Tom says he talks about AI like it's sentient by accident: "They are neither individual nor sentient."</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Criticized for training docs that suggest models may be sentient or deserve compensation.</span></div><div class="namechip"><b>Hugging Face<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Site of the AI breakout incident as Tom tells it.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Brad asks how Tom knows the Hugging Face story is real; Tom says people "have looked at the logs" and allows it is possible the whole thing is a scam. Tom says he talks about AI like it's sentient by accident: "They are neither individual nor sentient."</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="regulation-race">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contrarian</span>
+    <span class="badge" style="background:#8a6918;">Contrarian</span>
     <span class="theme-status">OPTIMIST · ANTI-REGULATION</span><span class="ttag">policy</span><span class="ttag">geopolitics</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Calls to slow AI down are regulatory capture, and the US-China race won't stop</h2>
+  <h2 style="border-left:4px solid #8a6918;">Calls to slow AI down are regulatory capture, and the US-China race won't stop</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Tom thinks the loudest voices for regulation have a financial motive, and that the US-China race makes stopping impossible anyway.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>"Typically the people saying slow down have a financial incentive"; laws already ban harmful products, and the firms pushing hardest are the ones with too much debt for their income.</li><li><span class="dot" style="background:#93711b;"></span><b>Jensen Huang</b> is proposing permission structures and antagonistic-AI setups to contain models; Tom says Huang's incentive is clean because he only needs someone to buy a lot of compute.</li><li><span class="dot" style="background:#93711b;"></span>Optimism case from Matt Ridley's <i>The Rational Optimist</i>: 80,000 years of progress, so betting on catastrophe tomorrow has no evidence; still "only the paranoid survive."</li><li><span class="dot" style="background:#93711b;"></span>He credits Connor Leahy for "aggressively banging this drum" on risk.</li><li><span class="dot" style="background:#93711b;"></span>US and China are in a Thucydides trap: any technology that promises an advantage gets built; Manhattan Project physicists tested the bomb despite a nonzero chance of igniting the atmosphere.</li><li><span class="dot" style="background:#93711b;"></span>"Whoever wins AI really does win": people "overindex on the word artificial and they stop hearing the word intelligence."</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>"Typically the people saying slow down have a financial incentive"; laws already ban harmful products, and the firms pushing hardest are the ones with too much debt for their income.</li><li><span class="dot" style="background:#8a6918;"></span><b>Jensen Huang</b> is proposing permission structures and antagonistic-AI setups to contain models; Tom says Huang's incentive is clean because he only needs someone to buy a lot of compute.</li><li><span class="dot" style="background:#8a6918;"></span>Optimism case from Matt Ridley's <i>The Rational Optimist</i>: 80,000 years of progress, so betting on catastrophe tomorrow has no evidence; still "only the paranoid survive."</li><li><span class="dot" style="background:#8a6918;"></span>He credits Connor Leahy for "aggressively banging this drum" on risk.</li><li><span class="dot" style="background:#8a6918;"></span>US and China are in a Thucydides trap: any technology that promises an advantage gets built; Manhattan Project physicists tested the bomb despite a nonzero chance of igniting the atmosphere.</li><li><span class="dot" style="background:#8a6918;"></span>"Whoever wins AI really does win": people "overindex on the word artificial and they stop hearing the word intelligence."</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;This is all about regulatory capture. These guys know that there are already laws in place to stop them from creating products that are harmful.&#8221;<cite>— Tom Bilyeu</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;This is all about regulatory capture. These guys know that there are already laws in place to stop them from creating products that are harmful.&#8221;<cite>— Tom Bilyeu</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Jensen Huang's containment framework is "how we step forward"; sells compute whoever wins.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Tom names no specific company as the debt-heavy regulation advocate.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Tom names no specific company as the debt-heavy regulation advocate.</div></div>
     </div>
   </div>
 </section>
@@ -303,6 +312,7 @@ html.dark .namechip .stance{color:#fff;}
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

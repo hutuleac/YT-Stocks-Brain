@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="keep-simple">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -183,8 +192,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Wall Street gets confused between risk and uncertainty. And where Wall Street gets confused between the two is where the greatest opportunities arise.&#8221;<cite>— Mohnish Pabrai</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>FTX<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Bankrupt exchange; Galloway bought its claims at ~20 cents for the Anthropic stake and crypto holdings.</span></div><div class="namechip"><b>NJOY<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Bankrupt vaping company Galloway bought; $2.5M → $75M when Altria paid $2.75B.</span></div><div class="namechip"><b>Altria (MO)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Acquirer of NJOY for $2.75B.</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>The FTX-held stake the market wasn't valuing properly.</span></div><div class="namechip"><b>Mt. Gox<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Bankrupt Bitcoin exchange; Braziel's claims trade made 40x.</span></div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>The sizzle in the Mt. Gox claims trade (bought at $80 per Bitcoin vs $300 spot).</span></div><div class="namechip"><b>Frontline (FRO)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Pabrai's shipping trade: bought below liquidation value, sold for 80% in 8 months, then watched it go 80x.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Galloway's FTX numbers differ inside the guide itself ($2.2M in principle 5, $2M → ~$15M in the Plays); both are as written.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>FTX<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Bankrupt exchange; Galloway bought its claims at ~20 cents for the Anthropic stake and crypto holdings.</span></div><div class="namechip"><b>NJOY<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Bankrupt vaping company Galloway bought; $2.5M → $75M when Altria paid $2.75B.</span></div><div class="namechip"><b>Altria (MO)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Acquirer of NJOY for $2.75B.</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>The FTX-held stake the market wasn't valuing properly.</span></div><div class="namechip"><b>Mt. Gox<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Bankrupt Bitcoin exchange; Braziel's claims trade made 40x.</span></div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>The sizzle in the Mt. Gox claims trade (bought at $80 per Bitcoin vs $300 spot).</span></div><div class="namechip"><b>Frontline (FRO)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Pabrai's shipping trade: bought below liquidation value, sold for 80% in 8 months, then watched it go 80x.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Galloway's FTX numbers differ inside the guide itself ($2.2M in principle 5, $2M → ~$15M in the Plays); both are as written.</div></div>
     </div>
   </div>
 </section>
@@ -202,7 +211,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Your return on your invested capital is inversely correlated to how sexy and cool an industry sounds.&#8221;<cite>— Scott Galloway</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>IREN (IREN)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Wilkinson's mislabeled AI play: Bitcoin miner on paper, AI-ready data centers in reality; 5-10x if hyperscaler deals land.</span></div><div class="namechip"><b>Anduril<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Elad Gil invested from the first round after Google exited Project Maven.</span></div><div class="namechip"><b>IPSCO Steel<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Pabrai's 3x-earnings, net-cash steel pick, acquired at $160.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>IREN (IREN)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Wilkinson's mislabeled AI play: Bitcoin miner on paper, AI-ready data centers in reality; 5-10x if hyperscaler deals land.</span></div><div class="namechip"><b>Anduril<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Elad Gil invested from the first round after Google exited Project Maven.</span></div><div class="namechip"><b>IPSCO Steel<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Pabrai's 3x-earnings, net-cash steel pick, acquired at $160.</span></div></div>
       
     </div>
   </div>
@@ -221,7 +230,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;You don't have to be smart. You have to be smart in a totally different way than others.&#8221;<cite>— Chris Camillo</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Facebook (META)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Moiz Ali bought through the 70%+ drawdown on what he saw in client ad accounts; Wilkinson passed on it at 5x earnings.</span></div><div class="namechip"><b>Shepherd<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Staffing tool Shaan used, invested in, then saw sell for $52M.</span></div><div class="namechip"><b>Elf Cosmetics (ELF)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Camillo's information-asymmetry trade after a viral Jeffrey Star video.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Facebook (META)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Moiz Ali bought through the 70%+ drawdown on what he saw in client ad accounts; Wilkinson passed on it at 5x earnings.</span></div><div class="namechip"><b>Shepherd<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Staffing tool Shaan used, invested in, then saw sell for $52M.</span></div><div class="namechip"><b>Elf Cosmetics (ELF)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Camillo's information-asymmetry trade after a viral Jeffrey Star video.</span></div></div>
       
     </div>
   </div>
@@ -229,18 +238,18 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="cycle">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Framework</span>
+    <span class="badge" style="background:#8a6918;">Framework</span>
     <span class="theme-status">PRINCIPLES 17-18 · HOW TO READ THE MARKET</span><span class="ttag">macro-rates</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Read where you are in the cycle, and read what management ships, not says</h2>
+  <h2 style="border-left:4px solid #8a6918;">Read where you are in the cycle, and read what management ships, not says</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">You can't predict the market, but the cycle and a threatened company both leave fingerprints you can read.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Howard Marks read a South Sea Bubble (1720) history in late 1999 — day-trading job quitters, no-revenue companies at huge valuations — and wrote <b>bubble.com</b> on Jan 2, 2000; by mid-year it was collapsing.</li><li><span class="dot" style="background:#93711b;"></span>In 2005-06 he didn't know about subprime, only that junk was getting issued; he raised <b>$11B</b> before the crisis, not during it.</li><li><span class="dot" style="background:#93711b;"></span>His "Poor Man's Guide": are deals easy, is investing TV popular, is everyone at parties talking stocks, do you hear more about people getting rich or losing money?</li><li><span class="dot" style="background:#93711b;"></span>Sheel Mohnot: when a threat hits, ignore the earnings call and watch what ships — Kodak buried the digital camera, Excite passed on Google for $750k; both are gone.</li><li><span class="dot" style="background:#93711b;"></span>Google nearly repeated it: punished when Sundar looked like protecting search, recovered when he went all-in on <b>Gemini</b>.</li><li><span class="dot" style="background:#93711b;"></span>Exit signal: a holding cutting costs and defending margins instead of building toward the threat. Turf-protectors die slowly.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Howard Marks read a South Sea Bubble (1720) history in late 1999 — day-trading job quitters, no-revenue companies at huge valuations — and wrote <b>bubble.com</b> on Jan 2, 2000; by mid-year it was collapsing.</li><li><span class="dot" style="background:#8a6918;"></span>In 2005-06 he didn't know about subprime, only that junk was getting issued; he raised <b>$11B</b> before the crisis, not during it.</li><li><span class="dot" style="background:#8a6918;"></span>His "Poor Man's Guide": are deals easy, is investing TV popular, is everyone at parties talking stocks, do you hear more about people getting rich or losing money?</li><li><span class="dot" style="background:#8a6918;"></span>Sheel Mohnot: when a threat hits, ignore the earnings call and watch what ships — Kodak buried the digital camera, Excite passed on Google for $750k; both are gone.</li><li><span class="dot" style="background:#8a6918;"></span>Google nearly repeated it: punished when Sundar looked like protecting search, recovered when he went all-in on <b>Gemini</b>.</li><li><span class="dot" style="background:#8a6918;"></span>Exit signal: a holding cutting costs and defending margins instead of building toward the threat. Turf-protectors die slowly.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;We never know where we're going, but we sure as hell ought to know where we are.&#8221;<cite>— Howard Marks</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Sheel Mohnot's example: punished when it looked like protecting search, recovered when Sundar committed to Gemini.</span></div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;We never know where we're going, but we sure as hell ought to know where we are.&#8221;<cite>— Howard Marks</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Sheel Mohnot's example: punished when it looked like protecting search, recovered when Sundar committed to Gemini.</span></div></div>
       
     </div>
   </div>
@@ -354,7 +363,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;You really only need one great trade to be a top 1% investor over the course of your lifetime.&#8221;<cite>— Chris Camillo</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Airbnb (ABNB)<span class="stance" style="background:#93711b;">UNCERTAIN · Low</span></b><span>Ryan Petersen's stakeholder example: strong everywhere except community and lukewarm regulators.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Airbnb (ABNB)<span class="stance" style="background:#8a6918;">UNCERTAIN · Low</span></b><span>Ryan Petersen's stakeholder example: strong everywhere except community and lukewarm regulators.</span></div></div>
       
     </div>
   </div>
@@ -362,23 +371,24 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="contradictions">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">READ ACROSS ALL 35 PRINCIPLES</span><span class="ttag">finance</span><span class="ttag">mindset</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Where the guide argues with itself, and the rule that reconciles it</h2>
+  <h2 style="border-left:4px solid #8a6918;">Where the guide argues with itself, and the rule that reconciles it</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Five pairs of principles point opposite ways; together they describe one system: an untouched default plus a few rare, pre-defined, large moves.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span><b>Index vs concentrate:</b> 99%+ should index (Pabrai, Sam Parr), yet one great trade makes a top 1% investor (Camillo, Buffett's 12 decisions). Reconciled by Plan A/Plan B.</li><li><span class="dot" style="background:#93711b;"></span><b>Diversify vs stay in your edge:</b> Galloway and Dalio want 12 uncorrelated streams; Camillo calls diversifying away from a 75% strategy the leak that cost him ~$1B.</li><li><span class="dot" style="background:#93711b;"></span><b>Sell vs hold:</b> Frontline is both the risk-vs-uncertainty showcase (80% in 8 months) and Pabrai's "cut the flowers" mistake (it went 80x).</li><li><span class="dot" style="background:#93711b;"></span><b>Cheap vs junk:</b> "the best asset class is distressed" (Galloway) vs "cheap isn't enough" (Braziel); the steak — known recovery value — is what separates them.</li><li><span class="dot" style="background:#93711b;"></span><b>Act vs sit:</b> Marks deploying $450M a week and Wood trading Tesla swings vs Braziel's sit-on-your-hands and Voulgaris's no-override rule. The action that works is pre-committed, not reactive.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span><b>Index vs concentrate:</b> 99%+ should index (Pabrai, Sam Parr), yet one great trade makes a top 1% investor (Camillo, Buffett's 12 decisions). Reconciled by Plan A/Plan B.</li><li><span class="dot" style="background:#8a6918;"></span><b>Diversify vs stay in your edge:</b> Galloway and Dalio want 12 uncorrelated streams; Camillo calls diversifying away from a 75% strategy the leak that cost him ~$1B.</li><li><span class="dot" style="background:#8a6918;"></span><b>Sell vs hold:</b> Frontline is both the risk-vs-uncertainty showcase (80% in 8 months) and Pabrai's "cut the flowers" mistake (it went 80x).</li><li><span class="dot" style="background:#8a6918;"></span><b>Cheap vs junk:</b> "the best asset class is distressed" (Galloway) vs "cheap isn't enough" (Braziel); the steak — known recovery value — is what separates them.</li><li><span class="dot" style="background:#8a6918;"></span><b>Act vs sit:</b> Marks deploying $450M a week and Wood trading Tesla swings vs Braziel's sit-on-your-hands and Voulgaris's no-override rule. The action that works is pre-committed, not reactive.</li></ul>
     </div>
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">This card is a reading across the guide's principles, not a section of the guide itself.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">This card is a reading across the guide's principles, not a section of the guide itself.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

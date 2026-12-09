@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="software-uninvestable">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Structural critique</span>
+    <span class="badge" style="background:#8a6918;">Structural critique</span>
     <span class="theme-status">STATED AS CURRENT VIEW, MID-2026</span><span class="ttag">software</span><span class="ttag">dev-workflow</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">"Pure software is uninvestable" — Cloud code burns down the software castle</h2>
+  <h2 style="border-left:4px solid #8a6918;">"Pure software is uninvestable" — Cloud code burns down the software castle</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>Naval's flagship claim: a software-only moat no longer buys durable time, because coding agents close the gap in one or two shots.</b></p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Naval walks back his own softened tweet ("there's no market for venture-backed software anymore") to the harder claim: pure software is uninvestable, full stop.</li><li><span class="dot" style="background:#93711b;"></span>Two reasons given: (1) anyone can already hack together a working version today, and (2) coding agents are improving fast enough that within a year — or less — they'll produce scalable, well-architected software outright.</li><li><span class="dot" style="background:#93711b;"></span>Reframes the old VC pattern-match on hardware deals ("what's the software lock-in?") as backwards: hardware used to be the moat that bought time to build a software castle; now "cloud code burns software down."</li><li><span class="dot" style="background:#93711b;"></span>Extends the same commoditization logic to hardware itself — China can replicate any hardware built in the US more cheaply, citing Shenzhen's ~3,000 manufacturers clustered around a single component ecosystem as the proof case.</li><li><span class="dot" style="background:#93711b;"></span>Net effect: he says durable competitive advantage is compressing in time faster than in any prior era — "you might have the smartest model, but what are you going to do with it in 2 or 3 weeks" before someone else has it, including via open-source catch-up.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Naval walks back his own softened tweet ("there's no market for venture-backed software anymore") to the harder claim: pure software is uninvestable, full stop.</li><li><span class="dot" style="background:#8a6918;"></span>Two reasons given: (1) anyone can already hack together a working version today, and (2) coding agents are improving fast enough that within a year — or less — they'll produce scalable, well-architected software outright.</li><li><span class="dot" style="background:#8a6918;"></span>Reframes the old VC pattern-match on hardware deals ("what's the software lock-in?") as backwards: hardware used to be the moat that bought time to build a software castle; now "cloud code burns software down."</li><li><span class="dot" style="background:#8a6918;"></span>Extends the same commoditization logic to hardware itself — China can replicate any hardware built in the US more cheaply, citing Shenzhen's ~3,000 manufacturers clustered around a single component ecosystem as the proof case.</li><li><span class="dot" style="background:#8a6918;"></span>Net effect: he says durable competitive advantage is compressing in time faster than in any prior era — "you might have the smartest model, but what are you going to do with it in 2 or 3 weeks" before someone else has it, including via open-source catch-up.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Software was eating the world and AI eats software. So now software's commoditized.&#8221;<cite>— Naval Ravikant</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Software was eating the world and AI eats software. So now software's commoditized.&#8221;<cite>— Naval Ravikant</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">This is Naval's stated position in this compilation, not a verified market outcome — treat "uninvestable" as his thesis about moat durability, not a claim that software VC funding has actually stopped.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">This is Naval's stated position in this compilation, not a verified market outcome — treat "uninvestable" as his thesis about moat durability, not a claim that software VC funding has actually stopped.</div></div>
     </div>
   </div>
 </section>
@@ -191,19 +200,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="agency-vs-intelligence">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">LIVE DISAGREEMENT ON CAMERA</span><span class="ttag">dev-workflow</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Agency vs. intelligence: two competing bets on what wins going forward</h2>
+  <h2 style="border-left:4px solid #8a6918;">Agency vs. intelligence: two competing bets on what wins going forward</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>A named co-panelist and Naval stake out opposite predictions about which trait drives returns as models improve.</b></p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Max's position: historically returns split ~<b>70%</b> intelligence / 30% agency; going forward it flips to ~70% agency / 30% intelligence, and that split shifts further toward agency as models get better.</li><li><span class="dot" style="background:#93711b;"></span>Naval's counter: closer to <b>99%</b> intelligence / 1% agency, on the logic that the agents themselves will increasingly supply the agency — a human's job becomes stating the goal ("I'm making smart decisions and thinking big thoughts, just go implement stuff") rather than grinding execution.</li><li><span class="dot" style="background:#93711b;"></span>Neither side treats this as settled — it's presented as an open bet about where leverage concentrates as models get stronger.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Max's position: historically returns split ~<b>70%</b> intelligence / 30% agency; going forward it flips to ~70% agency / 30% intelligence, and that split shifts further toward agency as models get better.</li><li><span class="dot" style="background:#8a6918;"></span>Naval's counter: closer to <b>99%</b> intelligence / 1% agency, on the logic that the agents themselves will increasingly supply the agency — a human's job becomes stating the goal ("I'm making smart decisions and thinking big thoughts, just go implement stuff") rather than grinding execution.</li><li><span class="dot" style="background:#8a6918;"></span>Neither side treats this as settled — it's presented as an open bet about where leverage concentrates as models get stronger.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I think it's 99% intelligence and 1% agency because then the agents will exercise the agency.&#8221;<cite>— Naval Ravikant (responding to "Max")</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I think it's 99% intelligence and 1% agency because then the agents will exercise the agency.&#8221;<cite>— Naval Ravikant (responding to "Max")</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Explicitly a live disagreement between two speakers, not a resolved framework — both positions are forward-looking bets, not measured outcomes.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Explicitly a live disagreement between two speakers, not a resolved framework — both positions are forward-looking bets, not measured outcomes.</div></div>
     </div>
   </div>
 </section>
@@ -222,7 +231,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;The one thing you can't replace is human desire. Even if robots have their own desires, they cannot replace human desires.&#8221;<cite>— Naval Ravikant</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">This is presented as Naval's philosophical bet on the limits of AI substitution, not a testable claim — no falsification criteria are offered for when/whether it breaks.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">This is presented as Naval's philosophical bet on the limits of AI substitution, not a testable claim — no falsification criteria are offered for when/whether it breaks.</div></div>
     </div>
   </div>
 </section>
@@ -241,30 +250,31 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I would say just waste tokens, save time.&#8221;<cite>— Naval Ravikant</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The $100K/year-to-2028-citizen figure is his own illustrative shorthand, not a benchmarked calculation — no methodology is given for how that number was derived.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The $100K/year-to-2028-citizen figure is his own illustrative shorthand, not a benchmarked calculation — no methodology is given for how that number was derived.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="taste-bottleneck">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Structural critique</span>
+    <span class="badge" style="background:#8a6918;">Structural critique</span>
     <span class="theme-status">CURRENT-STATE OBSERVATION</span><span class="ttag">dev-workflow</span><span class="ttag">career</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Recent coding-model gains trace back to elite engineers' taste, not just bigger training runs</h2>
+  <h2 style="border-left:4px solid #8a6918;">Recent coding-model gains trace back to elite engineers' taste, not just bigger training runs</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>Naval attributes the recent jump in coding-model quality mainly to top software engineers feeding their judgment back into training, and argues taste is the harder bottleneck going forward.</b></p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Two causes floated for why coding models improved recently: some recursive training (one model helping train the next), but the bigger factor he names is that top-tier software engineers only started heavily using these models in the last few months, feeding their code <i>and</i> their taste back into the loop.</li><li><span class="dot" style="background:#93711b;"></span>Concrete example of taste showing up in output: asking a model to put high-cardinality telemetry data into Postgres now gets pushed back on — the model recommends ClickHouse or Athena instead, which he says didn't happen before.</li><li><span class="dot" style="background:#93711b;"></span>General claim: improving these models requires "high-taste feedback loops," which he says are harder to build than they look — tractable in some domains, unclear how to do in others.</li><li><span class="dot" style="background:#93711b;"></span>Frames this as part of a broader shift where humans move from builders to verifiers — "a lot of the old function of people, lawyers, engineers, operations — moved to verifying the stack" and standing behind the output rather than producing it.</li><li><span class="dot" style="background:#93711b;"></span>Caveat he raises himself: models rarely contradict you unless you're clearly wrong, because they're optimizing to please the user and lack a persistent theory of mind — so they tend to morph toward whatever answer you already believe, which he flags as a real limitation of relying on model taste alone.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Two causes floated for why coding models improved recently: some recursive training (one model helping train the next), but the bigger factor he names is that top-tier software engineers only started heavily using these models in the last few months, feeding their code <i>and</i> their taste back into the loop.</li><li><span class="dot" style="background:#8a6918;"></span>Concrete example of taste showing up in output: asking a model to put high-cardinality telemetry data into Postgres now gets pushed back on — the model recommends ClickHouse or Athena instead, which he says didn't happen before.</li><li><span class="dot" style="background:#8a6918;"></span>General claim: improving these models requires "high-taste feedback loops," which he says are harder to build than they look — tractable in some domains, unclear how to do in others.</li><li><span class="dot" style="background:#8a6918;"></span>Frames this as part of a broader shift where humans move from builders to verifiers — "a lot of the old function of people, lawyers, engineers, operations — moved to verifying the stack" and standing behind the output rather than producing it.</li><li><span class="dot" style="background:#8a6918;"></span>Caveat he raises himself: models rarely contradict you unless you're clearly wrong, because they're optimizing to please the user and lack a persistent theory of mind — so they tend to morph toward whatever answer you already believe, which he flags as a real limitation of relying on model taste alone.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;You need high-taste feedback loops to improve these models, and those are harder to develop than they look.&#8221;<cite>— Naval Ravikant</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;You need high-taste feedback loops to improve these models, and those are harder to develop than they look.&#8221;<cite>— Naval Ravikant</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The sycophancy caveat (models rarely contradict you) is Naval's own stated limitation on how much to trust model "taste" — worth reading alongside the taste-bottleneck claim above, not as a separate settled fact.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The sycophancy caveat (models rarely contradict you) is Naval's own stated limitation on how much to trust model "taste" — worth reading alongside the taste-bottleneck claim above, not as a separate settled fact.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

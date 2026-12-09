@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="fear-narrative">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">AMERICAN AI FEAR VS CHINA OPTIMISM</span><span class="ttag">policy</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Is America's AI fear organized, and what does it cost?</h2>
+  <h2 style="border-left:4px solid #8a6918;">Is America's AI fear organized, and what does it cost?</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Chamath says the doom message is scripted and well trafficked; the upside message is not.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Poll read out by Peter Diamandis: <b>80%</b> of Americans fear AI, 73% say no data center in their backyard (more than say no to a nuclear reactor); ~80% pro-AI in China.</li><li><span class="dot" style="background:#93711b;"></span>Jason Calacanis met Delta flight attendants who said they were relieved to be retiring before AI took their jobs.</li><li><span class="dot" style="background:#93711b;"></span>Chamath: well-known figures are "deployed with very tightly scripted talking points that all point to doomerism"; the positive side is "not as organized".</li><li><span class="dot" style="background:#93711b;"></span>Chamath names the sources of the talking points: Dario Amodei (entry-level office jobs warning) and Elon Musk ("you're not going to need to have a job").</li><li><span class="dot" style="background:#93711b;"></span>David Friedberg: the people behind the talking points want tighter rules and control over who builds AI, which tends to favor the biggest companies.</li><li><span class="dot" style="background:#93711b;"></span>Nikhil Chandhok (Circle): AI must make housing cheaper, education better and healthcare more accessible; housing alone is about a third of household spending.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Poll read out by Peter Diamandis: <b>80%</b> of Americans fear AI, 73% say no data center in their backyard (more than say no to a nuclear reactor); ~80% pro-AI in China.</li><li><span class="dot" style="background:#8a6918;"></span>Jason Calacanis met Delta flight attendants who said they were relieved to be retiring before AI took their jobs.</li><li><span class="dot" style="background:#8a6918;"></span>Chamath: well-known figures are "deployed with very tightly scripted talking points that all point to doomerism"; the positive side is "not as organized".</li><li><span class="dot" style="background:#8a6918;"></span>Chamath names the sources of the talking points: Dario Amodei (entry-level office jobs warning) and Elon Musk ("you're not going to need to have a job").</li><li><span class="dot" style="background:#8a6918;"></span>David Friedberg: the people behind the talking points want tighter rules and control over who builds AI, which tends to favor the biggest companies.</li><li><span class="dot" style="background:#8a6918;"></span>Nikhil Chandhok (Circle): AI must make housing cheaper, education better and healthcare more accessible; housing alone is about a third of household spending.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;We are not as organized as they are.&#8221;<cite>— Chamath Palihapitiya</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Dario Amodei's warning on entry-level jobs cited as a source of the fear.</span></div><div class="namechip"><b>Circle (CRCL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Nikhil Chandhok's three things AI must fix to win public support.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Friedberg's regulatory-capture point and Chamath's "organized doom" framing come from All-In hosts who are AI investors or advisers; Dario Amodei runs Anthropic, one of the labs the doom talking points are attributed to.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;We are not as organized as they are.&#8221;<cite>— Chamath Palihapitiya</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Dario Amodei's warning on entry-level jobs cited as a source of the fear.</span></div><div class="namechip"><b>Circle (CRCL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Nikhil Chandhok's three things AI must fix to win public support.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Friedberg's regulatory-capture point and Chamath's "organized doom" framing come from All-In hosts who are AI investors or advisers; Dario Amodei runs Anthropic, one of the labs the doom talking points are attributed to.</div></div>
     </div>
   </div>
 </section>
@@ -203,30 +212,31 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Whoever wins superintelligence wins.&#8221;<cite>— Donald Trump (as relayed by Chamath Palihapitiya)</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Sacks served as the White House AI adviser and co-hosts All-In with Chamath, both of whom invest in AI and compute exposure.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Sacks served as the White House AI adviser and co-hosts All-In with Chamath, both of whom invest in AI and compute exposure.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="power-gap">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">POWER, NUCLEAR AND DATA-CENTER FUNDING</span><span class="ttag">energy</span><span class="ttag">ai-infra</span><span class="ttag">geopolitics</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">The binding constraint is electricity, not models</h2>
+  <h2 style="border-left:4px solid #8a6918;">The binding constraint is electricity, not models</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">China doubles its grid every decade while US power output has been nearly flat for 25 years.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Sacks: China doubling its grid every decade; US flat about 25 years. US doubled every decade until the 1970s.</li><li><span class="dot" style="background:#93711b;"></span>Narrator figures: China more than doubled capacity in a decade; US output up only ~<b>16%</b> in 25 years; one large AI data center uses as much power as a small city.</li><li><span class="dot" style="background:#93711b;"></span>Beneficiaries beyond chips: power plants, grid equipment and cooling.</li><li><span class="dot" style="background:#93711b;"></span>Cathie: without the nuclear shutdown and regulation, US electricity prices would be <b>50%</b> of today's.</li><li><span class="dot" style="background:#93711b;"></span>Microsoft signed a 20-year power deal with a Three Mile Island reactor due to restart in 2027; Meta and Oracle borrowed tens of billions in bonds for data centers.</li><li><span class="dot" style="background:#93711b;"></span>Cathie: <b>90%</b> of corporate bonds funding data centers are US; the rest of the world has the fear without the animal spirits.</li><li><span class="dot" style="background:#93711b;"></span>Sacks: the race is not won only by cheapest compute, but it is a huge advantage.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Sacks: China doubling its grid every decade; US flat about 25 years. US doubled every decade until the 1970s.</li><li><span class="dot" style="background:#8a6918;"></span>Narrator figures: China more than doubled capacity in a decade; US output up only ~<b>16%</b> in 25 years; one large AI data center uses as much power as a small city.</li><li><span class="dot" style="background:#8a6918;"></span>Beneficiaries beyond chips: power plants, grid equipment and cooling.</li><li><span class="dot" style="background:#8a6918;"></span>Cathie: without the nuclear shutdown and regulation, US electricity prices would be <b>50%</b> of today's.</li><li><span class="dot" style="background:#8a6918;"></span>Microsoft signed a 20-year power deal with a Three Mile Island reactor due to restart in 2027; Meta and Oracle borrowed tens of billions in bonds for data centers.</li><li><span class="dot" style="background:#8a6918;"></span>Cathie: <b>90%</b> of corporate bonds funding data centers are US; the rest of the world has the fear without the animal spirits.</li><li><span class="dot" style="background:#8a6918;"></span>Sacks: the race is not won only by cheapest compute, but it is a huge advantage.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Regulation is a menace.&#8221;<cite>— Cathie Wood</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>20-year Three Mile Island power deal for data centers, restart due 2027.</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Borrowed tens of billions via bonds for data centers.</span></div><div class="namechip"><b>Oracle (ORCL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Borrowed tens of billions via bonds for data centers.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Narrator: sees the fear as real but demand also real, and expects the build-out to pay off; the Three Mile Island reactor's operator is not named in the video.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Regulation is a menace.&#8221;<cite>— Cathie Wood</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>20-year Three Mile Island power deal for data centers, restart due 2027.</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Borrowed tens of billions via bonds for data centers.</span></div><div class="namechip"><b>Oracle (ORCL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Borrowed tens of billions via bonds for data centers.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Narrator: sees the fear as real but demand also real, and expects the build-out to pay off; the Three Mile Island reactor's operator is not named in the video.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

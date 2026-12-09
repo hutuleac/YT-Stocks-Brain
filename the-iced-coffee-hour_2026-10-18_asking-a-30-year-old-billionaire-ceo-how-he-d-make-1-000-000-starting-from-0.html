@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="retail-economics">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">Confirmed event</span>
@@ -164,27 +173,27 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;We will give you a million dollars to put these greens in every Target by January 1st.&#8221;<cite>— Greg LaVecchia</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bloom<span class="stance" style="background:#3f6b2e;">OWNS · High · next 5 years</span></b><span>Greg's company: energy drinks, greens powder, Bloom Pop</span></div><div class="namechip"><b>Target<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Sold Bloom full-chain placement for $1M</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Suspended Bloom 45-60 days over agency fake reviews</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Greg is the founder and a large (non-majority) owner of Bloom; figures are his own and Bloom is private.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bloom<span class="stance" style="background:#3f6b2e;">OWNS · High · next 5 years</span></b><span>Greg's company: energy drinks, greens powder, Bloom Pop</span></div><div class="namechip"><b>Target<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Sold Bloom full-chain placement for $1M</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Suspended Bloom 45-60 days over agency fake reviews</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Greg is the founder and a large (non-majority) owner of Bloom; figures are his own and Bloom is private.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="retention-over-celebrity">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contrarian</span>
+    <span class="badge" style="background:#8a6918;">Contrarian</span>
     <span class="theme-status">INFLUENCERS = 85% OF BLOOM'S MARKETING</span><span class="ttag">consumer</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Celebrity posts have stopped selling — retention and micro-creators do</h2>
+  <h2 style="border-left:4px solid #8a6918;">Celebrity posts have stopped selling — retention and micro-creators do</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">An unpaid Kylie Jenner endorsement moved nothing; Bloom's growth comes from repeat buyers and thousands of small creators.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Kylie Jenner blind-tested Shirley Temples in her story and crowned Bloom's — <b>no tick-up in sales</b>. Four years ago it would have sold out in 12 hours; he dropped plans to sign A-listers in 2027.</li><li><span class="dot" style="background:#93711b;"></span>575M cans sold to roughly a tenth as many people buying ~10 times: 'acquisition is a lot easier than retention'.</li><li><span class="dot" style="background:#93711b;"></span>Prime's problem, per Greg: no repeat buying from a young, ritual-less consumer and marketing to kids. Congo Brands also owned Alani, sold to <b>Celsius</b> for ~$2B.</li><li><span class="dot" style="background:#93711b;"></span>Influencer deals priced on a CPM from creators' recent averages; TikTok Shop affiliates are ~25% of influencer spend, run <b>profit-neutral</b>, with 30-40% of that revenue spilling into Amazon and Target.</li><li><span class="dot" style="background:#93711b;"></span>AI plus Meta targeting: from 'are you a woman looking to grow your glutes?' in 2019 to 3,000 AI variants aimed at 'the wife of a plumber in Kansas'.</li><li><span class="dot" style="background:#93711b;"></span>Brand over attribution: a ~$1M free Soho community event, $1M+ into Mari's <i>Pursuit of Wellness</i> podcast, ~$5M to open a new demographic like moms. One stay-at-home mom affiliate sold <b>$50,000</b> of Clear Protein on TikTok Shop in a day. 'Half of marketing isn't working; they don't know which half.'</li><li><span class="dot" style="background:#93711b;"></span>Bloom Energy (unrelated) sponsored LeBron's 76ers for ~<b>$30M</b>, flooding Greg with messages; Graham and Jack note they bought Bloom Energy at $57 on a Chris Camilo tip.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Kylie Jenner blind-tested Shirley Temples in her story and crowned Bloom's — <b>no tick-up in sales</b>. Four years ago it would have sold out in 12 hours; he dropped plans to sign A-listers in 2027.</li><li><span class="dot" style="background:#8a6918;"></span>575M cans sold to roughly a tenth as many people buying ~10 times: 'acquisition is a lot easier than retention'.</li><li><span class="dot" style="background:#8a6918;"></span>Prime's problem, per Greg: no repeat buying from a young, ritual-less consumer and marketing to kids. Congo Brands also owned Alani, sold to <b>Celsius</b> for ~$2B.</li><li><span class="dot" style="background:#8a6918;"></span>Influencer deals priced on a CPM from creators' recent averages; TikTok Shop affiliates are ~25% of influencer spend, run <b>profit-neutral</b>, with 30-40% of that revenue spilling into Amazon and Target.</li><li><span class="dot" style="background:#8a6918;"></span>AI plus Meta targeting: from 'are you a woman looking to grow your glutes?' in 2019 to 3,000 AI variants aimed at 'the wife of a plumber in Kansas'.</li><li><span class="dot" style="background:#8a6918;"></span>Brand over attribution: a ~$1M free Soho community event, $1M+ into Mari's <i>Pursuit of Wellness</i> podcast, ~$5M to open a new demographic like moms. One stay-at-home mom affiliate sold <b>$50,000</b> of Clear Protein on TikTok Shop in a day. 'Half of marketing isn't working; they don't know which half.'</li><li><span class="dot" style="background:#8a6918;"></span>Bloom Energy (unrelated) sponsored LeBron's 76ers for ~<b>$30M</b>, flooding Greg with messages; Graham and Jack note they bought Bloom Energy at $57 on a Chris Camilo tip.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;If this was 4 years ago, we would be sold out in 24 hours.&#8221;<cite>— Greg LaVecchia</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Congo Brands<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Owner of Prime; sold Alani</span></div><div class="namechip"><b>Bloom Energy (BE)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>76ers jersey sponsor; hosts bought at $57</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">One celebrity post is a single data point; Graham argues Bloom's volume is now too large for one post to show.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;If this was 4 years ago, we would be sold out in 24 hours.&#8221;<cite>— Greg LaVecchia</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Congo Brands<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Owner of Prime; sold Alani</span></div><div class="namechip"><b>Bloom Energy (BE)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>76ers jersey sponsor; hosts bought at $57</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">One celebrity post is a single data point; Graham argues Bloom's volume is now too large for one post to show.</div></div>
     </div>
   </div>
 </section>
@@ -202,27 +211,27 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I think Celsius is a legacy brand that had Pepsi distribution and that is the only reason why they are successful.&#8221;<cite>— Greg LaVecchia</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Celsius (CELH)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · High</span></b><span>Medicinal taste; succeeded on Pepsi distribution; 'we're going to beat Celsius'</span></div><div class="namechip"><b>Monster Beverage (MNST)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Global distribution, cult following; ~$100B</span></div><div class="namechip"><b>Red Bull<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Private; worth ~a quarter trillion per Greg</span></div><div class="namechip"><b>Nutrabolt<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>C4 parent; Bloom's partner</span></div><div class="namechip"><b>Dr. Pepper (KDP)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Bloom partner; quality-assurance standards</span></div><div class="namechip"><b>Walmart (WMT)<span class="stance" style="background:#93711b;">CASUAL MENTION · 5 years</span></b><span>Energy drinks to outsell unflavored water there in 5 years</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Every rival here is a direct competitor of Greg's company; he admits he doesn't drink anyone else's product.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Celsius (CELH)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · High</span></b><span>Medicinal taste; succeeded on Pepsi distribution; 'we're going to beat Celsius'</span></div><div class="namechip"><b>Monster Beverage (MNST)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Global distribution, cult following; ~$100B</span></div><div class="namechip"><b>Red Bull<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Private; worth ~a quarter trillion per Greg</span></div><div class="namechip"><b>Nutrabolt<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>C4 parent; Bloom's partner</span></div><div class="namechip"><b>Dr. Pepper (KDP)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Bloom partner; quality-assurance standards</span></div><div class="namechip"><b>Walmart (WMT)<span class="stance" style="background:#8a6918;">CASUAL MENTION · 5 years</span></b><span>Energy drinks to outsell unflavored water there in 5 years</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Every rival here is a direct competitor of Greg's company; he admits he doesn't drink anyone else's product.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="nine-figure-day">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Personal story</span>
+    <span class="badge" style="background:#8a6918;">Personal story</span>
     <span class="theme-status">STAKE SALE · $3B HYPOTHETICAL DECLINED</span><span class="ttag">finance</span><span class="ttag">mindset</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Nine-figure days, a $20M house he 'hasn't spent', and a 'toxic abundance mindset'</h2>
+  <h2 style="border-left:4px solid #8a6918;">Nine-figure days, a $20M house he 'hasn't spent', and a 'toxic abundance mindset'</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Greg spends freely but structures it — cash-out refinancing, chartering instead of buying, and keeping luxuries off Bloom's books.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Several <b>nine-figure days</b> from selling Bloom stakes for cash — four wire transfers in 24 hours, into a new account. Early on, TD Bank kicked him out of a student account for daily cash withdrawals; Mari put <b>$40K cash</b> on the counter at Chase.</li><li><span class="dot" style="background:#93711b;"></span>Aspen house over <b>$20M</b> paid in cash (~$25M), then a cash-out refinance at 2-3% — the money is back in his portfolio. Some cars (Ferrari, SLS) have appreciated.</li><li><span class="dot" style="background:#93711b;"></span>Advisers talked him out of a <b>G200 jet</b> ($7-8M) — charter now rather than upgrade to a G4 in 2-3 years. Monthly budget ~$300-500K; he books jets as personal, not business, out of duty to shareholders.</li><li><span class="dot" style="background:#93711b;"></span>Bought a <b>$4.5M</b> Santa Monica house he couldn't afford to force himself to grow; went all-in over a dozen times before 29 and moved five times in five years.</li><li><span class="dot" style="background:#93711b;"></span>Failures: <b>$15K</b> of meme-page ads that delivered foreign followers and no Shopify traffic.</li><li><span class="dot" style="background:#93711b;"></span>Wouldn't sell Bloom for $3B cash today; no longer owns over 50%; won't IPO — big-firm audits already 'know my blood work'. No other investments: all-in on Bloom for <b>at least 5 more years</b>.</li><li><span class="dot" style="background:#93711b;"></span>Would rename the show 'The Iced Bloom Hour' for <b>$1</b>-5M a year and consider an ~$80K Bloom-wrapped Cybertruck.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Several <b>nine-figure days</b> from selling Bloom stakes for cash — four wire transfers in 24 hours, into a new account. Early on, TD Bank kicked him out of a student account for daily cash withdrawals; Mari put <b>$40K cash</b> on the counter at Chase.</li><li><span class="dot" style="background:#8a6918;"></span>Aspen house over <b>$20M</b> paid in cash (~$25M), then a cash-out refinance at 2-3% — the money is back in his portfolio. Some cars (Ferrari, SLS) have appreciated.</li><li><span class="dot" style="background:#8a6918;"></span>Advisers talked him out of a <b>G200 jet</b> ($7-8M) — charter now rather than upgrade to a G4 in 2-3 years. Monthly budget ~$300-500K; he books jets as personal, not business, out of duty to shareholders.</li><li><span class="dot" style="background:#8a6918;"></span>Bought a <b>$4.5M</b> Santa Monica house he couldn't afford to force himself to grow; went all-in over a dozen times before 29 and moved five times in five years.</li><li><span class="dot" style="background:#8a6918;"></span>Failures: <b>$15K</b> of meme-page ads that delivered foreign followers and no Shopify traffic.</li><li><span class="dot" style="background:#8a6918;"></span>Wouldn't sell Bloom for $3B cash today; no longer owns over 50%; won't IPO — big-firm audits already 'know my blood work'. No other investments: all-in on Bloom for <b>at least 5 more years</b>.</li><li><span class="dot" style="background:#8a6918;"></span>Would rename the show 'The Iced Bloom Hour' for <b>$1</b>-5M a year and consider an ~$80K Bloom-wrapped Cybertruck.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I have always had like a what some would consider a toxic abundance mindset.&#8221;<cite>— Greg LaVecchia</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I have always had like a what some would consider a toxic abundance mindset.&#8221;<cite>— Greg LaVecchia</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The $3B and 'billionaire' framing comes from the hosts; Greg doesn't confirm a valuation.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The $3B and 'billionaire' framing comes from the hosts; Greg doesn't confirm a valuation.</div></div>
     </div>
   </div>
 </section>
@@ -241,7 +250,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;I need to be a 10 out of 10 to compete with their seven out of 10.&#8221;<cite>— Greg LaVecchia</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">A personal regimen under doctors; Greg asks doctors to correct him, and his company sells supplements.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">A personal regimen under doctors; Greg asks doctors to correct him, and his company sells supplements.</div></div>
     </div>
   </div>
 </section>
@@ -265,6 +274,7 @@ html.dark .namechip .stance{color:#fff;}
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

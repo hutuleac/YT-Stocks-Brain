@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="rates-not-dotcom">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -165,26 +174,26 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;It is insane to me that people are sitting there saying that this is going to be like the dot-com bubble.&#8221;<cite>— Jordi Visser</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>General Motors (GM), Ford (F)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Named as old-economy names that should have been gone; disrupted, not saved by rate cuts</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">He says strategists who called a broadening-out trade for 2026 now "hope the market crashes so they can get bailed out"; this is his read of their motives, not stated evidence.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He says strategists who called a broadening-out trade for 2026 now "hope the market crashes so they can get bailed out"; this is his read of their motives, not stated evidence.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="breadth-bottom">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">OVERSOLD BREADTH, WEEK OF OCT 2026</span><span class="ttag">macro-rates</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Weak breadth as a bottoming signal, not a warning</h2>
+  <h2 style="border-left:4px solid #8a6918;">Weak breadth as a bottoming signal, not a warning</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Breadth was oversold where defensives made new lows and tech did not; he expects stabilization after earnings.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>New lows are concentrated in <b>staples and utilities</b>; tech and financials show no spike in new lows.</li><li><span class="dot" style="background:#93711b;"></span>A 14-day RSI of breadth below <b>25</b> (data since 2004) has been followed by strong six-month returns except in the GFC; Tom Lee's new-highs/new-lows view cited as a bottoming sign.</li><li><span class="dot" style="background:#93711b;"></span>Breadth turning up: 20-day at <b>74</b>, 50-day at 69, both highest since the peak; average distance from 52-week high is ~20% and he expects it to keep falling.</li><li><span class="dot" style="background:#93711b;"></span>NDX over S&amp;P and equal-weight tech both at/near all-time highs; staples over S&amp;P making new lows (in the dot-com era staples held up because bonds yielded negative).</li><li><span class="dot" style="background:#93711b;"></span>Equal-weight vs cap-weight S&amp;P tracks the ISM; oil hit it first, then rates; "if rates had stayed low this trade would have continued".</li><li><span class="dot" style="background:#93711b;"></span>The 10-name concentrated portfolio is up <b>106%</b> for the year.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>New lows are concentrated in <b>staples and utilities</b>; tech and financials show no spike in new lows.</li><li><span class="dot" style="background:#8a6918;"></span>A 14-day RSI of breadth below <b>25</b> (data since 2004) has been followed by strong six-month returns except in the GFC; Tom Lee's new-highs/new-lows view cited as a bottoming sign.</li><li><span class="dot" style="background:#8a6918;"></span>Breadth turning up: 20-day at <b>74</b>, 50-day at 69, both highest since the peak; average distance from 52-week high is ~20% and he expects it to keep falling.</li><li><span class="dot" style="background:#8a6918;"></span>NDX over S&amp;P and equal-weight tech both at/near all-time highs; staples over S&amp;P making new lows (in the dot-com era staples held up because bonds yielded negative).</li><li><span class="dot" style="background:#8a6918;"></span>Equal-weight vs cap-weight S&amp;P tracks the ISM; oil hit it first, then rates; "if rates had stayed low this trade would have continued".</li><li><span class="dot" style="background:#8a6918;"></span>The 10-name concentrated portfolio is up <b>106%</b> for the year.</li></ul>
     </div>
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">He says there is "no trend" in copper, gold or the dollar, and that macro funds fading crypto/AI for gold and commodities are losing; the S&amp;P has consolidated since the June AI-trade break.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He says there is "no trend" in copper, gold or the dollar, and that macro funds fading crypto/AI for gold and commodities are losing; the S&amp;P has consolidated since the June AI-trade break.</div></div>
     </div>
   </div>
 </section>
@@ -203,7 +212,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Every time you say AI is a bubble, you've been wrong and it's cost you dramatically.&#8221;<cite>— Jordi Visser</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Micron (MU)<span class="stance" style="background:#3f6b2e;">OWNS · High · next year</span></b><span>Earnings quoted; holds a position smaller than Marvell/Nvidia/crypto</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Revenue growth framing; larger position than Micron</span></div><div class="namechip"><b>Marvell (MRVL)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Larger position than Micron; named among efficiency/watts winners</span></div><div class="namechip"><b>Rogers (ROG)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Investor-day step-up; part of the 100-name basket</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">He owns Micron, Nvidia and Marvell and sells a subscription built on his 100-name thematic infrastructure basket, which includes Rogers.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He owns Micron, Nvidia and Marvell and sells a subscription built on his 100-name thematic infrastructure basket, which includes Rogers.</div></div>
     </div>
   </div>
 </section>
@@ -221,8 +230,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Launched Dot; revenue with Anthropic cited</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Combined revenue with OpenAI exceeds software sector's increase</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Muse expanded to small businesses; Mag 7 TAM fight</span></div><div class="namechip"><b>Qualcomm (QCOM)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Biggest rank change in his edge-AI report</span></div><div class="namechip"><b>Instinct AI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Personal agent startup; metrics from its founder</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">His own use of these tools and his analyst prompts for subscribers sit behind the report; he also gives his 21-year-old son's AI-native internship as evidence.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Launched Dot; revenue with Anthropic cited</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Combined revenue with OpenAI exceeds software sector's increase</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Muse expanded to small businesses; Mag 7 TAM fight</span></div><div class="namechip"><b>Qualcomm (QCOM)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Biggest rank change in his edge-AI report</span></div><div class="namechip"><b>Instinct AI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Personal agent startup; metrics from its founder</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">His own use of these tools and his analyst prompts for subscribers sit behind the report; he also gives his 21-year-old son's AI-native internship as evidence.</div></div>
     </div>
   </div>
 </section>
@@ -240,8 +249,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;I find 0.0 chance that Visa and Mastercard will be the winners.&#8221;<cite>— Jordi Visser</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Visa (V), Mastercard (MA)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · High · long term</span></b><span>Seen as the BlackBerry of payments in the agent era</span></div><div class="namechip"><b>Morgan Stanley (MS)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Building a digital-asset lab</span></div><div class="namechip"><b>Citi (C), Coinbase (COIN)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Citi expands digital assets via Coinbase partnership</span></div><div class="namechip"><b>Franklin Templeton (BEN)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Tokenized money-market funds as Bybit collateral</span></div><div class="namechip"><b>Robinhood (HOOD)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>AI trading bots at its summit</span></div><div class="namechip"><b>Goldman Sachs (GS)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Going online (agentic trading)</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">He owns crypto and wants asset managers or brokers to adopt his index; he also notes asset managers calling him are growing, which he reads as FOMO.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Visa (V), Mastercard (MA)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · High · long term</span></b><span>Seen as the BlackBerry of payments in the agent era</span></div><div class="namechip"><b>Morgan Stanley (MS)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Building a digital-asset lab</span></div><div class="namechip"><b>Citi (C), Coinbase (COIN)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Citi expands digital assets via Coinbase partnership</span></div><div class="namechip"><b>Franklin Templeton (BEN)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Tokenized money-market funds as Bybit collateral</span></div><div class="namechip"><b>Robinhood (HOOD)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>AI trading bots at its summit</span></div><div class="namechip"><b>Goldman Sachs (GS)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Going online (agentic trading)</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He owns crypto and wants asset managers or brokers to adopt his index; he also notes asset managers calling him are growing, which he reads as FOMO.</div></div>
     </div>
   </div>
 </section>
@@ -260,11 +269,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Ethereum is effectively the internet in my opinion.&#8221;<cite>— Jordi Visser</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Ethereum (ETH)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Trust commodity / settlement layer thesis</span></div><div class="namechip"><b>Near (NEAR)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Founder Ilia Polosukhin; invested personally</span></div><div class="namechip"><b>Solana (SOL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Big money coming to ETH, Solana and Bitcoin</span></div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Held through the rate rise; not tracking gold</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">He holds NEAR personally and has mentioned a Pomp conversation; he is writing a foreword for a book by one of his sources, and the 46-token index is his own product.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He holds NEAR personally and has mentioned a Pomp conversation; he is writing a foreword for a book by one of his sources, and the 46-token index is his own product.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

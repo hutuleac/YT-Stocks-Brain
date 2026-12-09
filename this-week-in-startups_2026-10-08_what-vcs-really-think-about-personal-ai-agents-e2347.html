@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="ai-math-science">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">Consensus</span>
@@ -165,82 +174,82 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Source of the new math result; Khosla Ventures is an early investor.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Kanu Gulati says Khosla Ventures are 'very proud early investors in OpenAI', and admits the pace makes her 'uneasy'.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Kanu Gulati says Khosla Ventures are 'very proud early investors in OpenAI', and admits the pace makes her 'uneasy'.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="startups-vs-labs">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">COMPUTE CONSTRAINED ~2-3 YEARS</span><span class="ttag">ai-infra</span><span class="ttag">software</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Can startups beat labs with 5,000 GPUs? Context, vertical data and new architectures</h2>
+  <h2 style="border-left:4px solid #8a6918;">Can startups beat labs with 5,000 GPUs? Context, vertical data and new architectures</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Deedy asked how startups compete when labs commit billions to compute; the panel's answer is that intelligence is an input and context, permissions and proprietary data are the product.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Deedy's challenge: labs run hundreds of thousands of GPUs against a startup's 5,000-10,000, and get the best revenue per incremental compute dollar.</li><li><span class="dot" style="background:#93711b;"></span>Panelist: frontier-deployed engineers exist because enterprises need change management, guard rails and trust; one fund flipped from ~80% horizontal SaaS to ~80% <b>vertical AI</b> for data density.</li><li><span class="dot" style="background:#93711b;"></span>Examples: a personal-injury-law AI player seen as dominant because <b>99%</b> of its negotiation data is private, and a clinical-grade wearable with personal bio context.</li><li><span class="dot" style="background:#93711b;"></span>Kanu: models are very inefficient in training data, training compute and serving; 1M-token context may become 100M, and lack of HBM is already driving open-lab innovation. Windborne's in-situ atmospheric data is her physical-world flywheel example.</li><li><span class="dot" style="background:#93711b;"></span>She does not believe scaling or transformers alone reach AGI; compute constraints likely bind for the next 2-3 years, not 5-7.</li><li><span class="dot" style="background:#93711b;"></span>Enterprise shift cited from Vercel data: proprietary to open-weight models went from roughly 80/20 to 20/80 in a matter of months.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Deedy's challenge: labs run hundreds of thousands of GPUs against a startup's 5,000-10,000, and get the best revenue per incremental compute dollar.</li><li><span class="dot" style="background:#8a6918;"></span>Panelist: frontier-deployed engineers exist because enterprises need change management, guard rails and trust; one fund flipped from ~80% horizontal SaaS to ~80% <b>vertical AI</b> for data density.</li><li><span class="dot" style="background:#8a6918;"></span>Examples: a personal-injury-law AI player seen as dominant because <b>99%</b> of its negotiation data is private, and a clinical-grade wearable with personal bio context.</li><li><span class="dot" style="background:#8a6918;"></span>Kanu: models are very inefficient in training data, training compute and serving; 1M-token context may become 100M, and lack of HBM is already driving open-lab innovation. Windborne's in-situ atmospheric data is her physical-world flywheel example.</li><li><span class="dot" style="background:#8a6918;"></span>She does not believe scaling or transformers alone reach AGI; compute constraints likely bind for the next 2-3 years, not 5-7.</li><li><span class="dot" style="background:#8a6918;"></span>Enterprise shift cited from Vercel data: proprietary to open-weight models went from roughly 80/20 to 20/80 in a matter of months.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I'm not at all a believer that the models are just going to own everything.&#8221;<cite>— Panelist</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I'm not at all a believer that the models are just going to own everything.&#8221;<cite>— Panelist</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>EvenUp<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Personal-injury AI; cited as a vertical data moat by a panelist.</span></div><div class="namechip"><b>Windborne<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Weather modeling with in-situ atmospheric data; Kanu's physical-world flywheel example.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The panelists are seed and early-stage investors in vertical AI companies they cite, so each example is also a portfolio-company pitch.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The panelists are seed and early-stage investors in vertical AI companies they cite, so each example is also a portfolio-company pitch.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="data-rl-companies">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Split view</span>
+    <span class="badge" style="background:#8a6918;">Split view</span>
     <span class="theme-status">FASTEST 0 TO $1B REVENUE RUN-RATE, PER A TWEET</span><span class="ttag">ai-infra</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">RL-environment and data companies: explosive revenue, unclear terminal value</h2>
+  <h2 style="border-left:4px solid #8a6918;">RL-environment and data companies: explosive revenue, unclear terminal value</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">A tweet says the fastest company to $1B run-rate revenue is a data company, and the panel splits on whether those businesses last.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Deedy cited Gokul's tweet and noted most such revenue is non-recurring, margins vary, and investors disagree on whether to touch the category.</li><li><span class="dot" style="background:#93711b;"></span>For: a panelist's fund backs Micro1 and sees the work moving from labs to enterprises as open-weight adoption rises; expects some demand to 'come back down' as fast as it rose.</li><li><span class="dot" style="background:#93711b;"></span>Against: Kanu says labs eventually don't need the data, open-weight models can distill from top labs, so her fund has avoided the category.</li><li><span class="dot" style="background:#93711b;"></span>Shiel Mohnot: look at gross profit, not headline revenue; customer concentration, structural vs temporary demand and little proprietary IP are open questions, but little fixed capital is needed.</li><li><span class="dot" style="background:#93711b;"></span>Everyone agrees founder quality decides these deals; Shiel hasn't invested in any.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Deedy cited Gokul's tweet and noted most such revenue is non-recurring, margins vary, and investors disagree on whether to touch the category.</li><li><span class="dot" style="background:#8a6918;"></span>For: a panelist's fund backs Micro1 and sees the work moving from labs to enterprises as open-weight adoption rises; expects some demand to 'come back down' as fast as it rose.</li><li><span class="dot" style="background:#8a6918;"></span>Against: Kanu says labs eventually don't need the data, open-weight models can distill from top labs, so her fund has avoided the category.</li><li><span class="dot" style="background:#8a6918;"></span>Shiel Mohnot: look at gross profit, not headline revenue; customer concentration, structural vs temporary demand and little proprietary IP are open questions, but little fixed capital is needed.</li><li><span class="dot" style="background:#8a6918;"></span>Everyone agrees founder quality decides these deals; Shiel hasn't invested in any.</li></ul>
     </div>
     <div class="theme-side">
       
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Micro1<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Training/RL data company; a panelist's fund is an investor.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">One panelist's fund is an investor in Micro1 and argues for the category.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">One panelist's fund is an investor in Micro1 and argues for the category.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="personal-agents">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">$10B VALUATION DEBATED</span><span class="ttag">consumer</span><span class="ttag">ai-infra</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Personal agents: big category, but a $10B entry price faces incumbents</h2>
+  <h2 style="border-left:4px solid #8a6918;">Personal agents: big category, but a $10B entry price faces incumbents</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">The panel thinks personal agents could be a major interface, but many doubt a startup beats Meta, Google, OpenAI or Apple on distribution, trust and monetization.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>A <b>$10B</b>-valued consumer-agent startup (captions render its name 'Instinct'; not identified here) and Meta's 'Muse' agent drew questions from hedge-fund friends of Deedy: why fund it for $10B when it doesn't make money?</li><li><span class="dot" style="background:#93711b;"></span>Bear case: only so many entry points into private data (Gmail holds SSNs, taxes); Facebook has ~3.5B users and Google ~4B, plus ads, wallets and commercial networks; startups would also need ads, hardware and payments.</li><li><span class="dot" style="background:#93711b;"></span>Bull case: hundreds of millions of daily users plausible; one user got a €600 flight-delay refund handled end-to-end, paid a medical bill, and split bachelor-party costs instead of Splitwise; the winner needs only to be a top consumer interface.</li><li><span class="dot" style="background:#93711b;"></span>Fatigue and security: Hark launched the day before, Sesame has a product, and another panelist reports agent fatigue; an agent reportedly posted bank details in a company Slack.</li><li><span class="dot" style="background:#93711b;"></span>Kanu has avoided sharing card or SSN data; she wants an agent for phone calls (booking a child's party) and notes Rabbit, her early bet, 'promised too much' but described this world.</li><li><span class="dot" style="background:#93711b;"></span>Fintech view: frictionless agents let users move debt or bank deposits quickly, pressuring rates and fee-based business models; a viral post imagined an agent-driven bank run.</li><li><span class="dot" style="background:#93711b;"></span>Agents search differently: they visit hundreds of links where humans read one or two pages, so sites and businesses must be rebuilt for agent traffic.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>A <b>$10B</b>-valued consumer-agent startup (captions render its name 'Instinct'; not identified here) and Meta's 'Muse' agent drew questions from hedge-fund friends of Deedy: why fund it for $10B when it doesn't make money?</li><li><span class="dot" style="background:#8a6918;"></span>Bear case: only so many entry points into private data (Gmail holds SSNs, taxes); Facebook has ~3.5B users and Google ~4B, plus ads, wallets and commercial networks; startups would also need ads, hardware and payments.</li><li><span class="dot" style="background:#8a6918;"></span>Bull case: hundreds of millions of daily users plausible; one user got a €600 flight-delay refund handled end-to-end, paid a medical bill, and split bachelor-party costs instead of Splitwise; the winner needs only to be a top consumer interface.</li><li><span class="dot" style="background:#8a6918;"></span>Fatigue and security: Hark launched the day before, Sesame has a product, and another panelist reports agent fatigue; an agent reportedly posted bank details in a company Slack.</li><li><span class="dot" style="background:#8a6918;"></span>Kanu has avoided sharing card or SSN data; she wants an agent for phone calls (booking a child's party) and notes Rabbit, her early bet, 'promised too much' but described this world.</li><li><span class="dot" style="background:#8a6918;"></span>Fintech view: frictionless agents let users move debt or bank deposits quickly, pressuring rates and fee-based business models; a viral post imagined an agent-driven bank run.</li><li><span class="dot" style="background:#8a6918;"></span>Agents search differently: they visit hundreds of links where humans read one or two pages, so sites and businesses must be rebuilt for agent traffic.</li></ul>
     </div>
     <div class="theme-side">
       
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Its 'Muse' agent seen as a phenomenal product; Meta's stock reaction cited.</span></div><div class="namechip"><b>Rabbit<span class="stance" style="background:#3f6b2e;">OWNS · Low</span></b><span>Kanu's early investment; 'promised too much' but the device idea matches today's agent pitch.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Panelists use or have invested in agent products (a Khosla portfolio agent, Rabbit); one panelist notes several VCs hyped the $10B startup's launch.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Panelists use or have invested in agent products (a Khosla portfolio agent, Rabbit); one panelist notes several VCs hyped the $10B startup's launch.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="founders-and-saas">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Structural shift</span>
+    <span class="badge" style="background:#8a6918;">Structural shift</span>
     <span class="theme-status">SAAS REPRICING; AI-NATIVE FOUNDERS</span><span class="ttag">software</span><span class="ttag">career</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">New founder class and the squeeze on top-down SaaS</h2>
+  <h2 style="border-left:4px solid #8a6918;">New founder class and the squeeze on top-down SaaS</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Small teams running agents are changing what a good founder looks like, while seat-based SaaS loses growth physics and switching costs.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Deedy: teams of five run thousands of agents; panel agrees vision, selling and recruiting are evergreen, but a young cohort scales in accounting and legal without domain backgrounds.</li><li><span class="dot" style="background:#93711b;"></span>Kanu: a chip-design startup plans a chip with ~20 people; 'AI-pilled' bets on frontier-model capability are an important axis, at any age.</li><li><span class="dot" style="background:#93711b;"></span>One investor sees the median getting slightly worse and the extremes much stronger, e.g. a 19-year-old running ~50 agents to find website bugs and collect bounties.</li><li><span class="dot" style="background:#93711b;"></span>Fund approaches: back deep domain experts and also 'heat-seeking missile' hackers; cloud-era cheapness is repeating with AI tools.</li><li><span class="dot" style="background:#93711b;"></span>SaaS: traditional growth is 3x, 3x, 2x, 2x, 2x (per GC's Hemant, via Deedy); consumption-priced AI grows faster and sales talent leaves.</li><li><span class="dot" style="background:#93711b;"></span>AI moves vendors from tech budgets to the labor layer, an order of magnitude bigger, so vertical beats horizontal; a panelist calls some SaaS 'cigar butt' businesses as seat pricing shrinks and agents handle migration.</li><li><span class="dot" style="background:#93711b;"></span>Bending Spoons buys SaaS names (Airtable cited), cutting costs and raising prices; Figma is cited as still delivering strong numbers; compression also reflects ending zero-rate multiples.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Deedy: teams of five run thousands of agents; panel agrees vision, selling and recruiting are evergreen, but a young cohort scales in accounting and legal without domain backgrounds.</li><li><span class="dot" style="background:#8a6918;"></span>Kanu: a chip-design startup plans a chip with ~20 people; 'AI-pilled' bets on frontier-model capability are an important axis, at any age.</li><li><span class="dot" style="background:#8a6918;"></span>One investor sees the median getting slightly worse and the extremes much stronger, e.g. a 19-year-old running ~50 agents to find website bugs and collect bounties.</li><li><span class="dot" style="background:#8a6918;"></span>Fund approaches: back deep domain experts and also 'heat-seeking missile' hackers; cloud-era cheapness is repeating with AI tools.</li><li><span class="dot" style="background:#8a6918;"></span>SaaS: traditional growth is 3x, 3x, 2x, 2x, 2x (per GC's Hemant, via Deedy); consumption-priced AI grows faster and sales talent leaves.</li><li><span class="dot" style="background:#8a6918;"></span>AI moves vendors from tech budgets to the labor layer, an order of magnitude bigger, so vertical beats horizontal; a panelist calls some SaaS 'cigar butt' businesses as seat pricing shrinks and agents handle migration.</li><li><span class="dot" style="background:#8a6918;"></span>Bending Spoons buys SaaS names (Airtable cited), cutting costs and raising prices; Figma is cited as still delivering strong numbers; compression also reflects ending zero-rate multiples.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Switching costs have gone away. It's just so easy to switch from one product to another because AI can do the switching for you.&#8221;<cite>— Panelist</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Figma (FIG)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Cited as a SaaS name still posting strong quarterly numbers.</span></div><div class="namechip"><b>Bending Spoons<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Acquires SaaS businesses (Airtable cited), cuts costs and raises prices, PE-style.</span></div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Switching costs have gone away. It's just so easy to switch from one product to another because AI can do the switching for you.&#8221;<cite>— Panelist</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Figma (FIG)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Cited as a SaaS name still posting strong quarterly numbers.</span></div><div class="namechip"><b>Bending Spoons<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Acquires SaaS businesses (Airtable cited), cuts costs and raises prices, PE-style.</span></div></div>
       
     </div>
   </div>
@@ -260,11 +269,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Factory<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>AI coding company; Menlo and Khosla are investors.</span></div><div class="namechip"><b>Cognition<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Rival AI coding company; Kanu is a fan of its founder.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Deedy's firm Menlo invested in Factory this week, and Khosla (Kanu's firm) is a Factory investor; Kanu says she was not in the boardrooms.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Deedy's firm Menlo invested in Factory this week, and Khosla (Kanu's firm) is a Factory investor; Kanu says she was not in the boardrooms.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

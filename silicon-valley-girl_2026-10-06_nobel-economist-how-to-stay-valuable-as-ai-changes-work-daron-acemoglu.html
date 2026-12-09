@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="slow-productivity">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Structural critique</span>
+    <span class="badge" style="background:#8a6918;">Structural critique</span>
     <span class="theme-status">2024 FORECAST: ~1% OF GDP IN 10 YEARS</span><span class="ttag">ai-infra</span><span class="ttag">software</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Why AI productivity gains are slower than the hype: it's applications, not models</h2>
+  <h2 style="border-left:4px solid #8a6918;">Why AI productivity gains are slower than the hype: it's applications, not models</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Automation is hard to integrate, diffusion is slow, and the US overinvests in foundation models while underbuilding applications.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Estimate from 2024: AI adds about <b>1% to GDP</b> over a decade with only 5% of tasks fully automatable; now he'd put the task share a little higher after agentic advances.</li><li><span class="dot" style="background:#93711b;"></span>Coding advanced fastest because it's office-based, supervised by AI-fluent people, and has ground truth (code runs or doesn't) that suits reinforcement learning.</li><li><span class="dot" style="background:#93711b;"></span>Customer service, expected to be first automated, is slow: requests are person-specific, language varies, gray areas abound.</li><li><span class="dot" style="background:#93711b;"></span>US vs China: Chinese firms (Foxconn, BYD and other EV makers) put AI and robotics on the production line with huge engineering talent; the US sends its talent into foundation models.</li><li><span class="dot" style="background:#93711b;"></span>He rejects Silicon Valley 'inevitabilism'; general purpose technologies can be developed in many non-neutral ways.</li><li><span class="dot" style="background:#93711b;"></span>Erik Brynjolfsson told him the economic impact was 'basically zero' in May; Acemoglu agrees effects will come but slower than Erik's more optimistic view.</li><li><span class="dot" style="background:#93711b;"></span>Social media was 'horrendous' for community and adversity; he hopes AI doesn't repeat that.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Estimate from 2024: AI adds about <b>1% to GDP</b> over a decade with only 5% of tasks fully automatable; now he'd put the task share a little higher after agentic advances.</li><li><span class="dot" style="background:#8a6918;"></span>Coding advanced fastest because it's office-based, supervised by AI-fluent people, and has ground truth (code runs or doesn't) that suits reinforcement learning.</li><li><span class="dot" style="background:#8a6918;"></span>Customer service, expected to be first automated, is slow: requests are person-specific, language varies, gray areas abound.</li><li><span class="dot" style="background:#8a6918;"></span>US vs China: Chinese firms (Foxconn, BYD and other EV makers) put AI and robotics on the production line with huge engineering talent; the US sends its talent into foundation models.</li><li><span class="dot" style="background:#8a6918;"></span>He rejects Silicon Valley 'inevitabilism'; general purpose technologies can be developed in many non-neutral ways.</li><li><span class="dot" style="background:#8a6918;"></span>Erik Brynjolfsson told him the economic impact was 'basically zero' in May; Acemoglu agrees effects will come but slower than Erik's more optimistic view.</li><li><span class="dot" style="background:#8a6918;"></span>Social media was 'horrendous' for community and adversity; he hopes AI doesn't repeat that.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;AI is like an elephant. Everybody is feeling a different part of it.&#8221;<cite>— Daron Acemoglu</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Foxconn<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Manufacturer integrating AI and robotics in China, needing more engineers than planned.</span></div><div class="namechip"><b>BYD<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>EV maker cited for AI-and-robotics integration on the line.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">He says he has no inside view of lab research ('I'm not inside Anthropic or OpenAI'), so his read is outside-in economics.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;AI is like an elephant. Everybody is feeling a different part of it.&#8221;<cite>— Daron Acemoglu</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Foxconn<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Manufacturer integrating AI and robotics in China, needing more engineers than planned.</span></div><div class="namechip"><b>BYD<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>EV maker cited for AI-and-robotics integration on the line.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He says he has no inside view of lab research ('I'm not inside Anthropic or OpenAI'), so his read is outside-in economics.</div></div>
     </div>
   </div>
 </section>
@@ -191,19 +200,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="automation-balance">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">AGI / ASI SKEPTICISM</span><span class="ttag">career</span><span class="ttag">policy</span><span class="ttag">mindset</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Automation yes, but not only automation; AGI claims are internally inconsistent</h2>
+  <h2 style="border-left:4px solid #8a6918;">Automation yes, but not only automation; AGI claims are internally inconsistent</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">He wants automation plus new tasks, and says the public debate contradicts itself on AGI and jobs.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Not against automation: he rejects going back to carrying loads, but automation-only eliminates jobs without creating high-pay ones.</li><li><span class="dot" style="background:#93711b;"></span>AI has a 'jagged frontier' that also means firms overestimated it; many fail to make automation work and must keep workers.</li><li><span class="dot" style="background:#93711b;"></span>'AGI is great, it will come soon, but there will be lots for humans to do' can't both be true; serious AGI or ASI leaves few tasks, and that seems far and dystopian.</li><li><span class="dot" style="background:#93711b;"></span>Dario Amodei's <b>25%</b> chance of things going 'really badly': he welcomes the candor but fears a general loss of control by the public, workers, students and parents more than existential risk.</li><li><span class="dot" style="background:#93711b;"></span>In the past he rated AI minus 6 on a minus-10 to plus-10 scale; dangers have increased but the good uses are clearer. Needs steering, not just a handful of decision makers.</li><li><span class="dot" style="background:#93711b;"></span>He sees a future with fewer hours, a scary one with no meaningful work for many, or one with complementary AI; the era needs new goods for climate, aging and a rising middle class.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Not against automation: he rejects going back to carrying loads, but automation-only eliminates jobs without creating high-pay ones.</li><li><span class="dot" style="background:#8a6918;"></span>AI has a 'jagged frontier' that also means firms overestimated it; many fail to make automation work and must keep workers.</li><li><span class="dot" style="background:#8a6918;"></span>'AGI is great, it will come soon, but there will be lots for humans to do' can't both be true; serious AGI or ASI leaves few tasks, and that seems far and dystopian.</li><li><span class="dot" style="background:#8a6918;"></span>Dario Amodei's <b>25%</b> chance of things going 'really badly': he welcomes the candor but fears a general loss of control by the public, workers, students and parents more than existential risk.</li><li><span class="dot" style="background:#8a6918;"></span>In the past he rated AI minus 6 on a minus-10 to plus-10 scale; dangers have increased but the good uses are clearer. Needs steering, not just a handful of decision makers.</li><li><span class="dot" style="background:#8a6918;"></span>He sees a future with fewer hours, a scary one with no meaningful work for many, or one with complementary AI; the era needs new goods for climate, aging and a rising middle class.</li></ul>
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>CEO Dario Amodei's 25% bad-outcome estimate; Acemoglu has no insight into its research.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Named alongside Anthropic as a lab he lacks inside knowledge of.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Acemoglu is quoted on Dario Amodei's risk estimate and notes his lab has to IPO soon; he doesn't attribute motive himself.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>CEO Dario Amodei's 25% bad-outcome estimate; Acemoglu has no insight into its research.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Named alongside Anthropic as a lab he lacks inside knowledge of.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Acemoglu is quoted on Dario Amodei's risk estimate and notes his lab has to IPO soon; he doesn't attribute motive himself.</div></div>
     </div>
   </div>
 </section>
@@ -241,11 +250,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">His market view is a macro-economist's opinion, not a position or stock call.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">His market view is a macro-economist's opinion, not a position or stock call.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

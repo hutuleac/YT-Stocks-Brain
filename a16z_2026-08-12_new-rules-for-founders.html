@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="founder-psychology">
   <div class="theme-badgerow">
     <span class="badge" style="background:#65695f;">Personal reflection</span>
@@ -165,24 +174,24 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;Courage is actually I think the right thing... if someone contradicts you, you say well, I don't agree with that because I believe my own direct experience.&#8221;<cite>— Garry Tan</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Y Combinator</b><span>Tan is President &amp; CEO; accelerator whose founders and 16 equal partners he credits with democratizing Silicon Valley access.</span></div><div class="namechip"><b>Palantir</b><span>Company Tan nearly joined via Thiel/Lonsdale/Cohen in the early 2000s, later cofounded by Alex Karp; he cites it as where he learned 'everything awesome in my life is kind of a cult.'</span></div><div class="namechip"><b>Microsoft</b><span>Where Tan worked on Windows Mobile starting 2003; also his recurring example of bureaucratic dysfunction (the 'baseball bat' story).</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">These are Tan's own retrospective dollar estimates on a hypothetical alternate career path, not an audited figure.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">These are Tan's own retrospective dollar estimates on a hypothetical alternate career path, not an audited figure.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="markdown-employee">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Structural thesis</span>
+    <span class="badge" style="background:#8a6918;">Structural thesis</span>
     <span class="theme-status">CORE ARGUMENT OF THE INTERVIEW</span><span class="ttag">dev-workflow</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">"A markdown file is an employee" — Tan's model for the agentic company</h2>
+  <h2 style="border-left:4px solid #8a6918;">"A markdown file is an employee" — Tan's model for the agentic company</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Tan's advice to founders: do any repeatable business process once by hand, then turn the trace into a skill file an agent runs perfectly forever.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Method: perform a task with a token-maxed agent (Open Claw / Hermes Agent, loading up to ~800k-1M tokens of context into a 'soul.md'), then convert the successful trace into markdown + code + tests — a reusable skill file.</li><li><span class="dot" style="background:#93711b;"></span>Cost of running agents 'at full strength' (his "150 IQ on every request") is roughly <b>$50,000-$100,000 a year</b>, which he argues is worth it for a CEO/founder because it effectively means "you get to live in 2028" today.</li><li><span class="dot" style="background:#93711b;"></span>Says he built <b>Garyslist.org</b>, an agentic newsroom, this way — used Open Claw to extract a RAG/graph-generation pipeline out of it that ended up outperforming Memory Palace and other open-source alternatives.</li><li><span class="dot" style="background:#93711b;"></span>The loop generalizes past engineering: he expects it applied to sales, marketing, customer support — anywhere a process can be captured, iterated on, and turned into a permanent skill/cron job.</li><li><span class="dot" style="background:#93711b;"></span>Cites Brex's Pedro as the most aggressive practitioner: built an open-source layer (network-traffic watcher for Open Claw) so agents can safely review meeting transcripts across the org and surface which teams are in conflict before Pedro walks into the room.</li><li><span class="dot" style="background:#93711b;"></span>Names provenance and conflict-management as the next hard problem once an org accumulates many markdown files/skills — needs a scheduled process resolving which of two conflicting facts is current.</li><li><span class="dot" style="background:#93711b;"></span>Cites YC-funded <b>Kolabtree</b> as an early example of the same idea applied externally: it shipped a bug-report API endpoint built for agents (not humans) to file against, which replies in real time with a fix timeline and a workaround.</li><li><span class="dot" style="background:#93711b;"></span>Says his own G Stack/G Brain tools started as messing around after Claude Code creator Boris Cherny appeared on the Light Cone podcast — Tan then mined months of recorded YC office-hours data to distill a script of the rhetorical devices partners use to raise founder ambition.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Method: perform a task with a token-maxed agent (Open Claw / Hermes Agent, loading up to ~800k-1M tokens of context into a 'soul.md'), then convert the successful trace into markdown + code + tests — a reusable skill file.</li><li><span class="dot" style="background:#8a6918;"></span>Cost of running agents 'at full strength' (his "150 IQ on every request") is roughly <b>$50,000-$100,000 a year</b>, which he argues is worth it for a CEO/founder because it effectively means "you get to live in 2028" today.</li><li><span class="dot" style="background:#8a6918;"></span>Says he built <b>Garyslist.org</b>, an agentic newsroom, this way — used Open Claw to extract a RAG/graph-generation pipeline out of it that ended up outperforming Memory Palace and other open-source alternatives.</li><li><span class="dot" style="background:#8a6918;"></span>The loop generalizes past engineering: he expects it applied to sales, marketing, customer support — anywhere a process can be captured, iterated on, and turned into a permanent skill/cron job.</li><li><span class="dot" style="background:#8a6918;"></span>Cites Brex's Pedro as the most aggressive practitioner: built an open-source layer (network-traffic watcher for Open Claw) so agents can safely review meeting transcripts across the org and surface which teams are in conflict before Pedro walks into the room.</li><li><span class="dot" style="background:#8a6918;"></span>Names provenance and conflict-management as the next hard problem once an org accumulates many markdown files/skills — needs a scheduled process resolving which of two conflicting facts is current.</li><li><span class="dot" style="background:#8a6918;"></span>Cites YC-funded <b>Kolabtree</b> as an early example of the same idea applied externally: it shipped a bug-report API endpoint built for agents (not humans) to file against, which replies in real time with a fix timeline and a workaround.</li><li><span class="dot" style="background:#8a6918;"></span>Says his own G Stack/G Brain tools started as messing around after Claude Code creator Boris Cherny appeared on the Light Cone podcast — Tan then mined months of recorded YC office-hours data to distill a script of the rhetorical devices partners use to raise founder ambition.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;A markdown file is an employee. And it's an employee that will do the job perfectly every single time, and it will do it as many times as you want.&#8221;<cite>— Garry Tan</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;A markdown file is an employee. And it's an employee that will do the job perfectly every single time, and it will do it as many times as you want.&#8221;<cite>— Garry Tan</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Brex</b><span>Fintech where an executive (Pedro) built an open-source agent layer to monitor Open Claw activity and mine meeting transcripts for organizational conflict.</span></div><div class="namechip"><b>Kolabtree</b><span>YC-funded company Tan cites for shipping a bug-report API endpoint designed for AI agents, not humans, to file against.</span></div></div>
       
     </div>
@@ -191,19 +200,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="saas-not-precious">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">MARKET-STRUCTURE SHIFT, PER TAN</span><span class="ttag">dev-workflow</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Code stopped being precious — and so did the SaaS multiple</h2>
+  <h2 style="border-left:4px solid #8a6918;">Code stopped being precious — and so did the SaaS multiple</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Tan says the old per-seat SaaS playbook is no longer a safe default the way it was even two years ago.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>"A pure per-seat SaaS thing... not totally clear it will exist in another 5 or 10 years" if launched in 2026 — fine as a wedge, but needs a real moat (data or network effects) behind it.</li><li><span class="dot" style="background:#93711b;"></span>Two years ago, he says, the 10-20x next-12-months revenue multiple was treated as "an iron law" for SaaS; he now calls that no longer true at all.</li><li><span class="dot" style="background:#93711b;"></span>Cheap agentic coding means code is "no longer precious" — QA, PM specs, and staffing overhead that used to gate shipping are increasingly compressed into agent workflows ('slash QA... it's done').</li><li><span class="dot" style="background:#93711b;"></span>He connects this to why few people show their agentic coding work publicly: much of it is low-stakes, exploratory 'Zen rock garden' tinkering rather than a finished, defensible product.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>"A pure per-seat SaaS thing... not totally clear it will exist in another 5 or 10 years" if launched in 2026 — fine as a wedge, but needs a real moat (data or network effects) behind it.</li><li><span class="dot" style="background:#8a6918;"></span>Two years ago, he says, the 10-20x next-12-months revenue multiple was treated as "an iron law" for SaaS; he now calls that no longer true at all.</li><li><span class="dot" style="background:#8a6918;"></span>Cheap agentic coding means code is "no longer precious" — QA, PM specs, and staffing overhead that used to gate shipping are increasingly compressed into agent workflows ('slash QA... it's done').</li><li><span class="dot" style="background:#8a6918;"></span>He connects this to why few people show their agentic coding work publicly: much of it is low-stakes, exploratory 'Zen rock garden' tinkering rather than a finished, defensible product.</li></ul>
     </div>
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Tan is a VC funding this shift, not a neutral observer of SaaS valuations — this is his working thesis stated in conversation, not a market data claim.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Tan is a VC funding this shift, not a neutral observer of SaaS valuations — this is his working thesis stated in conversation, not a market data claim.</div></div>
     </div>
   </div>
 </section>
@@ -229,42 +238,43 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="white-pill-timeline">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contrarian framing</span>
+    <span class="badge" style="background:#8a6918;">Contrarian framing</span>
     <span class="theme-status">TAN'S OWN TIMELINE CALL</span><span class="ttag">dev-workflow</span><span class="ttag">career</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">The white pill: humans and bureaucracy — not model intelligence — are the bottleneck</h2>
+  <h2 style="border-left:4px solid #8a6918;">The white pill: humans and bureaucracy — not model intelligence — are the bottleneck</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Tan argues AI-driven disruption of institutions will take roughly two decades because human coordination limits (the 'seven plus or minus two' working-memory constraint), not model capability, are the real constraint.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>His read against the doom-and-gloom discourse: "all of the bureaucracy and the slowness... of every company, every institution... that is actually the white pill" — it buys society time to adapt.</li><li><span class="dot" style="background:#93711b;"></span>Predicts 2027 will be the <b>"harness wars"</b> — a consumer-scale fight over AI agent interfaces — once frontier-level compute drops to roughly $50-100 within two to three years, at which point "the browser wars will be back on."</li><li><span class="dot" style="background:#93711b;"></span>Says the next computer is likely voice-first with persistent memory, evoking a Richard Brautigan-style "machines of living grace" that track a user's context, hopes, and fears over time.</li><li><span class="dot" style="background:#93711b;"></span>Argues an org like Microsoft structurally can't restructure around agentic middle-management the way a startup can — "an org like Microsoft can't. But a startup can. And every startup must."</li><li><span class="dot" style="background:#93711b;"></span>Frames a 35-45-year-old founder ('perfect example: Peter Steinberger') who's 'been around the block' as newly advantaged: multiplied by agents, one experienced person can now outperform an entire department at a large tech company.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>His read against the doom-and-gloom discourse: "all of the bureaucracy and the slowness... of every company, every institution... that is actually the white pill" — it buys society time to adapt.</li><li><span class="dot" style="background:#8a6918;"></span>Predicts 2027 will be the <b>"harness wars"</b> — a consumer-scale fight over AI agent interfaces — once frontier-level compute drops to roughly $50-100 within two to three years, at which point "the browser wars will be back on."</li><li><span class="dot" style="background:#8a6918;"></span>Says the next computer is likely voice-first with persistent memory, evoking a Richard Brautigan-style "machines of living grace" that track a user's context, hopes, and fears over time.</li><li><span class="dot" style="background:#8a6918;"></span>Argues an org like Microsoft structurally can't restructure around agentic middle-management the way a startup can — "an org like Microsoft can't. But a startup can. And every startup must."</li><li><span class="dot" style="background:#8a6918;"></span>Frames a 35-45-year-old founder ('perfect example: Peter Steinberger') who's 'been around the block' as newly advantaged: multiplied by agents, one experienced person can now outperform an entire department at a large tech company.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;It's going to be 20 years and that's not a bad thing. That's actually a good thing... society is way slower than you think.&#8221;<cite>— Garry Tan</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;It's going to be 20 years and that's not a bad thing. That's actually a good thing... society is way slower than you think.&#8221;<cite>— Garry Tan</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">This is Tan's personal forecast stated in conversation, not a modeled prediction — no methodology or data behind the 2027/20-year figures.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">This is Tan's personal forecast stated in conversation, not a modeled prediction — no methodology or data behind the 2027/20-year figures.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="sf-local-politics">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Personal advocacy</span>
+    <span class="badge" style="background:#8a6918;">Personal advocacy</span>
     <span class="theme-status">ONGOING — TAN'S OWN CIVIC ORGANIZING</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Tan's other project: organizing San Francisco politics around 'act local'</h2>
+  <h2 style="border-left:4px solid #8a6918;">Tan's other project: organizing San Francisco politics around 'act local'</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Tan treats his San Francisco political organizing as the human-coordination-bound counterpart to AI's intelligence-bound problems, and says it started from a personal grievance.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Says a San Francisco district attorney and school board around COVID were, in his view, hostile to Asian American residents and students — citing a school board fight over algebra access in public middle school that he says would have blocked his own path to Stanford engineering.</li><li><span class="dot" style="background:#93711b;"></span>Cites Asian Americans as roughly <b>25%</b> of San Francisco's voting population and describes local mainstream TV news (he names ABC News) as declining to cover anti-Asian crime during that period.</li><li><span class="dot" style="background:#93711b;"></span>Frames his response as personal-risk civic organizing, quoting Mario Savio's 'put your body on it' line, and says the resulting political shift (crediting Mayor Lurie's popularity) shows measurable improvement.</li><li><span class="dot" style="background:#93711b;"></span>Points to a recent jury-duty stint in San Francisco as a separate, smaller white-pill moment — an orderly cross-section of the city and, in his view, evidence that government isn't there to 'ruin people.'</li><li><span class="dot" style="background:#93711b;"></span>His stated broader goal is exporting the same organizing playbook to other cities via <b>Garyslist.org</b> — naming LA, New York, Minneapolis, and Seattle — and encouraging technologists to 'act local' on housing, crime, and treatment/recovery rather than focusing on national politics.</li><li><span class="dot" style="background:#93711b;"></span>Extends the same logic internationally: discussing a recent London trip, argues local ambition doesn't require an American blueprint — e.g. using the technology to make the NHS itself dramatically better rather than importing a US-style approach.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Says a San Francisco district attorney and school board around COVID were, in his view, hostile to Asian American residents and students — citing a school board fight over algebra access in public middle school that he says would have blocked his own path to Stanford engineering.</li><li><span class="dot" style="background:#8a6918;"></span>Cites Asian Americans as roughly <b>25%</b> of San Francisco's voting population and describes local mainstream TV news (he names ABC News) as declining to cover anti-Asian crime during that period.</li><li><span class="dot" style="background:#8a6918;"></span>Frames his response as personal-risk civic organizing, quoting Mario Savio's 'put your body on it' line, and says the resulting political shift (crediting Mayor Lurie's popularity) shows measurable improvement.</li><li><span class="dot" style="background:#8a6918;"></span>Points to a recent jury-duty stint in San Francisco as a separate, smaller white-pill moment — an orderly cross-section of the city and, in his view, evidence that government isn't there to 'ruin people.'</li><li><span class="dot" style="background:#8a6918;"></span>His stated broader goal is exporting the same organizing playbook to other cities via <b>Garyslist.org</b> — naming LA, New York, Minneapolis, and Seattle — and encouraging technologists to 'act local' on housing, crime, and treatment/recovery rather than focusing on national politics.</li><li><span class="dot" style="background:#8a6918;"></span>Extends the same logic internationally: discussing a recent London trip, argues local ambition doesn't require an American blueprint — e.g. using the technology to make the NHS itself dramatically better rather than importing a US-style approach.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;When the system becomes so odious you've got to put your body on it... they can't do this to us and we're going to stop it.&#8221;<cite>— Garry Tan</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;When the system becomes so odious you've got to put your body on it... they can't do this to us and we're going to stop it.&#8221;<cite>— Garry Tan</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">This is Tan's own account and framing of a contested local political period — the DA, school board, and media characterizations are his stated views, not independently verified in this conversation.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">This is Tan's own account and framing of a contested local political period — the DA, school board, and media characterizations are his stated views, not independently verified in this conversation.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

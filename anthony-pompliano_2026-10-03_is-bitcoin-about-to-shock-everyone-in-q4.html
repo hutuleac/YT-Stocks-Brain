@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="macro-new-economy">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -165,26 +174,26 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;If you actually used AI and you saw the productivity gains, you'd recognize that the economy's changed.&#8221;<cite>— Jordi Visser</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Micron (MU)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>87% margins in this week's earnings; revenue now exceeds Ford, GM and homebuilders combined (with Nvidia).</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Expected next-year growth nearly equals the revenue of Ford, GM and homebuilders; no rate sensitivity in AI trade.</span></div><div class="namechip"><b>Ford (F)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium · long-term</span></b><span>Called a zombie company alongside GM and homebuilders; structurally challenged.</span></div><div class="namechip"><b>General Motors (GM)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium · long-term</span></b><span>Zombie company grouped with Ford; revenue dwarfed by Micron and Nvidia today.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Jordi runs a subscriber research service built around this view. Pompliano and Jordi disagree on whether rising rates still presage market tops.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Jordi runs a subscriber research service built around this view. Pompliano and Jordi disagree on whether rising rates still presage market tops.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="model-labs">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">HOSTS PARTLY DISAGREE, THEN AGREE ON NUANCE</span><span class="ttag">ai-infra</span><span class="ttag">software</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Are OpenAI and Anthropic peaking? Falling tokens-per-customer versus a still-huge revenue base</h2>
+  <h2 style="border-left:4px solid #8a6918;">Are OpenAI and Anthropic peaking? Falling tokens-per-customer versus a still-huge revenue base</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Pompliano sees pressure on the model labs from falling token use and prices; Jordi says growth has peaked in rate but the labs are still the fastest-growing companies ever.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Pomp's three signals: token use per customer is turning over (Ramp AI Index spending down, OpenRouter-type metrics lower), prices are falling (Grok's newest model chart), and tokens times price equals lab revenue, which shows plateauing growth; he raised these with Dan Ives this week.</li><li><span class="dot" style="background:#93711b;"></span>Jordi: early-2026 <i>token maxing</i> was inefficient, token costs are deflationary, and the agentic wave will explode volume — he does not call himself a lab bull and says growth has already passed its fastest point.</li><li><span class="dot" style="background:#93711b;"></span>He cites Anthropic at an annualized run rate of <b>$100 billion</b>-plus, and says OpenAI plus Anthropic revenue by year-end will exceed the entire software industry's; Anthropic went from $50 billion to a multi-trillion valuation in a year and a half.</li><li><span class="dot" style="background:#93711b;"></span>Jordi: they will not reach <b>$1 trillion</b> revenue, but frontier intelligence demand from biotech, nanotechnology and physical science is underestimated; Jane Street and Millennium already use Anthropic.</li><li><span class="dot" style="background:#93711b;"></span>Pomp: Sylvia, with fewer than 10 engineers, built models more accurate than trillion-dollar labs for personal finance; customers adopt labs as an <i>on-ramp</i>, then optimize in-house, so labs must keep recruiting new customers.</li><li><span class="dot" style="background:#93711b;"></span>Both agree on Jevons paradox (cheaper intelligence drives more use), that the easy money in AI is over, and that the labs won't capture all the value; Jordi finds Gemini error-prone and Muse good enough for basics.</li><li><span class="dot" style="background:#93711b;"></span>Jordi stopped using his Open Claw and Hermes setups after finding Claude and OpenAI did the work better.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Pomp's three signals: token use per customer is turning over (Ramp AI Index spending down, OpenRouter-type metrics lower), prices are falling (Grok's newest model chart), and tokens times price equals lab revenue, which shows plateauing growth; he raised these with Dan Ives this week.</li><li><span class="dot" style="background:#8a6918;"></span>Jordi: early-2026 <i>token maxing</i> was inefficient, token costs are deflationary, and the agentic wave will explode volume — he does not call himself a lab bull and says growth has already passed its fastest point.</li><li><span class="dot" style="background:#8a6918;"></span>He cites Anthropic at an annualized run rate of <b>$100 billion</b>-plus, and says OpenAI plus Anthropic revenue by year-end will exceed the entire software industry's; Anthropic went from $50 billion to a multi-trillion valuation in a year and a half.</li><li><span class="dot" style="background:#8a6918;"></span>Jordi: they will not reach <b>$1 trillion</b> revenue, but frontier intelligence demand from biotech, nanotechnology and physical science is underestimated; Jane Street and Millennium already use Anthropic.</li><li><span class="dot" style="background:#8a6918;"></span>Pomp: Sylvia, with fewer than 10 engineers, built models more accurate than trillion-dollar labs for personal finance; customers adopt labs as an <i>on-ramp</i>, then optimize in-house, so labs must keep recruiting new customers.</li><li><span class="dot" style="background:#8a6918;"></span>Both agree on Jevons paradox (cheaper intelligence drives more use), that the easy money in AI is over, and that the labs won't capture all the value; Jordi finds Gemini error-prone and Muse good enough for basics.</li><li><span class="dot" style="background:#8a6918;"></span>Jordi stopped using his Open Claw and Hermes setups after finding Claude and OpenAI did the work better.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;You can't fade what's gone on.&#8221;<cite>— Jordi Visser</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">UNCERTAIN · Medium</span></b><span>Pomp sees rising odds of underperformance; Jordi sees continued growth from a slower pace. Jane Street-type customers named.</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">UNCERTAIN · Medium</span></b><span>$100B+ annualized run rate cited; used by Jane Street and Millennium; hosts split on how much growth remains.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Pompliano runs Sylvia, a personal-finance AI whose in-house models he presents as outperforming lab models. Jordi says he is not a lab bull or bear.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;You can't fade what's gone on.&#8221;<cite>— Jordi Visser</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">UNCERTAIN · Medium</span></b><span>Pomp sees rising odds of underperformance; Jordi sees continued growth from a slower pace. Jane Street-type customers named.</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">UNCERTAIN · Medium</span></b><span>$100B+ annualized run rate cited; used by Jane Street and Millennium; hosts split on how much growth remains.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Pompliano runs Sylvia, a personal-finance AI whose in-house models he presents as outperforming lab models. Jordi says he is not a lab bull or bear.</div></div>
     </div>
   </div>
 </section>
@@ -202,8 +211,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Muse is useful but Jordi says Meta hasn't 'won' — many personal AIs coming; Apple expected to be more secure.</span></div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Jordi expects Apple's coming personal AI to be better than Meta's on security.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Jordi's agent-and-crypto thesis leads him to buy crypto daily; Pompliano jokes that he's automating middle managers. Pompliano cites Instinct figures second-hand from a podcast.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Muse is useful but Jordi says Meta hasn't 'won' — many personal AIs coming; Apple expected to be more secure.</span></div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Jordi expects Apple's coming personal AI to be better than Meta's on security.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Jordi's agent-and-crypto thesis leads him to buy crypto daily; Pompliano jokes that he's automating middle managers. Pompliano cites Instinct figures second-hand from a podcast.</div></div>
     </div>
   </div>
 </section>
@@ -221,8 +230,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;We didn't need the tokens. We didn't need the altcoins. We needed the layer ones to draw capital in to build out the infrastructure.&#8221;<cite>— Jordi Visser</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Visa (V)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Jordi says it has no chance of winning in agentic payments given multi-step settlement.</span></div><div class="namechip"><b>Mastercard (MA)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Grouped with Visa — too many steps and too slow for agent swarms.</span></div><div class="namechip"><b>Ethereum (ETH)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>With Bitcoin, the digital collateral behind Saylor's capital-structure shift; L1s are the needed infrastructure.</span></div><div class="namechip"><b>Near (NEAR)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Pomp: forget investing in it, just listen to the founder's 2023 agents-and-crypto vision.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Jordi runs a crypto-ecosystem index sold to his subscribers and is buying crypto himself.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Visa (V)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Jordi says it has no chance of winning in agentic payments given multi-step settlement.</span></div><div class="namechip"><b>Mastercard (MA)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Grouped with Visa — too many steps and too slow for agent swarms.</span></div><div class="namechip"><b>Ethereum (ETH)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>With Bitcoin, the digital collateral behind Saylor's capital-structure shift; L1s are the needed infrastructure.</span></div><div class="namechip"><b>Near (NEAR)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Pomp: forget investing in it, just listen to the founder's 2023 agents-and-crypto vision.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Jordi runs a crypto-ecosystem index sold to his subscribers and is buying crypto himself.</div></div>
     </div>
   </div>
 </section>
@@ -240,8 +249,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;The door was closed and you had to pry it open. Now they're looking through the door.&#8221;<cite>— Jordi Visser</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · Q4 into 2027</span></b><span>Above $82,000 confirmed the bull trend; down 3.2% year to date; Q4 allocator buying expected.</span></div><div class="namechip"><b>Coinbase (COIN)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Crypto-native DNA; Pomp: good business, suits a 70/30 crypto-to-AI mix.</span></div><div class="namechip"><b>Robinhood (HOOD)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Brokerage DNA; Pomp: good business, suits 70/30 equities-to-AI; also racing to be the everything exchange.</span></div><div class="namechip"><b>Goldman Sachs (GS)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Racing for tokenization and stablecoins.</span></div><div class="namechip"><b>Morgan Stanley (MS)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Racing for tokenization and stablecoins (Jordi's former employer).</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Pompliano speaks as part of Sylvia (the AI-and-Bitcoin company he names) and invests in Autopilot; Jordi sells a crypto index. Both hold crypto exposure.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · Q4 into 2027</span></b><span>Above $82,000 confirmed the bull trend; down 3.2% year to date; Q4 allocator buying expected.</span></div><div class="namechip"><b>Coinbase (COIN)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Crypto-native DNA; Pomp: good business, suits a 70/30 crypto-to-AI mix.</span></div><div class="namechip"><b>Robinhood (HOOD)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Brokerage DNA; Pomp: good business, suits 70/30 equities-to-AI; also racing to be the everything exchange.</span></div><div class="namechip"><b>Goldman Sachs (GS)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Racing for tokenization and stablecoins.</span></div><div class="namechip"><b>Morgan Stanley (MS)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Racing for tokenization and stablecoins (Jordi's former employer).</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Pompliano speaks as part of Sylvia (the AI-and-Bitcoin company he names) and invests in Autopilot; Jordi sells a crypto index. Both hold crypto exposure.</div></div>
     </div>
   </div>
 </section>
@@ -260,11 +269,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Jordi markets the index to his subscribers and is seeking partners to productize it; Pompliano is an investor in Autopilot and runs Sylvia. Regulators have no stated answer yet.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Jordi markets the index to his subscribers and is seeking partners to productize it; Pompliano is an investor in Autopilot and runs Sylvia. Regulators have no stated answer yet.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

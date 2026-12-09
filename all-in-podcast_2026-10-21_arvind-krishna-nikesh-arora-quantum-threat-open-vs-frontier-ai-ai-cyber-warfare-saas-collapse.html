@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="quantum-threat">
   <div class="theme-badgerow">
     <span class="badge" style="background:#a23f22;">Red flag</span>
@@ -164,8 +173,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;if you pick the middle point, let's call it 2030, well, it will break today's cryptography. That's not a supposition, that's just a reality.&#8221;<cite>— Arvind Krishna</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>IBM (IBM)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Arvind's company; quantum computing builder</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Arvind runs a quantum business and Nikesh sells security infrastructure — both benefit from an early migration cycle.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>IBM (IBM)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Arvind's company; quantum computing builder</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Arvind runs a quantum business and Nikesh sells security infrastructure — both benefit from an early migration cycle.</div></div>
     </div>
   </div>
 </section>
@@ -183,7 +192,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I don't know whether it'll be 75% to 90%, but that's the range I would put of all token usage will go to open weight models&#8221;<cite>— Arvind Krishna</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Token pricing makes frontier models impractical for always-on enterprise inspection</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Token pricing makes frontier models impractical for always-on enterprise inspection</span></div></div>
       
     </div>
   </div>
@@ -202,27 +211,27 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;the reason it's perfect for attackers is they just need one vulnerability.&#8221;<cite>— Nikesh Arora</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Mythos model exposed vulnerability-finding at scale</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Nikesh says cyber valuations are inflated by the Mythos event while his own company sells the defense.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Mythos model exposed vulnerability-finding at scale</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Nikesh says cyber valuations are inflated by the Mythos event while his own company sells the defense.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="politics-compute">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">CONGRESSMAN FLOATS 50-STATE DATA-CENTER BAN BY Q4</span><span class="ttag">policy</span><span class="ttag">geopolitics</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Nobody is stopping AI — the fight is over data centers, compute access and labor</h2>
+  <h2 style="border-left:4px solid #8a6918;">Nobody is stopping AI — the fight is over data centers, compute access and labor</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">No country will pause, so the open questions are which states block data centers, who gets compute, and which nations accept labor displacement.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Nikesh: "nobody's stopping" — the narrative over-rotated to AI's dark side; the Wright brothers didn't build TSA first. Arvind: Japan, China, India won't slow down; Europe shows what regulating first does to a tech economy.</li><li><span class="dot" style="background:#93711b;"></span>Host: a senior member of Congress said one of the biggest CEOs is "completely freaked out about cyber," and floated a 50-state data-center ban by Q4.</li><li><span class="dot" style="background:#93711b;"></span>Arvind: AI and data-center regulation is "driven by populism, not by any reality"; hearings have run since 2022. No chance all 50 ban, but 30 could — "the remaining 20 will rub their hands in glee." An election could shift the current balance.</li><li><span class="dot" style="background:#93711b;"></span>Nikesh: the haves-vs-have-nots risk isn't price but supply — compute concentrates in two countries, so a European company far from "the epicenter" may simply not get access.</li><li><span class="dot" style="background:#93711b;"></span>Arvind: it's the classic labor-vs-capital trade-off; capital-intensive sides won in each of seven or eight cycles since the 1700s, and nations that protect every existing job will lose.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Nikesh: "nobody's stopping" — the narrative over-rotated to AI's dark side; the Wright brothers didn't build TSA first. Arvind: Japan, China, India won't slow down; Europe shows what regulating first does to a tech economy.</li><li><span class="dot" style="background:#8a6918;"></span>Host: a senior member of Congress said one of the biggest CEOs is "completely freaked out about cyber," and floated a 50-state data-center ban by Q4.</li><li><span class="dot" style="background:#8a6918;"></span>Arvind: AI and data-center regulation is "driven by populism, not by any reality"; hearings have run since 2022. No chance all 50 ban, but 30 could — "the remaining 20 will rub their hands in glee." An election could shift the current balance.</li><li><span class="dot" style="background:#8a6918;"></span>Nikesh: the haves-vs-have-nots risk isn't price but supply — compute concentrates in two countries, so a European company far from "the epicenter" may simply not get access.</li><li><span class="dot" style="background:#8a6918;"></span>Arvind: it's the classic labor-vs-capital trade-off; capital-intensive sides won in each of seven or eight cycles since the 1700s, and nations that protect every existing job will lose.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;On data centers, I think there's no chance all 50 will ban. Is it possible 30 will ban? Yes.&#8221;<cite>— Arvind Krishna</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;On data centers, I think there's no chance all 50 will ban. Is it possible 30 will ban? Yes.&#8221;<cite>— Arvind Krishna</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The Congress member and the CEO are unnamed, relayed secondhand by the host.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The Congress member and the CEO are unnamed, relayed secondhand by the host.</div></div>
     </div>
   </div>
 </section>
@@ -240,7 +249,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;if you control the vertical stack, you can decide which part of the stack to commoditize.&#8221;<cite>— Arvind Krishna</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Modern vertically integrated stack; bought Hugging Face, funds the ecosystem</span></div><div class="namechip"><b>IBM (IBM)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Mainframe lasted 65 years through vertical integration</span></div><div class="namechip"><b>Hugging Face<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Bought by Nvidia, per the panel</span></div><div class="namechip"><b>OpenRouter<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Model-routing becomes impossible as context and memory bind to reasoning</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Facebook showed the Muse personal-agent concept works</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Modern vertically integrated stack; bought Hugging Face, funds the ecosystem</span></div><div class="namechip"><b>IBM (IBM)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Mainframe lasted 65 years through vertical integration</span></div><div class="namechip"><b>Hugging Face<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Bought by Nvidia, per the panel</span></div><div class="namechip"><b>OpenRouter<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Model-routing becomes impossible as context and memory bind to reasoning</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Facebook showed the Muse personal-agent concept works</span></div></div>
       
     </div>
   </div>
@@ -259,12 +268,13 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;I think there's going to be huge disruption in the SaaS space over the next few years.&#8221;<cite>— Nikesh Arora</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Salesforce (CRM)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Consolidated CRM platform example</span></div><div class="namechip"><b>Oracle (ORCL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Consolidated CRM platform example</span></div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Dynamics as a consolidated CRM platform example</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Both run consolidating platforms that gain from vendor consolidation.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Salesforce (CRM)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Consolidated CRM platform example</span></div><div class="namechip"><b>Oracle (ORCL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Consolidated CRM platform example</span></div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Dynamics as a consolidated CRM platform example</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Both run consolidating platforms that gain from vendor consolidation.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

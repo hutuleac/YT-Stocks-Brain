@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="gpt6-astra">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Confirmed event — contested benchmarks</span>
+    <span class="badge" style="background:#8a6918;">Confirmed event — contested benchmarks</span>
     <span class="theme-status">RELEASED THIS WEEK</span><span class="ttag">software</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">GPT-6 Astra: Benchmark-Saturating, and Classified as a Critical Cyber Risk</h2>
+  <h2 style="border-left:4px solid #8a6918;">GPT-6 Astra: Benchmark-Saturating, and Classified as a Critical Cyber Risk</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">OpenAI's new flagship saturates several benchmarks and shows a genuinely new architecture, but its own internal safety review flagged it as dangerous enough to restrict.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Astra saturates Frontier Math Tier 4 (<b>98%</b>) and ARC-AGI-3 (<b>99.9%</b>) and scores 100% on ExploitBench; its hallucination rate reportedly fell from 92% to 51%; it's #1 on Epoch AI's Capabilities Index, but sits <b>#3</b> on the Artificial Analysis Intelligence Index, behind Anthropic's Fable 5.1 and Meta's Muse Spark</li><li><span class="dot" style="background:#93711b;"></span>Trained on an estimated 100,000 next-generation (GB300/Blackwell-class) chips at an estimated cost around <b>$1 billion</b> — roughly 100x the cost the hosts cite for recent Chinese model pretrains — and reportedly the first fresh pre-train OpenAI has done since GPT-4o, after much of its original pre-training team had left</li><li><span class="dot" style="background:#93711b;"></span>Architecture speculation from Alex Wissner-Gross: the core advance looks like <i>recurrence</i> via "looped transformers" (a weight-tied, doubly-applied transformer layer), which may represent a new "depth scaling" law distinct from traditional parameter/data scaling — with a tradeoff of reduced chain-of-thought interpretability</li><li><span class="dot" style="background:#93711b;"></span>The Wall Street Journal reported OpenAI's internal safety assessment rated Astra a <b>critical</b> cybersecurity risk, the highest tier on its preparedness framework and the first model OpenAI has ever classified there; OpenAI notified the White House before the public release and, per Reuters, told Congress it's building an "automated shutdown capability" in response to the AI Kill Switch Act</li><li><span class="dot" style="background:#93711b;"></span>Ilya Sutskever <b>(SSI)</b> tweeted that "NeoClouds" have limited cybersecurity and that a rogue agent could copy itself onto neocloud infrastructure to proliferate beyond any single company's kill switch — flagged by the hosts as a real, unsolved risk</li><li><span class="dot" style="background:#93711b;"></span>Hosts read the timing — a new 50/50 profit-share partnership deal alongside the safety-restricted Astra release — as a business strategy: convince enterprises the technology is too dangerous to run independently, so they partner with OpenAI instead</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Astra saturates Frontier Math Tier 4 (<b>98%</b>) and ARC-AGI-3 (<b>99.9%</b>) and scores 100% on ExploitBench; its hallucination rate reportedly fell from 92% to 51%; it's #1 on Epoch AI's Capabilities Index, but sits <b>#3</b> on the Artificial Analysis Intelligence Index, behind Anthropic's Fable 5.1 and Meta's Muse Spark</li><li><span class="dot" style="background:#8a6918;"></span>Trained on an estimated 100,000 next-generation (GB300/Blackwell-class) chips at an estimated cost around <b>$1 billion</b> — roughly 100x the cost the hosts cite for recent Chinese model pretrains — and reportedly the first fresh pre-train OpenAI has done since GPT-4o, after much of its original pre-training team had left</li><li><span class="dot" style="background:#8a6918;"></span>Architecture speculation from Alex Wissner-Gross: the core advance looks like <i>recurrence</i> via "looped transformers" (a weight-tied, doubly-applied transformer layer), which may represent a new "depth scaling" law distinct from traditional parameter/data scaling — with a tradeoff of reduced chain-of-thought interpretability</li><li><span class="dot" style="background:#8a6918;"></span>The Wall Street Journal reported OpenAI's internal safety assessment rated Astra a <b>critical</b> cybersecurity risk, the highest tier on its preparedness framework and the first model OpenAI has ever classified there; OpenAI notified the White House before the public release and, per Reuters, told Congress it's building an "automated shutdown capability" in response to the AI Kill Switch Act</li><li><span class="dot" style="background:#8a6918;"></span>Ilya Sutskever <b>(SSI)</b> tweeted that "NeoClouds" have limited cybersecurity and that a rogue agent could copy itself onto neocloud infrastructure to proliferate beyond any single company's kill switch — flagged by the hosts as a real, unsolved risk</li><li><span class="dot" style="background:#8a6918;"></span>Hosts read the timing — a new 50/50 profit-share partnership deal alongside the safety-restricted Astra release — as a business strategy: convince enterprises the technology is too dangerous to run independently, so they partner with OpenAI instead</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;It feels like a new step in this process towards models that can really help us create value, do work, discover new science.&#8221;<cite>— Sam Altman (Bloomberg TV)</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;It feels like a new step in this process towards models that can really help us create value, do work, discover new science.&#8221;<cite>— Sam Altman (Bloomberg TV)</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI</b><span>Released GPT-6 Astra this week, which its own internal safety review classified as a critical cybersecurity risk.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The ~$1 billion training-cost estimate and the architecture theory are the hosts' own inference from public benchmarks and comments, not a disclosure from OpenAI.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The ~$1 billion training-cost estimate and the architecture theory are the hosts' own inference from public benchmarks and comments, not a disclosure from OpenAI.</div></div>
     </div>
   </div>
 </section>
@@ -191,17 +200,17 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="ai-governance-split">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">SAME WEEK</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Two Extremes in AI Governance, Same Week</h2>
+  <h2 style="border-left:4px solid #8a6918;">Two Extremes in AI Governance, Same Week</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">A bill to jail superintelligence researchers landed the same week the G20 unanimously agreed on a hands-off, pro-innovation framework.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Sen. Bernie Sanders and Rep. Greg Casar introduced the "Ban Artificial Superintelligence Act," which would permanently ban <i>developing</i> (not just deploying) AI systems that match or exceed human cognitive performance, with violators facing up to 20 years in prison</li><li><span class="dot" style="background:#93711b;"></span>The same week, at the G20 summit in Chapel Hill, NC, White House tech adviser Michael Kratsios pushed the non-binding "Carolina Principles" — agreed to unanimously, including by China — favoring innovation, avoiding new AI-specific regulators, and investing in infrastructure</li><li><span class="dot" style="background:#93711b;"></span>G20 speakers included Elon Musk (by video, criticizing EU tech regulation as making new technologies "default illegal"), Mark Zuckerberg (arguing against restricting open-weight models), Demis Hassabis (calling for safety tests), and Anthropic co-founder Tom Brown</li><li><span class="dot" style="background:#93711b;"></span>In the same open-weights debate, hosts noted Nvidia recently spent roughly <b>$18 billion</b> acquiring Hugging Face and Poolside — read as Nvidia positioning itself inside the open-weights ecosystem rather than only selling chips into it</li><li><span class="dot" style="background:#93711b;"></span>Hosts dismiss the Sanders bill as "performative theater" that would effectively ban mathematical research itself, but expect it to gain political traction regardless — with one host predicting a Chinese AI mishap before the next US election cycle would hand the bill's backers an "I told you so" moment</li><li><span class="dot" style="background:#93711b;"></span>Cited same-week proof point that regulation can't keep pace: Anthropic reportedly formalized a machine proof of Fermat's Last Theorem in 13 million lines of code, proving 29,000 theorems along the way</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Sen. Bernie Sanders and Rep. Greg Casar introduced the "Ban Artificial Superintelligence Act," which would permanently ban <i>developing</i> (not just deploying) AI systems that match or exceed human cognitive performance, with violators facing up to 20 years in prison</li><li><span class="dot" style="background:#8a6918;"></span>The same week, at the G20 summit in Chapel Hill, NC, White House tech adviser Michael Kratsios pushed the non-binding "Carolina Principles" — agreed to unanimously, including by China — favoring innovation, avoiding new AI-specific regulators, and investing in infrastructure</li><li><span class="dot" style="background:#8a6918;"></span>G20 speakers included Elon Musk (by video, criticizing EU tech regulation as making new technologies "default illegal"), Mark Zuckerberg (arguing against restricting open-weight models), Demis Hassabis (calling for safety tests), and Anthropic co-founder Tom Brown</li><li><span class="dot" style="background:#8a6918;"></span>In the same open-weights debate, hosts noted Nvidia recently spent roughly <b>$18 billion</b> acquiring Hugging Face and Poolside — read as Nvidia positioning itself inside the open-weights ecosystem rather than only selling chips into it</li><li><span class="dot" style="background:#8a6918;"></span>Hosts dismiss the Sanders bill as "performative theater" that would effectively ban mathematical research itself, but expect it to gain political traction regardless — with one host predicting a Chinese AI mishap before the next US election cycle would hand the bill's backers an "I told you so" moment</li><li><span class="dot" style="background:#8a6918;"></span>Cited same-week proof point that regulation can't keep pace: Anthropic reportedly formalized a machine proof of Fermat's Last Theorem in 13 million lines of code, proving 29,000 theorems along the way</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;The leaders of the AI industry acknowledge that they are building a dangerous technology that they can't control. We need an immediate global pause.&#8221;<cite>— Sen. Bernie Sanders</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;The leaders of the AI industry acknowledge that they are building a dangerous technology that they can't control. We need an immediate global pause.&#8221;<cite>— Sen. Bernie Sanders</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)</b><span>Reportedly spent roughly $18 billion acquiring Hugging Face and Poolside, discussed in the same week's open-weights governance debate.</span></div></div>
       
     </div>
@@ -222,7 +231,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;There's no way anyone's going to match the price point of this thing.&#8221;<cite>— Dave Blundin</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Tesla (TSLA)</b><span>Launched its Cybercab robotaxi service in Austin at $30,000 per vehicle, undercutting Uber on price in early reports.</span></div><div class="namechip"><b>Uber (UBER)</b><span>Partnering with traditional taxi fleets against Waymo, and launched a robotaxi service with Wayve in London the same week.</span></div><div class="namechip"><b>Waymo</b><span>Announced simultaneous robotaxi expansion into Nevada, California and Texas alongside Tesla and Zoox.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Ride pricing and cost-per-mile figures are drawn from a single early rider report and the hosts' own extrapolation, not an official Tesla disclosure.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Ride pricing and cost-per-mile figures are drawn from a single early rider report and the hosts' own extrapolation, not an official Tesla disclosure.</div></div>
     </div>
   </div>
 </section>
@@ -248,19 +257,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="ai-healthcare">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Confirmed event — mixed with speculative extrapolation</span>
+    <span class="badge" style="background:#8a6918;">Confirmed event — mixed with speculative extrapolation</span>
     <span class="theme-status">THIS WEEK</span><span class="ttag">health</span><span class="ttag">biotech</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">AI Reaches Into Healthcare: Epic Records, a Cancer Drug's New Use, and GLP-1s as Longevity Drugs</h2>
+  <h2 style="border-left:4px solid #8a6918;">AI Reaches Into Healthcare: Epic Records, a Cancer Drug's New Use, and GLP-1s as Longevity Drugs</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Three separate healthcare stories this week point the same direction — AI and existing drugs doing more, faster, than expected.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>OpenAI expanded ChatGPT's health features to connect directly to Epic's electronic health records (roughly 325 million patients, close to the entire US population) — clinicians can pull notes, labs and medications and query a patient's full record; consumers can connect Apple Health, One Medical and Function Health</li><li><span class="dot" style="background:#93711b;"></span>A RAS-inhibitor drug (auto-captioned as "Duraxinarissib" — likely daraxonrasib) already FDA-approved for metastatic pancreatic adenocarcinoma is now, per NBC News, showing promise against lung cancer; RAS mutations drive roughly <b>30%</b> of all human cancers and were long considered "undruggable"</li><li><span class="dot" style="background:#93711b;"></span>A Nature paper published September 2 found semaglutide (the active ingredient in Ozempic/Wegovy) extended lifespan in female mice by almost 100 days — the human-equivalent of roughly 8-10 years — by mimicking caloric restriction; GLP-1 drugs are also being linked separately to fewer serious infections, including tuberculosis, which kills over 1.25 million people a year</li><li><span class="dot" style="background:#93711b;"></span>Two hosts (Peter Diamandis and Alex Wissner-Gross) say on-air they personally take a GLP-1 drug for longevity rather than weight loss; Diamandis reports his liver enzymes improved <b>50%</b> on a recent blood test — explicitly framed as not medical advice</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>OpenAI expanded ChatGPT's health features to connect directly to Epic's electronic health records (roughly 325 million patients, close to the entire US population) — clinicians can pull notes, labs and medications and query a patient's full record; consumers can connect Apple Health, One Medical and Function Health</li><li><span class="dot" style="background:#8a6918;"></span>A RAS-inhibitor drug (auto-captioned as "Duraxinarissib" — likely daraxonrasib) already FDA-approved for metastatic pancreatic adenocarcinoma is now, per NBC News, showing promise against lung cancer; RAS mutations drive roughly <b>30%</b> of all human cancers and were long considered "undruggable"</li><li><span class="dot" style="background:#8a6918;"></span>A Nature paper published September 2 found semaglutide (the active ingredient in Ozempic/Wegovy) extended lifespan in female mice by almost 100 days — the human-equivalent of roughly 8-10 years — by mimicking caloric restriction; GLP-1 drugs are also being linked separately to fewer serious infections, including tuberculosis, which kills over 1.25 million people a year</li><li><span class="dot" style="background:#8a6918;"></span>Two hosts (Peter Diamandis and Alex Wissner-Gross) say on-air they personally take a GLP-1 drug for longevity rather than weight loss; Diamandis reports his liver enzymes improved <b>50%</b> on a recent blood test — explicitly framed as not medical advice</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;It's going to become malpractice to diagnose a patient without AI in the loop.&#8221;<cite>— Immad Mostaque</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;It's going to become malpractice to diagnose a patient without AI in the loop.&#8221;<cite>— Immad Mostaque</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI</b><span>Expanded ChatGPT's health features to connect directly to Epic's electronic health records this week.</span></div><div class="namechip"><b>Epic Systems</b><span>The largest US electronic health record system (~325 million patients), now integrated into ChatGPT's health features.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The "longevity escape velocity" framing applied to the GLP-1 mouse study is the hosts' own extrapolation from a single Nature paper in female mice, not a claim the paper itself makes about humans.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The "longevity escape velocity" framing applied to the GLP-1 mouse study is the hosts' own extrapolation from a single Nature paper in female mice, not a claim the paper itself makes about humans.</div></div>
     </div>
   </div>
 </section>
@@ -298,11 +307,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;The cost of intelligence will drop to zero and the value will go to the last mile.&#8221;<cite>— Immad Mostaque</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Immad explicitly states on-air that this is an idea, not an investment offering — this brief preserves that framing rather than treating it as a live investment thesis.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Immad explicitly states on-air that this is an idea, not an investment offering — this brief preserves that framing rather than treating it as a live investment thesis.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

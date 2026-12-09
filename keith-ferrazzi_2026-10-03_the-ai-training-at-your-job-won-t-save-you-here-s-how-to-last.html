@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="enterprise-underdelivery">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Structural critique</span>
+    <span class="badge" style="background:#8a6918;">Structural critique</span>
     <span class="theme-status">FERRAZZI'S 90-COMPANY FORTUNE 500 GROUP</span><span class="ttag">dev-workflow</span><span class="ttag">career</span><span class="ttag">software</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Everyone bought the same AI, few redesign work: three layers of use</h2>
+  <h2 style="border-left:4px solid #8a6918;">Everyone bought the same AI, few redesign work: three layers of use</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Productivity tools help individuals, but the biggest gains come from re-engineering workflows, where traction is lowest.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Even leading AI labs don't use the tech at the speed it advances; his research institute has to scrape to find real corporate results.</li><li><span class="dot" style="background:#93711b;"></span>Layer one, redesign the company (Amazon reinventing commerce). Layer two, re-engineer your daily workflow (e.g. in procurement). Layer three, individual productivity.</li><li><span class="dot" style="background:#93711b;"></span>Most firms start at layer three: engineers see <b>50-80%</b> productivity gains, but not everyone uses the tools well.</li><li><span class="dot" style="background:#93711b;"></span>Layer-two traction is lowest but the greatest upside: customer service (call centers shrinking to basics), sales support, supply chain.</li><li><span class="dot" style="background:#93711b;"></span>Y Combinator example: ~200 companies a quarter at <b>$500K</b> each; roughly 12% of unicorns come from there. Its CEO Garry Tan built a 'superbrain' where AI sets agendas, prompts accountability and refines workflows.</li><li><span class="dot" style="background:#93711b;"></span>Tokens aren't the goal: Ferrazzi rejects 'burn tokens' mandates and Jensen's 'token maxing'; he wants measurable outcomes.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Even leading AI labs don't use the tech at the speed it advances; his research institute has to scrape to find real corporate results.</li><li><span class="dot" style="background:#8a6918;"></span>Layer one, redesign the company (Amazon reinventing commerce). Layer two, re-engineer your daily workflow (e.g. in procurement). Layer three, individual productivity.</li><li><span class="dot" style="background:#8a6918;"></span>Most firms start at layer three: engineers see <b>50-80%</b> productivity gains, but not everyone uses the tools well.</li><li><span class="dot" style="background:#8a6918;"></span>Layer-two traction is lowest but the greatest upside: customer service (call centers shrinking to basics), sales support, supply chain.</li><li><span class="dot" style="background:#8a6918;"></span>Y Combinator example: ~200 companies a quarter at <b>$500K</b> each; roughly 12% of unicorns come from there. Its CEO Garry Tan built a 'superbrain' where AI sets agendas, prompts accountability and refines workflows.</li><li><span class="dot" style="background:#8a6918;"></span>Tokens aren't the goal: Ferrazzi rejects 'burn tokens' mandates and Jensen's 'token maxing'; he wants measurable outcomes.</li></ul>
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Y Combinator<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Built an AI-run internal 'superbrain'; AI-native founders.</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Cited as a company that fundamentally redesigned commerce.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Ferrazzi sells coaching and an executive collaborative to the firms he describes, and the data comes from his own group of 90 Fortune 500 companies.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Y Combinator<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Built an AI-run internal 'superbrain'; AI-native founders.</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Cited as a company that fundamentally redesigned commerce.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Ferrazzi sells coaching and an executive collaborative to the firms he describes, and the data comes from his own group of 90 Fortune 500 companies.</div></div>
     </div>
   </div>
 </section>
@@ -183,8 +192,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Red Hat<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Its CEO built the superbrain; Red Hat was bought by IBM.</span></div><div class="namechip"><b>IBM (IBM)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Parent of Red Hat; also named a leader in quantum.</span></div><div class="namechip"><b>Cisco<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Research partner on end-to-end workflow redesign.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Ferrazzi is building a commercial version and benefits from the thesis.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Red Hat<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Its CEO built the superbrain; Red Hat was bought by IBM.</span></div><div class="namechip"><b>IBM (IBM)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Parent of Red Hat; also named a leader in quantum.</span></div><div class="namechip"><b>Cisco<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Research partner on end-to-end workflow redesign.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Ferrazzi is building a commercial version and benefits from the thesis.</div></div>
     </div>
   </div>
 </section>
@@ -202,7 +211,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Culture is not tough to change. Just have to change process, and the culture falls out.&#8221;<cite>— Keith Ferrazzi</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Lowe's (LOW)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Held an AI day inviting employees to become belts.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Lowe's (LOW)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Held an AI day inviting employees to become belts.</span></div></div>
       
     </div>
   </div>
@@ -210,23 +219,24 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="workbridge">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Personal story</span>
+    <span class="badge" style="background:#8a6918;">Personal story</span>
     <span class="theme-status">NONPROFIT IN PROGRESS</span><span class="ttag">career</span><span class="ttag">policy</span><span class="ttag">family</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Workbridge: a transition path for displaced call-center workers</h2>
+  <h2 style="border-left:4px solid #8a6918;">Workbridge: a transition path for displaced call-center workers</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Stop debating the macro; fix the first displaced role with a concrete package and a model others can copy.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Roots: his father lost his steel job as ~450,000 steel jobs vanished; 5M+ jobs came later but the displaced were never retrained. Ferrazzi links that group's disenfranchisement to later politics.</li><li><span class="dot" style="background:#93711b;"></span>Forecast: at least a couple million jobs, starting with call centers, will go without retraining; AI interactions may be more satisfying.</li><li><span class="dot" style="background:#93711b;"></span>Goal: help <b>2 million people</b>, starting with call-center staff at large firms.</li><li><span class="dot" style="background:#93711b;"></span>IKEA turned a feared loss of 85,000 call-center staff into interior-design advisers.</li><li><span class="dot" style="background:#93711b;"></span>Three options: internal moves (e.g. to care roles at healthcare firms like Elevance), external training, and a points-based marketplace income tied to local service, with government as partner.</li><li><span class="dot" style="background:#93711b;"></span>Partners: former Virginia governor Glenn Youngkin (ex-CEO of Carlyle). Idea of billionaires funding it (Musk teased giving away money; Michael Dell's Trump accounts).</li><li><span class="dot" style="background:#93711b;"></span>Diamandis: AI is also the best teacher to retool from the bottom up; fear of 'job apocalypse' has swung to 'new jobs' backpedals from lab leaders.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Roots: his father lost his steel job as ~450,000 steel jobs vanished; 5M+ jobs came later but the displaced were never retrained. Ferrazzi links that group's disenfranchisement to later politics.</li><li><span class="dot" style="background:#8a6918;"></span>Forecast: at least a couple million jobs, starting with call centers, will go without retraining; AI interactions may be more satisfying.</li><li><span class="dot" style="background:#8a6918;"></span>Goal: help <b>2 million people</b>, starting with call-center staff at large firms.</li><li><span class="dot" style="background:#8a6918;"></span>IKEA turned a feared loss of 85,000 call-center staff into interior-design advisers.</li><li><span class="dot" style="background:#8a6918;"></span>Three options: internal moves (e.g. to care roles at healthcare firms like Elevance), external training, and a points-based marketplace income tied to local service, with government as partner.</li><li><span class="dot" style="background:#8a6918;"></span>Partners: former Virginia governor Glenn Youngkin (ex-CEO of Carlyle). Idea of billionaires funding it (Musk teased giving away money; Michael Dell's Trump accounts).</li><li><span class="dot" style="background:#8a6918;"></span>Diamandis: AI is also the best teacher to retool from the bottom up; fear of 'job apocalypse' has swung to 'new jobs' backpedals from lab leaders.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I don't have time for the catastrophizing that frankly you and I were doing for a while because we were scared.&#8221;<cite>— Keith Ferrazzi</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>IKEA<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Redeployed call-center staff into design advice.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Workbridge is Ferrazzi's own initiative and early-stage; the corporate partnerships are his plan, not yet reported results.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I don't have time for the catastrophizing that frankly you and I were doing for a while because we were scared.&#8221;<cite>— Keith Ferrazzi</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>IKEA<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Redeployed call-center staff into design advice.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Workbridge is Ferrazzi's own initiative and early-stage; the corporate partnerships are his plan, not yet reported results.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

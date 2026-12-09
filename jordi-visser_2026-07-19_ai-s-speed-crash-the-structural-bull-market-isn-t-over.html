@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="speed-crash-structure">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">WATCHING — expects this volatility regime to persist</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Tech Momentum's Worst 18-Day Unwind Since 1998 Is a Market-Structure Story, Not a Business Cycle One</h2>
+  <h2 style="border-left:4px solid #8a6918;">Tech Momentum's Worst 18-Day Unwind Since 1998 Is a Market-Structure Story, Not a Business Cycle One</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>Visser's core argument:</b> markets are shifting from the old 'manias, panics, and crashes' framework to 'bubbles, parabolas, and speed crashes' — faster up, faster down, structurally different — driven increasingly by AI-agent trading, momentum-chasing, and vol-controlled leverage that unwinds violently when volatility spikes.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>The Morgan Stanley tech momentum factor's 18-day rate of change hit -<b>40%</b>, the worst unwind in Bloomberg's published data going back to 1998 — industrial momentum (his other AI-proxy factor) gave up even more than tech.</li><li><span class="dot" style="background:#93711b;"></span>Explicitly distances this from a 2007-style credit unwind: spreads are not widening and there's no recession signal (his own recession marker, S&amp;P 500 year-over-year turning negative, isn't close to triggering) — he had a real recession signal in September 2007 and doesn't have one now.</li><li><span class="dot" style="background:#93711b;"></span>Cites a Bank of England warning about AI agents causing market meltdowns, and personal data points he tracks: as of May, Robinhood opened its platform to agent-driven trading, and he sees a growing 'bubble of optimized portfolios' where investors mistakenly believe their risk control is tighter than it actually is.</li><li><span class="dot" style="background:#93711b;"></span>Compares the current volatility spike directly to other recent single-asset speed crashes he's tracked: gold's biggest 3-day move in 35 years, silver's <b>40%</b> five-day fall, and Bitcoin's own 40% drawdowns in 18-day windows — arguing this pattern (fast, violent, then digesting) is becoming the new normal across assets, not just AI names.</li><li><span class="dot" style="background:#93711b;"></span>His read on the path forward: he doesn't expect a big straight bounce, but also isn't worried this correction is systemic — small caps 'didn't budge' during the selloff and sector-momentum data show this as a rotation (industrials and tech reverting after being 'way out of whack') rather than broad-based deleveraging.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>The Morgan Stanley tech momentum factor's 18-day rate of change hit -<b>40%</b>, the worst unwind in Bloomberg's published data going back to 1998 — industrial momentum (his other AI-proxy factor) gave up even more than tech.</li><li><span class="dot" style="background:#8a6918;"></span>Explicitly distances this from a 2007-style credit unwind: spreads are not widening and there's no recession signal (his own recession marker, S&amp;P 500 year-over-year turning negative, isn't close to triggering) — he had a real recession signal in September 2007 and doesn't have one now.</li><li><span class="dot" style="background:#8a6918;"></span>Cites a Bank of England warning about AI agents causing market meltdowns, and personal data points he tracks: as of May, Robinhood opened its platform to agent-driven trading, and he sees a growing 'bubble of optimized portfolios' where investors mistakenly believe their risk control is tighter than it actually is.</li><li><span class="dot" style="background:#8a6918;"></span>Compares the current volatility spike directly to other recent single-asset speed crashes he's tracked: gold's biggest 3-day move in 35 years, silver's <b>40%</b> five-day fall, and Bitcoin's own 40% drawdowns in 18-day windows — arguing this pattern (fast, violent, then digesting) is becoming the new normal across assets, not just AI names.</li><li><span class="dot" style="background:#8a6918;"></span>His read on the path forward: he doesn't expect a big straight bounce, but also isn't worried this correction is systemic — small caps 'didn't budge' during the selloff and sector-momentum data show this as a rotation (industrials and tech reverting after being 'way out of whack') rather than broad-based deleveraging.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Markets are moving from manias, panics, and crashes to bubbles, parabolas, and speed crashes — faster up, faster down, and structurally different.&#8221;<cite>— Jordi Visser</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Markets are moving from manias, panics, and crashes to bubbles, parabolas, and speed crashes — faster up, faster down, and structurally different.&#8221;<cite>— Jordi Visser</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Visser explicitly says he doesn't expect this higher-volatility regime to go away — he expects '100-year storm' vol events to recur far more often as portfolios get more crowded and AI-agent trading grows.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Visser explicitly says he doesn't expect this higher-volatility regime to go away — he expects '100-year storm' vol events to recur far more often as portfolios get more crowded and AI-agent trading grows.</div></div>
     </div>
   </div>
 </section>
@@ -203,7 +212,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;AI equals memory, and I'm going to keep saying that AI equals memory.&#8221;<cite>— Jordi Visser</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Micron (MU)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · High</span></b><span>Rebuilding the position after exiting in early June, on rising DRAM prices, new long-term contracts, and an early technical trend-change signal.</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held alongside Marvell as his only remaining semiconductor positions; used as the historical pattern reference for Micron's current setup.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Visser is explicit the head-and-shoulders neckline break-and-reverse pattern hasn't actually happened yet in Micron — he's describing what he's watching for, not a confirmed signal.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Visser is explicit the head-and-shoulders neckline break-and-reverse pattern hasn't actually happened yet in Micron — he's describing what he's watching for, not a confirmed signal.</div></div>
     </div>
   </div>
 </section>
@@ -221,7 +230,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;It would be a huge mistake for a central banker to be making decisions based on one month's data... when you're staring at something this powerful.&#8221;<cite>— Jordi Visser</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Referenced in the context of open-weight models beating frontier benchmarks — Visser dismisses the idea that this signals Anthropic's decline.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Referenced in the context of open-weight models beating frontier benchmarks — Visser dismisses the idea that this signals Anthropic's decline.</span></div></div>
       
     </div>
   </div>
@@ -240,31 +249,32 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Ethereum is the one to watch... having its best month, up 17% month-to-date since August of last year.&#8221;<cite>— Jordi Visser</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">OWNS · Medium · Q4 2026</span></b><span>Still technically in a bear market, oscillating between its 20-day and 50-day moving averages; not expected to clear the 200-day before Q4.</span></div><div class="namechip"><b>Ethereum (ETH)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · High</span></b><span>Best month since August of the prior year (+17% MTD); called 'the one to watch' for the agent-revolution thesis.</span></div><div class="namechip"><b>PayPal (PYPL)<span class="stance" style="background:#93711b;">WATCHING · Low</span></b><span>Reported acquisition target of a Stripe bid; sits in Visser's unreleased 40-name crypto thematic index as a stablecoin/payments play.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Visser explicitly doesn't expect Bitcoin to break above its 200-day moving average before Q4 (October/November) at the earliest — he frames a breakout as a second-half story, not an immediate signal.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">OWNS · Medium · Q4 2026</span></b><span>Still technically in a bear market, oscillating between its 20-day and 50-day moving averages; not expected to clear the 200-day before Q4.</span></div><div class="namechip"><b>Ethereum (ETH)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · High</span></b><span>Best month since August of the prior year (+17% MTD); called 'the one to watch' for the agent-revolution thesis.</span></div><div class="namechip"><b>PayPal (PYPL)<span class="stance" style="background:#8a6918;">WATCHING · Low</span></b><span>Reported acquisition target of a Stripe bid; sits in Visser's unreleased 40-name crypto thematic index as a stablecoin/payments play.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Visser explicitly doesn't expect Bitcoin to break above its 200-day moving average before Q4 (October/November) at the earliest — he frames a breakout as a second-half story, not an immediate signal.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="portfolio-recap">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">OWNS — Nvidia, Marvell, Bitcoin, Ethereum, silver</span><span class="ttag">finance</span><span class="ttag">semis</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Portfolio Recap: ~40% Thematic Correction, Marvell Down 62% but Still Held</h2>
+  <h2 style="border-left:4px solid #8a6918;">Portfolio Recap: ~40% Thematic Correction, Marvell Down 62% but Still Held</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>A direct update on his own positioning after a rough week:</b> his 100-name thematic portfolio has corrected roughly 40% from its peak, which he calls a 'fairly normal correction' after the size of the prior move.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>The S&amp;P fell <b>1.5%</b> and the Nasdaq 4% on the week while small caps 'didn't budge' — Visser reads this divergence as confirming the selloff is sector rotation and factor unwinds, not a systemic risk-off event.</li><li><span class="dot" style="background:#93711b;"></span>Marvell is his largest single position behind only Eli Lilly overall, and his biggest remaining semiconductor holding besides Nvidia — down <b>62%</b> from its highs, which he calls 'painful' but notes he's still net profitable on the position after selling some on the way up.</li><li><span class="dot" style="background:#93711b;"></span>Holds small positions in several other semi-adjacent names (Entegris, FLNC, Kimoris among those mentioned) that are also down; the only two semiconductor names he still owns outright are Marvell and Nvidia.</li><li><span class="dot" style="background:#93711b;"></span>Most of the proceeds from names he exited were rotated into Bitcoin, Ethereum, and silver — notes these haven't bounced much in absolute terms but have held up meaningfully better than AI names on a relative basis.</li><li><span class="dot" style="background:#93711b;"></span>Closing framing: Apple's own price action this week (bad Siri-related news, stock still rallying) is offered as a second way to play the consumer-agent thesis beyond pure infrastructure names — 'you can play it through that way or you can play it through crypto.'</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>The S&amp;P fell <b>1.5%</b> and the Nasdaq 4% on the week while small caps 'didn't budge' — Visser reads this divergence as confirming the selloff is sector rotation and factor unwinds, not a systemic risk-off event.</li><li><span class="dot" style="background:#8a6918;"></span>Marvell is his largest single position behind only Eli Lilly overall, and his biggest remaining semiconductor holding besides Nvidia — down <b>62%</b> from its highs, which he calls 'painful' but notes he's still net profitable on the position after selling some on the way up.</li><li><span class="dot" style="background:#8a6918;"></span>Holds small positions in several other semi-adjacent names (Entegris, FLNC, Kimoris among those mentioned) that are also down; the only two semiconductor names he still owns outright are Marvell and Nvidia.</li><li><span class="dot" style="background:#8a6918;"></span>Most of the proceeds from names he exited were rotated into Bitcoin, Ethereum, and silver — notes these haven't bounced much in absolute terms but have held up meaningfully better than AI names on a relative basis.</li><li><span class="dot" style="background:#8a6918;"></span>Closing framing: Apple's own price action this week (bad Siri-related news, stock still rallying) is offered as a second way to play the consumer-agent thesis beyond pure infrastructure names — 'you can play it through that way or you can play it through crypto.'</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;This is a fairly normal correction, particularly after a big move.&#8221;<cite>— Jordi Visser</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;This is a fairly normal correction, particularly after a big move.&#8221;<cite>— Jordi Visser</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Marvell (MRVL)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Down 62% from highs, his second-largest position after Eli Lilly and his largest semiconductor holding besides Nvidia; still held.</span></div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Rallied despite bad Siri-related news this week; offered as an alternative way to play the consumer-agent thesis.</span></div><div class="namechip"><b>Silver<span class="stance" style="background:#3f6b2e;">OWNS · Low</span></b><span>Received rotated proceeds from exited AI positions; hasn't bounced much in absolute terms but held up relatively well.</span></div></div>
       
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

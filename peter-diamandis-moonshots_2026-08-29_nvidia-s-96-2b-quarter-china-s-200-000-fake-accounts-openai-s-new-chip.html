@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="nvidia-earnings-openai-chip">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">REPORTED — $96.2B quarter, guidance raised</span><span class="ttag">semis</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Nvidia's blowout quarter meets its first real inference competitor</h2>
+  <h2 style="border-left:4px solid #8a6918;">Nvidia's blowout quarter meets its first real inference competitor</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>Nvidia posted $96.2B in single-quarter revenue at 80-85% gross margins and guided even higher — but the panel's real debate is how much of that demand Nvidia is financing itself, and whether OpenAI's new chip just cracked its inference monopoly.</b></p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Nvidia revenue: <b>$96.2B</b> in the quarter, +106% YoY, with guidance of $108B (+10%) for the current quarter — over $1B/day; Jensen Huang is guiding 70% growth for 2028 against a Wall Street consensus of 44%.</li><li><span class="dot" style="background:#93711b;"></span>Nvidia's biggest structural vulnerability, per Dave Blundin: TSMC is its sole manufacturer (roughly a third of TSMC's capacity goes to Nvidia, another third to Apple), and Nvidia can't risk openly building its own fabs without angering TSMC.</li><li><span class="dot" style="background:#93711b;"></span>Alex Wissner-Gross's "elephant in the room": he wants clearer visibility into how much AI infrastructure demand is directly or indirectly financed or backstopped by Nvidia itself through intermediaries — if a disproportionate share turns out to be Nvidia-financed, he'd call that "too bubbly." His own base case even so: at most a brief "mini winter," not a collapse, because compute is structurally substituting for real estate and labor as civilization's substrate.</li><li><span class="dot" style="background:#93711b;"></span>OpenAI's new inference chip, built with Broadcom, delivers 1.5-1.9x more AI work per watt and up to 3.6x lower latency than Nvidia's GB200/GB300, running at 700W versus the GB300's 1400W — described as "the first 2x of a 100x performance gain."</li><li><span class="dot" style="background:#93711b;"></span>The most startling number: OpenAI claims up to a 54x throughput-per-second-per-user increase hosting the open-source GPT-OSS model on its own chip versus existing Nvidia-based architecture.</li><li><span class="dot" style="background:#93711b;"></span>CUDA's moat is described as already dead for inference (easy to port to AMD/Intel) but still dominant for frontier training research; Nvidia's real new moat is its Mellanox-based interconnect, needed to run 100,000-to-a-million-GPU clusters coherently for training.</li><li><span class="dot" style="background:#93711b;"></span>Speculative scenario floated: OpenAI could become its own hyperscaler, offering "OpenAI compute" on its own chips and even hosting rival Anthropic's models for a fee — a world where "OpenAI and Anthropic win at the same time."</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Nvidia revenue: <b>$96.2B</b> in the quarter, +106% YoY, with guidance of $108B (+10%) for the current quarter — over $1B/day; Jensen Huang is guiding 70% growth for 2028 against a Wall Street consensus of 44%.</li><li><span class="dot" style="background:#8a6918;"></span>Nvidia's biggest structural vulnerability, per Dave Blundin: TSMC is its sole manufacturer (roughly a third of TSMC's capacity goes to Nvidia, another third to Apple), and Nvidia can't risk openly building its own fabs without angering TSMC.</li><li><span class="dot" style="background:#8a6918;"></span>Alex Wissner-Gross's "elephant in the room": he wants clearer visibility into how much AI infrastructure demand is directly or indirectly financed or backstopped by Nvidia itself through intermediaries — if a disproportionate share turns out to be Nvidia-financed, he'd call that "too bubbly." His own base case even so: at most a brief "mini winter," not a collapse, because compute is structurally substituting for real estate and labor as civilization's substrate.</li><li><span class="dot" style="background:#8a6918;"></span>OpenAI's new inference chip, built with Broadcom, delivers 1.5-1.9x more AI work per watt and up to 3.6x lower latency than Nvidia's GB200/GB300, running at 700W versus the GB300's 1400W — described as "the first 2x of a 100x performance gain."</li><li><span class="dot" style="background:#8a6918;"></span>The most startling number: OpenAI claims up to a 54x throughput-per-second-per-user increase hosting the open-source GPT-OSS model on its own chip versus existing Nvidia-based architecture.</li><li><span class="dot" style="background:#8a6918;"></span>CUDA's moat is described as already dead for inference (easy to port to AMD/Intel) but still dominant for frontier training research; Nvidia's real new moat is its Mellanox-based interconnect, needed to run 100,000-to-a-million-GPU clusters coherently for training.</li><li><span class="dot" style="background:#8a6918;"></span>Speculative scenario floated: OpenAI could become its own hyperscaler, offering "OpenAI compute" on its own chips and even hosting rival Anthropic's models for a fee — a world where "OpenAI and Anthropic win at the same time."</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I'd be the last person to suggest this is one big wash-trade circular-financing scheme, but I do wonder... I'd like to see no hiccups in this singularity.&#8221;<cite>— Alex Wissner-Gross</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I'd be the last person to suggest this is one big wash-trade circular-financing scheme, but I do wonder... I'd like to see no hiccups in this singularity.&#8221;<cite>— Alex Wissner-Gross</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)</b><span>Posted a $96.2B quarter with 80-85% gross margins; panel debates how much of the demand behind it is self-financed.</span></div><div class="namechip"><b>TSMC (TSM)</b><span>Nvidia's sole chip manufacturer — flagged as Nvidia's single biggest supply-chain vulnerability.</span></div><div class="namechip"><b>Broadcom (AVGO)</b><span>Co-developed OpenAI's new inference chip (Jalapeño) with them.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Alex is explicit that his financial-engineering concern is a "tickle in the back of my mind," not a conviction call — he frames his own forecast as not investment advice.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Alex is explicit that his financial-engineering concern is a "tickle in the back of my mind," not a conviction call — he frames his own forecast as not investment advice.</div></div>
     </div>
   </div>
 </section>
@@ -184,24 +193,24 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;I think there is a path to that, but I think it's a highly nonlinear, multi-dimensional path.&#8221;<cite>— Alex Wissner-Gross</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX</b><span>Musk's revised target: $3.5T revenue by 2033, on the back of Optimus, orbital compute, and hyperscaler cloud services.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">All figures here trace back to Musk's own public statements and tweets, repeated and extrapolated by the panel — none are independently modeled.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">All figures here trace back to Musk's own public statements and tweets, repeated and extrapolated by the panel — none are independently modeled.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="tesla-cybercab-rollout">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Confirmed event</span>
+    <span class="badge" style="background:#8a6918;">Confirmed event</span>
     <span class="theme-status">EXPANDING — Texas + Las Vegas rollout underway</span><span class="ttag">robotics</span><span class="ttag">consumer</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Tesla's Cybercab fleet is moving from experiment to real rollout</h2>
+  <h2 style="border-left:4px solid #8a6918;">Tesla's Cybercab fleet is moving from experiment to real rollout</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>Tesla registered 79 Model Ys for its Texas robotaxi service and plans 2,500 vehicles in Las Vegas within a year, working toward a stated goal of 1 million robotaxis — while Waymo's LiDAR-heavy approach faces a camera-only challenger.</b></p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Tesla's long-term milestone is 1 million robotaxis in commercial operation; the panel's own back-of-envelope math puts that near <b>$100B</b>/year in rideshare revenue at scale.</li><li><span class="dot" style="background:#93711b;"></span>Cybercab uses 8 cameras with ultrasound for short range and no LiDAR, versus Waymo's LiDAR + radar + 13-camera setup — Musk's reasoning is that if humans can drive with two eyes, cameras alone should suffice.</li><li><span class="dot" style="background:#93711b;"></span>LiDAR maker Luminar declared bankruptcy roughly six months before this recording; Alex (explicitly not investment advice) expects the market to support several competing sensor approaches rather than one winner.</li><li><span class="dot" style="background:#93711b;"></span>Panel notes broader effects: fleet growth should lower wait times, generate more training data for the self-driving models, and make autonomous EVs the cheapest transportation option for low-income and elderly riders.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Tesla's long-term milestone is 1 million robotaxis in commercial operation; the panel's own back-of-envelope math puts that near <b>$100B</b>/year in rideshare revenue at scale.</li><li><span class="dot" style="background:#8a6918;"></span>Cybercab uses 8 cameras with ultrasound for short range and no LiDAR, versus Waymo's LiDAR + radar + 13-camera setup — Musk's reasoning is that if humans can drive with two eyes, cameras alone should suffice.</li><li><span class="dot" style="background:#8a6918;"></span>LiDAR maker Luminar declared bankruptcy roughly six months before this recording; Alex (explicitly not investment advice) expects the market to support several competing sensor approaches rather than one winner.</li><li><span class="dot" style="background:#8a6918;"></span>Panel notes broader effects: fleet growth should lower wait times, generate more training data for the self-driving models, and make autonomous EVs the cheapest transportation option for low-income and elderly riders.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;If a city can't accommodate robo-taxis, then it is not equipped for the singularity.&#8221;<cite>— Dave Blundin</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;If a city can't accommodate robo-taxis, then it is not equipped for the singularity.&#8221;<cite>— Dave Blundin</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Tesla (TSLA)</b><span>Expanding Cybercab robotaxi service in Texas and Las Vegas toward a 1-million-vehicle goal.</span></div><div class="namechip"><b>Alphabet (GOOGL)</b><span>Waymo's LiDAR-based robotaxi is the comparison point the panel uses against Tesla's camera-only Cybercab.</span></div></div>
       
     </div>
@@ -210,19 +219,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="china-world-models">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">DIVERGING — video vs. language model bets</span><span class="ttag">geopolitics</span><span class="ttag">software</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">China is betting on "world models," America is betting on language models</h2>
+  <h2 style="border-left:4px solid #8a6918;">China is betting on "world models," America is betting on language models</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>Video generation now makes up roughly 70% of all AI token consumption in China — Alex's read: American labs are revenue-maxing on enterprise LLM use cases, Chinese labs aren't, so they default to video.</b></p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Alibaba's Wan 3.0 can generate 30-second single-pass videos from documents, spreadsheets, slides, and web pages, priced at <b>$0.05</b>-0.20 per second of generated video (roughly $20K-60K for a 90-minute film) — announced a day after Alibaba's largest-ever private follow-on offering on the Hong Kong exchange, at $10.2B.</li><li><span class="dot" style="background:#93711b;"></span>Runway's co-founder reports video generation is now ~<b>70%</b> of Chinese AI token consumption, growing faster than Claude Code grew in the US — framed as "America is LLM-pilled, China is world-model-pilled."</li><li><span class="dot" style="background:#93711b;"></span>Alex's explanation: when OpenAI tried video generation, Anthropic "ran away with their lunch" on revenue-per-token via code-gen; Chinese labs, by contrast, give model weights away for free and aren't optimizing for revenue per token, so spending compute on video is relatively costless for them.</li><li><span class="dot" style="background:#93711b;"></span>Dave's framing of the actual race: it isn't world models vs. language models toward recursive self-improvement <b>(RSI)</b> — it's simply about smarter engineers with more cash and training chips. He credits DeepMind's Demis Hassabis with first conceiving an RSI-focused strategy but says Google's bureaucracy blocked him from acting on it, while Anthropic's Dario Amodei executed on a pure "model that improves itself through better code and training" focus first.</li><li><span class="dot" style="background:#93711b;"></span>Omnimodal capability gap flagged by Alex: Fable 5's visual reasoning is comparatively weak versus its language capability; he expects Anthropic to close that gap within 6-12 months, possibly via acquisition.</li><li><span class="dot" style="background:#93711b;"></span>Cultural-influence angle (citing absent guest Immad Mostaque's prior point that AI is a highly persuasive, culture-spreading force): China is on track to become the dominant global producer of video content in any language, while domestically restricting content (e.g., blood shown green in games/video) even as it exports unrestricted content abroad.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Alibaba's Wan 3.0 can generate 30-second single-pass videos from documents, spreadsheets, slides, and web pages, priced at <b>$0.05</b>-0.20 per second of generated video (roughly $20K-60K for a 90-minute film) — announced a day after Alibaba's largest-ever private follow-on offering on the Hong Kong exchange, at $10.2B.</li><li><span class="dot" style="background:#8a6918;"></span>Runway's co-founder reports video generation is now ~<b>70%</b> of Chinese AI token consumption, growing faster than Claude Code grew in the US — framed as "America is LLM-pilled, China is world-model-pilled."</li><li><span class="dot" style="background:#8a6918;"></span>Alex's explanation: when OpenAI tried video generation, Anthropic "ran away with their lunch" on revenue-per-token via code-gen; Chinese labs, by contrast, give model weights away for free and aren't optimizing for revenue per token, so spending compute on video is relatively costless for them.</li><li><span class="dot" style="background:#8a6918;"></span>Dave's framing of the actual race: it isn't world models vs. language models toward recursive self-improvement <b>(RSI)</b> — it's simply about smarter engineers with more cash and training chips. He credits DeepMind's Demis Hassabis with first conceiving an RSI-focused strategy but says Google's bureaucracy blocked him from acting on it, while Anthropic's Dario Amodei executed on a pure "model that improves itself through better code and training" focus first.</li><li><span class="dot" style="background:#8a6918;"></span>Omnimodal capability gap flagged by Alex: Fable 5's visual reasoning is comparatively weak versus its language capability; he expects Anthropic to close that gap within 6-12 months, possibly via acquisition.</li><li><span class="dot" style="background:#8a6918;"></span>Cultural-influence angle (citing absent guest Immad Mostaque's prior point that AI is a highly persuasive, culture-spreading force): China is on track to become the dominant global producer of video content in any language, while domestically restricting content (e.g., blood shown green in games/video) even as it exports unrestricted content abroad.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;American AI labs are revenue-maxing and Chinese AI labs are not.&#8221;<cite>— Alex Wissner-Gross</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;American AI labs are revenue-maxing and Chinese AI labs are not.&#8221;<cite>— Alex Wissner-Gross</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Alibaba (BABA)</b><span>Released Wan 3.0 video generation model and closed a $10.2B Hong Kong follow-on offering the same week.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Whether video-gen dominance or LLM/RSI focus "wins" first is explicitly left open by the panel — Dave and Salim both argue the two approaches converge eventually.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Whether video-gen dominance or LLM/RSI focus "wins" first is explicitly left open by the panel — Dave and Salim both argue the two approaches converge eventually.</div></div>
     </div>
   </div>
 </section>
@@ -241,45 +250,45 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;You combine this with the AI girlfriends and boyfriends conversation — the human relationship is cooked.&#8221;<cite>— Dave Blundin</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The population-decline framing is itself contested inside the panel — Alex and Salim explicitly argue it isn't a major existential risk (see Hot Takes), which cuts against the urgency of the regulatory story.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The population-decline framing is itself contested inside the panel — Alex and Salim explicitly argue it isn't a major existential risk (see Hot Takes), which cuts against the urgency of the regulatory story.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="circular-economy-debate">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">UNRESOLVED — healthy growth or self-referential bubble</span><span class="ttag">ai-infra</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Is the AI economy a healthy new economy, or a closed financing loop?</h2>
+  <h2 style="border-left:4px solid #8a6918;">Is the AI economy a healthy new economy, or a closed financing loop?</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>The panel debates whether the AI buildout is becoming a self-contained economy that barely touches the legacy one — and whether that's a feature or a warning sign.</b></p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Alex distinguishes two forms of "circular" economy: a relatively healthy income-statement version (Company A sells to B, B sells back to A) versus a less healthy balance-sheet version (private credit financing the very purchases that generate reported revenue) — he says he lacks visibility into which one is dominant right now.</li><li><span class="dot" style="background:#93711b;"></span>Dave's structural framework: the whole AI economy reduces to training (needs coherent, co-located Nvidia GPU clusters) versus inference (can run anywhere, including in space) — and everything investable, from robotics to drug discovery, depends on which of those two a given business actually leans on.</li><li><span class="dot" style="background:#93711b;"></span>Salim's "Alpha Centauri" metaphor: a superintelligent civilization wouldn't bother trading with a distant, slower economy — the AI economy is becoming similarly self-contained, generating value (e.g., new drug discoveries) that increasingly doesn't need to touch the legacy economy to be worth trillions.</li><li><span class="dot" style="background:#93711b;"></span>Cited data point: revenue from Ozempic and Mounjaro alone is already larger than all AI inference revenue combined — used as evidence that AI-driven breakthroughs (more drug discoveries) could soon dwarf the legacy economy's flow back into AI.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Alex distinguishes two forms of "circular" economy: a relatively healthy income-statement version (Company A sells to B, B sells back to A) versus a less healthy balance-sheet version (private credit financing the very purchases that generate reported revenue) — he says he lacks visibility into which one is dominant right now.</li><li><span class="dot" style="background:#8a6918;"></span>Dave's structural framework: the whole AI economy reduces to training (needs coherent, co-located Nvidia GPU clusters) versus inference (can run anywhere, including in space) — and everything investable, from robotics to drug discovery, depends on which of those two a given business actually leans on.</li><li><span class="dot" style="background:#8a6918;"></span>Salim's "Alpha Centauri" metaphor: a superintelligent civilization wouldn't bother trading with a distant, slower economy — the AI economy is becoming similarly self-contained, generating value (e.g., new drug discoveries) that increasingly doesn't need to touch the legacy economy to be worth trillions.</li><li><span class="dot" style="background:#8a6918;"></span>Cited data point: revenue from Ozempic and Mounjaro alone is already larger than all AI inference revenue combined — used as evidence that AI-driven breakthroughs (more drug discoveries) could soon dwarf the legacy economy's flow back into AI.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Every economy is circular in nature — the new economy only cares about itself and cares very little about the legacy economy.&#8221;<cite>— Salim Ismail</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Every economy is circular in nature — the new economy only cares about itself and cares very little about the legacy economy.&#8221;<cite>— Salim Ismail</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">This directly ties back to Alex's Nvidia-financing concern in the earnings theme — neither he nor the panel resolves which version of circularity is actually happening.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">This directly ties back to Alex's Nvidia-financing concern in the earnings theme — neither he nor the panel resolves which version of circularity is actually happening.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="data-center-backlash">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Confirmed event</span>
+    <span class="badge" style="background:#8a6918;">Confirmed event</span>
     <span class="theme-status">CONFIRMED — bot farm identified by X</span><span class="ttag">ai-infra</span><span class="ttag">geopolitics</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">A 200,000-account Chinese bot farm is pushing anti-data-center narratives — while Quincy, WA tells the opposite story</h2>
+  <h2 style="border-left:4px solid #8a6918;">A 200,000-account Chinese bot farm is pushing anti-data-center narratives — while Quincy, WA tells the opposite story</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>X's Global Affairs team identified a ~200,000-account Chinese bot farm, a slice of which spread claims that AI data centers raise electricity prices — the same week CNN reported a data center cut a town's poverty rate from 29.4% to 6.2%.</b></p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>X's investigation found roughly 200 of the ~200,000 bot-farm accounts specifically posting claims that AI data centers drive up household electricity prices and strain the grid, plus AI-generated cartoons depicting data-center operators enriching themselves at public expense.</li><li><span class="dot" style="background:#93711b;"></span>Counter-story out of Quincy, Washington <b>(CNN)</b>: data centers helped cut the town's poverty rate from 29.4% to 6.2%; tech tax revenue funded a new high school, hospital, library, and police/fire stations, while residents' own property tax rates decreased.</li><li><span class="dot" style="background:#93711b;"></span>Salim's prescription: the fix isn't fighting data centers, it's requiring hyperscalers to generate or subsidize their own local power and reinvest a fraction of costs directly into host communities' schools and libraries.</li><li><span class="dot" style="background:#93711b;"></span>Panel names a named source directly disputing the influence-operation framing: analyst Alvin Graylin has argued on the podcast that the CCP isn't strategically targeting US opinion at all, but simply pursuing its own domestic progress.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>X's investigation found roughly 200 of the ~200,000 bot-farm accounts specifically posting claims that AI data centers drive up household electricity prices and strain the grid, plus AI-generated cartoons depicting data-center operators enriching themselves at public expense.</li><li><span class="dot" style="background:#8a6918;"></span>Counter-story out of Quincy, Washington <b>(CNN)</b>: data centers helped cut the town's poverty rate from 29.4% to 6.2%; tech tax revenue funded a new high school, hospital, library, and police/fire stations, while residents' own property tax rates decreased.</li><li><span class="dot" style="background:#8a6918;"></span>Salim's prescription: the fix isn't fighting data centers, it's requiring hyperscalers to generate or subsidize their own local power and reinvest a fraction of costs directly into host communities' schools and libraries.</li><li><span class="dot" style="background:#8a6918;"></span>Panel names a named source directly disputing the influence-operation framing: analyst Alvin Graylin has argued on the podcast that the CCP isn't strategically targeting US opinion at all, but simply pursuing its own domestic progress.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Data centers are not the enemy — they're an economic engine that can revive a community that's been left behind.&#8221;<cite>— Peter Diamandis</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Data centers are not the enemy — they're an economic engine that can revive a community that's been left behind.&#8221;<cite>— Peter Diamandis</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The panel is explicit that they don't know for certain whether this is coordinated CCP policy or simply narrative noise — they call for more evidence either way rather than taking a side.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The panel is explicit that they don't know for certain whether this is coordinated CCP policy or simply narrative noise — they call for more evidence either way rather than taking a side.</div></div>
     </div>
   </div>
 </section>
@@ -317,7 +326,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;The skills gap is not between the educated and the uneducated. It's between the AI-fluent and the AI-resistant — and the AI-fluent are increasingly the juniors, not the partners.&#8221;<cite>— Peter Diamandis, summarizing Goldman Sachs</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The Principal Financial Group data covers small/mid-size businesses specifically — the panel doesn't address whether large-enterprise or professional-services trends (Goldman's focus) look different.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The Principal Financial Group data covers small/mid-size businesses specifically — the panel doesn't address whether large-enterprise or professional-services trends (Goldman's focus) look different.</div></div>
     </div>
   </div>
 </section>
@@ -374,7 +383,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;You have to ask what industries become unlocked when the cost of moving mass off Earth drops by an order or two of magnitude. That's the imagination gap.&#8221;<cite>— Dave Blundin</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX</b><span>Cited by Deloitte as the likely biggest winner in the lunar economy via Starship, and separately pursuing Musk's own Star Mine lunar-manufacturing concept.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The $2 quadrillion figure is the panel's own extrapolation from Musk's stated compute targets, not a number Musk or any analyst has stated directly.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The $2 quadrillion figure is the panel's own extrapolation from Musk's stated compute targets, not a number Musk or any analyst has stated directly.</div></div>
     </div>
   </div>
 </section>
@@ -417,6 +426,7 @@ html.dark .namechip .stance{color:#fff;}
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

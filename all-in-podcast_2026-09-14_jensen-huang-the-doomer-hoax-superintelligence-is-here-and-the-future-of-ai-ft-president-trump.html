@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="doom-pushback">
   <div class="theme-badgerow">
     <span class="badge" style="background:#a23f22;">Contested</span>
@@ -164,27 +173,27 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;We shouldn't [scare people], because it's made up. These are well-educated researchers... and the prediction is alarming and troubling and it shouldn't be done. It's irresponsible.&#8221;<cite>— Jensen Huang</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · High</span></b><span>Source of the referenced safety essay and the internal whistleblower episode Jensen partially defends, partially disputes.</span></div><div class="namechip"><b>Z.ai<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Chinese lab (maker of GLM) that raised $5B with $3B earmarked for a recursive self-improvement training run.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Jensen has a direct commercial interest in this framing — Nvidia sells the compute that both the safety-conscious and safety-skeptical labs run on, and he says outright he works closely with these labs as business partners.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · High</span></b><span>Source of the referenced safety essay and the internal whistleblower episode Jensen partially defends, partially disputes.</span></div><div class="namechip"><b>Z.ai<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Chinese lab (maker of GLM) that raised $5B with $3B earmarked for a recursive self-improvement training run.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Jensen has a direct commercial interest in this framing — Nvidia sells the compute that both the safety-conscious and safety-skeptical labs run on, and he says outright he works closely with these labs as business partners.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="third-party-audits">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Proposed, not adopted</span>
+    <span class="badge" style="background:#8a6918;">Proposed, not adopted</span>
     <span class="theme-status">JENSEN'S OWN PROPOSAL</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Jensen's actual safety fix: financial-audit-style third-party evaluators</h2>
+  <h2 style="border-left:4px solid #8a6918;">Jensen's actual safety fix: financial-audit-style third-party evaluators</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Instead of new regulation, Jensen wants multiple independent evaluators auditing frontier labs the way outside auditors check financial statements.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Core proposal: third-party evaluators who don't need to be as expert as the labs themselves, just "ask the right questions" — modeled explicitly on financial auditing.</li><li><span class="dot" style="background:#93711b;"></span>He insists on <b>multiple</b> auditors, not one, so no single evaluator can become "pilled or somehow influenced" by any one lab.</li><li><span class="dot" style="background:#93711b;"></span>Two alternate proposals get name-checked without endorsement: Satya Nadella's push to nail measurement/standardization/engineering basics before any regulation, and Demis Hassabis's suggestion of a FINRA-like oversight body.</li><li><span class="dot" style="background:#93711b;"></span>Nvidia's internal culture note, offered as a contrast to labs whose staff post individually about existential risk: the company is explicitly apolitical/bipartisan, bars political and religious discourse internally, and doesn't let employees speak publicly on the company's behalf.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Core proposal: third-party evaluators who don't need to be as expert as the labs themselves, just "ask the right questions" — modeled explicitly on financial auditing.</li><li><span class="dot" style="background:#8a6918;"></span>He insists on <b>multiple</b> auditors, not one, so no single evaluator can become "pilled or somehow influenced" by any one lab.</li><li><span class="dot" style="background:#8a6918;"></span>Two alternate proposals get name-checked without endorsement: Satya Nadella's push to nail measurement/standardization/engineering basics before any regulation, and Demis Hassabis's suggestion of a FINRA-like oversight body.</li><li><span class="dot" style="background:#8a6918;"></span>Nvidia's internal culture note, offered as a contrast to labs whose staff post individually about existential risk: the company is explicitly apolitical/bipartisan, bars political and religious discourse internally, and doesn't let employees speak publicly on the company's behalf.</li></ul>
     </div>
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">This is Jensen's personal proposal stated live in conversation — no lab, evaluator body, or government has confirmed adopting it.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">This is Jensen's personal proposal stated live in conversation — no lab, evaluator body, or government has confirmed adopting it.</div></div>
     </div>
   </div>
 </section>
@@ -202,7 +211,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Water is free. I don't want to burst everybody's bubble, but water's free... you use the right water in the right places.&#8221;<cite>— Jensen Huang</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Acquired Hugging Face; runs the large majority of frontier models (open and closed) on its platform.</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Llama models named as one of the major model families now running on Nvidia's platform.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Acquired Hugging Face; runs the large majority of frontier models (open and closed) on its platform.</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Llama models named as one of the major model families now running on Nvidia's platform.</span></div></div>
       
     </div>
   </div>
@@ -221,8 +230,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;It's all a hoax. The data centers are great, and they make people wealthy and they make states wealthy. It's the oil of the next 20-25 years.&#8221;<cite>— President Trump</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Google (GOOGL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Named by Trump as planning a large data center in Finland, which he frames as lost US investment due to permitting delays.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">These are the President's own stated figures and framing on a live call-in, not independently reported numbers — the $20T figure in particular has no cited source on the call.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Google (GOOGL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Named by Trump as planning a large data center in Finland, which he frames as lost US investment due to permitting delays.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">These are the President's own stated figures and framing on a live call-in, not independently reported numbers — the $20T figure in particular has no cited source on the call.</div></div>
     </div>
   </div>
 </section>
@@ -248,23 +257,24 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="frontier-bets">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Speculative on timelines</span>
+    <span class="badge" style="background:#8a6918;">Speculative on timelines</span>
     <span class="theme-status">MIXED — SOME SHIPPED, SOME PROJECTED</span><span class="ttag">semis</span><span class="ttag">biotech</span><span class="ttag">robotics</span><span class="ttag">geopolitics</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Beyond chips: self-driving, protein models, Terrafab, and a 2030 China call</h2>
+  <h2 style="border-left:4px solid #8a6918;">Beyond chips: self-driving, protein models, Terrafab, and a 2030 China call</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Jensen claims frontier standing in self-driving and biology models, gives Elon's Terrafab a respectful nod, and puts a firm 2030 date on China's homegrown lithography.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span><b>Alpamo</b> is described as "the world's first thinking self-driving car" — reasoning about novel situations from prior experience instead of requiring billions of hours of raw road-data training.</li><li><span class="dot" style="background:#93711b;"></span>Nvidia says it built key biology/protein models — <b>ESM2, ESMFold, OpenFold, AlphaFold2</b> (with Cuequivariance), and <b>Proteina</b> for protein synthesis and virtual screening — because pharma partners named as <b>Eli Lilly</b> and <b>Merck</b> needed the capability and couldn't build the stack themselves.</li><li><span class="dot" style="background:#93711b;"></span>On Elon's 100-million-square-foot Terrafab chip fab announcement: "if anybody could do it, he can" — Jensen recounts discussing it with Musk on a shared flight, but stops short of endorsing the timeline; Nvidia itself designs chips but doesn't fab them, though it says it has deep process-technology and memory expertise.</li><li><span class="dot" style="background:#93711b;"></span>On China's native advanced lithography: Jensen predicts China gets there <b>"by 2030"</b> and calls China "really good at high-volume production" once it does — framed as inevitable rather than a live race to block.</li><li><span class="dot" style="background:#93711b;"></span>Asked whether the industry has reached AGI or superintelligence: Jensen says yes to both, at least in narrow domains, citing self-driving cars already running at roughly <b>one-tenth</b> the human accident rate as one concrete example.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span><b>Alpamo</b> is described as "the world's first thinking self-driving car" — reasoning about novel situations from prior experience instead of requiring billions of hours of raw road-data training.</li><li><span class="dot" style="background:#8a6918;"></span>Nvidia says it built key biology/protein models — <b>ESM2, ESMFold, OpenFold, AlphaFold2</b> (with Cuequivariance), and <b>Proteina</b> for protein synthesis and virtual screening — because pharma partners named as <b>Eli Lilly</b> and <b>Merck</b> needed the capability and couldn't build the stack themselves.</li><li><span class="dot" style="background:#8a6918;"></span>On Elon's 100-million-square-foot Terrafab chip fab announcement: "if anybody could do it, he can" — Jensen recounts discussing it with Musk on a shared flight, but stops short of endorsing the timeline; Nvidia itself designs chips but doesn't fab them, though it says it has deep process-technology and memory expertise.</li><li><span class="dot" style="background:#8a6918;"></span>On China's native advanced lithography: Jensen predicts China gets there <b>"by 2030"</b> and calls China "really good at high-volume production" once it does — framed as inevitable rather than a live race to block.</li><li><span class="dot" style="background:#8a6918;"></span>Asked whether the industry has reached AGI or superintelligence: Jensen says yes to both, at least in narrow domains, citing self-driving cars already running at roughly <b>one-tenth</b> the human accident rate as one concrete example.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I think we're already there [at superintelligence] — in narrow domains, it's better than a human. One-tenth the accident rate.&#8221;<cite>— Jensen Huang</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Eli Lilly (LLY), Merck (MRK)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Named pharma partners whose need for protein/biology models drove Nvidia to build ESM2, AlphaFold2, and Proteina.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The AGI/superintelligence claim is scoped by Jensen himself to narrow domains (self-driving, protein synthesis) — he is not claiming general superintelligence has arrived.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I think we're already there [at superintelligence] — in narrow domains, it's better than a human. One-tenth the accident rate.&#8221;<cite>— Jensen Huang</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Eli Lilly (LLY), Merck (MRK)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Named pharma partners whose need for protein/biology models drove Nvidia to build ESM2, AlphaFold2, and Proteina.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The AGI/superintelligence claim is scoped by Jensen himself to narrow domains (self-driving, protein synthesis) — he is not claiming general superintelligence has arrived.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

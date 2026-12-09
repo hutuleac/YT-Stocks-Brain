@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="over-100-percent">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Business model</span>
+    <span class="badge" style="background:#8a6918;">Business model</span>
     <span class="theme-status">MIKE KORTES · NEXA COMP AND ECONOMICS</span><span class="ttag">finance</span><span class="ttag">career</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Paying loan officers 305 bps on a 275 bps loan: where NEXA says the money really comes from</h2>
+  <h2 style="border-left:4px solid #8a6918;">Paying loan officers 305 bps on a 275 bps loan: where NEXA says the money really comes from</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Kortes says NEXA loses money on the loan itself and makes it on volume, payroll and control of large amounts of cash, which rivals can't copy because they don't know the technique.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Payout: on a 275 bps deal he pays out <b>305 bps</b>, 100% plus revenue share. 'It's actually worse than 100% for me.'</li><li><span class="dot" style="background:#93711b;"></span>His claimed edge: 'the more money I pay out in payroll, the more money I make'. Run through commercial banking and the tax code, that's <b>2.5%</b> of every payroll dollar tax-free, and the same technique adds 57 bps per loan over the rest of the industry.</li><li><span class="dot" style="background:#93711b;"></span>Why NEXA rates are lower: everyone sells the same Fannie/Freddie product, 'there's money in interest rate' more than in fees, and NEXA prices at wholesale because the loan officer gets the money. Retail shops charge more per loan.</li><li><span class="dot" style="background:#93711b;"></span>P&amp;L ledger workaround: if 300 bps is made and the loan officer is contractually owed <b>2%</b>, the extra 1% goes into a NEXA ledger they can spend to grow their team but can't withdraw.</li><li><span class="dot" style="background:#93711b;"></span>His caricature of a typical brokerage ('Dewey Cheatem &amp; Howe'): loan officer gets <b>1%</b>, company keeps 2% and covers ~0.5% in expenses, then marks up the rate so it really makes ~4%, undisclosed. NEXA says it discloses 'every penny we make'.</li><li><span class="dot" style="background:#93711b;"></span>Whole brokerages can move over under a DBA, keeping their name, marketing and email. They shed licensing fees, audits, HR, complaints and liability; one person recently brought five brokers in.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Payout: on a 275 bps deal he pays out <b>305 bps</b>, 100% plus revenue share. 'It's actually worse than 100% for me.'</li><li><span class="dot" style="background:#8a6918;"></span>His claimed edge: 'the more money I pay out in payroll, the more money I make'. Run through commercial banking and the tax code, that's <b>2.5%</b> of every payroll dollar tax-free, and the same technique adds 57 bps per loan over the rest of the industry.</li><li><span class="dot" style="background:#8a6918;"></span>Why NEXA rates are lower: everyone sells the same Fannie/Freddie product, 'there's money in interest rate' more than in fees, and NEXA prices at wholesale because the loan officer gets the money. Retail shops charge more per loan.</li><li><span class="dot" style="background:#8a6918;"></span>P&amp;L ledger workaround: if 300 bps is made and the loan officer is contractually owed <b>2%</b>, the extra 1% goes into a NEXA ledger they can spend to grow their team but can't withdraw.</li><li><span class="dot" style="background:#8a6918;"></span>His caricature of a typical brokerage ('Dewey Cheatem &amp; Howe'): loan officer gets <b>1%</b>, company keeps 2% and covers ~0.5% in expenses, then marks up the rate so it really makes ~4%, undisclosed. NEXA says it discloses 'every penny we make'.</li><li><span class="dot" style="background:#8a6918;"></span>Whole brokerages can move over under a DBA, keeping their name, marketing and email. They shed licensing fees, audits, HR, complaints and liability; one person recently brought five brokers in.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I don't have to make my money on loans. I make my money on volume and by controlling large amounts of cash.&#8221;<cite>— Mike Kortes</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I don't have to make my money on loans. I make my money on volume and by controlling large amounts of cash.&#8221;<cite>— Mike Kortes</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>NEXA Mortgage<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Kortes's mortgage brokerage; pays loan officers 100%+ and makes money on volume, payroll and tax structure</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">All economics are Kortes's own account of his company. He doesn't explain the tax mechanism, and rivals call it 'smoke and mirrors'. Brad Lea is a NEXA partner who trains its loan officers, so the host is not neutral.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">All economics are Kortes's own account of his company. He doesn't explain the tax mechanism, and rivals call it 'smoke and mirrors'. Brad Lea is a NEXA partner who trains its loan officers, so the host is not neutral.</div></div>
     </div>
   </div>
 </section>
@@ -203,45 +212,45 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;I don't live in a world of just the way it is.&#8221;<cite>— Mike Kortes</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Aggressive tax and compensation structures described only at a high level, by the person who profits from them; the specific mechanisms aren't disclosed.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Aggressive tax and compensation structures described only at a high level, by the person who profits from them; the specific mechanisms aren't disclosed.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="recruiting-war">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Structural critique</span>
+    <span class="badge" style="background:#8a6918;">Structural critique</span>
     <span class="theme-status">NIL CHECKS · 30-MONTH CONTRACTS · WHY LOAN OFFICERS DON'T MOVE</span><span class="ttag">finance</span><span class="ttag">career</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Loan officers are paid like NIL athletes now; NEXA buys them out instead of locking them in</h2>
+  <h2 style="border-left:4px solid #8a6918;">Loan officers are paid like NIL athletes now; NEXA buys them out instead of locking them in</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Rivals sign top producers to 30+ month contracts with clawbacks. NEXA pays off the buyout as a loan forgiven as they produce, so nobody is stuck.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Kortes's analogy: like D1 athletes earning <b>NIL money</b>, loan officers now get big checks to join specific companies.</li><li><span class="dot" style="background:#93711b;"></span>Rival deals: leave at 29.5 months of a 30-month contract and 'you got to write the whole million dollars back'. NEXA writes the buyout (e.g. <b>$500,000</b>) as a loan forgiven as they produce.</li><li><span class="dot" style="background:#93711b;"></span>Retention: he reads how much extra a top producer adds to the NEXA ledger and writes them a retention check.</li><li><span class="dot" style="background:#93711b;"></span>Why people don't move: fear, not knowing, and rumors that giving away <b>100%</b> is 'financially impossible'. His advice to his own loan officers is to keep rivals talking and asking questions.</li><li><span class="dot" style="background:#93711b;"></span>Brad's evidence of the inertia: he invited all loan-officer listeners to a call and 'like 13 of you jumped on'. Weekly 'Why NEXA' call: Thursdays 11:00 Arizona time (whynexa.com).</li><li><span class="dot" style="background:#93711b;"></span>Culture: 'they do say we run a cult over here at Nexa' ('cult and culture'). Loan officers get the CEO's cell phone, which Kortes says should be normal anywhere.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Kortes's analogy: like D1 athletes earning <b>NIL money</b>, loan officers now get big checks to join specific companies.</li><li><span class="dot" style="background:#8a6918;"></span>Rival deals: leave at 29.5 months of a 30-month contract and 'you got to write the whole million dollars back'. NEXA writes the buyout (e.g. <b>$500,000</b>) as a loan forgiven as they produce.</li><li><span class="dot" style="background:#8a6918;"></span>Retention: he reads how much extra a top producer adds to the NEXA ledger and writes them a retention check.</li><li><span class="dot" style="background:#8a6918;"></span>Why people don't move: fear, not knowing, and rumors that giving away <b>100%</b> is 'financially impossible'. His advice to his own loan officers is to keep rivals talking and asking questions.</li><li><span class="dot" style="background:#8a6918;"></span>Brad's evidence of the inertia: he invited all loan-officer listeners to a call and 'like 13 of you jumped on'. Weekly 'Why NEXA' call: Thursdays 11:00 Arizona time (whynexa.com).</li><li><span class="dot" style="background:#8a6918;"></span>Culture: 'they do say we run a cult over here at Nexa' ('cult and culture'). Loan officers get the CEO's cell phone, which Kortes says should be normal anywhere.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I don't want a uh a drafted army. I want a volunteer army.&#8221;<cite>— Mike Kortes</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I don't want a uh a drafted army. I want a volunteer army.&#8221;<cite>— Mike Kortes</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Brad Lea partners with NEXA and steers listeners to its call and to his own realproducers.com. This thread is recruitment as much as interview.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Brad Lea partners with NEXA and steers listeners to its call and to his own realproducers.com. This thread is recruitment as much as interview.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="getting-in">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Recommendation</span>
+    <span class="badge" style="background:#8a6918;">Recommendation</span>
     <span class="theme-status">20-HOUR LICENSE · ~$8K A FILE · NO-LICENSE BDM ROLE</span><span class="ttag">career</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">One loan a month beats a $90K job: the entry path, and a referral role that needs no license</h2>
+  <h2 style="border-left:4px solid #8a6918;">One loan a month beats a $90K job: the entry path, and a referral role that needs no license</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Brad and Kortes pitch mortgage origination to anyone doing physical or hourly work: relationships matter more than loan knowledge now that AI does the technical part.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>License: a 20-hour course (2.5 days over a weekend) with partner Locked In Learning, then NEXA University for the basics and lead generation.</li><li><span class="dot" style="background:#93711b;"></span>Pay math: about <b>$8K a file</b> on average, so one loan a month is over $90,000 a year. Some NEXA loan officers routinely close 10 to 20 a month.</li><li><span class="dot" style="background:#93711b;"></span>Kortes's career framing: the two highest-paid fields are professional athlete (you need a gift) and <b>financial sales</b> — 'we sell money'.</li><li><span class="dot" style="background:#93711b;"></span>Leads: you can start on a team that hands you leads for a lower split, but he pushes self-producing: 'teach somebody how to fish', and don't get complacent on a '<b>$15,000 </b>check every Friday'.</li><li><span class="dot" style="background:#93711b;"></span><b>BDM</b> (business development marketer): no license, paid for referrals. Top performers are a grandma referring her granddaughter, a roofer, hair stylists, Uber drivers and realtors. It has been audited by state financial and real-estate departments.</li><li><span class="dot" style="background:#93711b;"></span>Commission freedom: 'payations', meaning you stay on vacation as long as you want. Brad: nobody should have to ask another man for permission to spend more time with his family.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>License: a 20-hour course (2.5 days over a weekend) with partner Locked In Learning, then NEXA University for the basics and lead generation.</li><li><span class="dot" style="background:#8a6918;"></span>Pay math: about <b>$8K a file</b> on average, so one loan a month is over $90,000 a year. Some NEXA loan officers routinely close 10 to 20 a month.</li><li><span class="dot" style="background:#8a6918;"></span>Kortes's career framing: the two highest-paid fields are professional athlete (you need a gift) and <b>financial sales</b> — 'we sell money'.</li><li><span class="dot" style="background:#8a6918;"></span>Leads: you can start on a team that hands you leads for a lower split, but he pushes self-producing: 'teach somebody how to fish', and don't get complacent on a '<b>$15,000 </b>check every Friday'.</li><li><span class="dot" style="background:#8a6918;"></span><b>BDM</b> (business development marketer): no license, paid for referrals. Top performers are a grandma referring her granddaughter, a roofer, hair stylists, Uber drivers and realtors. It has been audited by state financial and real-estate departments.</li><li><span class="dot" style="background:#8a6918;"></span>Commission freedom: 'payations', meaning you stay on vacation as long as you want. Brad: nobody should have to ask another man for permission to spend more time with his family.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;You don't have to know how to do a loan anymore. What you have to know how to do in this business is create relationships.&#8221;<cite>— Mike Kortes</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;You don't have to know how to do a loan anymore. What you have to know how to do in this business is create relationships.&#8221;<cite>— Mike Kortes</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Income figures are averages and examples from the company recruiting you; brokerage choice matters, and Brad notes many licensed people struggle at brokerages without tools, training or support.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Income figures are averages and examples from the company recruiting you; brokerage choice matters, and Brad notes many licensed people struggle at brokerages without tools, training or support.</div></div>
     </div>
   </div>
 </section>
@@ -259,12 +268,13 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;One, I'm going to die. Or two, I'm going to be in front of Congress being asked why I own the US mortgage market.&#8221;<cite>— Mike Kortes</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>UMortgage<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Former arch-rival brokerage that merged with NEXA a couple of months before the interview</span></div><div class="namechip"><b>FSBO.com<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>For-sale-by-owner site; Kortes funded the acquisition and uses FSBO marketing to train loan officers</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>UMortgage<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Former arch-rival brokerage that merged with NEXA a couple of months before the interview</span></div><div class="namechip"><b>FSBO.com<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>For-sale-by-owner site; Kortes funded the acquisition and uses FSBO marketing to train loan officers</span></div></div>
       
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

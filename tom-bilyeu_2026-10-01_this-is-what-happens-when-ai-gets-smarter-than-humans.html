@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="math-takeoff">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">Confirmed event</span>
@@ -165,7 +174,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Yes, as of the last month and a half, the models have gone beyond their training data definitively.&#8221;<cite>— Emad Mostaque</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Navier-Stokes swarm, 10 famous proofs, 100 held-back math results, Aug 29 training change.</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Formalized Fermat's Last Theorem; its economics team's GDP/jobs paper anchors his labor numbers.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Emad runs Intelligent Internet, which sells AI infrastructure; the Navier-Stokes 'solved' framing is his characterization and he concedes the prize is not formally awarded. Tom's Yann LeCun challenge ('merely a vomit back of patterns') is answered only by Emad's assertion.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Emad runs Intelligent Internet, which sells AI infrastructure; the Navier-Stokes 'solved' framing is his characterization and he concedes the prize is not formally awarded. Tom's Yann LeCun challenge ('merely a vomit back of patterns') is answered only by Emad's assertion.</div></div>
     </div>
   </div>
 </section>
@@ -184,7 +193,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Muse and Instinct cited as competent PA agents gaining traction; Emad later says Instinct works for Zuckerberg, not the user.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Several capability claims (robot chef blind tests, Dark Souls clone cost, unreleased math models) are secondhand from friends or unreleased systems. Tom disputes the 'no AI feel' claim from his own game-production experience.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Several capability claims (robot chef blind tests, Dark Souls clone cost, unreleased math models) are secondhand from friends or unreleased systems. Tom disputes the 'no AI feel' claim from his own game-production experience.</div></div>
     </div>
   </div>
 </section>
@@ -202,27 +211,27 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Vera Rubin ~10x inference cost improvement; Blackwell prices tripled in a month or two.</span></div><div class="namechip"><b>Alibaba (BABA)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Qwen 27B as the example of a small model matching a frontier model from months earlier.</span></div><div class="namechip"><b>DeepSeek<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Cheapest model used with the harness to beat a prior frontier model.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The harness result and the etched-silicon company (caption garbled, name not confirmed) come from Emad's own team or secondhand; the harness figures are his claims, released alongside his company's open-source launch.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Vera Rubin ~10x inference cost improvement; Blackwell prices tripled in a month or two.</span></div><div class="namechip"><b>Alibaba (BABA)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Qwen 27B as the example of a small model matching a frontier model from months earlier.</span></div><div class="namechip"><b>DeepSeek<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Cheapest model used with the harness to beat a prior frontier model.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The harness result and the etched-silicon company (caption garbled, name not confirmed) come from Emad's own team or secondhand; the harness figures are his claims, released alongside his company's open-source launch.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="labor-capex">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">THE TRIFURCATION: USERS, OWNERS, EVERYONE ELSE</span><span class="ttag">ai-infra</span><span class="ttag">semis</span><span class="ttag">robotics</span><span class="ttag">macro-rates</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Jobs timeline and the ownership trade: GPUs, RAM, robots and Cybercabs</h2>
+  <h2 style="border-left:4px solid #8a6918;">Jobs timeline and the ownership trade: GPUs, RAM, robots and Cybercabs</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Emad expects a sand-pile collapse in white-collar work and says the winners are AI-daily users and owners of scarce compute, memory and autonomous machines.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Numbers: an Anthropic economics paper (per Emad) shows <b>~15% a year GDP growth</b> by 2030 alongside a <b>12%</b> drop in cognitive-labor workforce needed; he adds &gt;10% white-collar job loss by 2029 and 'no more software developers in 2-3 years'.</li><li><span class="dot" style="background:#93711b;"></span>Shape: 'turkey at Thanksgiving' (great jobs numbers, then a sudden drop), not <b>1%</b> then 4%. Tom's team reduced from ~100 to 6-7 people while raising ambition; Emad rejects Jevons-paradox employment gains.</li><li><span class="dot" style="background:#93711b;"></span>Owners: Blackwell chip prices tripled in 1-2 months; owners can recoup the purchase in ~3 months on 5-year lifetimes. About <b>$1T</b> has gone into data-center capex; RAM is ~40% of it and up ~700%; Emad says Micron is a trillion-dollar company.</li><li><span class="dot" style="background:#93711b;"></span>Anthropic bought hundreds of thousands of chips from Elon Musk because Grok isn't that great yet, per Emad.</li><li><span class="dot" style="background:#93711b;"></span>Robots: first 1X humanoid deliveries in the next few months; a realistic-humanoid maker sold 16,000 units in one day at up to <b>$165,000</b>; Chinese factories moving 'fully dark'; Cybercab ($30,000, Austin rollout) is 'start your own business'.</li><li><span class="dot" style="background:#93711b;"></span>Musk's claim of a billion robots by 2030 is 'optimistic'; Emad says ~10 years is plausible, each robot doing ~5x a human's labor at ~<b>$30,000 </b>total (~$1.50-2 an hour).</li><li><span class="dot" style="background:#93711b;"></span>Expected 5-year outcome: the biggest infrastructure boom ever (digital, roads, hospitals, flying vehicles in China and Dubai).</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Numbers: an Anthropic economics paper (per Emad) shows <b>~15% a year GDP growth</b> by 2030 alongside a <b>12%</b> drop in cognitive-labor workforce needed; he adds &gt;10% white-collar job loss by 2029 and 'no more software developers in 2-3 years'.</li><li><span class="dot" style="background:#8a6918;"></span>Shape: 'turkey at Thanksgiving' (great jobs numbers, then a sudden drop), not <b>1%</b> then 4%. Tom's team reduced from ~100 to 6-7 people while raising ambition; Emad rejects Jevons-paradox employment gains.</li><li><span class="dot" style="background:#8a6918;"></span>Owners: Blackwell chip prices tripled in 1-2 months; owners can recoup the purchase in ~3 months on 5-year lifetimes. About <b>$1T</b> has gone into data-center capex; RAM is ~40% of it and up ~700%; Emad says Micron is a trillion-dollar company.</li><li><span class="dot" style="background:#8a6918;"></span>Anthropic bought hundreds of thousands of chips from Elon Musk because Grok isn't that great yet, per Emad.</li><li><span class="dot" style="background:#8a6918;"></span>Robots: first 1X humanoid deliveries in the next few months; a realistic-humanoid maker sold 16,000 units in one day at up to <b>$165,000</b>; Chinese factories moving 'fully dark'; Cybercab ($30,000, Austin rollout) is 'start your own business'.</li><li><span class="dot" style="background:#8a6918;"></span>Musk's claim of a billion robots by 2030 is 'optimistic'; Emad says ~10 years is plausible, each robot doing ~5x a human's labor at ~<b>$30,000 </b>total (~$1.50-2 an hour).</li><li><span class="dot" style="background:#8a6918;"></span>Expected 5-year outcome: the biggest infrastructure boom ever (digital, roads, hospitals, flying vehicles in China and Dubai).</li></ul>
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Micron (MU)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Emad says Micron is a trillion-dollar company as RAM costs surged ~700%.</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · 5-10 years</span></b><span>Cybercab ($30,000) as an ownable income asset; Optimus robots; Musk's billion-robot target.</span></div><div class="namechip"><b>xAI<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Sold chips to Anthropic per Emad; Grok 'isn't that great yet'.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Capex and chip-economics figures are Emad's from conversation, with no source named. Emad runs an AI-infrastructure company that benefits from the ownership narrative.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Micron (MU)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Emad says Micron is a trillion-dollar company as RAM costs surged ~700%.</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · 5-10 years</span></b><span>Cybercab ($30,000) as an ownable income asset; Optimus robots; Musk's billion-robot target.</span></div><div class="namechip"><b>xAI<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Sold chips to Anthropic per Emad; Grok 'isn't that great yet'.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Capex and chip-economics figures are Emad's from conversation, with no source named. Emad runs an AI-infrastructure company that benefits from the ownership narrative.</div></div>
     </div>
   </div>
 </section>
@@ -240,8 +249,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;regardless, I think probably 15 years is a point [where] society as we know it cannot sustain and it's going to get very messy.&#8221;<cite>— Emad Mostaque</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>TSMC (TSM)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Used as the structural model for local-ownership AI entities (locals funded it, Philips took 25%, then listed).</span></div><div class="namechip"><b>Philips<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Took 25% of TSMC for knowledge transfer in the founding structure.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Emad is the founder of Intelligent Internet, whose product is this ownership vehicle. He also admits Jevons-style demand might rise, and notes disagreement on whether UBI or capital distribution is the right frame (Tom: people need goods and services).</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>TSMC (TSM)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Used as the structural model for local-ownership AI entities (locals funded it, Philips took 25%, then listed).</span></div><div class="namechip"><b>Philips<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Took 25% of TSMC for knowledge transfer in the founding structure.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Emad is the founder of Intelligent Internet, whose product is this ownership vehicle. He also admits Jevons-style demand might rise, and notes disagreement on whether UBI or capital distribution is the right frame (Tom: people need goods and services).</div></div>
     </div>
   </div>
 </section>
@@ -260,11 +269,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;it's a sand pile that will start collapsing I think in two years&#8221;<cite>— Emad Mostaque</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Overlaps the Tom Bilyeu Clips brief of the same conversation; the labeler-bias study and longevity trial have no named source and a garbled company name in the captions. Tom and Emad explicitly disagree on whether status games and wealth accumulation survive.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Overlaps the Tom Bilyeu Clips brief of the same conversation; the labeler-bias study and longevity trial have no named source and a garbled company name in the captions. Tom and Emad explicitly disagree on whether status games and wealth accumulation survive.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

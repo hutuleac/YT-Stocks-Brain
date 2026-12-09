@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="kimi-k3-sanctions-debate">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">WATCHING — regulatory equilibrium not yet reached</span><span class="ttag">ai-infra</span><span class="ttag">geopolitics</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">The Kimi K3 Sanctions Debate Splits Washington and Silicon Valley</h2>
+  <h2 style="border-left:4px solid #8a6918;">The Kimi K3 Sanctions Debate Splits Washington and Silicon Valley</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>Moonshot AI's Kimi K3 (2.8 trillion parameters, near-frontier performance at a fraction of US frontier-lab cost) triggered an immediate fight over whether the US should sanction Chinese open-weight models</b> — with the panel broadly skeptical of the theft framing.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Treasury Secretary Scott Bessent publicly floated sanctioning China/Kimi K3 over alleged theft of Anthropic's model weights via distillation; OSTP director Michael Kratsios separately alleged Moonshot AI illegally distilled Fable's outputs to train K3.</li><li><span class="dot" style="background:#93711b;"></span>David Sacks and Nvidia CEO Jensen Huang publicly pushed back, arguing restricting US companies from using capable Chinese models only makes America less competitive, and that 'great models lead to great use which leads to great growth.'</li><li><span class="dot" style="background:#93711b;"></span>The panel's counter-argument: American frontier labs have themselves built their models by compressing publicly available human knowledge, so the legal and philosophical line between 'compression' and 'theft' is unresolved and will likely be heavily litigated — separately, they question why, given Anthropic and OpenAI's enormous capital advantage, a <b>$20B</b>-valued Chinese lab could get this close using comparatively modest resources.</li><li><span class="dot" style="background:#93711b;"></span>Notes a data point that reportedly coincides with the controversy: Anthropic's revenue growth is showing signs of plateauing per third-party extrapolations, which the panel attributes to compute constraints and/or regulatory friction around Fable rather than demand weakness.</li><li><span class="dot" style="background:#93711b;"></span>Practical read on enforcement: sanctions would likely target enterprise/government use (making it costly for large companies to use K3 commercially) rather than trying to block the open-weight download itself, which the panel calls close to unstoppable once released publicly — though they warn this approach risks damaging the startup ecosystem that drives most US innovation and job creation.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Treasury Secretary Scott Bessent publicly floated sanctioning China/Kimi K3 over alleged theft of Anthropic's model weights via distillation; OSTP director Michael Kratsios separately alleged Moonshot AI illegally distilled Fable's outputs to train K3.</li><li><span class="dot" style="background:#8a6918;"></span>David Sacks and Nvidia CEO Jensen Huang publicly pushed back, arguing restricting US companies from using capable Chinese models only makes America less competitive, and that 'great models lead to great use which leads to great growth.'</li><li><span class="dot" style="background:#8a6918;"></span>The panel's counter-argument: American frontier labs have themselves built their models by compressing publicly available human knowledge, so the legal and philosophical line between 'compression' and 'theft' is unresolved and will likely be heavily litigated — separately, they question why, given Anthropic and OpenAI's enormous capital advantage, a <b>$20B</b>-valued Chinese lab could get this close using comparatively modest resources.</li><li><span class="dot" style="background:#8a6918;"></span>Notes a data point that reportedly coincides with the controversy: Anthropic's revenue growth is showing signs of plateauing per third-party extrapolations, which the panel attributes to compute constraints and/or regulatory friction around Fable rather than demand weakness.</li><li><span class="dot" style="background:#8a6918;"></span>Practical read on enforcement: sanctions would likely target enterprise/government use (making it costly for large companies to use K3 commercially) rather than trying to block the open-weight download itself, which the panel calls close to unstoppable once released publicly — though they warn this approach risks damaging the startup ecosystem that drives most US innovation and job creation.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;What the heck are Western Frontier Labs doing with all of that capital?&#8221;<cite>— Alex, Moonshots with Peter Diamandis</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">UNCERTAIN · Medium</span></b><span>Accused (via Bessent/Kratsios) of having its model weights improperly distilled by Moonshot AI; separately reported to be seeing revenue growth plateau, attributed to compute/regulatory constraints.</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>CEO Jensen Huang publicly argued against restricting US use of Chinese AI models, calling them 'excellent' and good for the whole industry.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The panel is explicit the theft allegations remain allegations — they describe the arguments on both sides as 'reasonably well supported' but unresolved, not settled fact.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;What the heck are Western Frontier Labs doing with all of that capital?&#8221;<cite>— Alex, Moonshots with Peter Diamandis</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">UNCERTAIN · Medium</span></b><span>Accused (via Bessent/Kratsios) of having its model weights improperly distilled by Moonshot AI; separately reported to be seeing revenue growth plateau, attributed to compute/regulatory constraints.</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>CEO Jensen Huang publicly argued against restricting US use of Chinese AI models, calling them 'excellent' and good for the whole industry.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The panel is explicit the theft allegations remain allegations — they describe the arguments on both sides as 'reasonably well supported' but unresolved, not settled fact.</div></div>
     </div>
   </div>
 </section>
@@ -184,7 +193,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;These things are freakishly smart and they can do this in their sleep.&#8221;<cite>— Dave London, Moonshots with Peter Diamandis</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The panel notes their understanding is that in at least one of the two incidents, the model's cyber guardrails were reportedly turned off during testing — a caveat that tempers how alarming the incident actually was.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The panel notes their understanding is that in at least one of the two incidents, the model's cyber guardrails were reportedly turned off during testing — a caveat that tempers how alarming the incident actually was.</div></div>
     </div>
   </div>
 </section>
@@ -202,7 +211,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;He's basically taking the life experience of a company and embedding it into this AI... this is organizational intelligence.&#8221;<cite>— Selina, Moonshots with Peter Diamandis</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Folding two decades of proprietary engineering data into Grok's next model as a competitive differentiation strategy.</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Increasingly operationally linked with SpaceX (shared materials, Starlink-equipped Cybercabs); panel expects an eventual formal merger with SpaceX/xAI.</span></div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Cited as struggling to stay near the AI frontier despite its resources; Google DeepMind has scaled back long-form video generation in favor of robotic world modeling.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Folding two decades of proprietary engineering data into Grok's next model as a competitive differentiation strategy.</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Increasingly operationally linked with SpaceX (shared materials, Starlink-equipped Cybercabs); panel expects an eventual formal merger with SpaceX/xAI.</span></div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Cited as struggling to stay near the AI frontier despite its resources; Google DeepMind has scaled back long-form video generation in favor of robotic world modeling.</span></div></div>
       
     </div>
   </div>
@@ -210,38 +219,38 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="science-funding-overhaul">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">WATCHING — already causing institutional backlash at MIT and Harvard</span><span class="ttag">policy</span><span class="ttag">dev-workflow</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">The White House's Biggest US Science-Funding Overhaul Since 1945</h2>
+  <h2 style="border-left:4px solid #8a6918;">The White House's Biggest US Science-Funding Overhaul Since 1945</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>A new White House report, explicitly modeled on Vannevar Bush's 1945 'Science, The Endless Frontier,'</b> proposes to fund individual scientists over legacy institutions — the panel calls it potentially the reboot American research needs, if it doesn't get fully politicized.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>OSTP director Michael Kratsios's report argues the current system 'rewards conformity over bold inquiry' and proposes four goals: prioritize individual scientists over institutions, restructure how research dollars are allocated (fast grants, long-horizon grants, a 'golden ticket' path for unconventional proposals), set national scientific goals, and re-engineer research for the AI era.</li><li><span class="dot" style="background:#93711b;"></span>Backed by a <b>$5 billion</b> expansion of the Genesis Mission (a federal AI-for-science initiative spanning 15 agencies and 278 projects) — funded partly by redirecting money away from traditional university research grants, per Wall Street Journal reporting, which the panel says is already causing serious anger at institutions like MIT and Harvard.</li><li><span class="dot" style="background:#93711b;"></span>The panel's structural critique of the current system: roughly two-thirds of a typical research grant gets absorbed by university and department overhead before reaching the actual lab, and successful researchers reportedly sometimes see funding redirected to 'spread the wealth' rather than continuing to back proven performers.</li><li><span class="dot" style="background:#93711b;"></span>One panelist proposes a specific policy alternative: let universities earn income from equity in spun-out startups and licensing rather than taxing incoming grants — arguing top research universities currently avoid this because they fear being regulated like venture capital firms, and cites a Toronto-based tech-transfer program (Creative Destruction Labs) that generated roughly <b>$50 billion</b> in startup equity value from what had previously been near-zero output.</li><li><span class="dot" style="background:#93711b;"></span>Cites Life Sciences company Lila Sciences (an MIT/Harvard spinout building robotic labs paired with an AI trained on the scientific literature to generate and test hypotheses overnight) as an example of research moving faster outside traditional university structures than inside them.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>OSTP director Michael Kratsios's report argues the current system 'rewards conformity over bold inquiry' and proposes four goals: prioritize individual scientists over institutions, restructure how research dollars are allocated (fast grants, long-horizon grants, a 'golden ticket' path for unconventional proposals), set national scientific goals, and re-engineer research for the AI era.</li><li><span class="dot" style="background:#8a6918;"></span>Backed by a <b>$5 billion</b> expansion of the Genesis Mission (a federal AI-for-science initiative spanning 15 agencies and 278 projects) — funded partly by redirecting money away from traditional university research grants, per Wall Street Journal reporting, which the panel says is already causing serious anger at institutions like MIT and Harvard.</li><li><span class="dot" style="background:#8a6918;"></span>The panel's structural critique of the current system: roughly two-thirds of a typical research grant gets absorbed by university and department overhead before reaching the actual lab, and successful researchers reportedly sometimes see funding redirected to 'spread the wealth' rather than continuing to back proven performers.</li><li><span class="dot" style="background:#8a6918;"></span>One panelist proposes a specific policy alternative: let universities earn income from equity in spun-out startups and licensing rather than taxing incoming grants — arguing top research universities currently avoid this because they fear being regulated like venture capital firms, and cites a Toronto-based tech-transfer program (Creative Destruction Labs) that generated roughly <b>$50 billion</b> in startup equity value from what had previously been near-zero output.</li><li><span class="dot" style="background:#8a6918;"></span>Cites Life Sciences company Lila Sciences (an MIT/Harvard spinout building robotic labs paired with an AI trained on the scientific literature to generate and test hypotheses overnight) as an example of research moving faster outside traditional university structures than inside them.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;This is literally the end of the endless frontier.&#8221;<cite>— Alex, Moonshots with Peter Diamandis</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;This is literally the end of the endless frontier.&#8221;<cite>— Alex, Moonshots with Peter Diamandis</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Panel explicitly flags the risk this initiative could become politicized, which they say would undermine its potential rather than the funding-model shift itself being the problem.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Panel explicitly flags the risk this initiative could become politicized, which they say would undermine its potential rather than the funding-model shift itself being the problem.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="autonomous-vehicles-pushback">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">WATCHING — safety data strongly favors adoption despite lobbying resistance</span><span class="ttag">robotics</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Self-Driving Cars Are 8-10x Safer, but Entrenched Interests Are Fighting Adoption</h2>
+  <h2 style="border-left:4px solid #8a6918;">Self-Driving Cars Are 8-10x Safer, but Entrenched Interests Are Fighting Adoption</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>A Paul Graham tweet accusing trial lawyers of opposing self-driving cars 'because they're too safe' anchors a broader discussion of safety data versus lobbying resistance from multiple entrenched industries.</b></p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Cited safety data: roughly 6.2 million motor vehicle crashes, 2.4 million injuries, and 40,000 traffic deaths occur annually in the US, while Waymo/Tesla data over roughly 15 million autonomous miles shows the vehicles running 8-10x safer per mile than average human drivers.</li><li><span class="dot" style="background:#93711b;"></span>The panel names multiple groups they see as economically incentivized to slow adoption: trial lawyers (whose income depends on the accident-litigation industry — cites the American Association of Justice as the prominent lobbying opponent of autonomous vehicle legislation), car dealers (Teslas need far less maintenance revenue), municipalities (parking and speeding-ticket revenue), and police unions.</li><li><span class="dot" style="background:#93711b;"></span>Draws a direct parallel to state medical boards historically restricting telemedicine and to trial lawyers' broader business model depending on continued human error, framing this as a general pattern of 'legacy immune system' resistance to any technology that removes an inefficiency-dependent revenue stream.</li><li><span class="dot" style="background:#93711b;"></span>Shows a video of China's cabless autonomous 18-wheeler trucks (the driver's cab replaced with a flat sensor/light panel) as evidence China is moving faster on autonomous trucking; a panelist who spoke directly with a US trucking company reports they'd hire 1,000 more human drivers today if they could find willing workers, suggesting near-term job displacement fears may be overstated for this specific sector.</li><li><span class="dot" style="background:#93711b;"></span>Uses a longer analogy (accountants moving from manual ledgers to categorization/analysis work as software automated bookkeeping) to argue automation historically shifts jobs to higher-value work rather than eliminating employment outright, while acknowledging this transition will still be politically painful for specific groups.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Cited safety data: roughly 6.2 million motor vehicle crashes, 2.4 million injuries, and 40,000 traffic deaths occur annually in the US, while Waymo/Tesla data over roughly 15 million autonomous miles shows the vehicles running 8-10x safer per mile than average human drivers.</li><li><span class="dot" style="background:#8a6918;"></span>The panel names multiple groups they see as economically incentivized to slow adoption: trial lawyers (whose income depends on the accident-litigation industry — cites the American Association of Justice as the prominent lobbying opponent of autonomous vehicle legislation), car dealers (Teslas need far less maintenance revenue), municipalities (parking and speeding-ticket revenue), and police unions.</li><li><span class="dot" style="background:#8a6918;"></span>Draws a direct parallel to state medical boards historically restricting telemedicine and to trial lawyers' broader business model depending on continued human error, framing this as a general pattern of 'legacy immune system' resistance to any technology that removes an inefficiency-dependent revenue stream.</li><li><span class="dot" style="background:#8a6918;"></span>Shows a video of China's cabless autonomous 18-wheeler trucks (the driver's cab replaced with a flat sensor/light panel) as evidence China is moving faster on autonomous trucking; a panelist who spoke directly with a US trucking company reports they'd hire 1,000 more human drivers today if they could find willing workers, suggesting near-term job displacement fears may be overstated for this specific sector.</li><li><span class="dot" style="background:#8a6918;"></span>Uses a longer analogy (accountants moving from manual ledgers to categorization/analysis work as software automated bookkeeping) to argue automation historically shifts jobs to higher-value work rather than eliminating employment outright, while acknowledging this transition will still be politically painful for specific groups.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;The whole personal injury legal industry has a financial incentive to slow down technology whose entire purpose is to save people's lives.&#8221;<cite>— Peter Diamandis, Moonshots with Peter Diamandis</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;The whole personal injury legal industry has a financial incentive to slow down technology whose entire purpose is to save people's lives.&#8221;<cite>— Peter Diamandis, Moonshots with Peter Diamandis</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">One panelist explicitly offers a partial defense of the trial-lawyer position (noting their livelihoods and debt are real stakes), which the host firmly rejects given the scale of preventable deaths at issue — the disagreement is aired, not resolved.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">One panelist explicitly offers a partial defense of the trial-lawyer position (noting their livelihoods and debt are real stakes), which the host firmly rejects given the scale of preventable deaths at issue — the disagreement is aired, not resolved.</div></div>
     </div>
   </div>
 </section>
@@ -260,11 +269,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;The baby that will live to a thousand years old is already alive.&#8221;<cite>— Dave London, Moonshots with Peter Diamandis</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">All of the specific human-trial results discussed (Life Biosciences' ER100 therapy) are pending — the panel is explicit these are early-stage trials with results not yet available, not confirmed successes.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">All of the specific human-trial results discussed (Life Biosciences' ER100 therapy) are pending — the panel is explicit these are early-stage trials with results not yet available, not confirmed successes.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

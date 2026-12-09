@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="elon-thesis">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">BASE CASE 13,000 RACKS ORDERED — BULL CASE UP TO 68,800</span><span class="ttag">ai-infra</span><span class="ttag">space</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">The Drunken-Sailor Thesis: Elon Will Overspend Regardless of ROI</h2>
+  <h2 style="border-left:4px solid #8a6918;">The Drunken-Sailor Thesis: Elon Will Overspend Regardless of ROI</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Kevin's core bet isn't on SpaceX itself — it's that Elon will keep expanding AI hardware supply no matter what the earnings math says, and picks the vendors that get paid either way.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>SpaceX's own earnings call last week showed 85 cents of every capex dollar going straight into AI hardware — the anchor data point for the whole video.</li><li><span class="dot" style="background:#93711b;"></span>Base case: 13,000 GB300 server racks already ordered through Foxconn for Macro/Mini Hard, ~<b>$52.5B</b> of spend, order already placed.</li><li><span class="dot" style="background:#93711b;"></span>A SemiAnalysis piece circulating on X argues a bull case of 68,800 rack orders (5.3x the base case) = ~<b>$275</b>-320B of spend; Kevin flags an internal inconsistency in that piece — it prices Elon's GPU-hour revenue at $15-20/hr while pricing Anthropic's cost at only $3/hr in the same article, which he says can't both be true since the LLMs are the ones paying Elon.</li><li><span class="dot" style="background:#93711b;"></span>If a full 10-gigawatt buildout happens (next-gen Reuben racks, ~<b>$4M</b>/rack plus ~$0.5-1M NVLink plus Infiniband), total spend could stretch to $400-480B, which Kevin says could push Nvidia's 2028 revenue estimates up by as much as 50%.</li><li><span class="dot" style="background:#93711b;"></span>Google is contractually locked into its SpaceX-adjacent deal and, per Kevin, extremely unlikely to cancel even if Elon delivers late — cancelling would tank SpaceX and force Google to report the fallout in its own earnings.</li><li><span class="dot" style="background:#93711b;"></span>Memory stocks are deliberately excluded from this list — Kevin says that's a separate video, and these nine picks are outside of memory on purpose.</li><li><span class="dot" style="background:#93711b;"></span>Personal disclosure up front: Kevin's fund has 7-figure SpaceX exposure bought near a ~<b>$330B</b> valuation (~5x on paper), shares not yet delivered due to lockup; he'd only add more sub-$80/share, which is not a price prediction.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>SpaceX's own earnings call last week showed 85 cents of every capex dollar going straight into AI hardware — the anchor data point for the whole video.</li><li><span class="dot" style="background:#8a6918;"></span>Base case: 13,000 GB300 server racks already ordered through Foxconn for Macro/Mini Hard, ~<b>$52.5B</b> of spend, order already placed.</li><li><span class="dot" style="background:#8a6918;"></span>A SemiAnalysis piece circulating on X argues a bull case of 68,800 rack orders (5.3x the base case) = ~<b>$275</b>-320B of spend; Kevin flags an internal inconsistency in that piece — it prices Elon's GPU-hour revenue at $15-20/hr while pricing Anthropic's cost at only $3/hr in the same article, which he says can't both be true since the LLMs are the ones paying Elon.</li><li><span class="dot" style="background:#8a6918;"></span>If a full 10-gigawatt buildout happens (next-gen Reuben racks, ~<b>$4M</b>/rack plus ~$0.5-1M NVLink plus Infiniband), total spend could stretch to $400-480B, which Kevin says could push Nvidia's 2028 revenue estimates up by as much as 50%.</li><li><span class="dot" style="background:#8a6918;"></span>Google is contractually locked into its SpaceX-adjacent deal and, per Kevin, extremely unlikely to cancel even if Elon delivers late — cancelling would tank SpaceX and force Google to report the fallout in its own earnings.</li><li><span class="dot" style="background:#8a6918;"></span>Memory stocks are deliberately excluded from this list — Kevin says that's a separate video, and these nine picks are outside of memory on purpose.</li><li><span class="dot" style="background:#8a6918;"></span>Personal disclosure up front: Kevin's fund has 7-figure SpaceX exposure bought near a ~<b>$330B</b> valuation (~5x on paper), shares not yet delivered due to lockup; he'd only add more sub-$80/share, which is not a price prediction.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;None of that freaking crap matters. All that matters is that the richest guy in the world believes it.&#8221;<cite>— Kevin, on why Elon will overspend regardless of ROI</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX / Elon Musk<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>The demand driver for the whole thesis; not a stock pick in this video — Kevin explicitly separates 'is Elon overspending good or bad' from 'who benefits if he does.'</span></div><div class="namechip"><b>Foxconn<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Manufacturing partner receiving the 13,000-rack base-case order; also the entity Wells Fargo flagged as a potential direct-order risk that could bypass Dell (see Dell theme).</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The entire nine-stock thesis rests on Elon continuing to spend aggressively and on capital markets continuing to fund it via borrowing — Kevin's own framing is that this works 'as long as the stock performs okay, like it stabilizes somewhere,' which is a conditional, not a certainty.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;None of that freaking crap matters. All that matters is that the richest guy in the world believes it.&#8221;<cite>— Kevin, on why Elon will overspend regardless of ROI</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX / Elon Musk<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>The demand driver for the whole thesis; not a stock pick in this video — Kevin explicitly separates 'is Elon overspending good or bad' from 'who benefits if he does.'</span></div><div class="namechip"><b>Foxconn<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Manufacturing partner receiving the 13,000-rack base-case order; also the entity Wells Fargo flagged as a potential direct-order risk that could bypass Dell (see Dell theme).</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The entire nine-stock thesis rests on Elon continuing to spend aggressively and on capital markets continuing to fund it via borrowing — Kevin's own framing is that this works 'as long as the stock performs okay, like it stabilizes somewhere,' which is a conditional, not a certainty.</div></div>
     </div>
   </div>
 </section>
@@ -203,26 +212,26 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Marvell (MRVL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>$191B market cap; strategic Nvidia partnership on custom silicon and optical networking.</span></div><div class="namechip"><b>Lattice Semiconductor (LSCC)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>~$18B market cap, ~$130/share; recently acquired a firmware/platform-management company, which is pressuring margins short-term but expected to lift them later.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Lattice's small size means there's no dependable 4-year estimate — Kevin explicitly frames the $225-763 range as high-volatility and speculative, not a tight forecast band.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Lattice's small size means there's no dependable 4-year estimate — Kevin explicitly frames the $225-763 range as high-volatility and speculative, not a tight forecast band.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="cooling-power">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Mixed</span>
+    <span class="badge" style="background:#8a6918;">Mixed</span>
     <span class="theme-status">VERTIV = 'NVIDIA PROXY' · EATON = BALANCE-SHEET RED FLAG</span><span class="ttag">energy</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Cooling and Power Infrastructure: Vertiv vs. Eaton</h2>
+  <h2 style="border-left:4px solid #8a6918;">Cooling and Power Infrastructure: Vertiv vs. Eaton</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Both companies get paid regardless of whether SpaceX's own contracts renew, but Kevin's read on their balance sheets is opposite.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Vertiv <b>(VRT)</b> supplies liquid cooling and chillers — each GB300 rack draws 125kW, about 2.5x an average household's hourly usage, and gets paid on volume regardless of SpaceX contract outcomes. Kevin calls it an 'Nvidia proxy.'</li><li><span class="dot" style="background:#93711b;"></span>Vertiv fundamentals: operating margin ~18.8-<b>20%</b> and growing, gross margin ~37%, forward EPS estimate $6.68, forward growth ~23-28%/yr. Fair value range $270-390 (28.2% growth assumption); stock already trading near the low end (~$270), so upside is more restrained than the range implies.</li><li><span class="dot" style="background:#93711b;"></span>Vertiv catalysts: strategic pivot to converged prefabricated power+thermal+IT bundles raises per-site revenue capture and switching costs; incremental service margins run 30-<b>35%</b>; order backlog has stretched to 12-18 month delivery windows; also positioned for the 800V DC power architecture tied to the Vera Rubin generation, plus emerging micro-grid/behind-the-meter energy demand.</li><li><span class="dot" style="background:#93711b;"></span>Eaton <b>(ETN)</b> also benefits from data-center orders (+85% YoY) and the 800V DC transition, but Kevin flags a serious balance-sheet red flag: current debt (current portion of long-term debt, accounts payable, other current liabilities, accrued comp) has grown to $9.3B+, plus ~$12B of long-term debt, against only ~$700-800M of cash.</li><li><span class="dot" style="background:#93711b;"></span>Despite the weak liquidity, Eaton is still paying dividends and repurchasing shares at all-time highs — meaning it's financing shareholder returns by borrowing more rather than from free cash. Kevin also flags an elevated short-squeeze risk (four days to cover).</li><li><span class="dot" style="background:#93711b;"></span>Eaton valuation: EPS <b>$13.46, </b>price ~$448 → PE ~33; forward growth 15.7% → PEG ~2.1 at 17% net margins — 'not much room left' per Kevin, materially less attractive than Vertiv despite similar end-market exposure.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Vertiv <b>(VRT)</b> supplies liquid cooling and chillers — each GB300 rack draws 125kW, about 2.5x an average household's hourly usage, and gets paid on volume regardless of SpaceX contract outcomes. Kevin calls it an 'Nvidia proxy.'</li><li><span class="dot" style="background:#8a6918;"></span>Vertiv fundamentals: operating margin ~18.8-<b>20%</b> and growing, gross margin ~37%, forward EPS estimate $6.68, forward growth ~23-28%/yr. Fair value range $270-390 (28.2% growth assumption); stock already trading near the low end (~$270), so upside is more restrained than the range implies.</li><li><span class="dot" style="background:#8a6918;"></span>Vertiv catalysts: strategic pivot to converged prefabricated power+thermal+IT bundles raises per-site revenue capture and switching costs; incremental service margins run 30-<b>35%</b>; order backlog has stretched to 12-18 month delivery windows; also positioned for the 800V DC power architecture tied to the Vera Rubin generation, plus emerging micro-grid/behind-the-meter energy demand.</li><li><span class="dot" style="background:#8a6918;"></span>Eaton <b>(ETN)</b> also benefits from data-center orders (+85% YoY) and the 800V DC transition, but Kevin flags a serious balance-sheet red flag: current debt (current portion of long-term debt, accounts payable, other current liabilities, accrued comp) has grown to $9.3B+, plus ~$12B of long-term debt, against only ~$700-800M of cash.</li><li><span class="dot" style="background:#8a6918;"></span>Despite the weak liquidity, Eaton is still paying dividends and repurchasing shares at all-time highs — meaning it's financing shareholder returns by borrowing more rather than from free cash. Kevin also flags an elevated short-squeeze risk (four days to cover).</li><li><span class="dot" style="background:#8a6918;"></span>Eaton valuation: EPS <b>$13.46, </b>price ~$448 → PE ~33; forward growth 15.7% → PEG ~2.1 at 17% net margins — 'not much room left' per Kevin, materially less attractive than Vertiv despite similar end-market exposure.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;The balance sheet strength is absolute trash... the cash is exploded. Like there's no cash. It's gone.&#8221;<cite>— Kevin, on Eaton's balance sheet</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;The balance sheet strength is absolute trash... the cash is exploded. Like there's no cash. It's gone.&#8221;<cite>— Kevin, on Eaton's balance sheet</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Vertiv (VRT)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>~$100B market cap; smaller analyst coverage than the mega-caps, so estimates (and the valuation range) carry more uncertainty.</span></div><div class="namechip"><b>Eaton (ETN)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Data-center orders +85% YoY, but weak balance sheet — Kevin's least-favorite of the 'good demand story' names.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Eaton could still do well purely on order volume from SpaceX-adjacent demand — Kevin's caution is specifically about balance-sheet risk and valuation room, not about the underlying demand story.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Eaton could still do well purely on order volume from SpaceX-adjacent demand — Kevin's caution is specifically about balance-sheet risk and valuation room, not about the underlying demand story.</div></div>
     </div>
   </div>
 </section>
@@ -240,12 +249,13 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Schneider Electric (OTC ADR)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>French company; least-favored name in the video on both momentum and valuation grounds.</span></div><div class="namechip"><b>Dell Technologies<span class="stance" style="background:#93711b;">UNCERTAIN</span></b><span>Foxconn-direct order risk flagged by Wells Fargo; high volume, low margin business model.</span></div><div class="namechip"><b>Enphase Energy (ENPH)<span class="stance" style="background:#93711b;">WATCHING · Low · 2028</span></b><span>Highest free cash flow yield in the group (~7%); 2028 data-center optionality plus rate-cut sensitivity.</span></div><div class="namechip"><b>ARM Holdings<span class="stance" style="background:#93711b;">WATCHING · Low</span></b><span>CPU-core licensing model; OpenAI and Meta are buying its custom silicon, but valuation already reflects a lot of future growth.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Kevin's own valuation platform (app.meetkevin.com) is explicitly labeled beta — he discloses one confirmed model error live in the video (Dell's growth assumption), which is a reason to treat any single fair-value number from this source as directional, not precise.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Schneider Electric (OTC ADR)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>French company; least-favored name in the video on both momentum and valuation grounds.</span></div><div class="namechip"><b>Dell Technologies<span class="stance" style="background:#8a6918;">UNCERTAIN</span></b><span>Foxconn-direct order risk flagged by Wells Fargo; high volume, low margin business model.</span></div><div class="namechip"><b>Enphase Energy (ENPH)<span class="stance" style="background:#8a6918;">WATCHING · Low · 2028</span></b><span>Highest free cash flow yield in the group (~7%); 2028 data-center optionality plus rate-cut sensitivity.</span></div><div class="namechip"><b>ARM Holdings<span class="stance" style="background:#8a6918;">WATCHING · Low</span></b><span>CPU-core licensing model; OpenAI and Meta are buying its custom silicon, but valuation already reflects a lot of future growth.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Kevin's own valuation platform (app.meetkevin.com) is explicitly labeled beta — he discloses one confirmed model error live in the video (Dell's growth assumption), which is a reason to treat any single fair-value number from this source as directional, not precise.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

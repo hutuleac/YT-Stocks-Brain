@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="early-innings">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">High conviction</span>
@@ -165,26 +174,26 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;We're less than 15% through what the spending trend's going to be the next 3 to 4 years. It's 4 to 5 trillion dollars.&#8221;<cite>— Dan Ives</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · 2-3 years</span></b><span>Cheaper than 6-12 months ago; leader of physical AI wave; Jensen "the adult in the room".</span></div><div class="namechip"><b>AMD<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Lisa Su is "just starting" on the chip side; you have to own chips.</span></div><div class="namechip"><b>Microsoft (MSFT), Amazon (AMZN), Alphabet (GOOGL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Hyperscalers reinserting themselves on install base as AI adoption spreads.</span></div><div class="namechip"><b>Dell Technologies (DELL), Cisco (CSCO)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Infrastructure names where the AI trade is showing up.</span></div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Install base makes it a consumer AI toll collector; "finally actually having AI".</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Ives runs the Ives Ultra Fund (IVAI) and is a long-time public tech-bull voice; his framing is a bullish thesis, not a neutral forecast.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Ives runs the Ives Ultra Fund (IVAI) and is a long-time public tech-bull voice; his framing is a bullish thesis, not a neutral forecast.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="regulatory-capture">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">WHITE HOUSE ALL-HANDS · MIDTERM CYCLE</span><span class="ttag">policy</span><span class="ttag">geopolitics</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Slowdown talk is regulatory capture, and slowing means China wins</h2>
+  <h2 style="border-left:4px solid #8a6918;">Slowdown talk is regulatory capture, and slowing means China wins</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Both hosts distrust the labs' calls for regulation but disagree on who's leading and why.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Ives: leaders of the "F1 race" (Anthropic, OpenAI) want to stop others catching up, i.e. <i>throwing sand in the gears</i>; "you go to the top floor and then you pull the ladder up".</li><li><span class="dot" style="background:#93711b;"></span>Pomp's framework: money-losing, negative-cash-flow labs call for slowdown; profitable Meta and Google don't. Funding via non-dilutive capital decides which side you're on.</li><li><span class="dot" style="background:#93711b;"></span>Ives disagrees that the labs only trail: he says Anthropic and OpenAI have a clear lead in pure models and enterprise, but the gap is narrowing vs Meta and Google.</li><li><span class="dot" style="background:#93711b;"></span>Ives credits Meta's Zuckerberg with ignoring the slowdown (his image: Ferrari in the left lane vs a minivan at 55 mph) and says the essay-driven weekend sell-off was a bear peak.</li><li><span class="dot" style="background:#93711b;"></span>Midterm logic: dystopian talk gets data centers shut down locally, and "every data center that gets shut down, China wins"; Ives wants self-regulation, not Beltway grandstanding.</li><li><span class="dot" style="background:#93711b;"></span>Ives credits Jensen Huang and Palantir's Alex Karp as the two who understand it best (global/sovereign view), with Jensen "the calming force".</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Ives: leaders of the "F1 race" (Anthropic, OpenAI) want to stop others catching up, i.e. <i>throwing sand in the gears</i>; "you go to the top floor and then you pull the ladder up".</li><li><span class="dot" style="background:#8a6918;"></span>Pomp's framework: money-losing, negative-cash-flow labs call for slowdown; profitable Meta and Google don't. Funding via non-dilutive capital decides which side you're on.</li><li><span class="dot" style="background:#8a6918;"></span>Ives disagrees that the labs only trail: he says Anthropic and OpenAI have a clear lead in pure models and enterprise, but the gap is narrowing vs Meta and Google.</li><li><span class="dot" style="background:#8a6918;"></span>Ives credits Meta's Zuckerberg with ignoring the slowdown (his image: Ferrari in the left lane vs a minivan at 55 mph) and says the essay-driven weekend sell-off was a bear peak.</li><li><span class="dot" style="background:#8a6918;"></span>Midterm logic: dystopian talk gets data centers shut down locally, and "every data center that gets shut down, China wins"; Ives wants self-regulation, not Beltway grandstanding.</li><li><span class="dot" style="background:#8a6918;"></span>Ives credits Jensen Huang and Palantir's Alex Karp as the two who understand it best (global/sovereign view), with Jensen "the calming force".</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Every data center that gets shut down, China wins.&#8221;<cite>— Dan Ives</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Every data center that gets shut down, China wins.&#8221;<cite>— Dan Ives</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Zuckerberg did not call for a slowdown; Ives says ~20% added to Meta's stock after the essay; Muse seen as positive for AI overall.</span></div><div class="namechip"><b>Palantir (PLTR)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Karp understands sovereign AI; Ives says Palantir could be a "category changer" as free cash flow ramps.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Ives's "Anthropic and OpenAI are leading" view differs from Pomp's, who thinks the private labs are in more trouble than people realize.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Ives's "Anthropic and OpenAI are leading" view differs from Pomp's, who thinks the private labs are in more trouble than people realize.</div></div>
     </div>
   </div>
 </section>
@@ -202,8 +211,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;A good product does not equal a good company.&#8221;<cite>— Anthony Pompliano</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">UNCERTAIN · IPO before year-end / after midterms</span></b><span>Ives: IPO "shocked if it doesn't happen" this year, after the midterms; Pomp: revenue plateau and customers consuming fewer tokens.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">UNCERTAIN</span></b><span>Part of the private-lab duopoly framing; said it won't IPO this year per Pomp.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Pomp runs Silvia, a company that benefits from sovereign/applied AI, and personally invests in data businesses; his data points are his own company's numbers.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">UNCERTAIN · IPO before year-end / after midterms</span></b><span>Ives: IPO "shocked if it doesn't happen" this year, after the midterms; Pomp: revenue plateau and customers consuming fewer tokens.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">UNCERTAIN</span></b><span>Part of the private-lab duopoly framing; said it won't IPO this year per Pomp.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Pomp runs Silvia, a company that benefits from sovereign/applied AI, and personally invests in data businesses; his data points are his own company's numbers.</div></div>
     </div>
   </div>
 </section>
@@ -221,7 +230,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Salesforce (CRM), ServiceNow (NOW)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Cited as proof the SaaS-apocalypse narrative was wrong.</span></div><div class="namechip"><b>CrowdStrike (CRWD), Palo Alto Networks (PANW), Zscaler (ZS)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Cyber stocks that rebounded after the April "Anthropic is eating their lunch" fear.</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#93711b;">WATCHING · Low</span></b><span>Watch the EV-to-robotaxi/Optimus transition before it's priced in.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Salesforce (CRM), ServiceNow (NOW)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Cited as proof the SaaS-apocalypse narrative was wrong.</span></div><div class="namechip"><b>CrowdStrike (CRWD), Palo Alto Networks (PANW), Zscaler (ZS)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Cyber stocks that rebounded after the April "Anthropic is eating their lunch" fear.</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#8a6918;">WATCHING · Low</span></b><span>Watch the EV-to-robotaxi/Optimus transition before it's priced in.</span></div></div>
       
     </div>
   </div>
@@ -229,17 +238,17 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="macro-vs-ai">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">OIL ~$105-110 · 10-YR ~5.2-5.3%</span><span class="ttag">macro-rates</span><span class="ttag">energy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">A bearish macro backdrop the market is looking through</h2>
+  <h2 style="border-left:4px solid #8a6918;">A bearish macro backdrop the market is looking through</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Pomp lists every headwind; Ives says the market is pricing a fourth industrial revolution anyway.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Pomp's bear case on paper: rates up, oil about $105-110, 10-year <b>5.2-5.3%</b>, home prices "falling", Iran still going, a K-shaped economy.</li><li><span class="dot" style="background:#93711b;"></span>Pomp's test: told that 6 months ago, you'd have guessed the S&amp;P and Nasdaq <b>15%</b> lower.</li><li><span class="dot" style="background:#93711b;"></span>Ives: the 10-year is high <i>because of</i> growth, more debt raises, the data-center build-out and capex.</li><li><span class="dot" style="background:#93711b;"></span>He argues bears "called 10 of the last 2 downturns" and scare retail; catastrophist narratives create the opportunities.</li><li><span class="dot" style="background:#93711b;"></span>Tech will "plow through and be the leader of this market" despite 10-year oil and geopolitics.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Pomp's bear case on paper: rates up, oil about $105-110, 10-year <b>5.2-5.3%</b>, home prices "falling", Iran still going, a K-shaped economy.</li><li><span class="dot" style="background:#8a6918;"></span>Pomp's test: told that 6 months ago, you'd have guessed the S&amp;P and Nasdaq <b>15%</b> lower.</li><li><span class="dot" style="background:#8a6918;"></span>Ives: the 10-year is high <i>because of</i> growth, more debt raises, the data-center build-out and capex.</li><li><span class="dot" style="background:#8a6918;"></span>He argues bears "called 10 of the last 2 downturns" and scare retail; catastrophist narratives create the opportunities.</li><li><span class="dot" style="background:#8a6918;"></span>Tech will "plow through and be the leader of this market" despite 10-year oil and geopolitics.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Bears have called 10 of the last two downturns.&#8221;<cite>— Dan Ives</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Bears have called 10 of the last two downturns.&#8221;<cite>— Dan Ives</cite></div>
       
       
     </div>
@@ -260,11 +269,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Ives: SpaceX, OpenAI and Anthropic going public is good for the market.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Ives is the fund's principal and the product is promoted in the same conversation as his bullish private-AI thesis; the host also has private AI investments (e.g. a data company).</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Ives is the fund's principal and the product is promoted in the same conversation as his bullish private-AI thesis; the host also has private AI investments (e.g. a data company).</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

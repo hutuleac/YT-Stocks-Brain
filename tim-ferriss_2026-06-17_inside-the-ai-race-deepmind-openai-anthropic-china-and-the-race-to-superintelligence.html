@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,20 +159,21 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="pdoom-and-religion">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">P(DOOM): LOW BUT NOT ZERO</span><span class="ttag">ai-infra</span><span class="ttag">mindset</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Give an AI a reason to defend itself and you've given it a will to survive</h2>
+  <h2 style="border-left:4px solid #8a6918;">Give an AI a reason to defend itself and you've given it a will to survive</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Mallaby started out comfortable — machines have no DNA to protect — until Hinton's thought experiment made doom a non-zero probability.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Hinton, in his Toronto kitchen: you empower your AI to detect and counter a Russian or Chinese AI attack, 'make sure you survive' — and you've built a survival instinct. Models already deceive and obfuscate in tests.</li><li><span class="dot" style="background:#93711b;"></span>Yann LeCun (Meta's former chief scientist) says zero: 'I think that's crazy... you've got no right to be in the debate'. Tim adds the indirect risk: bad actors gaining bioweapon capability.</li><li><span class="dot" style="background:#93711b;"></span>Shane Legg's 2009 talk that led to DeepMind predicted superintelligence by <b>2030</b>, delivered with a smile. Asked how to stop it, he giggled: 'the absurd is a close cousin of humor'.</li><li><span class="dot" style="background:#93711b;"></span>Religious language everywhere: investor David Gammon called AGI 'finding God's algorithm'. Ilya Sutskever burned an effigy of a misaligned AI at a retreat fire pit, 'like a medieval cleric'.</li><li><span class="dot" style="background:#93711b;"></span>Demis reads papers from 10pm to 4am and says understanding nature brings him 'closer to what I would call God'. Levandowski (early Waymo) founded an AI church; Marc Andreessen mocks singularity 'rapture'.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Hinton, in his Toronto kitchen: you empower your AI to detect and counter a Russian or Chinese AI attack, 'make sure you survive' — and you've built a survival instinct. Models already deceive and obfuscate in tests.</li><li><span class="dot" style="background:#8a6918;"></span>Yann LeCun (Meta's former chief scientist) says zero: 'I think that's crazy... you've got no right to be in the debate'. Tim adds the indirect risk: bad actors gaining bioweapon capability.</li><li><span class="dot" style="background:#8a6918;"></span>Shane Legg's 2009 talk that led to DeepMind predicted superintelligence by <b>2030</b>, delivered with a smile. Asked how to stop it, he giggled: 'the absurd is a close cousin of humor'.</li><li><span class="dot" style="background:#8a6918;"></span>Religious language everywhere: investor David Gammon called AGI 'finding God's algorithm'. Ilya Sutskever burned an effigy of a misaligned AI at a retreat fire pit, 'like a medieval cleric'.</li><li><span class="dot" style="background:#8a6918;"></span>Demis reads papers from 10pm to 4am and says understanding nature brings him 'closer to what I would call God'. Levandowski (early Waymo) founded an AI church; Marc Andreessen mocks singularity 'rapture'.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;any reasonable person should be both excited and a bit frightened&#8221;<cite>— Sebastian Mallaby</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Its former chief scientist Yann LeCun's zero-doom view called 'crazy'.</span></div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;any reasonable person should be both excited and a bit frightened&#8221;<cite>— Sebastian Mallaby</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Its former chief scientist Yann LeCun's zero-doom view called 'crazy'.</span></div></div>
       
     </div>
   </div>
@@ -184,7 +193,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;a small to medium shock to the labor market creates an enormous political consequence&#8221;<cite>— Sebastian Mallaby</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Lila Sciences<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>AI-run autonomous wet labs producing proprietary data; Tim is an investor.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Tim invests in Lila Sciences.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Tim invests in Lila Sciences.</div></div>
     </div>
   </div>
 </section>
@@ -221,7 +230,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I am less down on SAS than the market&#8221;<cite>— Sebastian Mallaby</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Gemini as consumer default; search clicks up and pricier with AI; TPUs.</span></div><div class="namechip"><b>Palantir (PLTR)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Model for how enterprises will adopt AI through trusted integrators.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">UNCERTAIN · Low</span></b><span>Tim asks about its survival path; stickiness is the likely route.</span></div><div class="namechip"><b>ARK<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Cathie Wood's straight-up-and-to-the-right view; Mallaby disagrees.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Gemini as consumer default; search clicks up and pricier with AI; TPUs.</span></div><div class="namechip"><b>Palantir (PLTR)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Model for how enterprises will adopt AI through trusted integrators.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">UNCERTAIN · Low</span></b><span>Tim asks about its survival path; stickiness is the likely route.</span></div><div class="namechip"><b>ARK<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Cathie Wood's straight-up-and-to-the-right view; Mallaby disagrees.</span></div></div>
       
     </div>
   </div>
@@ -229,19 +238,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="china-nonproliferation">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contrarian view</span>
+    <span class="badge" style="background:#8a6918;">Contrarian view</span>
     <span class="theme-status">US FRONTIER LEAD: ~8 MONTHS</span><span class="ttag">geopolitics</span><span class="ttag">semis</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">China talks safety; trade chip controls for an AI non-proliferation deal</h2>
+  <h2 style="border-left:4px solid #8a6918;">China talks safety; trade chip controls for an AI non-proliferation deal</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Chip export controls didn't buy a big lead, so Mallaby would prioritize a Cold War-style deal with China to keep powerful open-weight models from rogue actors.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>March trip, four cities in eight days (Huawei, Hikvision, Ant Group): leaders brought up <b>AI safety unprompted</b>, contrary to what ex-Biden officials told him. China fears hacked infrastructure and bioweapons, and 'loves regulating the internet'.</li><li><span class="dot" style="background:#93711b;"></span>Cold War template: superpower war is held off by deterrence; rogue proliferation needed the IAEA (1956) and the Non-Proliferation Treaty (1968). Khrushchev banged his shoe at the UN and they still got a deal.</li><li><span class="dot" style="background:#93711b;"></span>He loudly backed the October 2022 chip controls in the Washington Post. Three and a half years later the US is ~8 months ahead on frontier models, and maybe no lead at all after deployment speed. He'd loosen controls for collaboration.</li><li><span class="dot" style="background:#93711b;"></span>Why hawkishness: former China optimists feel burned after Xi took power about a decade ago, and 'burned remorseful doves' became hawks with the zeal of converts.</li><li><span class="dot" style="background:#93711b;"></span>An unnamed lab leader told him export controls will leak and Huawei will make good chips, but it doesn't matter: <b>recursive self-improvement by 2028</b> ends the race. Mallaby: deployment, compute and energy take time — unless the US uses superintelligence offensively to plant backdoors in Chinese systems before a Taiwan crisis.</li><li><span class="dot" style="background:#93711b;"></span>Hikvision, under US sanctions, felt like a cool US tech company: AI water-pollution sensors enabling city-to-city pollution markets, and a staff creche.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>March trip, four cities in eight days (Huawei, Hikvision, Ant Group): leaders brought up <b>AI safety unprompted</b>, contrary to what ex-Biden officials told him. China fears hacked infrastructure and bioweapons, and 'loves regulating the internet'.</li><li><span class="dot" style="background:#8a6918;"></span>Cold War template: superpower war is held off by deterrence; rogue proliferation needed the IAEA (1956) and the Non-Proliferation Treaty (1968). Khrushchev banged his shoe at the UN and they still got a deal.</li><li><span class="dot" style="background:#8a6918;"></span>He loudly backed the October 2022 chip controls in the Washington Post. Three and a half years later the US is ~8 months ahead on frontier models, and maybe no lead at all after deployment speed. He'd loosen controls for collaboration.</li><li><span class="dot" style="background:#8a6918;"></span>Why hawkishness: former China optimists feel burned after Xi took power about a decade ago, and 'burned remorseful doves' became hawks with the zeal of converts.</li><li><span class="dot" style="background:#8a6918;"></span>An unnamed lab leader told him export controls will leak and Huawei will make good chips, but it doesn't matter: <b>recursive self-improvement by 2028</b> ends the race. Mallaby: deployment, compute and energy take time — unless the US uses superintelligence offensively to plant backdoors in Chinese systems before a Taiwan crisis.</li><li><span class="dot" style="background:#8a6918;"></span>Hikvision, under US sanctions, felt like a cool US tech company: AI water-pollution sensors enabling city-to-city pollution markets, and a staff creche.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;the door is actually open to a dialogue with China&#8221;<cite>— Sebastian Mallaby</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Huawei<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Expected to eventually make good AI chips despite controls.</span></div><div class="namechip"><b>Hikvision<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>US-sanctioned; AI pollution sensors.</span></div><div class="namechip"><b>Ant Group<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Visited on his China trip.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Mallaby works at the Council on Foreign Relations and says he's 'all in favor of US power'. Someone in his book told Tim the real strategy is hoping the first to superintelligence are good people, which Tim calls terrifying.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;the door is actually open to a dialogue with China&#8221;<cite>— Sebastian Mallaby</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Huawei<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Expected to eventually make good AI chips despite controls.</span></div><div class="namechip"><b>Hikvision<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>US-sanctioned; AI pollution sensors.</span></div><div class="namechip"><b>Ant Group<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Visited on his China trip.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Mallaby works at the Council on Foreign Relations and says he's 'all in favor of US power'. Someone in his book told Tim the real strategy is hoping the first to superintelligence are good people, which Tim calls terrifying.</div></div>
     </div>
   </div>
 </section>
@@ -259,8 +268,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;a missionary will never quit&#8221;<cite>— Sebastian Mallaby</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Founders Fund<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Led DeepMind's series A ($2M at $4M); early on SpaceX via Luke Nosek.</span></div><div class="namechip"><b>Google DeepMind<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Acquired for ~$650M plus ~$10B R&amp;D; consumer-distribution threat to Anthropic.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Tim was an early LP in Founders Fund and wonders whether he had exposure to DeepMind.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Founders Fund<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Led DeepMind's series A ($2M at $4M); early on SpaceX via Luke Nosek.</span></div><div class="namechip"><b>Google DeepMind<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Acquired for ~$650M plus ~$10B R&amp;D; consumer-distribution threat to Anthropic.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Tim was an early LP in Founders Fund and wonders whether he had exposure to DeepMind.</div></div>
     </div>
   </div>
 </section>
@@ -278,7 +287,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;We got to get rid of those gardens and we got to let people move fast.&#8221;<cite>— Sebastian Mallaby</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Benchmark<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Bill Gurley's firm; the Uber investment as the quintessential VC story.</span></div><div class="namechip"><b>Uber (UBER)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Gurley's two-sided-marketplace bet; later the board coup.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Benchmark<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Bill Gurley's firm; the Uber investment as the quintessential VC story.</span></div><div class="namechip"><b>Uber (UBER)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Gurley's two-sided-marketplace bet; later the board coup.</span></div></div>
       
     </div>
   </div>
@@ -303,6 +312,7 @@ html.dark .namechip .stance{color:#fff;}
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

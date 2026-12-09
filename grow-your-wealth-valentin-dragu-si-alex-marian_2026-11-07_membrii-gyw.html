@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="selloff">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">Buy the dip</span>
@@ -164,25 +173,25 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;A fost o vanzare masiva. Au fost curatati foarte multi investitori.&#8221;<cite>— Valentin Dragu</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>JPMorgan (JPM)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Named as a systemic red line; Democrats reportedly want an investigation.</span></div><div class="namechip"><b>Citadel<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Market maker that must not show stress.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The fund liquidations are the hosts' own read of price action; they say 13F filings will confirm or deny. The channel is sponsored by XTB.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>JPMorgan (JPM)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Named as a systemic red line; Democrats reportedly want an investigation.</span></div><div class="namechip"><b>Citadel<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Market maker that must not show stress.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The fund liquidations are the hosts' own read of price action; they say 13F filings will confirm or deny. The channel is sponsored by XTB.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="midterms">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">US MIDTERMS · NOVEMBER 2026</span><span class="ttag">geopolitics</span><span class="ttag">policy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Trump lost the midterms for the Republicans, and the Iran war did it</h2>
+  <h2 style="border-left:4px solid #8a6918;">Trump lost the midterms for the Republicans, and the Iran war did it</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Fuel and food price spikes from the Iran war turned voters against Trump; divided government should calm markets.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Republicans lost everything in Texas (governor, both Senate seats, House); fuel is a big share of a Texan's budget.</li><li><span class="dot" style="background:#93711b;"></span>Alex Marian suggests Democrats could hold power for <b>eight years</b>.</li><li><span class="dot" style="background:#93711b;"></span>Split power forces negotiation via the presidential veto; one-colour control is "the worst" for markets.</li><li><span class="dot" style="background:#93711b;"></span>Trump's "ping-pong" statements on Iran helped insiders with early access but hurt most investors; they should now carry less weight.</li><li><span class="dot" style="background:#93711b;"></span>Dragu expects Nancy Pelosi to trade more aggressively with Democrats in power, and says to follow her moves.</li><li><span class="dot" style="background:#93711b;"></span>Iran conflict may restart before the new Congress sits in January; Israel-Palestine "will never" calm, per Dragu.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Republicans lost everything in Texas (governor, both Senate seats, House); fuel is a big share of a Texan's budget.</li><li><span class="dot" style="background:#8a6918;"></span>Alex Marian suggests Democrats could hold power for <b>eight years</b>.</li><li><span class="dot" style="background:#8a6918;"></span>Split power forces negotiation via the presidential veto; one-colour control is "the worst" for markets.</li><li><span class="dot" style="background:#8a6918;"></span>Trump's "ping-pong" statements on Iran helped insiders with early access but hurt most investors; they should now carry less weight.</li><li><span class="dot" style="background:#8a6918;"></span>Dragu expects Nancy Pelosi to trade more aggressively with Democrats in power, and says to follow her moves.</li><li><span class="dot" style="background:#8a6918;"></span>Iran conflict may restart before the new Congress sits in January; Israel-Palestine "will never" calm, per Dragu.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Din punctul meu de vedere, Trump a pierdut alegerile pentru republicani.&#8221;<cite>— Valentin Dragu</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Din punctul meu de vedere, Trump a pierdut alegerile pentru republicani.&#8221;<cite>— Valentin Dragu</cite></div>
       
       
     </div>
@@ -191,19 +200,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="earnings">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Mixed</span>
+    <span class="badge" style="background:#8a6918;">Mixed</span>
     <span class="theme-status">EARNINGS WEEK</span><span class="ttag">semis</span><span class="ttag">consumer</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Earnings triage: Supermicro and ARM yes, Shopify, Qualcomm and Intel no</h2>
+  <h2 style="border-left:4px solid #8a6918;">Earnings triage: Supermicro and ARM yes, Shopify, Qualcomm and Intel no</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Price paid matters more than business quality; Dragu separates fundamentals-driven names from hype-driven ones.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Apple: weak-ish report, higher memory costs could lift iPhone prices; buyback and no aggressive AI capex protect it. Hosts admit a poor track record calling its correction.</li><li><span class="dot" style="background:#93711b;"></span>Shopify: decent report, slight revenue miss, after a run to about <b>$172</b>-180; overvalued and high-beta, only for aggressive investors after more correction.</li><li><span class="dot" style="background:#93711b;"></span>Supermicro beat strongly; Dragu shifts view to positive and expects a rebound, though not adding it to portfolio or analysis.</li><li><span class="dot" style="background:#93711b;"></span>Intel fell about <b>30%</b> on earnings to about $55.6; rally was hope on US-government protection. Sees $70-80, not $120; foundry contracts (SpaceX, likely Tesla) are the later catalyst.</li><li><span class="dot" style="background:#93711b;"></span>Intel's CEO buying shares is called a strong signal; the bounce is still "pur tehnic".</li><li><span class="dot" style="background:#93711b;"></span>ARM: about <b>90%</b> owned by SoftBank, only ~10% floats, so moves are extreme; Masayoshi Son pledged shares to fund OpenAI but says he won't repeat his Nvidia mistake.</li><li><span class="dot" style="background:#93711b;"></span>Lesson recalled: after a <b>30%</b> one-day drop they exited Trade Desk for good; Tesla shows years of chop when price front-runs promises.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Apple: weak-ish report, higher memory costs could lift iPhone prices; buyback and no aggressive AI capex protect it. Hosts admit a poor track record calling its correction.</li><li><span class="dot" style="background:#8a6918;"></span>Shopify: decent report, slight revenue miss, after a run to about <b>$172</b>-180; overvalued and high-beta, only for aggressive investors after more correction.</li><li><span class="dot" style="background:#8a6918;"></span>Supermicro beat strongly; Dragu shifts view to positive and expects a rebound, though not adding it to portfolio or analysis.</li><li><span class="dot" style="background:#8a6918;"></span>Intel fell about <b>30%</b> on earnings to about $55.6; rally was hope on US-government protection. Sees $70-80, not $120; foundry contracts (SpaceX, likely Tesla) are the later catalyst.</li><li><span class="dot" style="background:#8a6918;"></span>Intel's CEO buying shares is called a strong signal; the bounce is still "pur tehnic".</li><li><span class="dot" style="background:#8a6918;"></span>ARM: about <b>90%</b> owned by SoftBank, only ~10% floats, so moves are extreme; Masayoshi Son pledged shares to fund OpenAI but says he won't repeat his Nvidia mistake.</li><li><span class="dot" style="background:#8a6918;"></span>Lesson recalled: after a <b>30%</b> one-day drop they exited Trade Desk for good; Tesla shows years of chop when price front-runs promises.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Contează foarte mult la ce pret o cumparam.&#8221;<cite>— Valentin Dragu</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Supermicro (SMCI)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · near term</span></b><span>Strong beat; view upgraded, rebound expected.</span></div><div class="namechip"><b>ARM (ARM)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Thin float, buyable after correction.</span></div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#93711b;">UNCERTAIN · Low</span></b><span>Buyback keeps it resilient; memory costs transitory.</span></div><div class="namechip"><b>Shopify (SHOP)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Overvalued, high beta.</span></div><div class="namechip"><b>Qualcomm (QCOM)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Avoid despite SpaceX contracts.</span></div><div class="namechip"><b>Intel (INTC)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium · 2-4 quarters</span></b><span>Hype-driven; technical bounce only.</span></div><div class="namechip"><b>SoftBank<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Pledged ARM shares to invest in OpenAI.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Dragu also opened an undisclosed new position in a stock that reported well and fell Thursday, in a portfolio he aims to grow through end-2028.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Contează foarte mult la ce pret o cumparam.&#8221;<cite>— Valentin Dragu</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Supermicro (SMCI)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · near term</span></b><span>Strong beat; view upgraded, rebound expected.</span></div><div class="namechip"><b>ARM (ARM)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Thin float, buyable after correction.</span></div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#8a6918;">UNCERTAIN · Low</span></b><span>Buyback keeps it resilient; memory costs transitory.</span></div><div class="namechip"><b>Shopify (SHOP)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Overvalued, high beta.</span></div><div class="namechip"><b>Qualcomm (QCOM)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Avoid despite SpaceX contracts.</span></div><div class="namechip"><b>Intel (INTC)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium · 2-4 quarters</span></b><span>Hype-driven; technical bounce only.</span></div><div class="namechip"><b>SoftBank<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Pledged ARM shares to invest in OpenAI.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Dragu also opened an undisclosed new position in a stock that reported well and fell Thursday, in a portfolio he aims to grow through end-2028.</div></div>
     </div>
   </div>
 </section>
@@ -221,8 +230,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic (ANT)<span class="stance" style="background:#93711b;">WATCHING · Medium</span></b><span>IPO seen as AI bellwether; not buying at listing.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">XTB, the channel's sponsor, offers the pre-IPO Anthropic CFD the hosts discuss.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic (ANT)<span class="stance" style="background:#8a6918;">WATCHING · Medium</span></b><span>IPO seen as AI bellwether; not buying at listing.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">XTB, the channel's sponsor, offers the pre-IPO Anthropic CFD the hosts discuss.</div></div>
     </div>
   </div>
 </section>
@@ -241,30 +250,31 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;O resetare vine cu un cres, vine cu o durere foarte mare.&#8221;<cite>— Valentin Dragu</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Dragu says Paraguay doesn't confirm the thesis, only raises a question mark; the start year of his window is garbled in the captions.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Dragu says Paraguay doesn't confirm the thesis, only raises a question mark; the start year of his window is garbled in the captions.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="romania">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Watch</span>
+    <span class="badge" style="background:#8a6918;">Watch</span>
     <span class="theme-status">BVB · LEU</span><span class="ttag">romania</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Bucharest stocks ride pension-fund flows, decoupled from a struggling economy</h2>
+  <h2 style="border-left:4px solid #8a6918;">Bucharest stocks ride pension-fund flows, decoupled from a struggling economy</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Pillar 2 funds must deploy contributions into a thin market, lifting prices regardless of fundamentals.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>A fund with RON 2 million to put into Petrom <b>(SNP)</b> has to pay up until it finds sellers; retail holders are few.</li><li><span class="dot" style="background:#93711b;"></span>Funds now tilt more to government bonds, likely by arrangement with the finance ministry.</li><li><span class="dot" style="background:#93711b;"></span>Tail risk: the state could nationalise Pillar 2 funds out of need for cash, a disaster for the BVB.</li><li><span class="dot" style="background:#93711b;"></span>Dollar strength vs the leu comes through EUR/USD (DXY up on the war); Dragu credits the BNR for holding the euro rate.</li><li><span class="dot" style="background:#93711b;"></span>Recovery path: a Democratic US mending ties with Europe, German stimulus, Ukraine reconstruction; first signs maybe within two years.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>A fund with RON 2 million to put into Petrom <b>(SNP)</b> has to pay up until it finds sellers; retail holders are few.</li><li><span class="dot" style="background:#8a6918;"></span>Funds now tilt more to government bonds, likely by arrangement with the finance ministry.</li><li><span class="dot" style="background:#8a6918;"></span>Tail risk: the state could nationalise Pillar 2 funds out of need for cash, a disaster for the BVB.</li><li><span class="dot" style="background:#8a6918;"></span>Dollar strength vs the leu comes through EUR/USD (DXY up on the war); Dragu credits the BNR for holding the euro rate.</li><li><span class="dot" style="background:#8a6918;"></span>Recovery path: a Democratic US mending ties with Europe, German stimulus, Ukraine reconstruction; first signs maybe within two years.</li></ul>
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OMV Petrom (SNP)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Example of scarce float bid up by pension funds.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OMV Petrom (SNP)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Example of scarce float bid up by pension funds.</span></div></div>
       
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

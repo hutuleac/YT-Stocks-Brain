@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="colossus-2">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">Confirmed build, revised layout</span>
@@ -164,46 +173,46 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;No matter how much of it his companies acquire, he seems to always be running out of land.&#8221;<cite>— Jordan Giesige</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>xAI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Colossus 1 + 2 deploying faster than any competitor, three buildings and counting.</span></div><div class="namechip"><b>SpaceX<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Merged entity funding and building the compute; strong cash reserve to draw down during the ramp.</span></div><div class="namechip"><b>Tesla<span class="stance" style="background:#93711b;">CASUAL MENTION · Medium</span></b><span>$329M of Megapacks bought this year for the Colossus site.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Giesige's own video on this is three weeks old and he says it has already significantly changed — the site is moving faster than the analysis of it.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>xAI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Colossus 1 + 2 deploying faster than any competitor, three buildings and counting.</span></div><div class="namechip"><b>SpaceX<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Merged entity funding and building the compute; strong cash reserve to draw down during the ramp.</span></div><div class="namechip"><b>Tesla<span class="stance" style="background:#8a6918;">CASUAL MENTION · Medium</span></b><span>$329M of Megapacks bought this year for the Colossus site.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Giesige's own video on this is three weeks old and he says it has already significantly changed — the site is moving faster than the analysis of it.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="payback-math">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Working model, aggressive assumptions</span>
+    <span class="badge" style="background:#8a6918;">Working model, aggressive assumptions</span>
     <span class="theme-status">~1-YEAR PAYBACK ON BUILT COMPUTE</span><span class="ttag">ai-infra</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Build a gigawatt for $50B, rent it out for $50B a year</h2>
+  <h2 style="border-left:4px solid #8a6918;">Build a gigawatt for $50B, rent it out for $50B a year</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">The whole thesis rests on one number Giesige calls shocking: whatever compute you build, you can pay it off in about a year.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Gavin Baker's estimate is ~<b>$120B</b> for 2 GW ($60B/GW); Giesige deliberately models $50B/GW to match the bulls and assume Elon deploys more efficiently than anyone.</li><li><span class="dot" style="background:#93711b;"></span>Revenue side: ~<b>$50B</b> per GW per year. Separately, ~440,000 GPUs implies ~$72B/year potentially.</li><li><span class="dot" style="background:#93711b;"></span>xAI overbuilt on purpose — it runs its own needs off the cluster and leases the surplus, which nobody else has the spare capacity to do.</li><li><span class="dot" style="background:#93711b;"></span>Even Google rents from them. Giesige's framing: fierce competition on products, cooperation on capacity, because nobody is getting enough.</li><li><span class="dot" style="background:#93711b;"></span>Brian's buyer logic: if it costs <b>$1 </b>and earns you $2, you'll pay $1.50 — falling behind can be fatal, so overpaying today beats building cheaper next year.</li><li><span class="dot" style="background:#93711b;"></span>He frames renting as drop-shipping: at <b>$1.50 </b>with none of the work, you still clear 50 cents — and you might not exist by the time your own build comes online.</li><li><span class="dot" style="background:#93711b;"></span>Not self-funding: a 3–6 month lag between spend and booked revenue at 2 GW/quarter (8 GW/year) is a <b>$100</b>–200B financing gap, likely filled by Nvidia or similar.</li><li><span class="dot" style="background:#93711b;"></span>SpaceX and analysts close to it expect cash-flow negative through 2030–2035; Giesige had only assumed a year or two.</li><li><span class="dot" style="background:#93711b;"></span>Mitigation if capital tightens: slow the pace — which Giesige expects only if customers aren't lined up. Brian's analogy: he can't fund 2 million cars up front either, but Q1 sales fund Q2.</li><li><span class="dot" style="background:#93711b;"></span>Revenue upside isn't only rented compute — Starlink and other SpaceX products are scaling alongside it.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Gavin Baker's estimate is ~<b>$120B</b> for 2 GW ($60B/GW); Giesige deliberately models $50B/GW to match the bulls and assume Elon deploys more efficiently than anyone.</li><li><span class="dot" style="background:#8a6918;"></span>Revenue side: ~<b>$50B</b> per GW per year. Separately, ~440,000 GPUs implies ~$72B/year potentially.</li><li><span class="dot" style="background:#8a6918;"></span>xAI overbuilt on purpose — it runs its own needs off the cluster and leases the surplus, which nobody else has the spare capacity to do.</li><li><span class="dot" style="background:#8a6918;"></span>Even Google rents from them. Giesige's framing: fierce competition on products, cooperation on capacity, because nobody is getting enough.</li><li><span class="dot" style="background:#8a6918;"></span>Brian's buyer logic: if it costs <b>$1 </b>and earns you $2, you'll pay $1.50 — falling behind can be fatal, so overpaying today beats building cheaper next year.</li><li><span class="dot" style="background:#8a6918;"></span>He frames renting as drop-shipping: at <b>$1.50 </b>with none of the work, you still clear 50 cents — and you might not exist by the time your own build comes online.</li><li><span class="dot" style="background:#8a6918;"></span>Not self-funding: a 3–6 month lag between spend and booked revenue at 2 GW/quarter (8 GW/year) is a <b>$100</b>–200B financing gap, likely filled by Nvidia or similar.</li><li><span class="dot" style="background:#8a6918;"></span>SpaceX and analysts close to it expect cash-flow negative through 2030–2035; Giesige had only assumed a year or two.</li><li><span class="dot" style="background:#8a6918;"></span>Mitigation if capital tightens: slow the pace — which Giesige expects only if customers aren't lined up. Brian's analogy: he can't fund 2 million cars up front either, but Q1 sales fund Q2.</li><li><span class="dot" style="background:#8a6918;"></span>Revenue upside isn't only rented compute — Starlink and other SpaceX products are scaling alongside it.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;If something costs a dollar and you make $2 off of it, are you still going to pay a $1.50 for it? Probably.&#8221;<cite>— Jordan Giesige</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Didn't believe a coherent 100,000+ GPU cluster was possible; now the likely capital source above self-funding, and wants chips deployed and used.</span></div><div class="namechip"><b>Google<span class="stance" style="background:#93711b;">CASUAL MENTION · Medium</span></b><span>Named as one of the large companies renting Colossus compute rather than building it themselves.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Upside case is Vera Rubin GPUs renting for materially more; downside is unexpected deployment costs. Giesige says he tried to sit mid-range rather than go double like some do.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;If something costs a dollar and you make $2 off of it, are you still going to pay a $1.50 for it? Probably.&#8221;<cite>— Jordan Giesige</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Didn't believe a coherent 100,000+ GPU cluster was possible; now the likely capital source above self-funding, and wants chips deployed and used.</span></div><div class="namechip"><b>Google<span class="stance" style="background:#8a6918;">CASUAL MENTION · Medium</span></b><span>Named as one of the large companies renting Colossus compute rather than building it themselves.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Upside case is Vera Rubin GPUs renting for materially more; downside is unexpected deployment costs. Giesige says he tried to sit mid-range rather than go double like some do.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="memphis-power">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Guided range, contested scale</span>
+    <span class="badge" style="background:#8a6918;">Guided range, contested scale</span>
     <span class="theme-status">MEMPHIS — 1.5–2 GW TODAY, 5–10 GW GUIDED</span><span class="ttag">energy</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">A data center that draws more power than the city it sits next to</h2>
+  <h2 style="border-left:4px solid #8a6918;">A data center that draws more power than the city it sits next to</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Memphis is being scaled past the point where municipal comparisons help — the top of the guided range is New York City territory, met with gas.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>~1.5–2 GW of compute exists in Memphis today; SemiAnalysis had another ~2 GW of generation lined up beyond that when Giesige published three weeks ago.</li><li><span class="dot" style="background:#93711b;"></span>The earnings call moved the target to 5–10 GW total — far more ambitious than the ~4 GW his video assumed.</li><li><span class="dot" style="background:#93711b;"></span>Scale check: a medium city of half a million people peaks at 500 MW–1.5 GW. Memphis's record maximum hourly demand is 3.5 GW.</li><li><span class="dot" style="background:#93711b;"></span>6–10 GW is 6–10 full-size nuclear reactors' worth of power — delivered instead by dozens to hundreds of gas generators.</li><li><span class="dot" style="background:#93711b;"></span>Heat, emissions and noise are real: Giesige frames it as 'relationship management,' while noting natural gas beats the coal generation of 20–30 years ago.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>~1.5–2 GW of compute exists in Memphis today; SemiAnalysis had another ~2 GW of generation lined up beyond that when Giesige published three weeks ago.</li><li><span class="dot" style="background:#8a6918;"></span>The earnings call moved the target to 5–10 GW total — far more ambitious than the ~4 GW his video assumed.</li><li><span class="dot" style="background:#8a6918;"></span>Scale check: a medium city of half a million people peaks at 500 MW–1.5 GW. Memphis's record maximum hourly demand is 3.5 GW.</li><li><span class="dot" style="background:#8a6918;"></span>6–10 GW is 6–10 full-size nuclear reactors' worth of power — delivered instead by dozens to hundreds of gas generators.</li><li><span class="dot" style="background:#8a6918;"></span>Heat, emissions and noise are real: Giesige frames it as 'relationship management,' while noting natural gas beats the coal generation of 20–30 years ago.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;This data center will pull more power than the city it is next to.&#8221;<cite>— Brian, FutureAzA</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;This data center will pull more power than the city it is next to.&#8221;<cite>— Brian, FutureAzA</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The 5–10 GW figure is guidance from an earnings call, not built capacity; Giesige's own baseline was overtaken within three weeks of publishing.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The 5–10 GW figure is guidance from an earnings call, not built capacity; Giesige's own baseline was overtaken within three weeks of publishing.</div></div>
     </div>
   </div>
 </section>
@@ -222,7 +231,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;There's leading edge companies right now that they're getting the most benefit… 90 to 95% of the businesses out there still haven't worked out how to get that juice out of the lemon.&#8221;<cite>— Jordan Giesige</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Giesige concedes surplus compute is always a risk and unavoidable, even though he doesn't expect it. Brian can't size how fast price-per-output has to fall for broad business adoption.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Giesige concedes surplus compute is always a risk and unavoidable, even though he doesn't expect it. Brian can't size how fast price-per-output has to fall for broad business adoption.</div></div>
     </div>
   </div>
 </section>
@@ -241,30 +250,31 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Purely a design argument — no orbital compute program, cost, or timeline was discussed.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Purely a design argument — no orbital compute program, cost, or timeline was discussed.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="ai-ux-robots">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Structural critique</span>
+    <span class="badge" style="background:#8a6918;">Structural critique</span>
     <span class="theme-status">USER-SIDE VIEW FROM BOTH SPEAKERS</span><span class="ttag">software</span><span class="ttag">robotics</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Today's AI is 'really stupid' because it won't ask you a question</h2>
+  <h2 style="border-left:4px solid #8a6918;">Today's AI is 'really stupid' because it won't ask you a question</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Both speakers use AI daily and land on the same gap: models answer instead of interrogating, and that same gap is what blocks useful humanoids.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Giesige's complaint: it jumps to wrong conclusions, never asks probing questions, and burns a million tokens answering something you didn't ask.</li><li><span class="dot" style="background:#93711b;"></span>Human conversations work by feeling out the context of each other's minds; AI skips that mind-meld and just emits.</li><li><span class="dot" style="background:#93711b;"></span>Brian uses Grok instead of Google search for research — asking for citations he can go read himself — and says Google's products get worse as the goal shifted from best product to most profitable.</li><li><span class="dot" style="background:#93711b;"></span>He ran Grok as a live tour guide with FSD driving around his own town: not <b>100%</b> accurate, but more accurate than any human tour guide he's had.</li><li><span class="dot" style="background:#93711b;"></span>Being interruptible matters — Brian corrects Grok mid-answer; Giesige repeatedly tells it to 'shut up' after the correct first sentence.</li><li><span class="dot" style="background:#93711b;"></span>Robot timeline: genuinely useful for the average person is 3–4 years away; factories and operators who know how to talk to the machine get value in 1–3 years, mirroring how programming went conversational.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Giesige's complaint: it jumps to wrong conclusions, never asks probing questions, and burns a million tokens answering something you didn't ask.</li><li><span class="dot" style="background:#8a6918;"></span>Human conversations work by feeling out the context of each other's minds; AI skips that mind-meld and just emits.</li><li><span class="dot" style="background:#8a6918;"></span>Brian uses Grok instead of Google search for research — asking for citations he can go read himself — and says Google's products get worse as the goal shifted from best product to most profitable.</li><li><span class="dot" style="background:#8a6918;"></span>He ran Grok as a live tour guide with FSD driving around his own town: not <b>100%</b> accurate, but more accurate than any human tour guide he's had.</li><li><span class="dot" style="background:#8a6918;"></span>Being interruptible matters — Brian corrects Grok mid-answer; Giesige repeatedly tells it to 'shut up' after the correct first sentence.</li><li><span class="dot" style="background:#8a6918;"></span>Robot timeline: genuinely useful for the average person is 3–4 years away; factories and operators who know how to talk to the machine get value in 1–3 years, mirroring how programming went conversational.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;It's so good already, but compared to what it's going to be, I still see it as really stupid.&#8221;<cite>— Jordan Giesige</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Unitree<span class="stance" style="background:#93711b;">CASUAL MENTION · Low</span></b><span>Cited by Brian as a counterexample to the 3–4 year useful-humanoid timeline because it's about to go public.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Brian pushes back on the 3–4 year humanoid timeline given Unitree is about to go public; Giesige narrows his claim to usefulness for an average consumer, not industry.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;It's so good already, but compared to what it's going to be, I still see it as really stupid.&#8221;<cite>— Jordan Giesige</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Unitree<span class="stance" style="background:#8a6918;">CASUAL MENTION · Low</span></b><span>Cited by Brian as a counterexample to the 3–4 year useful-humanoid timeline because it's about to go public.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Brian pushes back on the 3–4 year humanoid timeline given Unitree is about to go public; Giesige narrows his claim to usefulness for an average consumer, not industry.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

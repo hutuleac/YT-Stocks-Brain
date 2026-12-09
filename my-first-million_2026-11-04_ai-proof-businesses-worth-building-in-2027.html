@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="peer-groups">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">Business idea</span>
@@ -165,7 +174,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I would either copy this and just do a little bit better and run ads because I don't think these guys are ever going to run ads.&#8221;<cite>— Sam Parr</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>BNI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Lead-sharing local business chapters, ~800k members, reportedly acquired at $1B+</span></div><div class="namechip"><b>Hampton<span class="stance" style="background:#3f6b2e;">OWNS · High · next handful of years</span></b><span>Sam's founder community; long-run plan to roll up other communities</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Sam owns Hampton, a paid founder community, and says he plans to eventually buy other communities, so he is talking up his own category. The $13-15M NADA figure is his guess, and the BNI price is a rumor.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Sam owns Hampton, a paid founder community, and says he plans to eventually buy other communities, so he is talking up his own category. The $13-15M NADA figure is his guess, and the BNI price is a rumor.</div></div>
     </div>
   </div>
 </section>
@@ -184,49 +193,50 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Shaan's caveat: building on Facebook groups is dangerous because the platform keeps changing reach and member-add rules. The revenue range is Sam's estimate.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Shaan's caveat: building on Facebook groups is dangerous because the platform keeps changing reach and member-add rules. The revenue range is Sam's estimate.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="whales-gacha">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Mechanism, ethically mixed</span>
+    <span class="badge" style="background:#8a6918;">Mechanism, ethically mixed</span>
     <span class="theme-status">ADDICTIVE BY DESIGN</span><span class="ttag">consumer</span><span class="ttag">crypto</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Whales plus gacha: why card-pack 'ripping' apps hit $1B</h2>
+  <h2 style="border-left:4px solid #8a6918;">Whales plus gacha: why card-pack 'ripping' apps hit $1B</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Attach real resale value to a mystery-box mechanic, add an instant buyback, and a tiny slice of heavy spenders drives enormous revenue.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span><b>Candy Crush</b>: 82M monthly actives, all revenue from 4% of players; the other 96% are 'the cost of finding those whales.'</li><li><span class="dot" style="background:#93711b;"></span>Twitch gifted subs (~<b>$5 </b>each, 200 at once = ~$1,000) was 'like buying a bottle at the club' and lifted revenue per channel.</li><li><span class="dot" style="background:#93711b;"></span>Shaan's co-founder was CTO of <b>AppLovin</b>, the biggest mobile-game ad network, and saw how games pay to acquire whales who spend across Candy Crush, Block Blast and FarmVille.</li><li><span class="dot" style="background:#93711b;"></span>Mobile games set payout rates freely, unlike a regulated slot machine; a lapsed payer (30 days) gets a run of wins, then a frustrating wall built to make them pay again.</li><li><span class="dot" style="background:#93711b;"></span>Ripping apps: pay <b>$50 </b>for a digital pack, get offered $43 back instantly; the company keeps $7 and reshuffles the card. One app did ~$1B last year, founded by an ex-Citadel/Bridgewater quant.</li><li><span class="dot" style="background:#93711b;"></span><b>Collector Crypt</b> runs ~$100M a month (visible on-chain); Logan Paul launched a rival, 'Rip It'; one of these apps went from ~$50k to $25M a month on the buyback 'vending machine' model.</li><li><span class="dot" style="background:#93711b;"></span>Gacha (Japanese mystery capsules) got so popular Japan banned it, per Shaan, then spread to loot boxes in Overwatch and FIFA; real resale value (a top Pikachu card ~$15M) makes it stronger; a toy maker saw <b>7x</b> revenue putting the same products in mystery boxes.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span><b>Candy Crush</b>: 82M monthly actives, all revenue from 4% of players; the other 96% are 'the cost of finding those whales.'</li><li><span class="dot" style="background:#8a6918;"></span>Twitch gifted subs (~<b>$5 </b>each, 200 at once = ~$1,000) was 'like buying a bottle at the club' and lifted revenue per channel.</li><li><span class="dot" style="background:#8a6918;"></span>Shaan's co-founder was CTO of <b>AppLovin</b>, the biggest mobile-game ad network, and saw how games pay to acquire whales who spend across Candy Crush, Block Blast and FarmVille.</li><li><span class="dot" style="background:#8a6918;"></span>Mobile games set payout rates freely, unlike a regulated slot machine; a lapsed payer (30 days) gets a run of wins, then a frustrating wall built to make them pay again.</li><li><span class="dot" style="background:#8a6918;"></span>Ripping apps: pay <b>$50 </b>for a digital pack, get offered $43 back instantly; the company keeps $7 and reshuffles the card. One app did ~$1B last year, founded by an ex-Citadel/Bridgewater quant.</li><li><span class="dot" style="background:#8a6918;"></span><b>Collector Crypt</b> runs ~$100M a month (visible on-chain); Logan Paul launched a rival, 'Rip It'; one of these apps went from ~$50k to $25M a month on the buyback 'vending machine' model.</li><li><span class="dot" style="background:#8a6918;"></span>Gacha (Japanese mystery capsules) got so popular Japan banned it, per Shaan, then spread to loot boxes in Overwatch and FIFA; real resale value (a top Pikachu card ~$15M) makes it stronger; a toy maker saw <b>7x</b> revenue putting the same products in mystery boxes.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;the genius of the thing was the buyback. The buyback changed everything.&#8221;<cite>— Shaan Puri</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Collector Crypt (CARDS)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>On-chain card-pack app doing ~$100M a month</span></div><div class="namechip"><b>AppLovin (APP)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Biggest mobile-game ad network; Shaan's co-founder was its CTO</span></div><div class="namechip"><b>Twitch<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Gifted subs as a whale-spend feature (Shaan worked there)</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Shaan himself calls it 'sad in a way' and likens it to a slot machine with no payout rules. The $1B and $25M-a-month figures came from a dinner conversation; he couldn't say how the revenue is counted (part GMV).</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;the genius of the thing was the buyback. The buyback changed everything.&#8221;<cite>— Shaan Puri</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Collector Crypt (CARDS)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>On-chain card-pack app doing ~$100M a month</span></div><div class="namechip"><b>AppLovin (APP)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Biggest mobile-game ad network; Shaan's co-founder was its CTO</span></div><div class="namechip"><b>Twitch<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Gifted subs as a whale-spend feature (Shaan worked there)</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Shaan himself calls it 'sad in a way' and likens it to a slot machine with no payout rules. The $1B and $25M-a-month figures came from a dinner conversation; he couldn't say how the revenue is counted (part GMV).</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="binance-defi">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">HACK REPORTED LAST WEEK</span><span class="ttag">crypto</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Binance's $5B hack, and why Shaan still thinks DeFi is overlooked</h2>
+  <h2 style="border-left:4px solid #8a6918;">Binance's $5B hack, and why Shaan still thinks DeFi is overlooked</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">The hack shows crypto's real tail risks, yet Shaan calls DeFi the next category to come back the way prediction markets did.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Shaan: the only crypto-only people left are 'high conviction diehards who deserve to get rich' and people who missed that everyone moved to AI.</li><li><span class="dot" style="background:#93711b;"></span>Bitcoin's remaining big risks, in his view: Satoshi's coins moving, or AI/quantum breaking the encryption, either of which would cause 'extreme panic'.</li><li><span class="dot" style="background:#93711b;"></span><b>Binance</b> was hacked for $5B last week; its SAFU fund, built from 10% of trading fees since the 2018 hack, holds ~$2B, so it has to cover the gap.</li><li><span class="dot" style="background:#93711b;"></span>Last report Shaan read: North Korea did it, via a woman in a romantic relationship with an engineer who got physical access to his laptop; part of the funds got frozen.</li><li><span class="dot" style="background:#93711b;"></span>The hacker parked the coins in a DeFi lending protocol, borrowed stablecoins (up to ~<b>50%</b> of collateral) and walked away, so freezing the collateral didn't matter.</li><li><span class="dot" style="background:#93711b;"></span>Shaan's analogy: early prediction markets like Augur died, then <b>Polymarket and Kalshi</b> broke out ~8 years later doing the same thing; he expects DeFi to follow.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Shaan: the only crypto-only people left are 'high conviction diehards who deserve to get rich' and people who missed that everyone moved to AI.</li><li><span class="dot" style="background:#8a6918;"></span>Bitcoin's remaining big risks, in his view: Satoshi's coins moving, or AI/quantum breaking the encryption, either of which would cause 'extreme panic'.</li><li><span class="dot" style="background:#8a6918;"></span><b>Binance</b> was hacked for $5B last week; its SAFU fund, built from 10% of trading fees since the 2018 hack, holds ~$2B, so it has to cover the gap.</li><li><span class="dot" style="background:#8a6918;"></span>Last report Shaan read: North Korea did it, via a woman in a romantic relationship with an engineer who got physical access to his laptop; part of the funds got frozen.</li><li><span class="dot" style="background:#8a6918;"></span>The hacker parked the coins in a DeFi lending protocol, borrowed stablecoins (up to ~<b>50%</b> of collateral) and walked away, so freezing the collateral didn't matter.</li><li><span class="dot" style="background:#8a6918;"></span>Shaan's analogy: early prediction markets like Augur died, then <b>Polymarket and Kalshi</b> broke out ~8 years later doing the same thing; he expects DeFi to follow.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;DeFi, by the way, is awesome and I think people are completely overlooking this and it's going to come back with the like the vengeance&#8221;<cite>— Shaan Puri</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Binance<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Reported $5B hack; ~$2B SAFU fund to cover it</span></div><div class="namechip"><b>Polymarket, Kalshi<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Prediction markets that broke out years after Augur failed</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The hack details are Shaan's account of early reporting ('last thing I read'). He is a former crypto investor who now calls himself an AI guy.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;DeFi, by the way, is awesome and I think people are completely overlooking this and it's going to come back with the like the vengeance&#8221;<cite>— Shaan Puri</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Binance<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Reported $5B hack; ~$2B SAFU fund to cover it</span></div><div class="namechip"><b>Polymarket, Kalshi<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Prediction markets that broke out years after Augur failed</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The hack details are Shaan's account of early reporting ('last thing I read'). He is a former crypto investor who now calls himself an AI guy.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="one-day-rotation">
   <div class="theme-badgerow">
     <span class="badge" style="background:#a23f22;">Confirmed risk</span>
@@ -164,7 +173,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;Avem o saptamana in care piata a schimbat subiectul din mers, iar noi am aflat asta ultimii.&#8221;<cite>— GrowYourWealth</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SOXX<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Semis ETF: +9.35% on the week but -3.93% since the resignation.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SOXX<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Semis ETF: +9.35% on the week but -3.93% since the resignation.</span></div></div>
       
     </div>
   </div>
@@ -183,8 +192,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;Nvidia este simultan investitor, garant al finantarii, furnizor si client de rezerva in cadrul aceleiasi tranzactii.&#8221;<cite>— GrowYourWealth</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#93711b;">UNCERTAIN · Medium · 17 November report</span></b><span>Off-balance-sheet guarantees nearly 6x on-balance-sheet debt; reports 17 November with ~$109B consensus.</span></div><div class="namechip"><b>CoreWeave (CRWV)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Nvidia-backed neocloud; CDS above 1,000 bp, down ~17% at lows this week.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Up to $105B Nvidia guarantee for Ohio; reportedly raised less at a lower valuation.</span></div><div class="namechip"><b>Goldman Sachs (GS)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Schneider: harder for Nvidia to strike new multi-party deals.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The WSJ account of internal disputes and the son-in-law's role is press reporting; the author flags it himself as unproven governance allegations.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#8a6918;">UNCERTAIN · Medium · 17 November report</span></b><span>Off-balance-sheet guarantees nearly 6x on-balance-sheet debt; reports 17 November with ~$109B consensus.</span></div><div class="namechip"><b>CoreWeave (CRWV)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Nvidia-backed neocloud; CDS above 1,000 bp, down ~17% at lows this week.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Up to $105B Nvidia guarantee for Ohio; reportedly raised less at a lower valuation.</span></div><div class="namechip"><b>Goldman Sachs (GS)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Schneider: harder for Nvidia to strike new multi-party deals.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The WSJ account of internal disputes and the son-in-law's role is press reporting; the author flags it himself as unproven governance allegations.</div></div>
     </div>
   </div>
 </section>
@@ -202,7 +211,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Substitutia este reala, dar eu cred ca o vom vedea in cifre abia in 2027.&#8221;<cite>— GrowYourWealth</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>AMD (AMD)<span class="stance" style="background:#3f6b2e;">OWNS · High · 2027</span></b><span>Large holding; constructive but not adding before 17 November.</span></div><div class="namechip"><b>Broadcom (AVGO)<span class="stance" style="background:#3f6b2e;">OWNS · High · FY2027-2028</span></b><span>Added aggressively last month; best risk-reward in the group.</span></div><div class="namechip"><b>CleanSpark (CLSK)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Losing position he was willing to rotate into AMD in 2025.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>AMD (AMD)<span class="stance" style="background:#3f6b2e;">OWNS · High · 2027</span></b><span>Large holding; constructive but not adding before 17 November.</span></div><div class="namechip"><b>Broadcom (AVGO)<span class="stance" style="background:#3f6b2e;">OWNS · High · FY2027-2028</span></b><span>Added aggressively last month; best risk-reward in the group.</span></div><div class="namechip"><b>CleanSpark (CLSK)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Losing position he was willing to rotate into AMD in 2025.</span></div></div>
       
     </div>
   </div>
@@ -210,18 +219,18 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="neoclouds">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">WATCH — FUNDING WITHOUT NVIDIA</span><span class="ttag">ai-infra</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Nebius and IREN are Nvidia's customers, not its competitors</h2>
+  <h2 style="border-left:4px solid #8a6918;">Nebius and IREN are Nvidia's customers, not its competitors</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">For the neoclouds the Nvidia crisis is mainly a risk: GPUs are the collateral for their debt, so fears of Nvidia dumping inventory raise everyone's cost of credit.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Nebius: in March Nvidia paid $2B for a pre-funded warrant on 21.07M shares (<b>$94.94</b>/share, ~8.3%, 6-K); at $115.88 Nvidia is still in profit. The real exposure is priority Rubin/Vera access and lender credibility.</li><li><span class="dot" style="background:#93711b;"></span>Nebius says 75-<b>85%</b> of its $40-45B 2027 capex is covered by prepayments and asset-backed financing on Microsoft and Meta contracts (Reuters), so the hyperscaler is the main guarantor. It did cut 2026 guidance to $3.0-3.2B on third-party capacity delays; Q3 revenue ~$980.8M beat.</li><li><span class="dot" style="background:#93711b;"></span>IREN: Nvidia is a customer (<b>$3.4B</b> over five years, ~$0.7B a year) and holds a right to buy 30M shares at $70, ~74% out of the money at $18.17. The $9.7B Microsoft deal uses GB300s bought via Dell with 20% prepaid.</li><li><span class="dot" style="background:#93711b;"></span>IREN risks: a more cautious Nvidia under new leadership, GPU financing costs with <b>$6B</b> of FY2027 capex still only targeted, and the January deadline for $4B+ contracted ARR.</li><li><span class="dot" style="background:#93711b;"></span>He holds both for hyperscaler contracts, land and power, not for Nvidia's trouble, and won't add until there's evidence of funding that doesn't depend on Nvidia.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Nebius: in March Nvidia paid $2B for a pre-funded warrant on 21.07M shares (<b>$94.94</b>/share, ~8.3%, 6-K); at $115.88 Nvidia is still in profit. The real exposure is priority Rubin/Vera access and lender credibility.</li><li><span class="dot" style="background:#8a6918;"></span>Nebius says 75-<b>85%</b> of its $40-45B 2027 capex is covered by prepayments and asset-backed financing on Microsoft and Meta contracts (Reuters), so the hyperscaler is the main guarantor. It did cut 2026 guidance to $3.0-3.2B on third-party capacity delays; Q3 revenue ~$980.8M beat.</li><li><span class="dot" style="background:#8a6918;"></span>IREN: Nvidia is a customer (<b>$3.4B</b> over five years, ~$0.7B a year) and holds a right to buy 30M shares at $70, ~74% out of the money at $18.17. The $9.7B Microsoft deal uses GB300s bought via Dell with 20% prepaid.</li><li><span class="dot" style="background:#8a6918;"></span>IREN risks: a more cautious Nvidia under new leadership, GPU financing costs with <b>$6B</b> of FY2027 capex still only targeted, and the January deadline for $4B+ contracted ARR.</li><li><span class="dot" style="background:#8a6918;"></span>He holds both for hyperscaler contracts, land and power, not for Nvidia's trouble, and won't add until there's evidence of funding that doesn't depend on Nvidia.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Un investitor care vinde NVDA nu are absolut niciun motiv sa cumpere clientul ei.&#8221;<cite>— GrowYourWealth</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nebius (NBIS)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; -25% since the resignation; 2027 capex mostly backed by Microsoft/Meta contracts.</span></div><div class="namechip"><b>IREN (IREN)<span class="stance" style="background:#3f6b2e;">OWNS · Medium · January 2027</span></b><span>Held; Nvidia is a customer; January ARR deadline.</span></div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Anchor customer behind Nebius and IREN contracts.</span></div><div class="namechip"><b>Dell (DELL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Supplies the GB300s for IREN's Microsoft contract.</span></div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Un investitor care vinde NVDA nu are absolut niciun motiv sa cumpere clientul ei.&#8221;<cite>— GrowYourWealth</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nebius (NBIS)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; -25% since the resignation; 2027 capex mostly backed by Microsoft/Meta contracts.</span></div><div class="namechip"><b>IREN (IREN)<span class="stance" style="background:#3f6b2e;">OWNS · Medium · January 2027</span></b><span>Held; Nvidia is a customer; January ARR deadline.</span></div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Anchor customer behind Nebius and IREN contracts.</span></div><div class="namechip"><b>Dell (DELL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Supplies the GB300s for IREN's Microsoft contract.</span></div></div>
       
     </div>
   </div>
@@ -260,11 +269,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;Noi nu trebuie sa castigam fiecare sedinta bursiera.&#8221;<cite>— GrowYourWealth</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX (SPCX)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · Medium</span></b><span>Held; the only stock he'd buy now, below $130.</span></div><div class="namechip"><b>Oracle (ORCL)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; cheap-looking P/E means little if capex eats free cash flow.</span></div><div class="namechip"><b>Vertiv (VRT)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; structural power and cooling demand, sensitive to capex delays.</span></div><div class="namechip"><b>Ondas (ONDS)<span class="stance" style="background:#3f6b2e;">OWNS · Low</span></b><span>Held; revenue and orders accelerating, margins in focus.</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#3f6b2e;">OWNS</span></b><span>Held; autonomy, robotics, energy.</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#3f6b2e;">OWNS</span></b><span>Held; ad cash funds AI.</span></div><div class="namechip"><b>Palantir (PLTR)<span class="stance" style="background:#3f6b2e;">OWNS</span></b><span>Held; judged on growth, margins, valuation.</span></div><div class="namechip"><b>SoFi (SOFI)<span class="stance" style="background:#3f6b2e;">OWNS</span></b><span>Held; rate- and risk-appetite sensitive.</span></div><div class="namechip"><b>Robinhood (HOOD)<span class="stance" style="background:#3f6b2e;">OWNS</span></b><span>Held; hit by Bitcoin under $70k.</span></div><div class="namechip"><b>Rocket Lab (RKLB)<span class="stance" style="background:#3f6b2e;">OWNS</span></b><span>Held; space exposure.</span></div><div class="namechip"><b>AST SpaceMobile (ASTS)<span class="stance" style="background:#3f6b2e;">OWNS</span></b><span>Held; -5.5% Friday.</span></div><div class="namechip"><b>Centrus Energy (LEU)<span class="stance" style="background:#3f6b2e;">OWNS</span></b><span>Held; nuclear fuel supply chain.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">These are his own holdings, so every stance here is a disclosed position.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">These are his own holdings, so every stance here is a disclosed position.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

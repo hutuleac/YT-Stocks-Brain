@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="kimi-k3-frontier">
   <div class="theme-badgerow">
     <span class="badge" style="background:#a23f22;">Confirmed event, uncertain impact</span>
@@ -164,8 +173,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;Cred ca stirea asta o sa schimbe radical felul in care companiile americane fac pricing-ul si abonamentele la modelele de inteligenta artificiala.&#8221;<cite>— George Buhnici</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Fable 5 beaten on benchmarks by Kimi K3; back in subscriptions on July 18 after a temporary withdrawal tied to a security incident.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Buhnici explicitly labels the market call "risky" and asks to be checked on it later — a declared bet, not a certainty.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Fable 5 beaten on benchmarks by Kimi K3; back in subscriptions on July 18 after a temporary withdrawal tied to a security incident.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Buhnici explicitly labels the market call "risky" and asks to be checked on it later — a declared bet, not a certainty.</div></div>
     </div>
   </div>
 </section>
@@ -203,45 +212,45 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;Vino cu secretele companiei la care ai lucrat si o sa fii mai bine rasplatit — nu e o problema de etica, e mai adanca de atat.&#8221;<cite>— George Buhnici</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Sued OpenAI for trade-secret theft, including allegations tied to its former hardware VP.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The case is explicitly ongoing — Buhnici himself says he has "no idea" who will win, only that the dispute is already in court.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The case is explicitly ongoing — Buhnici himself says he has "no idea" who will win, only that the dispute is already in court.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="energie-centre-date-romania">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">WATCH — Romania lacks the power infrastructure yet</span><span class="ttag">energy</span><span class="ttag">policy</span><span class="ttag">romania</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Nvidia Discusses Investing in Romania, but Power Is the Real Bottleneck</h2>
+  <h2 style="border-left:4px solid #8a6918;">Nvidia Discusses Investing in Romania, but Power Is the Real Bottleneck</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>An Nvidia vice-president held talks with Romanian officials</b> about Romania becoming "the Norway of Central and Eastern Europe" for data centers — but Buhnici argues the lack of stable, cheap power makes that impossible in the short term.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Any hyperscaler (a company investing heavily in AI infrastructure) needs a high-voltage grid connection permit for megawatt-to-gigawatt loads — the consumption of whole cities — in an area with steady, predictably priced power.</li><li><span class="dot" style="background:#93711b;"></span>Nuclearelectrica took a loan (possibly from the World Bank) to refurbish Cernavoda reactor 1 — which, with reactors 3 and 4 still unbuilt, would leave Romania with only reactor 2 running in the short term.</li><li><span class="dot" style="background:#93711b;"></span>He ties this directly to the recent episode when the price per kWh hit €1 at peak after a Cernavoda reactor shut down — Buhnici doesn't think it was an isolated accident and expects it to recur.</li><li><span class="dot" style="background:#93711b;"></span>His long-term fix: urgent power generation from any source except coal (natural gas, untapped hydro in unprotected areas, geothermal — citing untapped potential north of Bucharest, now used only for spa hot water).</li><li><span class="dot" style="background:#93711b;"></span>Extra concern: if the US state becomes a shareholder in AI labs (see previous theme), the Romanian parallel is that the state has long owned Hidroelectrica and Nuclearelectrica without making the needed investments — "for years we only cared about extracting profit... without investing."</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Any hyperscaler (a company investing heavily in AI infrastructure) needs a high-voltage grid connection permit for megawatt-to-gigawatt loads — the consumption of whole cities — in an area with steady, predictably priced power.</li><li><span class="dot" style="background:#8a6918;"></span>Nuclearelectrica took a loan (possibly from the World Bank) to refurbish Cernavoda reactor 1 — which, with reactors 3 and 4 still unbuilt, would leave Romania with only reactor 2 running in the short term.</li><li><span class="dot" style="background:#8a6918;"></span>He ties this directly to the recent episode when the price per kWh hit €1 at peak after a Cernavoda reactor shut down — Buhnici doesn't think it was an isolated accident and expects it to recur.</li><li><span class="dot" style="background:#8a6918;"></span>His long-term fix: urgent power generation from any source except coal (natural gas, untapped hydro in unprotected areas, geothermal — citing untapped potential north of Bucharest, now used only for spa hot water).</li><li><span class="dot" style="background:#8a6918;"></span>Extra concern: if the US state becomes a shareholder in AI labs (see previous theme), the Romanian parallel is that the state has long owned Hidroelectrica and Nuclearelectrica without making the needed investments — "for years we only cared about extracting profit... without investing."</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Pana nu dam drumul la reactoarele 3 si 4, nu cred ca ne permitem deocamdata sa primim centre de date in Romania.&#8221;<cite>— George Buhnici</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Advanced, unconfirmed talks with Romanian officials about data-center investment tied to power generation.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The Nvidia-Romanian state talks are described as "advanced" but unconfirmed and unfinished — there is no public agreement yet.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Pana nu dam drumul la reactoarele 3 si 4, nu cred ca ne permitem deocamdata sa primim centre de date in Romania.&#8221;<cite>— George Buhnici</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Advanced, unconfirmed talks with Romanian officials about data-center investment tied to power generation.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The Nvidia-Romanian state talks are described as "advanced" but unconfirmed and unfinished — there is no public agreement yet.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="ram-samsung-starlink">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">WATCH — prices keep rising, Starship launch rescheduled</span><span class="ttag">semis</span><span class="ttag">space</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">RAM Keeps Getting Pricier, Galaxy Z Fold 8 Specs Leak, Starlink V3 Delayed</h2>
+  <h2 style="border-left:4px solid #8a6918;">RAM Keeps Getting Pricier, Galaxy Z Fold 8 Specs Leak, Starlink V3 Delayed</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>Three separate hardware threads point the same way:</b> production constraints (memory, batteries, rocket engines) remain the industry's real bottleneck, not lack of demand.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>RAM prices are expected to rise 13-<b>18%</b> in Q3 2026 after +60% in Q2 — per Tom's Hardware, the HBM (high bandwidth memory) shortage will last into 2027; Buhnici advises not buying new PC memory now if you can avoid it.</li><li><span class="dot" style="background:#93711b;"></span>First leaked specs for the Samsung Galaxy Z Fold 8 and Z Fold 8 Ultra: only a 4,800mAh battery on the standard model (5,000mAh on the Ultra), 45W charging — which Buhnici calls insufficient and disappointing versus earlier generations and rivals.</li><li><span class="dot" style="background:#93711b;"></span>Fold 7 vs Fold 8 Ultra shows minor differences (same 3nm processor, near-identical screen) — the main real upgrades being battery (4,400 to 5,000mAh) and wireless charging (60W); the launch price (€2,200 vs €1,100 now for the Fold 7) is seen as excessive.</li><li><span class="dot" style="background:#93711b;"></span>SpaceX test flight 13 (Starship v3) was scrubbed at T-0 because some Raptor engines didn't start — the mission was to test an engine relight for better splashdown control and launch the first 20 Starlink V3 satellites.</li><li><span class="dot" style="background:#93711b;"></span>Starlink V3 promises 1 terabit per satellite (from 96GB before, a 10x jump), satellites of nearly 2 tonnes (3x heavier), and theoretical latency down to 5 milliseconds — close to fiber, for objects orbiting at 27,000 km/h.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>RAM prices are expected to rise 13-<b>18%</b> in Q3 2026 after +60% in Q2 — per Tom's Hardware, the HBM (high bandwidth memory) shortage will last into 2027; Buhnici advises not buying new PC memory now if you can avoid it.</li><li><span class="dot" style="background:#8a6918;"></span>First leaked specs for the Samsung Galaxy Z Fold 8 and Z Fold 8 Ultra: only a 4,800mAh battery on the standard model (5,000mAh on the Ultra), 45W charging — which Buhnici calls insufficient and disappointing versus earlier generations and rivals.</li><li><span class="dot" style="background:#8a6918;"></span>Fold 7 vs Fold 8 Ultra shows minor differences (same 3nm processor, near-identical screen) — the main real upgrades being battery (4,400 to 5,000mAh) and wireless charging (60W); the launch price (€2,200 vs €1,100 now for the Fold 7) is seen as excessive.</li><li><span class="dot" style="background:#8a6918;"></span>SpaceX test flight 13 (Starship v3) was scrubbed at T-0 because some Raptor engines didn't start — the mission was to test an engine relight for better splashdown control and launch the first 20 Starlink V3 satellites.</li><li><span class="dot" style="background:#8a6918;"></span>Starlink V3 promises 1 terabit per satellite (from 96GB before, a 10x jump), satellites of nearly 2 tonnes (3x heavier), and theoretical latency down to 5 milliseconds — close to fiber, for objects orbiting at 27,000 km/h.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Pretul nu se opreste din crescut pentru ca n-ar fi siliciu — avem nisip — ci pentru ca s-a lovit de zidul din portofelul nostru.&#8221;<cite>— George Buhnici</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Pretul nu se opreste din crescut pentru ca n-ar fi siliciu — avem nisip — ci pentru ca s-a lovit de zidul din portofelul nostru.&#8221;<cite>— George Buhnici</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The Starlink V3 figures (1 terabit, 5ms latency) are explicitly theoretical maximums reached only in tests so far, not guaranteed production performance.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The Starlink V3 figures (1 terabit, 5ms latency) are explicitly theoretical maximums reached only in tests so far, not guaranteed production performance.</div></div>
     </div>
   </div>
 </section>
@@ -259,12 +268,13 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;Mi se pare mult mai important in momentul de fata sa stai sa iti faci update de securitate la orice — la telefon, la aplicatii — decat sa amani update-urile.&#8221;<cite>— George Buhnici</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Shipped its largest Patch Tuesday on record: 570 vulnerabilities, two zero-days already exploited.</span></div><div class="namechip"><b>Accenture (ACN)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Lost 35GB of code and access keys in a recent cyberattack.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Shipped its largest Patch Tuesday on record: 570 vulnerabilities, two zero-days already exploited.</span></div><div class="namechip"><b>Accenture (ACN)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Lost 35GB of code and access keys in a recent cyberattack.</span></div></div>
       
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

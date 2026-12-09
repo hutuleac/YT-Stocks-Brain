@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="trowe-survived-ftx">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">Confirmed event</span>
@@ -172,36 +181,36 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="liquidity-stall-post-1010">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">UNRESOLVED SINCE AN OCTOBER EVENT REFERRED TO AS '10/10'</span><span class="ttag">crypto</span><span class="ttag">macro-rates</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Crypto's liquidity has stalled since '10/10' — and neither speaker has a clean explanation why</h2>
+  <h2 style="border-left:4px solid #8a6918;">Crypto's liquidity has stalled since '10/10' — and neither speaker has a clean explanation why</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Macellari says the industry still doesn't have a consensus explanation for whatever happened around '10/10,' but the more durable story is a comedown from an unsustainable run of positive regulatory news plus AI absorbing the marginal risk-capital buyer that used to go to crypto.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Macellari: 'I don't feel like we really understand as a community what happened 10/10' — she's heard many after-the-fact explanations but none that fully resolve it for her.</li><li><span class="dot" style="background:#93711b;"></span>Notable contrast with past cycles: despite fund drawdowns and withdrawals, this time there was no mass wave of forced liquidations/bankruptcies surfacing — she reads this as a sign of real market maturity versus 2018 or 2022.</li><li><span class="dot" style="background:#93711b;"></span>From the Bitcoin ETF launch through last summer, crypto was on what she calls a 'sugar high' of continuous unprecedented regulatory news (new SEC/CFTC leadership, SAB 121 rollback) — a pace she argues was never sustainable, so the current lull is partly a comedown, not a collapse.</li><li><span class="dot" style="background:#93711b;"></span>AI has pulled the marginal crypto buyer's risk appetite into AI equities instead — her analogy: the marginal buyer of the SpaceX IPO is likely also a Solana holder, and that capital has been going to AI, not crypto, over the past year.</li><li><span class="dot" style="background:#93711b;"></span>Raoul's framing: excess liquidity (liquidity growth above GDP growth) has been weak, so what liquidity does exist has concentrated almost entirely into AI, and 'price begets price' — momentum has stayed with AI equities rather than rotating back to crypto.</li><li><span class="dot" style="background:#93711b;"></span>Both agree the underlying crypto thesis (stablecoins, RWA tokenization, agentic payments) is strong even while current trading activity is weak — Raoul frames crypto's addressable market as having gone 'from 8 billion people to infinite agents.'</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Macellari: 'I don't feel like we really understand as a community what happened 10/10' — she's heard many after-the-fact explanations but none that fully resolve it for her.</li><li><span class="dot" style="background:#8a6918;"></span>Notable contrast with past cycles: despite fund drawdowns and withdrawals, this time there was no mass wave of forced liquidations/bankruptcies surfacing — she reads this as a sign of real market maturity versus 2018 or 2022.</li><li><span class="dot" style="background:#8a6918;"></span>From the Bitcoin ETF launch through last summer, crypto was on what she calls a 'sugar high' of continuous unprecedented regulatory news (new SEC/CFTC leadership, SAB 121 rollback) — a pace she argues was never sustainable, so the current lull is partly a comedown, not a collapse.</li><li><span class="dot" style="background:#8a6918;"></span>AI has pulled the marginal crypto buyer's risk appetite into AI equities instead — her analogy: the marginal buyer of the SpaceX IPO is likely also a Solana holder, and that capital has been going to AI, not crypto, over the past year.</li><li><span class="dot" style="background:#8a6918;"></span>Raoul's framing: excess liquidity (liquidity growth above GDP growth) has been weak, so what liquidity does exist has concentrated almost entirely into AI, and 'price begets price' — momentum has stayed with AI equities rather than rotating back to crypto.</li><li><span class="dot" style="background:#8a6918;"></span>Both agree the underlying crypto thesis (stablecoins, RWA tokenization, agentic payments) is strong even while current trading activity is weak — Raoul frames crypto's addressable market as having gone 'from 8 billion people to infinite agents.'</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;The TAM of crypto has gone from 8 billion people to infinite agents.&#8221;<cite>— Raoul Pal</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;The TAM of crypto has gone from 8 billion people to infinite agents.&#8221;<cite>— Raoul Pal</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Solana (SOL)</b><span>Used as the analogy for crypto's marginal buyer — the same investor profile Macellari says is now the marginal buyer of AI-adjacent equity deals like SpaceX.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Neither speaker offers a firm explanation for what actually happened on '10/10' — it's presented explicitly as an open, unresolved question, not a settled diagnosis.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Neither speaker offers a firm explanation for what actually happened on '10/10' — it's presented explicitly as an open, unresolved question, not a settled diagnosis.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="stablecoin-ux-fragmentation">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Active adoption blocker</span>
+    <span class="badge" style="background:#8a6918;">Active adoption blocker</span>
     <span class="theme-status">FRAGMENTING ACROSS PERMISSIONED, OPEN-SOURCE, AND MULTI-CHAIN RAILS</span><span class="ttag">crypto</span><span class="ttag">consumer</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Stablecoins are recreating the 'too many streaming services' problem — and bad UX, not technology, is the real blocker</h2>
+  <h2 style="border-left:4px solid #8a6918;">Stablecoins are recreating the 'too many streaming services' problem — and bad UX, not technology, is the real blocker</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Competing coalitions building permissioned, open-source, and multi-chain stablecoin rails are fragmenting exactly the interoperability that made 'sending a dollar' the whole point — and both speakers agree crypto's historically terrible UX is the bigger adoption barrier than any of that.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Raoul flags the stablecoin market splitting into permissioned coalitions, open-source chains, and multi-chain deployments as actively undermining interoperability — market-share land-grabbing when, per Macellari, 'you'll all have market share, just let it grow.'</li><li><span class="dot" style="background:#93711b;"></span>Macellari's cable-to-streaming analogy: stablecoins today feel like the early fragmented-streaming era — you remember a show exists, can't recall which of 12 services has it, cancel one, then have to resubscribe when it moves — and that experience won't drive mainstream adoption.</li><li><span class="dot" style="background:#93711b;"></span>Self-deprecating admission of the UX problem: she describes spending until 3am on GitHub and Discord trying to recover <b>$20 </b>sent by mistake, and simply gave up — as a self-described 'scripted mom of three' who is unusually willing to try new tools, she says there's 'no path to adoption' for the average non-technical user under current UX.</li><li><span class="dot" style="background:#93711b;"></span>Her prediction: the eventual stablecoin market leader will be whoever abstracts away the backend and bridging complexity entirely, the same way users don't think about which Wi-Fi network or OS a video call is running on.</li><li><span class="dot" style="background:#93711b;"></span>Everybody who was going to get into crypto through code, or through pure hardcore determination, is already in — meaning further growth requires products built for people who won't tolerate friction, not more infrastructure for people who already will.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Raoul flags the stablecoin market splitting into permissioned coalitions, open-source chains, and multi-chain deployments as actively undermining interoperability — market-share land-grabbing when, per Macellari, 'you'll all have market share, just let it grow.'</li><li><span class="dot" style="background:#8a6918;"></span>Macellari's cable-to-streaming analogy: stablecoins today feel like the early fragmented-streaming era — you remember a show exists, can't recall which of 12 services has it, cancel one, then have to resubscribe when it moves — and that experience won't drive mainstream adoption.</li><li><span class="dot" style="background:#8a6918;"></span>Self-deprecating admission of the UX problem: she describes spending until 3am on GitHub and Discord trying to recover <b>$20 </b>sent by mistake, and simply gave up — as a self-described 'scripted mom of three' who is unusually willing to try new tools, she says there's 'no path to adoption' for the average non-technical user under current UX.</li><li><span class="dot" style="background:#8a6918;"></span>Her prediction: the eventual stablecoin market leader will be whoever abstracts away the backend and bridging complexity entirely, the same way users don't think about which Wi-Fi network or OS a video call is running on.</li><li><span class="dot" style="background:#8a6918;"></span>Everybody who was going to get into crypto through code, or through pure hardcore determination, is already in — meaning further growth requires products built for people who won't tolerate friction, not more infrastructure for people who already will.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Us crypto people are kings and queens of that — we've made the worst UX and UI in existence, and we still have it.&#8221;<cite>— Raoul Pal</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Us crypto people are kings and queens of that — we've made the worst UX and UI in existence, and we still have it.&#8221;<cite>— Raoul Pal</cite></div>
       
       
     </div>
@@ -210,19 +219,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="tokenization-hype-vs-reality">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">REAL OPPORTUNITY, REAL MISUSE RISK</span><span class="ttag">crypto</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Tokenization-as-a-service got cheap fast — which makes 'who are you actually tokenizing this for?' the real question</h2>
+  <h2 style="border-left:4px solid #8a6918;">Tokenization-as-a-service got cheap fast — which makes 'who are you actually tokenizing this for?' the real question</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">What used to cost roughly $15M and 2.5 years to tokenize can now be done almost instantly and cheaply, but Macellari warns the technology can't manufacture real liquidity in illiquid assets — it can only relabel the risk, and retail buyers don't actually want what's being pitched to them.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Tokenization-as-a-service has advanced so far that a process once costing roughly <b>$15M</b> and around 100 people over 2.5 years is now close to instant and cheap — which shifts the hard question from technology/ops to pure business strategy: who are you trying to reach, and what do they actually want?</li><li><span class="dot" style="background:#93711b;"></span>Observed mismatch: 'I've never met a real estate guy who has not said I'm interested in tokenization. But I've never met a retail investor who really cares about buying tokens on a share of some illiquid building' — she worries the industry is using tokenization to offload assets it has run out of natural buyers for.</li><li><span class="dot" style="background:#93711b;"></span>Core structural point: 'it brings greater accessibility and the illusion of greater liquidity, but it doesn't actually create liquidity where there is none' — putting a non-marketable, gated fund on a blockchain doesn't change its underlying redemption terms, it just wraps them.</li><li><span class="dot" style="background:#93711b;"></span>Real risk case: repackaging a fund's economic interest into a synthetic secondary market without changing the underlying terms — especially if combined with leveraged/looped structures — creates a 'powder keg' of counterparty risk investors don't understand they've taken on.</li><li><span class="dot" style="background:#93711b;"></span>Fund managers themselves may push back: private equity/alternatives PMs deliberately want zero daily mark-to-market and don't want an investor letter effectively 'stamped' to anyone who held a token for 30 seconds — that opacity is part of how those strategies work, not an oversight to be fixed.</li><li><span class="dot" style="background:#93711b;"></span>What should tokenize, per Raoul: liquid, homogeneous assets and yield/fixed-income products, since blockchain is the fastest and most efficient way to transfer and custody those — not illiquid real estate as a first move.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Tokenization-as-a-service has advanced so far that a process once costing roughly <b>$15M</b> and around 100 people over 2.5 years is now close to instant and cheap — which shifts the hard question from technology/ops to pure business strategy: who are you trying to reach, and what do they actually want?</li><li><span class="dot" style="background:#8a6918;"></span>Observed mismatch: 'I've never met a real estate guy who has not said I'm interested in tokenization. But I've never met a retail investor who really cares about buying tokens on a share of some illiquid building' — she worries the industry is using tokenization to offload assets it has run out of natural buyers for.</li><li><span class="dot" style="background:#8a6918;"></span>Core structural point: 'it brings greater accessibility and the illusion of greater liquidity, but it doesn't actually create liquidity where there is none' — putting a non-marketable, gated fund on a blockchain doesn't change its underlying redemption terms, it just wraps them.</li><li><span class="dot" style="background:#8a6918;"></span>Real risk case: repackaging a fund's economic interest into a synthetic secondary market without changing the underlying terms — especially if combined with leveraged/looped structures — creates a 'powder keg' of counterparty risk investors don't understand they've taken on.</li><li><span class="dot" style="background:#8a6918;"></span>Fund managers themselves may push back: private equity/alternatives PMs deliberately want zero daily mark-to-market and don't want an investor letter effectively 'stamped' to anyone who held a token for 30 seconds — that opacity is part of how those strategies work, not an oversight to be fixed.</li><li><span class="dot" style="background:#8a6918;"></span>What should tokenize, per Raoul: liquid, homogeneous assets and yield/fixed-income products, since blockchain is the fastest and most efficient way to transfer and custody those — not illiquid real estate as a first move.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;It brings greater accessibility and the illusion of greater liquidity, but it doesn't actually create liquidity where there is none.&#8221;<cite>— Blue Macellari</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;It brings greater accessibility and the illusion of greater liquidity, but it doesn't actually create liquidity where there is none.&#8221;<cite>— Blue Macellari</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Both speakers flag that mishandled tokenization (obscured terms, secondary markets, leveraged looping) is where this 'doesn't end well' — the risk is explicitly about execution and disclosure, not the underlying technology.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Both speakers flag that mishandled tokenization (obscured terms, secondary markets, leveraged looping) is where this 'doesn't end well' — the risk is explicitly about execution and disclosure, not the underlying technology.</div></div>
     </div>
   </div>
 </section>
@@ -260,11 +269,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;So tell me AI is like a teenager without telling me it's a teenager.&#8221;<cite>— Blue Macellari, on AI labs' voluntary self-reporting of safety incidents</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The Imperial War College wargame and the AI 'self-reporting' framing are both relayed from memory in conversation, without a named source or link in this interview — treat as directional claims pending independent verification.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The Imperial War College wargame and the AI 'self-reporting' framing are both relayed from memory in conversation, without a named source or link in this interview — treat as directional claims pending independent verification.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

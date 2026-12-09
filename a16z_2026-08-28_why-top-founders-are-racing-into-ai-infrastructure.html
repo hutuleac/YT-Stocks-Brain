@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="machine-age-fund">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">Confirmed event</span>
@@ -184,62 +193,62 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;As long as you have the money, the GPUs, and the data, you'll be able to scale these things for the foreseeable future.&#8221;<cite>— a16z partner (Machine Age Fund panel)</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>xAI</b><span>Cited as an example of capital (not headcount) producing a competitive frontier model quickly, via its Grok model and agent product.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Capex, backlog, and growth-rate figures are the panel's own working numbers stated in conversation, not sourced to a specific report.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Capex, backlog, and growth-rate figures are the panel's own working numbers stated in conversation, not sourced to a specific report.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="physical-infra-limits">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">High conviction</span>
+    <span class="badge" style="background:#8a6918;">High conviction</span>
     <span class="theme-status">STRUCTURAL BOTTLENECK, PER THE PANEL</span><span class="ttag">ai-infra</span><span class="ttag">energy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">The real constraint has moved from chips to power, cooling, and concrete</h2>
+  <h2 style="border-left:4px solid #8a6918;">The real constraint has moved from chips to power, cooling, and concrete</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">The panel argues data-center architecture designed for a pre-AI era is hitting physical limits across power, cooling, materials, and skilled labor simultaneously.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Rack power requirements are moving from roughly <b>5-10 kilowatts to 100-150 kilowatts</b>, with compute density climbing an estimated <b>~70x</b> — at that density, standard AC power no longer works, forcing a shift to DC power (which brings its own cooling and safety requirements).</li><li><span class="dot" style="background:#93711b;"></span>Cooling is shifting from air to liquid — already treated as standard for state-of-the-art data centers — but the panel says liquid cooling alone isn't enough anymore; it increasingly has to be eco-friendly given regulatory and community pressure, since roughly <b>10%</b> of data centers are described as wasteful with water today.</li><li><span class="dot" style="background:#93711b;"></span>Only about <b>2% of US electricians</b> are certified to work on DC power at data-center voltage (cited: 800 volts); Meta has launched a free training program to build out that certified workforce.</li><li><span class="dot" style="background:#93711b;"></span>By 2028, new data centers are projected to need roughly <b>44 gigawatts of additional power</b> against an expected ~25 gigawatts of grid additions — a gap illustrated as one gigawatt being enough to power roughly 50,000 homes.</li><li><span class="dot" style="background:#93711b;"></span>US permitting and power-access friction is reportedly pushing new GPU deployments to countries like <b>Mexico and Australia</b> instead, which the panel frames as exporting jobs and economic opportunity.</li><li><span class="dot" style="background:#93711b;"></span>Materials costs are also spiking: reinforced concrete (for floors built to support far denser racks) is cited as one of the fastest-rising input costs, alongside memory; data centers are also getting noisy enough to require thicker walls to avoid disturbing neighbors.</li><li><span class="dot" style="background:#93711b;"></span>Large cloud operators are reportedly experimenting with robots to physically assemble and install servers inside data centers, citing the pace of buildout as a driver.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Rack power requirements are moving from roughly <b>5-10 kilowatts to 100-150 kilowatts</b>, with compute density climbing an estimated <b>~70x</b> — at that density, standard AC power no longer works, forcing a shift to DC power (which brings its own cooling and safety requirements).</li><li><span class="dot" style="background:#8a6918;"></span>Cooling is shifting from air to liquid — already treated as standard for state-of-the-art data centers — but the panel says liquid cooling alone isn't enough anymore; it increasingly has to be eco-friendly given regulatory and community pressure, since roughly <b>10%</b> of data centers are described as wasteful with water today.</li><li><span class="dot" style="background:#8a6918;"></span>Only about <b>2% of US electricians</b> are certified to work on DC power at data-center voltage (cited: 800 volts); Meta has launched a free training program to build out that certified workforce.</li><li><span class="dot" style="background:#8a6918;"></span>By 2028, new data centers are projected to need roughly <b>44 gigawatts of additional power</b> against an expected ~25 gigawatts of grid additions — a gap illustrated as one gigawatt being enough to power roughly 50,000 homes.</li><li><span class="dot" style="background:#8a6918;"></span>US permitting and power-access friction is reportedly pushing new GPU deployments to countries like <b>Mexico and Australia</b> instead, which the panel frames as exporting jobs and economic opportunity.</li><li><span class="dot" style="background:#8a6918;"></span>Materials costs are also spiking: reinforced concrete (for floors built to support far denser racks) is cited as one of the fastest-rising input costs, alongside memory; data centers are also getting noisy enough to require thicker walls to avoid disturbing neighbors.</li><li><span class="dot" style="background:#8a6918;"></span>Large cloud operators are reportedly experimenting with robots to physically assemble and install servers inside data centers, citing the pace of buildout as a driver.</li></ul>
     </div>
     <div class="theme-side">
       
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Meta (META)</b><span>Cited for launching a free training program to certify more electricians on DC power work inside data centers.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Specific figures (44 GW gap, 2% electrician certification, 70x density) are the panel's cited estimates in conversation, not independently sourced in this discussion.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Specific figures (44 GW gap, 2% electrician certification, 70x density) are the panel's cited estimates in conversation, not independently sourced in this discussion.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="asic-economics">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Speculative</span>
+    <span class="badge" style="background:#8a6918;">Speculative</span>
     <span class="theme-status">EMERGING FRAMEWORK, PANEL HEDGES ITSELF</span><span class="ttag">semis</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">The math behind building a custom chip per AI model</h2>
+  <h2 style="border-left:4px solid #8a6918;">The math behind building a custom chip per AI model</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">The panel lays out a specific dollar framework for why building a dedicated ASIC for a single model can now make financial sense.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Training a frontier model today costs roughly <b>$3-5 billion</b>; to be viable, inference has to pay that back at least ~2x, meaning a model needs to generate on the order of <b>$10 billion</b> in inference revenue.</li><li><span class="dot" style="background:#93711b;"></span>A <b>20% efficiency gain</b> on that inference spend is worth about <b>$2 billion</b> — which is roughly what it costs to build a custom ASIC, making a per-model chip pencil out for the first time.</li><li><span class="dot" style="background:#93711b;"></span>The panel frames this as structurally different from traditional software economics: model weights are fixed once trained (unlike dynamic software state), which makes hyper-bespoke, model-specific hardware viable in a way it never was before.</li><li><span class="dot" style="background:#93711b;"></span>They're explicit this is a new, untested idea: <i>"we don't know if the world goes to per-model ASICs"</i> — offered as a mental model for how capital-intensity is reshaping chip architecture, not a settled prediction.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Training a frontier model today costs roughly <b>$3-5 billion</b>; to be viable, inference has to pay that back at least ~2x, meaning a model needs to generate on the order of <b>$10 billion</b> in inference revenue.</li><li><span class="dot" style="background:#8a6918;"></span>A <b>20% efficiency gain</b> on that inference spend is worth about <b>$2 billion</b> — which is roughly what it costs to build a custom ASIC, making a per-model chip pencil out for the first time.</li><li><span class="dot" style="background:#8a6918;"></span>The panel frames this as structurally different from traditional software economics: model weights are fixed once trained (unlike dynamic software state), which makes hyper-bespoke, model-specific hardware viable in a way it never was before.</li><li><span class="dot" style="background:#8a6918;"></span>They're explicit this is a new, untested idea: <i>"we don't know if the world goes to per-model ASICs"</i> — offered as a mental model for how capital-intensity is reshaping chip architecture, not a settled prediction.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;I don't think in the history of the industry we've ever created a digital artifact with something like $5 billion that went directly into that artifact.&#8221;<cite>— a16z partner (Machine Age Fund panel)</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;I don't think in the history of the industry we've ever created a digital artifact with something like $5 billion that went directly into that artifact.&#8221;<cite>— a16z partner (Machine Age Fund panel)</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The panel explicitly flags this ASIC-per-model idea as unproven — a framework for thinking about the economics, not a confirmed industry direction.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The panel explicitly flags this ASIC-per-model idea as unproven — a framework for thinking about the economics, not a confirmed industry direction.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="agent-as-employee">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">EMERGING PRACTICE, PER THE PANEL</span><span class="ttag">dev-workflow</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">From chatbot to "employee": the shift the panel says Grok's agent got right</h2>
+  <h2 style="border-left:4px solid #8a6918;">From chatbot to "employee": the shift the panel says Grok's agent got right</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">The panel traces a progression in how AI gets integrated into products and companies, landing on treating agents as a new category of employee rather than a tool.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Traces three stages: AI bolted onto a search bar as chat, then OpenClaw-style tools that act as an extension of the user (sharing the user's own keys/passwords), then Grok's agent product — which instead gets its own computer and browser and acts as a standalone entity, described by the panel as <b>"actually an employee."</b></li><li><span class="dot" style="background:#93711b;"></span>Because it runs on frontier models, the panel says a high-level task can be handed to the agent without detailed instructions and it will still behave sensibly — their example: told to triage email, it independently knew to check in before acting rather than being told to.</li><li><span class="dot" style="background:#93711b;"></span>Ben Horowitz frames the practical challenge as an organizational-design problem: agents behave like a new kind of employee with a learning curve — they can burn tokens with nothing to show for it, forget context, fabricate information, or create security problems, but can also be highly productive.</li><li><span class="dot" style="background:#93711b;"></span>Says the most durable integration approach found so far is simply treating agents like people inside the org's existing workflows, rather than building a separate parallel system for them.</li><li><span class="dot" style="background:#93711b;"></span>Frames this as an early stage of a much longer trend — expects <b>decades</b> of expanding "throw compute at the problem" use cases (language and code first, then science, materials, biology, and creativity) as agent capability broadens beyond chat and coding.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Traces three stages: AI bolted onto a search bar as chat, then OpenClaw-style tools that act as an extension of the user (sharing the user's own keys/passwords), then Grok's agent product — which instead gets its own computer and browser and acts as a standalone entity, described by the panel as <b>"actually an employee."</b></li><li><span class="dot" style="background:#8a6918;"></span>Because it runs on frontier models, the panel says a high-level task can be handed to the agent without detailed instructions and it will still behave sensibly — their example: told to triage email, it independently knew to check in before acting rather than being told to.</li><li><span class="dot" style="background:#8a6918;"></span>Ben Horowitz frames the practical challenge as an organizational-design problem: agents behave like a new kind of employee with a learning curve — they can burn tokens with nothing to show for it, forget context, fabricate information, or create security problems, but can also be highly productive.</li><li><span class="dot" style="background:#8a6918;"></span>Says the most durable integration approach found so far is simply treating agents like people inside the org's existing workflows, rather than building a separate parallel system for them.</li><li><span class="dot" style="background:#8a6918;"></span>Frames this as an early stage of a much longer trend — expects <b>decades</b> of expanding "throw compute at the problem" use cases (language and code first, then science, materials, biology, and creativity) as agent capability broadens beyond chat and coding.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Now actually if I want something done, my first thing I think is: well, can [the agent] do it for me? And often the answer is yes, even if it's something you wouldn't expect.&#8221;<cite>— a16z partner (Machine Age Fund panel)</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Now actually if I want something done, my first thing I think is: well, can [the agent] do it for me? And often the answer is yes, even if it's something you wouldn't expect.&#8221;<cite>— a16z partner (Machine Age Fund panel)</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>xAI</b><span>Its Grok agent product is cited as the example that reframed AI assistants as standalone 'employees' with their own computer/browser rather than extensions of the user.</span></div></div>
       
     </div>
@@ -260,11 +269,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;As markets expand, they fragment. There's a lot of [suppliers], and then once that growth slows down, they tend to consolidate.&#8221;<cite>— a16z partner (Machine Age Fund panel)</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)</b><span>Discussed as the dominant incumbent unlikely to chase every adjacent niche market despite its scale, per the 'gold bricks vs. silver bricks' framing.</span></div><div class="namechip"><b>Amazon (AMZN)</b><span>Cited alongside Microsoft as a historical example of an incumbent that didn't chase every adjacent opportunity despite scale.</span></div><div class="namechip"><b>Microsoft (MSFT)</b><span>Cited alongside Amazon as a historical example of an incumbent that didn't chase every adjacent opportunity despite scale.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The specific 5% deal-flow baseline was given inconsistently within the same exchange (stated once as ~5%, once as ~3%) — treat it as a rough historical comparison, not a precise figure.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The specific 5% deal-flow baseline was given inconsistently within the same exchange (stated once as ~5%, once as ~3%) — treat it as a rough historical comparison, not a precise figure.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

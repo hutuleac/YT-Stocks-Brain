@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="concentration">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">Core philosophy</span>
@@ -164,8 +173,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;atunci cand gasim o companie extraordinara si avem dreptate, vrem ca acea decizie sa conteze&#8221;<cite>— Valentin Dragu</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX (SPCX)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · High · 5-10 years</span></b><span>One of the 'new pearls'; rotated 300 VST into 300 more SPCX, most of October's cash went here.</span></div><div class="namechip"><b>Rocket Lab (RKLB)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · 5-10 years</span></b><span>Named a 'new pearl' for the next leg.</span></div><div class="namechip"><b>AST SpaceMobile (ASTS)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · 5-10 years</span></b><span>Named a 'new pearl' (three days before he sold his personal stake).</span></div><div class="namechip"><b>Ondas (ONDS)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · 5-10 years</span></b><span>Named a 'new pearl'.</span></div><div class="namechip"><b>Vistra (VST)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>300 shares rotated out into SPCX.</span></div><div class="namechip"><b>CleanSpark (CLSK)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>His example of a mistake cut at the root (2024 to April 2025).</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Valentin sells the GYW membership built on this approach; the winners list and 9-year record are his own account of his results.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX (SPCX)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · High · 5-10 years</span></b><span>One of the 'new pearls'; rotated 300 VST into 300 more SPCX, most of October's cash went here.</span></div><div class="namechip"><b>Rocket Lab (RKLB)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · 5-10 years</span></b><span>Named a 'new pearl' for the next leg.</span></div><div class="namechip"><b>AST SpaceMobile (ASTS)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · 5-10 years</span></b><span>Named a 'new pearl' (three days before he sold his personal stake).</span></div><div class="namechip"><b>Ondas (ONDS)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium · 5-10 years</span></b><span>Named a 'new pearl'.</span></div><div class="namechip"><b>Vistra (VST)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>300 shares rotated out into SPCX.</span></div><div class="namechip"><b>CleanSpark (CLSK)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>His example of a mistake cut at the root (2024 to April 2025).</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Valentin sells the GYW membership built on this approach; the winners list and 9-year record are his own account of his results.</div></div>
     </div>
   </div>
 </section>
@@ -191,18 +200,18 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="nasdaq-vs-treasury">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Divergence</span>
+    <span class="badge" style="background:#8a6918;">Divergence</span>
     <span class="theme-status">MONDAY OCT 5 SESSION</span><span class="ttag">macro-rates</span><span class="ttag">energy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">A Nasdaq record with the 10Y at 5.31%, its highest since 2002</h2>
+  <h2 style="border-left:4px solid #8a6918;">A Nasdaq record with the 10Y at 5.31%, its highest since 2002</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Stocks are rising despite yields, not because of them: AI earnings growth is outrunning a very high discount rate.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Nasdaq +<b>1.05%</b> to a record 27,477.31, S&amp;P 500 +0.66% to 7,773.95 (~0.3% off its high), Dow +0.18%, Russell 2000 +0.5%; 10 of 11 sectors green on light volume. Nvidia +2.1% to a record; Microsoft, Meta and Tesla joined.</li><li><span class="dot" style="background:#93711b;"></span>Catalysts: Friday's weak NFP cut October hike odds from ~70% to <b>24%</b>, and oil eased. ISM Services 54.9 vs 55 consensus (55.4 prior); S&amp;P Global Services PMI 58.8 vs 56.5.</li><li><span class="dot" style="background:#93711b;"></span>The 10Y dipped from ~<b>5.307%</b> to 5.298% after ISM, then failed: ~5.31% close, 30Y near 5.68%. Long-end prices fiscal risk, supply, term premium, sticky inflation and energy; French debt worries add global risk premium.</li><li><span class="dot" style="background:#93711b;"></span>His thresholds: below <b>5.20%</b> real relief; 5.20-5.30% manageable; 5.30-5.35% the critical zone now; above 5.35% clear multiple-compression risk.</li><li><span class="dot" style="background:#93711b;"></span>Oil: Brent ~<b>$100.32, </b>WTI $89.43 on more Middle East exports and G7 supply pledges. Hormuz stays closed (about a fifth of global supply normally transits), so $100 is relief, not victory. Euro at a 17-month low per Reuters; strong USD plus high 10Y tightens conditions globally.</li><li><span class="dot" style="background:#93711b;"></span>Bitcoin matters for HOOD and IREN, but the setup he wants is BTC up with the 10Y down; BTC alone makes their upside momentum-driven.</li><li><span class="dot" style="background:#93711b;"></span>Today (Oct 6): August trade deficit, consensus ~<b>$102B</b> vs $88.6B; Dallas Fed's Lorie Logan speaks in the evening. Wednesday's minutes of the Sept 15-16 FOMC are the week's real event.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Nasdaq +<b>1.05%</b> to a record 27,477.31, S&amp;P 500 +0.66% to 7,773.95 (~0.3% off its high), Dow +0.18%, Russell 2000 +0.5%; 10 of 11 sectors green on light volume. Nvidia +2.1% to a record; Microsoft, Meta and Tesla joined.</li><li><span class="dot" style="background:#8a6918;"></span>Catalysts: Friday's weak NFP cut October hike odds from ~70% to <b>24%</b>, and oil eased. ISM Services 54.9 vs 55 consensus (55.4 prior); S&amp;P Global Services PMI 58.8 vs 56.5.</li><li><span class="dot" style="background:#8a6918;"></span>The 10Y dipped from ~<b>5.307%</b> to 5.298% after ISM, then failed: ~5.31% close, 30Y near 5.68%. Long-end prices fiscal risk, supply, term premium, sticky inflation and energy; French debt worries add global risk premium.</li><li><span class="dot" style="background:#8a6918;"></span>His thresholds: below <b>5.20%</b> real relief; 5.20-5.30% manageable; 5.30-5.35% the critical zone now; above 5.35% clear multiple-compression risk.</li><li><span class="dot" style="background:#8a6918;"></span>Oil: Brent ~<b>$100.32, </b>WTI $89.43 on more Middle East exports and G7 supply pledges. Hormuz stays closed (about a fifth of global supply normally transits), so $100 is relief, not victory. Euro at a 17-month low per Reuters; strong USD plus high 10Y tightens conditions globally.</li><li><span class="dot" style="background:#8a6918;"></span>Bitcoin matters for HOOD and IREN, but the setup he wants is BTC up with the 10Y down; BTC alone makes their upside momentum-driven.</li><li><span class="dot" style="background:#8a6918;"></span>Today (Oct 6): August trade deficit, consensus ~<b>$102B</b> vs $88.6B; Dallas Fed's Lorie Logan speaks in the evening. Wednesday's minutes of the Sept 15-16 FOMC are the week's real event.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;degeaba primesti chiar un dividend si de 6-7%, daca iti scade actiunea cu 30-40%&#8221;<cite>— Valentin Dragu</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>+2.1% to a record.</span></div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Joined the mega-cap rally.</span></div><div class="namechip"><b>McDonald's (MCD)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>His example: a 5% dividend is less safe than a 5% Treasury.</span></div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;degeaba primesti chiar un dividend si de 6-7%, daca iti scade actiunea cu 30-40%&#8221;<cite>— Valentin Dragu</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>+2.1% to a record.</span></div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Joined the mega-cap rally.</span></div><div class="namechip"><b>McDonald's (MCD)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>His example: a 5% dividend is less safe than a 5% Treasury.</span></div></div>
       
     </div>
   </div>
@@ -210,19 +219,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="avgo-amd-tsla">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Holding, scrutinize</span>
+    <span class="badge" style="background:#8a6918;">Holding, scrutinize</span>
     <span class="theme-status">AVGO, AMD, TSLA</span><span class="ttag">ai-infra</span><span class="ttag">semis</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Broadcom's Anthropic financing strengthens the bull and bear case at once</h2>
+  <h2 style="border-left:4px solid #8a6918;">Broadcom's Anthropic financing strengthens the bull and bear case at once</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">For AVGO the KPI is no longer AI revenue but AI revenue minus cost of capital, credit risk and concentration risk.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Broadcom can finance up to <b>$42B</b> of Anthropic's infrastructure; Anthropic has ~$125.2B of commitments over five years and is expected to be AVGO's largest chip-design customer in 2027.</li><li><span class="dot" style="background:#93711b;"></span>New Monday: <b>Bank of America</b>, Citi and Morgan Stanley are preparing a ~$60B package: $42B senior secured debt partly guaranteed by Broadcom plus ~$18B junior. Bull: extraordinary demand visibility. Risk: increasingly vendor financing.</li><li><span class="dot" style="background:#93711b;"></span>AVGO levels: support <b>$346</b>-350 then $338-342; $360-365 must clear to restart momentum.</li><li><span class="dot" style="background:#93711b;"></span>AMD ~<b>$631.75</b> (-0.3%) despite Stifel raising its target to $700 and BNP Paribas to $960 on Helios as a credible AI-infrastructure alternative; SOX +0.3%, Nvidia +2.1%. After 2026's run the market wants orders, not targets. Support $620-625 then $600; resistance $640-645.</li><li><span class="dot" style="background:#93711b;"></span>Tesla +~<b>2.5%</b>, back above $380 after Q3 deliveries of 486,532. Oct 21 earnings test margins, ASP, FCF and capex; Baird Buy/$475, JPMorgan Hold/$415, BNP Paribas Sell/$268 on AI capex near ~$25B in 2026.</li><li><span class="dot" style="background:#93711b;"></span>Musk suggested TSMC could join the Tesla/SpaceX Terafab project, cutting execution risk from relying only on Intel. TSLA: resistance <b>$385 </b>then $400-415; support $370-375 then $355-360.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Broadcom can finance up to <b>$42B</b> of Anthropic's infrastructure; Anthropic has ~$125.2B of commitments over five years and is expected to be AVGO's largest chip-design customer in 2027.</li><li><span class="dot" style="background:#8a6918;"></span>New Monday: <b>Bank of America</b>, Citi and Morgan Stanley are preparing a ~$60B package: $42B senior secured debt partly guaranteed by Broadcom plus ~$18B junior. Bull: extraordinary demand visibility. Risk: increasingly vendor financing.</li><li><span class="dot" style="background:#8a6918;"></span>AVGO levels: support <b>$346</b>-350 then $338-342; $360-365 must clear to restart momentum.</li><li><span class="dot" style="background:#8a6918;"></span>AMD ~<b>$631.75</b> (-0.3%) despite Stifel raising its target to $700 and BNP Paribas to $960 on Helios as a credible AI-infrastructure alternative; SOX +0.3%, Nvidia +2.1%. After 2026's run the market wants orders, not targets. Support $620-625 then $600; resistance $640-645.</li><li><span class="dot" style="background:#8a6918;"></span>Tesla +~<b>2.5%</b>, back above $380 after Q3 deliveries of 486,532. Oct 21 earnings test margins, ASP, FCF and capex; Baird Buy/$475, JPMorgan Hold/$415, BNP Paribas Sell/$268 on AI capex near ~$25B in 2026.</li><li><span class="dot" style="background:#8a6918;"></span>Musk suggested TSMC could join the Tesla/SpaceX Terafab project, cutting execution risk from relying only on Intel. TSLA: resistance <b>$385 </b>then $400-415; support $370-375 then $355-360.</li></ul>
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Broadcom (AVGO)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Among the best AI exposures and the one to scrutinize hardest; vendor-financing risk.</span></div><div class="namechip"><b>AMD<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; wants Helios orders and revenue conversion; break above $645.</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; margins and FCF on Oct 21 are the test.</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Broadcom's expected largest chip-design customer in 2027.</span></div><div class="namechip"><b>Stifel<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>AMD target raised to $700.</span></div><div class="namechip"><b>BNP Paribas<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>AMD target $960; Tesla Sell/$268.</span></div><div class="namechip"><b>Baird<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Tesla Buy/$475.</span></div><div class="namechip"><b>TSMC (TSM)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Floated by Musk as a Terafab participant.</span></div><div class="namechip"><b>Intel (INTC)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Terafab partner whose sole-source risk TSMC would reduce.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Valentin owns all three; he rotated into AVGO earlier and calls it the name he watches most closely.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Broadcom (AVGO)<span class="stance" style="background:#3f6b2e;">OWNS · High</span></b><span>Among the best AI exposures and the one to scrutinize hardest; vendor-financing risk.</span></div><div class="namechip"><b>AMD<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; wants Helios orders and revenue conversion; break above $645.</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; margins and FCF on Oct 21 are the test.</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Broadcom's expected largest chip-design customer in 2027.</span></div><div class="namechip"><b>Stifel<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>AMD target raised to $700.</span></div><div class="namechip"><b>BNP Paribas<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>AMD target $960; Tesla Sell/$268.</span></div><div class="namechip"><b>Baird<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Tesla Buy/$475.</span></div><div class="namechip"><b>TSMC (TSM)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Floated by Musk as a Terafab participant.</span></div><div class="namechip"><b>Intel (INTC)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Terafab partner whose sole-source risk TSMC would reduce.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Valentin owns all three; he rotated into AVGO earlier and calls it the name he watches most closely.</div></div>
     </div>
   </div>
 </section>
@@ -240,31 +249,32 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Morgan Stanley (MS)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>SPCX Overweight, $300 target; also arranging Anthropic financing.</span></div><div class="namechip"><b>Synspective<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Contract feeding Rocket Lab's Electron backlog.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Valentin concentrated most of October's new money into SPCX.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Morgan Stanley (MS)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>SPCX Overweight, $300 target; also arranging Anthropic financing.</span></div><div class="namechip"><b>Synspective<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Contract feeding Rocket Lab's Electron backlog.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Valentin concentrated most of October's new money into SPCX.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="rest-of-book">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Holding</span>
+    <span class="badge" style="background:#8a6918;">Holding</span>
     <span class="theme-status">META, PLTR, NBIS, SOFI, HOOD, ONDS, LEU, IREN</span><span class="ttag">software</span><span class="ttag">finance</span><span class="ttag">energy</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Every holding gets one conversion test, and cash waits for a correction</h2>
+  <h2 style="border-left:4px solid #8a6918;">Every holding gets one conversion test, and cash waits for a correction</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">At a 5.31% 10Y, current revenue, cash flow and ROIC beat future promises.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span><b>Meta</b>: funds AI capex from a very profitable ad engine; self-funded growth is worth more than debt-funded at 5.31%. Support $715-720 then $700; resistance $740-750.</li><li><span class="dot" style="background:#93711b;"></span><b>Palantir</b> $189.40 (+0.34%): trailing revenue +78.9%, but ~161x trailing and nearly 100x forward earnings, 'one of the most expensive stocks in the market', so very 10Y-sensitive. Support $185-188, resistance $193-195, then $200-207.</li><li><span class="dot" style="background:#93711b;"></span><b>Nebius</b>: no new catalyst ('we don't invent one'); $247-250 is the breakout test, support $235-240; KPI is GPU utilization and revenue/FCF per capex dollar.</li><li><span class="dot" style="background:#93711b;"></span><b>SoFi</b> wants lower rates without recession, support $15.50-16. <b>Robinhood</b> wants equities up, BTC up, VIX contained; support $112-116, resistance $120-122.</li><li><span class="dot" style="background:#93711b;"></span><b>Ondas</b>: revenue can grow spectacularly yet per-share value stays modest if share count rises too fast; support $7.20-7.40, resistance $8-8.20. <b>Centrus</b> (LEU): HALEU edge, support $135-140, must reclaim $147-150. <b>IREN</b>: less 'BTC beta', more contracted AI revenue; support $40-42, recover $45-46.</li><li><span class="dot" style="background:#93711b;"></span>Next-session scenarios: bullish (10Y back to <b>5.25%</b>, Brent under $100); healthy consolidation (10Y 5.25-5.32%, his preference); bond shock above 5.35% hitting PLTR, NBIS, RKLB, ASTS, ONDS, IREN; Brent above $105 on Hormuz.</li><li><span class="dot" style="background:#93711b;"></span>Cash isn't bearishness: the portfolio has enough beta, and cash is there for a 10-<b>15%</b> high-growth correction without broken fundamentals.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span><b>Meta</b>: funds AI capex from a very profitable ad engine; self-funded growth is worth more than debt-funded at 5.31%. Support $715-720 then $700; resistance $740-750.</li><li><span class="dot" style="background:#8a6918;"></span><b>Palantir</b> $189.40 (+0.34%): trailing revenue +78.9%, but ~161x trailing and nearly 100x forward earnings, 'one of the most expensive stocks in the market', so very 10Y-sensitive. Support $185-188, resistance $193-195, then $200-207.</li><li><span class="dot" style="background:#8a6918;"></span><b>Nebius</b>: no new catalyst ('we don't invent one'); $247-250 is the breakout test, support $235-240; KPI is GPU utilization and revenue/FCF per capex dollar.</li><li><span class="dot" style="background:#8a6918;"></span><b>SoFi</b> wants lower rates without recession, support $15.50-16. <b>Robinhood</b> wants equities up, BTC up, VIX contained; support $112-116, resistance $120-122.</li><li><span class="dot" style="background:#8a6918;"></span><b>Ondas</b>: revenue can grow spectacularly yet per-share value stays modest if share count rises too fast; support $7.20-7.40, resistance $8-8.20. <b>Centrus</b> (LEU): HALEU edge, support $135-140, must reclaim $147-150. <b>IREN</b>: less 'BTC beta', more contracted AI revenue; support $40-42, recover $45-46.</li><li><span class="dot" style="background:#8a6918;"></span>Next-session scenarios: bullish (10Y back to <b>5.25%</b>, Brent under $100); healthy consolidation (10Y 5.25-5.32%, his preference); bond shock above 5.35% hitting PLTR, NBIS, RKLB, ASTS, ONDS, IREN; Brent above $105 on Hormuz.</li><li><span class="dot" style="background:#8a6918;"></span>Cash isn't bearishness: the portfolio has enough beta, and cash is there for a 10-<b>15%</b> high-growth correction without broken fundamentals.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;continuam sa cumparam business-uri, nu candles.&#8221;<cite>— Valentin Dragu</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;continuam sa cumparam business-uri, nu candles.&#8221;<cite>— Valentin Dragu</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; self-funded AI capex.</span></div><div class="namechip"><b>Palantir (PLTR)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; excellent business, very stretched multiple.</span></div><div class="namechip"><b>Nebius (NBIS)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; $250 breakout test.</span></div><div class="namechip"><b>SoFi (SOFI)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; credit quality is the test.</span></div><div class="namechip"><b>Robinhood (HOOD)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; monetize engagement.</span></div><div class="namechip"><b>Centrus Energy (LEU)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; strategically bullish, technically unconfirmed.</span></div><div class="namechip"><b>IREN<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Held; wants contracted AI revenue over BTC beta.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Valentin owns every name here; levels are his working zones.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Valentin owns every name here; levels are his working zones.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

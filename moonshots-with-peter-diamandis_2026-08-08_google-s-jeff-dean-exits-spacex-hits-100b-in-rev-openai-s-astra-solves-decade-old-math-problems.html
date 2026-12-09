@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,21 +159,22 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="google-shakeup">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">ANNOUNCED THIS WEEK — DEMIS TO CHAIRMAN, DEAN DEPARTING</span><span class="ttag">ai-infra</span><span class="ttag">career</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Demis steps back, Jeff Dean walks out: Gemini 'has lost the mandate of heaven'</h2>
+  <h2 style="border-left:4px solid #8a6918;">Demis steps back, Jeff Dean walks out: Gemini 'has lost the mandate of heaven'</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Google DeepMind's two most senior technical leaders are exiting operating roles in the same week, and the panel reads it as proof DeepMind won an internal power struggle that Google as a whole is still losing.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Demis Hassabis is stepping down as CEO of Google DeepMind to become Chairman and Alphabet's Chief Scientist; Corey Kavukcuoglu becomes the new CEO, reporting directly to Sundar Pichai. Alphabet shares fell <b>5%</b> on the news.</li><li><span class="dot" style="background:#93711b;"></span>In his note to staff, Hassabis said he believes AGI is 'close at hand' and named the unreleased Gemini 4.</li><li><span class="dot" style="background:#93711b;"></span>Jeff Dean, Google's chief scientist for 27 years, is leaving — taking three other top Google AI leaders with him — to co-found Discovery Loop, a public-benefit corporation aimed at recursive self-improvement <b>(RSI)</b> with 'little to no human help.' Immad says VC firm Venode moved fast to fund it (rumored ~$500M).</li><li><span class="dot" style="background:#93711b;"></span>Alex's read: this isn't Dean leaving because RSI is 'too dangerous for Google' — it's the outcome of an internal 'knife fight' between Dean's Google Brain and Hassabis's DeepMind that DeepMind won, sidelining Dean.</li><li><span class="dot" style="background:#93711b;"></span>Salem's counter-read: this is deliberate ecosystem-building, not brain drain — Google lets top talent leave, 'hack it out in the Darwinian world,' and buys the winners back later (as it did historically via Google X).</li><li><span class="dot" style="background:#93711b;"></span>Immad's proposal: Google should formalize this as an internal incubator/VC fund, taking equity and GCP exclusivity in spinouts so departing talent still enriches the company instead of purely competing with it.</li><li><span class="dot" style="background:#93711b;"></span>Alex's broader thesis: Google is losing the frontier model race — late start despite inventing the transformer, internal AI-safetyism, an annual Gemini release cadence too slow for a monthly-cadence era — and is instead 'getting the consolation prize of being the hyperscaler to the frontier labs,' much like SpaceX's Starlink-first strategy.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Demis Hassabis is stepping down as CEO of Google DeepMind to become Chairman and Alphabet's Chief Scientist; Corey Kavukcuoglu becomes the new CEO, reporting directly to Sundar Pichai. Alphabet shares fell <b>5%</b> on the news.</li><li><span class="dot" style="background:#8a6918;"></span>In his note to staff, Hassabis said he believes AGI is 'close at hand' and named the unreleased Gemini 4.</li><li><span class="dot" style="background:#8a6918;"></span>Jeff Dean, Google's chief scientist for 27 years, is leaving — taking three other top Google AI leaders with him — to co-found Discovery Loop, a public-benefit corporation aimed at recursive self-improvement <b>(RSI)</b> with 'little to no human help.' Immad says VC firm Venode moved fast to fund it (rumored ~$500M).</li><li><span class="dot" style="background:#8a6918;"></span>Alex's read: this isn't Dean leaving because RSI is 'too dangerous for Google' — it's the outcome of an internal 'knife fight' between Dean's Google Brain and Hassabis's DeepMind that DeepMind won, sidelining Dean.</li><li><span class="dot" style="background:#8a6918;"></span>Salem's counter-read: this is deliberate ecosystem-building, not brain drain — Google lets top talent leave, 'hack it out in the Darwinian world,' and buys the winners back later (as it did historically via Google X).</li><li><span class="dot" style="background:#8a6918;"></span>Immad's proposal: Google should formalize this as an internal incubator/VC fund, taking equity and GCP exclusivity in spinouts so departing talent still enriches the company instead of purely competing with it.</li><li><span class="dot" style="background:#8a6918;"></span>Alex's broader thesis: Google is losing the frontier model race — late start despite inventing the transformer, internal AI-safetyism, an annual Gemini release cadence too slow for a monthly-cadence era — and is instead 'getting the consolation prize of being the hyperscaler to the frontier labs,' much like SpaceX's Starlink-first strategy.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Gemini has lost the mandate of heaven.&#8221;<cite>— Alex</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Gemini has lost the mandate of heaven.&#8221;<cite>— Alex</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Demis Hassabis</b><span>DeepMind co-founder, Nobel laureate (AlphaFold) — moves to Alphabet Chairman/Chief Scientist, keeps running Isomorphic Labs.</span></div><div class="namechip"><b>Jeff Dean</b><span>27-year Google chief scientist, co-founder of Google Brain — departing to found Discovery Loop (RSI-focused public-benefit corp).</span></div><div class="namechip"><b>Corey Kavukcuoglu</b><span>New CEO of Google DeepMind, reporting directly to Sundar Pichai.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The panel repeatedly urges Google to open-source Gemini (Demis previously said compute, not policy, was the blocker) — this is their speculation/wishlist, not a confirmed Google plan.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The panel repeatedly urges Google to open-source Gemini (Demis previously said compute, not policy, was the blocker) — this is their speculation/wishlist, not a confirmed Google plan.</div></div>
     </div>
   </div>
 </section>
@@ -184,7 +193,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;The old gods are being slaughtered by the new machine gods.&#8221;<cite>— Will Kinney, cosmologist</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Alex predicts the Fields Medal itself will eventually become obsolete ('cooked') in the long term, though not immediately — his own near-term forecast is that math shifts from 'one paper, one result' to 'one paper solves an entire subfield.'</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Alex predicts the Fields Medal itself will eventually become obsolete ('cooked') in the long term, though not immediately — his own near-term forecast is that math shifts from 'one paper, one result' to 'one paper solves an entire subfield.'</div></div>
     </div>
   </div>
 </section>
@@ -203,7 +212,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;Everything that will be economically productive in this next century, Elon's going full stack on.&#8221;<cite>— Salem</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SpaceX Terrafab</b><span>$16.8B joint SpaceX/Tesla chip megafacility; suspected free-electron-laser EUV system aimed at TSMC and ASML.</span></div><div class="namechip"><b>Starmine</b><span>SpaceX's orbital data-center satellite line, co-designed with Nvidia around Rubin GPUs and Vera CPUs.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The free-electron-laser interpretation of the satellite image is the panel's own speculative reverse-engineering (with an assist from a Gemini research query), not an official SpaceX technical disclosure — Alex notes X-rays are notoriously hard to mirror, which shapes but doesn't confirm his read of the facility's layout.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The free-electron-laser interpretation of the satellite image is the panel's own speculative reverse-engineering (with an assist from a Gemini research query), not an official SpaceX technical disclosure — Alex notes X-rays are notoriously hard to mirror, which shapes but doesn't confirm his read of the facility's layout.</div></div>
     </div>
   </div>
 </section>
@@ -222,26 +231,26 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;As robots and AI do more and more of the doing, humans spend much, much more time being.&#8221;<cite>— Immad Mustafa</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Immad Mustafa</b><span>CEO of Intelligent Internet; won the Oxford Union AI-personhood debate and published a 45-page follow-up paper.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Dave explicitly flags there is 'no theory, no policy, no rules, no consensus' on AI consciousness or self-preservation rights right now — this entire theme is framed by the panel itself as unresolved, philosophically contested territory, not settled science.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Dave explicitly flags there is 'no theory, no policy, no rules, no consensus' on AI consciousness or self-preservation rights right now — this entire theme is framed by the panel itself as unresolved, philosophically contested territory, not settled science.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="qwen-vs-framework">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">QWEN RELEASED THIS WEEK / FRAMEWORK CONFIRMED, NOT PUBLISHED</span><span class="ttag">software</span><span class="ttag">policy</span><span class="ttag">geopolitics</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Qwen 3.8 Max goes open-weight and cheap the same week Washington's AI review framework goes secret</h2>
+  <h2 style="border-left:4px solid #8a6918;">Qwen 3.8 Max goes open-weight and cheap the same week Washington's AI review framework goes secret</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Chinese open-weight models keep pushing the cost-capability frontier outward just as the US confirms a voluntary AI-evaluation framework it won't let anyone read.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Alibaba's Qwen 3.8 Max: 2.4 trillion parameters (95B active per request), 1M-token context, handles up to 750,000 words or 200-page documents per query and 100+ hour videos; priced at <b>$2</b>/million input and $6/million output tokens — 80% cheaper than GPT 5.6, 88% cheaper than Claude Fable 5. Alibaba's Hong Kong-listed stock rose 7% on the announcement.</li><li><span class="dot" style="background:#93711b;"></span>On the artificial analysis benchmark, Qwen 3.8 Max scores 58 versus Opus 4.8's 57 and GPT 5.6's 61 — third or fourth place on raw capability, but pushing the cost-performance frontier outward, which Alex says is 'all that counts.'</li><li><span class="dot" style="background:#93711b;"></span>Alex's framing: Chinese open-weight labs (Qwen, Moonshot's Kimi) are forcing US frontier labs to stay capital-efficient and capability-maxing — 'ironically the Chinese Communist Party saving American capitalism from itself.'</li><li><span class="dot" style="background:#93711b;"></span>The Trump administration confirmed it has finished its voluntary AI-model evaluation framework (mandated by the June 2 executive order) — but won't publish what's in it, who's seen it, or when reviews start. It requires a 30-day pre-release government review and explicitly exempts open-weight models. OpenAI, Anthropic, Google, Nvidia, Microsoft, and Meta attended a Tuesday briefing; other companies were not invited.</li><li><span class="dot" style="background:#93711b;"></span>Immad's security concern: Qwen 27B (not yet released) is expected to run on 16GB RAM and reach roughly GPT-5.3/5.4-level capability — sufficient for cyberattack use, raising the prospect of 'swarm attacks' from thousands of home machines that are far harder to track than data centers.</li><li><span class="dot" style="background:#93711b;"></span>OpenAI separately confirmed Astra hit 'critical' on its own cybersecurity preparedness framework the same week — Immad expects firms that volunteer for the government framework to receive multi-billion-dollar Department of War contracts as cyber offense/defense becomes a national-security priority.</li><li><span class="dot" style="background:#93711b;"></span>Elon, quoted from an Economist interview, on public fear of AI: after Dario Amodei called frontier models dangerous and the government imposed a 30-day review, the outcome was 'well, China put something out, so go ahead and throw it out there' — which Elon says explains why <b>75%</b> of Americans are scared of AI.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Alibaba's Qwen 3.8 Max: 2.4 trillion parameters (95B active per request), 1M-token context, handles up to 750,000 words or 200-page documents per query and 100+ hour videos; priced at <b>$2</b>/million input and $6/million output tokens — 80% cheaper than GPT 5.6, 88% cheaper than Claude Fable 5. Alibaba's Hong Kong-listed stock rose 7% on the announcement.</li><li><span class="dot" style="background:#8a6918;"></span>On the artificial analysis benchmark, Qwen 3.8 Max scores 58 versus Opus 4.8's 57 and GPT 5.6's 61 — third or fourth place on raw capability, but pushing the cost-performance frontier outward, which Alex says is 'all that counts.'</li><li><span class="dot" style="background:#8a6918;"></span>Alex's framing: Chinese open-weight labs (Qwen, Moonshot's Kimi) are forcing US frontier labs to stay capital-efficient and capability-maxing — 'ironically the Chinese Communist Party saving American capitalism from itself.'</li><li><span class="dot" style="background:#8a6918;"></span>The Trump administration confirmed it has finished its voluntary AI-model evaluation framework (mandated by the June 2 executive order) — but won't publish what's in it, who's seen it, or when reviews start. It requires a 30-day pre-release government review and explicitly exempts open-weight models. OpenAI, Anthropic, Google, Nvidia, Microsoft, and Meta attended a Tuesday briefing; other companies were not invited.</li><li><span class="dot" style="background:#8a6918;"></span>Immad's security concern: Qwen 27B (not yet released) is expected to run on 16GB RAM and reach roughly GPT-5.3/5.4-level capability — sufficient for cyberattack use, raising the prospect of 'swarm attacks' from thousands of home machines that are far harder to track than data centers.</li><li><span class="dot" style="background:#8a6918;"></span>OpenAI separately confirmed Astra hit 'critical' on its own cybersecurity preparedness framework the same week — Immad expects firms that volunteer for the government framework to receive multi-billion-dollar Department of War contracts as cyber offense/defense becomes a national-security priority.</li><li><span class="dot" style="background:#8a6918;"></span>Elon, quoted from an Economist interview, on public fear of AI: after Dario Amodei called frontier models dangerous and the government imposed a 30-day review, the outcome was 'well, China put something out, so go ahead and throw it out there' — which Elon says explains why <b>75%</b> of Americans are scared of AI.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;This is China and Chinese labs forcing the western frontier labs to dance.&#8221;<cite>— Alex</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;This is China and Chinese labs forcing the western frontier labs to dance.&#8221;<cite>— Alex</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Qwen 3.8 Max</b><span>Alibaba's first open-weight max-class model: 2.4T params, 95B active, $2/$6 per million tokens.</span></div><div class="namechip"><b>Kimi K3 / DeepSeek V4 Flash</b><span>Rival Chinese open-weight models cited as well-rounded; DeepSeek V4 Flash is small enough to run on a MacBook.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Alex's read that the secret framework is 'probably close to the best possible outcome' is explicitly speculative on his part — he says almost no one outside the briefing has actually seen the framework's contents.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Alex's read that the secret framework is 'probably close to the best possible outcome' is explicitly speculative on his part — he says almost no one outside the briefing has actually seen the framework's contents.</div></div>
     </div>
   </div>
 </section>
@@ -260,11 +269,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;Elon has taught the entire economy that if you're a founder of a well-capitalized company and you want to increase your equity stake, the single best thing you could do is start a parallel company.&#8221;<cite>— Alex</cite></div>
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Brett Adcock</b><span>CEO of Figure AI (humanoid robots) and Hark (AI company behind Handoff); scheduled to appear on a future Moonshots episode.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Alex frames his recapitalization theory explicitly as a hot take/speculation based on circumstantial reasoning (Hark's high starting valuation, the CUA space's competitiveness) — not a confirmed fact about Brett Adcock's intent.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Alex frames his recapitalization theory explicitly as a hot take/speculation based on circumstantial reasoning (Hark's high starting valuation, the CUA space's competitiveness) — not a confirmed fact about Brett Adcock's intent.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

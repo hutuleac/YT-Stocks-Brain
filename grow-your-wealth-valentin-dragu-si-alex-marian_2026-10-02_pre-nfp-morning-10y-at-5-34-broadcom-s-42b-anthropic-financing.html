@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,20 +159,21 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="bond-flip">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Constructive, not confirmed</span>
+    <span class="badge" style="background:#8a6918;">Constructive, not confirmed</span>
     <span class="theme-status">OCT 1 SESSION</span><span class="ttag">macro-rates</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">The 10Y touched 5.34% and bounced: Fed isn't the only problem</h2>
+  <h2 style="border-left:4px solid #8a6918;">The 10Y touched 5.34% and bounced: Fed isn't the only problem</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Buyers defended the long end after a 24-year high, which Valentin reads as constructive but not final.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Closes: S&amp;P 500 7,666.48 (+0.20%), Nasdaq 26,871.60 (+0.04%), Dow 50,926.74 (+0.04%). The 10Y reached <b>5.342%</b> intraday (highest since 2002), the 2Y fell ~10 bps (biggest daily drop since August 2025). Morning of Oct 2: 10Y ~5.25%.</li><li><span class="dot" style="background:#93711b;"></span>Fed: Vice Chair Philip Jefferson and John Williams suggested patience; Goldman moved the hike call from October to December. October hike odds ~<b>28%</b> vs ~69% a week earlier.</li><li><span class="dot" style="background:#93711b;"></span>The 10Y includes Fed expectations, future inflation, real yield, term premium, issuance and fiscal risk; the same repricing shows in France, UK, Germany and Japan.</li><li><span class="dot" style="background:#93711b;"></span>His thresholds: below <b>5.20%</b> real relief for growth; 5.20-5.30% high but manageable stress; 5.30-5.35% critical; above 5.35% with confirmation multiple compression can accelerate.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Closes: S&amp;P 500 7,666.48 (+0.20%), Nasdaq 26,871.60 (+0.04%), Dow 50,926.74 (+0.04%). The 10Y reached <b>5.342%</b> intraday (highest since 2002), the 2Y fell ~10 bps (biggest daily drop since August 2025). Morning of Oct 2: 10Y ~5.25%.</li><li><span class="dot" style="background:#8a6918;"></span>Fed: Vice Chair Philip Jefferson and John Williams suggested patience; Goldman moved the hike call from October to December. October hike odds ~<b>28%</b> vs ~69% a week earlier.</li><li><span class="dot" style="background:#8a6918;"></span>The 10Y includes Fed expectations, future inflation, real yield, term premium, issuance and fiscal risk; the same repricing shows in France, UK, Germany and Japan.</li><li><span class="dot" style="background:#8a6918;"></span>His thresholds: below <b>5.20%</b> real relief for growth; 5.20-5.30% high but manageable stress; 5.30-5.35% critical; above 5.35% with confirmation multiple compression can accelerate.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Fed nu mai este singura problema.&#8221;<cite>— Valentin Dragu</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Goldman Sachs (GS)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Moved its next-hike forecast from October to December.</span></div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Fed nu mai este singura problema.&#8221;<cite>— Valentin Dragu</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Goldman Sachs (GS)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Moved its next-hike forecast from October to December.</span></div></div>
       
     </div>
   </div>
@@ -183,7 +192,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;Un indice poate sta aproape de maxime in timp ce zeci de actiuni sunt deja intr-o corectie serioasa.&#8221;<cite>— Valentin Dragu</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Micron (MU)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>+3% on the day.</span></div><div class="namechip"><b>Accenture (ACN)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Results supported software.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Micron (MU)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>+3% on the day.</span></div><div class="namechip"><b>Accenture (ACN)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Results supported software.</span></div></div>
       
     </div>
   </div>
@@ -191,19 +200,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="broadcom-anthropic">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">FROM ANTHROPIC IPO FILING</span><span class="ttag">ai-infra</span><span class="ttag">semis</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Broadcom's up-to-$42B Anthropic financing changes the risk analysis</h2>
+  <h2 style="border-left:4px solid #8a6918;">Broadcom's up-to-$42B Anthropic financing changes the risk analysis</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Bullish on volume, but vendor financing adds circular credit and concentration risk.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Per Anthropic's IPO documents, Broadcom agreed to up to <b>$42B</b> of financing for leasing its chips, ~a third of Anthropic's $125.2B five-year TPU/custom-compute commitment.</li><li><span class="dot" style="background:#93711b;"></span>Anthropic is expected to become Broadcom's largest chip-design customer by 2027; Broadcom anticipates AI chip revenue of ~<b>$115B</b> in 2027 and ~$230B in 2028.</li><li><span class="dot" style="background:#93711b;"></span>Upside view: AVGO can reach AMD's level, an 80-<b>100%</b> gain by end of 2028, his target for each new sum invested. Downside: if Anthropic's economics deteriorate, AVGO could go below $250.</li><li><span class="dot" style="background:#93711b;"></span>Stock traded under <b>$350 </b>intraday, ~$347-350; $346-350 is key, below it $338-342; $360-365 needed to restart momentum.</li><li><span class="dot" style="background:#93711b;"></span>He doesn't treat the financing as automatically bullish; the verdict is ROIC and cash flow. In a &gt;<b>5%</b> yield world $42B demands a return.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Per Anthropic's IPO documents, Broadcom agreed to up to <b>$42B</b> of financing for leasing its chips, ~a third of Anthropic's $125.2B five-year TPU/custom-compute commitment.</li><li><span class="dot" style="background:#8a6918;"></span>Anthropic is expected to become Broadcom's largest chip-design customer by 2027; Broadcom anticipates AI chip revenue of ~<b>$115B</b> in 2027 and ~$230B in 2028.</li><li><span class="dot" style="background:#8a6918;"></span>Upside view: AVGO can reach AMD's level, an 80-<b>100%</b> gain by end of 2028, his target for each new sum invested. Downside: if Anthropic's economics deteriorate, AVGO could go below $250.</li><li><span class="dot" style="background:#8a6918;"></span>Stock traded under <b>$350 </b>intraday, ~$347-350; $346-350 is key, below it $338-342; $360-365 needed to restart momentum.</li><li><span class="dot" style="background:#8a6918;"></span>He doesn't treat the financing as automatically bullish; the verdict is ROIC and cash flow. In a &gt;<b>5%</b> yield world $42B demands a return.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Nu tratez aceasta finantare automat drept bullish. Verdictul vine din ROIC si cash-flow.&#8221;<cite>— Valentin Dragu</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Broadcom (AVGO)<span class="stance" style="background:#3f6b2e;">OWNS · High · by end of 2028</span></b><span>Up to $42B Anthropic financing; $346-350 support.</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>IPO filing shows $125.2B five-year compute commitment.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Valentin holds Broadcom, one of GYW's main AI exposures; Anthropic and Broadcom both appear in his own portfolio narrative.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Nu tratez aceasta finantare automat drept bullish. Verdictul vine din ROIC si cash-flow.&#8221;<cite>— Valentin Dragu</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Broadcom (AVGO)<span class="stance" style="background:#3f6b2e;">OWNS · High · by end of 2028</span></b><span>Up to $42B Anthropic financing; $346-350 support.</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>IPO filing shows $125.2B five-year compute commitment.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Valentin holds Broadcom, one of GYW's main AI exposures; Anthropic and Broadcom both appear in his own portfolio narrative.</div></div>
     </div>
   </div>
 </section>
@@ -222,7 +231,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       
       <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>AMD<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>World Labs, Helios orders; sells 15 covered calls.</span></div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Europe registrations up; Q4 persistence needed.</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Self-funded AI via ads.</span></div><div class="namechip"><b>Palantir (PLTR)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Strong demand, de-rating risk.</span></div><div class="namechip"><b>Nebius (NBIS)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Inferize acquisition; utilization KPI.</span></div><div class="namechip"><b>SoFi (SOFI)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Credit quality vs cost of capital.</span></div><div class="namechip"><b>Robinhood (HOOD)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Volatility-driven activity.</span></div><div class="namechip"><b>IREN<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Dual exposure: Bitcoin and AI infrastructure.</span></div><div class="namechip"><b>Centrus Energy (LEU)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>HALEU strategic thesis.</span></div><div class="namechip"><b>Ondas (ONDS)<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Dilution is the key variable.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Valentin holds all of these and earns income from the AMD covered-call program; the Tesla demand read partly rests on a single anecdote.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Valentin holds all of these and earns income from the AMD covered-call program; the Tesla demand read partly rests on a single anecdote.</div></div>
     </div>
   </div>
 </section>
@@ -240,8 +249,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Rocket Lab (RKLB)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · High</span></b><span>Record Electron contract; Citi Buy $105.</span></div><div class="namechip"><b>SpaceX (SPCX)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · High</span></b><span>Launch cadence plus Starship.</span></div><div class="namechip"><b>AST SpaceMobile (ASTS)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · Medium</span></b><span>New CCO; litigation noted.</span></div><div class="namechip"><b>Citi (C)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Initiated RKLB at Buy, target $105.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Valentin applies the space thesis 'aggressively' across his portfolios and says Citi confirmed it.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Rocket Lab (RKLB)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · High</span></b><span>Record Electron contract; Citi Buy $105.</span></div><div class="namechip"><b>SpaceX (SPCX)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · High</span></b><span>Launch cadence plus Starship.</span></div><div class="namechip"><b>AST SpaceMobile (ASTS)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · Medium</span></b><span>New CCO; litigation noted.</span></div><div class="namechip"><b>Citi (C)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Initiated RKLB at Buy, target $105.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Valentin applies the space thesis 'aggressively' across his portfolios and says Citi confirmed it.</div></div>
     </div>
   </div>
 </section>
@@ -265,6 +274,7 @@ html.dark .namechip .stance{color:#fff;}
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

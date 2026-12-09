@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="other-side-of-hype">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">Strategy</span>
@@ -183,26 +192,26 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;now I believe Bitcoin has an inherent value and it's here to stay&#8221;<cite>— Moez Kassam</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Converted from deal-only exposure to believer in inherent value</span></div><div class="namechip"><b>Strive<span class="stance" style="background:#3f6b2e;">OWNS · Medium · ~1 month</span></b><span>Big investor in its new perpetual preferred at 90; exit near par</span></div><div class="namechip"><b>MicroStrategy (MSTR)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>First mover of the treasury-company model</span></div><div class="namechip"><b>Galaxy Digital (GLXY)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Anson was the original fund backing Novogratz</span></div><div class="namechip"><b>HIVE Digital (HIVE)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Early Toronto-listed crypto exposure</span></div><div class="namechip"><b>Morgan Stanley (MS), Barclays (BCS)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Underwriters of treasury-company preferred deals</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Anson is a large buyer of the Strive preferred it describes and plans to sell it to retail near par; Pompliano says Anson 'did very well' with him on treasury deals.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Bitcoin (BTC)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Converted from deal-only exposure to believer in inherent value</span></div><div class="namechip"><b>Strive<span class="stance" style="background:#3f6b2e;">OWNS · Medium · ~1 month</span></b><span>Big investor in its new perpetual preferred at 90; exit near par</span></div><div class="namechip"><b>MicroStrategy (MSTR)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>First mover of the treasury-company model</span></div><div class="namechip"><b>Galaxy Digital (GLXY)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Anson was the original fund backing Novogratz</span></div><div class="namechip"><b>HIVE Digital (HIVE)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Early Toronto-listed crypto exposure</span></div><div class="namechip"><b>Morgan Stanley (MS), Barclays (BCS)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Underwriters of treasury-company preferred deals</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Anson is a large buyer of the Strive preferred it describes and plans to sell it to retail near par; Pompliano says Anson 'did very well' with him on treasury deals.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="ai-music-too-loud">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">AVOIDING BIG AI BETS; STRUCTURING DEALS INSTEAD</span><span class="ttag">ai-infra</span><span class="ttag">software</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">AI is real; $2T valuations in the second inning are the problem</h2>
+  <h2 style="border-left:4px solid #8a6918;">AI is real; $2T valuations in the second inning are the problem</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">Kassam calls AI disruption '100% legit' but won't bet on picking the winner at today's prices.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>It changed his life: he set up ChatGPT's new agent to read his parents' email and calendar.</li><li><span class="dot" style="background:#93711b;"></span>Dot-com parallel: everyone backed Yahoo, Excite and AOL, and the eventual winner 'came out of nowhere'.</li><li><span class="dot" style="background:#93711b;"></span>The Nvidia / data-center / chip ecosystem is 'one big circle' of related-party deals, which makes him reserved.</li><li><span class="dot" style="background:#93711b;"></span>Can't say whether Anthropic 'or whomever' wins; Pompliano notes Anthropic's tokenized price fell from ~<b>$2T</b> to ~$1.6T in two weeks.</li><li><span class="dot" style="background:#93711b;"></span>Private markets are 'the wild west': layers of SPVs charging '1 and 10' or '2 and 20'; <b>95%</b> of people who say they own a stake aren't on the cap table.</li><li><span class="dot" style="background:#93711b;"></span>Anthropic has been more prudent with its structured holdings than OpenAI and others.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>It changed his life: he set up ChatGPT's new agent to read his parents' email and calendar.</li><li><span class="dot" style="background:#8a6918;"></span>Dot-com parallel: everyone backed Yahoo, Excite and AOL, and the eventual winner 'came out of nowhere'.</li><li><span class="dot" style="background:#8a6918;"></span>The Nvidia / data-center / chip ecosystem is 'one big circle' of related-party deals, which makes him reserved.</li><li><span class="dot" style="background:#8a6918;"></span>Can't say whether Anthropic 'or whomever' wins; Pompliano notes Anthropic's tokenized price fell from ~<b>$2T</b> to ~$1.6T in two weeks.</li><li><span class="dot" style="background:#8a6918;"></span>Private markets are 'the wild west': layers of SPVs charging '1 and 10' or '2 and 20'; <b>95%</b> of people who say they own a stake aren't on the cap table.</li><li><span class="dot" style="background:#8a6918;"></span>Anthropic has been more prudent with its structured holdings than OpenAI and others.</li></ul>
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#93711b;">UNCERTAIN · Low</span></b><span>No view on whether it wins; more prudent on SPV structures</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Layered SPVs around its stock</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Centre of the circular data-center deal web</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">UNCERTAIN · Low</span></b><span>No view on whether it wins; more prudent on SPV structures</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Layered SPVs around its stock</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Centre of the circular data-center deal web</span></div></div>
       
     </div>
   </div>
@@ -210,19 +219,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="buy-the-panic">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contrarian</span>
+    <span class="badge" style="background:#8a6918;">Contrarian</span>
     <span class="theme-status">BACK INTO KOREAN MEMORY; SHORT-LEANING ON MODERNA</span><span class="ttag">semis</span><span class="ttag">ai-infra</span><span class="ttag">biotech</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Zag when they zig: CoreWeave puts, Korean memory and Moderna's cancer hype</h2>
+  <h2 style="border-left:4px solid #8a6918;">Zag when they zig: CoreWeave puts, Korean memory and Moderna's cancer hype</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">When the puts pile up he buys; when retail prices in a miracle he sells.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Pompliano: S&amp;P only 2% off its all-time high, yet people predicted a repeat of Black Monday (Oct 19, 1987); Friday was the <b>second-largest</b> put buying ever, Nasdaq the third.</li><li><span class="dot" style="background:#93711b;"></span>CoreWeave: Citadel Securities told him Thursday they'd never seen so much put buying; Anson bought, it ripped, and he sold when everyone wanted back in.</li><li><span class="dot" style="background:#93711b;"></span>Korea is 'the engine' of the AI trade: Samsung and SK Hynix control memory; Samsung just posted the <b>largest quarterly earnings in history</b>.</li><li><span class="dot" style="background:#93711b;"></span>Memory went boom to bust; now that everyone has 'thrown in the towel' he's buying for a 10-<b>15%</b> jump in days or weeks, not the long game.</li><li><span class="dot" style="background:#93711b;"></span>Moderna is up ~<b>100%</b> on a cancer-trial headline with no efficacy data yet; readout due in about 10 days.</li><li><span class="dot" style="background:#93711b;"></span>Biotech specialists have been burned shorting it; his call is 'buy on rumor, sell on news', with selling starting days before the readout.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Pompliano: S&amp;P only 2% off its all-time high, yet people predicted a repeat of Black Monday (Oct 19, 1987); Friday was the <b>second-largest</b> put buying ever, Nasdaq the third.</li><li><span class="dot" style="background:#8a6918;"></span>CoreWeave: Citadel Securities told him Thursday they'd never seen so much put buying; Anson bought, it ripped, and he sold when everyone wanted back in.</li><li><span class="dot" style="background:#8a6918;"></span>Korea is 'the engine' of the AI trade: Samsung and SK Hynix control memory; Samsung just posted the <b>largest quarterly earnings in history</b>.</li><li><span class="dot" style="background:#8a6918;"></span>Memory went boom to bust; now that everyone has 'thrown in the towel' he's buying for a 10-<b>15%</b> jump in days or weeks, not the long game.</li><li><span class="dot" style="background:#8a6918;"></span>Moderna is up ~<b>100%</b> on a cancer-trial headline with no efficacy data yet; readout due in about 10 days.</li><li><span class="dot" style="background:#8a6918;"></span>Biotech specialists have been burned shorting it; his call is 'buy on rumor, sell on news', with selling starting days before the readout.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;It's for sure worth more than that point, but it's probably not worth another 100%.&#8221;<cite>— Moez Kassam, on Moderna</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>CoreWeave (CRWV)<span class="stance" style="background:#93711b;">UNCERTAIN · Low · days</span></b><span>Bought on record put buying, sold after the rip</span></div><div class="namechip"><b>Samsung (005930.KS), SK Hynix (000660.KS)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · Medium · days to weeks</span></b><span>Going back into Korean memory after the capitulation</span></div><div class="namechip"><b>Moderna (MRNA)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium · ~10 days</span></b><span>Priced as if it cured cancer; sell before the readout</span></div><div class="namechip"><b>Citadel Securities<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Source of the record CoreWeave put-buying read</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">He admits he has no edge on cancer efficacy data or on trillion-dollar Korean names; both calls are sentiment reads, and he plays expected value, not certainty.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;It's for sure worth more than that point, but it's probably not worth another 100%.&#8221;<cite>— Moez Kassam, on Moderna</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>CoreWeave (CRWV)<span class="stance" style="background:#8a6918;">UNCERTAIN · Low · days</span></b><span>Bought on record put buying, sold after the rip</span></div><div class="namechip"><b>Samsung (005930.KS), SK Hynix (000660.KS)<span class="stance" style="background:#3f6b2e;">BUYING-ADDING · Medium · days to weeks</span></b><span>Going back into Korean memory after the capitulation</span></div><div class="namechip"><b>Moderna (MRNA)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium · ~10 days</span></b><span>Priced as if it cured cancer; sell before the readout</span></div><div class="namechip"><b>Citadel Securities<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Source of the record CoreWeave put-buying read</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He admits he has no edge on cancer efficacy data or on trillion-dollar Korean names; both calls are sentiment reads, and he plays expected value, not certainty.</div></div>
     </div>
   </div>
 </section>
@@ -240,8 +249,8 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I think my job and our returns are going to actually get better because everyone else is becoming effectively a robot.&#8221;<cite>— Moez Kassam</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Citadel<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Automated-trading giant he won't compete with</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The 75% figure is his own estimate from his desk, not a study.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Citadel<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Automated-trading giant he won't compete with</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The 75% figure is his own estimate from his desk, not a study.</div></div>
     </div>
   </div>
 </section>
@@ -259,12 +268,13 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Lionsgate<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Active long-activist campaign; wants a sale process</span></div><div class="namechip"><b>Clear Channel Outdoor (CCO)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Past successful activist campaign</span></div><div class="namechip"><b>Netflix (NFLX)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Part of the streaming consolidation behind the Lionsgate case</span></div><div class="namechip"><b>IWM<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Small-cap momentum down 20-25%, dragging SPACs</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Activism holdings he names (Lionsgate) are positions he's campaigning on; his sale case is his own.</div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Lionsgate<span class="stance" style="background:#3f6b2e;">OWNS · Medium</span></b><span>Active long-activist campaign; wants a sale process</span></div><div class="namechip"><b>Clear Channel Outdoor (CCO)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Past successful activist campaign</span></div><div class="namechip"><b>Netflix (NFLX)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Part of the streaming consolidation behind the Lionsgate case</span></div><div class="namechip"><b>IWM<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Small-cap momentum down 20-25%, dragging SPACs</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Activism holdings he names (Lionsgate) are positions he's campaigning on; his sale case is his own.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

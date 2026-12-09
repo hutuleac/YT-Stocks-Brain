@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,39 +159,40 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="great-suckening">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">WATCHING — expects unwind to ease around August 3</span><span class="ttag">finance</span><span class="ttag">ai-infra</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">'The Great Suckening': Liquidity Drained by $185B+ in Capital Raises Is Driving the Selloff</h2>
+  <h2 style="border-left:4px solid #8a6918;">'The Great Suckening': Liquidity Drained by $185B+ in Capital Raises Is Driving the Selloff</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>Kevin's central explanation for the AI-name selloff:</b> it's not a broken thesis, it's roughly $185 billion pulled out of the market in about 8 weeks through a wave of well-timed corporate capital raises, compounded by rising yields from resumed Iran tension.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Cites a specific list of raises in a tight window: Google raised <b>$80 billion</b>, SpaceX raised $85 billion, SK Hynix listed a $25 billion ADR, and Meta separately went to markets — all timed, in his view, to capture a 'frothy' fundraising environment before conditions worsened.</li><li><span class="dot" style="background:#93711b;"></span>Yields rose roughly 40-60 basis points across the curve during the same period (equivalent to about two Fed rate cuts' worth of tightening), driven mostly by the resumption of Iran-related tension, compounding the liquidity drain.</li><li><span class="dot" style="background:#93711b;"></span>Cites JPMorgan data that hedge funds are now roughly <b>50%</b> levered and leveraged ETFs have delevered by about 75% — framing the resulting selloff as a leverage-driven mechanical unwind, not a fundamentals repricing.</li><li><span class="dot" style="background:#93711b;"></span>Key distinction he draws: the S&amp;P 500 equal-weight index <b>(RSP)</b> made fresh all-time highs repeatedly during this same stretch — the pain, in his framing, is concentrated specifically in the largest, most-levered hardware/AI names, not the broad market.</li><li><span class="dot" style="background:#93711b;"></span>Expects the deleveraging phase to ease around August 3, which he calls short-term bullish for a bounce/recovery in the affected hardware names specifically — distinct from his separate, longer-term (2-5 year) concern about labor market decay.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Cites a specific list of raises in a tight window: Google raised <b>$80 billion</b>, SpaceX raised $85 billion, SK Hynix listed a $25 billion ADR, and Meta separately went to markets — all timed, in his view, to capture a 'frothy' fundraising environment before conditions worsened.</li><li><span class="dot" style="background:#8a6918;"></span>Yields rose roughly 40-60 basis points across the curve during the same period (equivalent to about two Fed rate cuts' worth of tightening), driven mostly by the resumption of Iran-related tension, compounding the liquidity drain.</li><li><span class="dot" style="background:#8a6918;"></span>Cites JPMorgan data that hedge funds are now roughly <b>50%</b> levered and leveraged ETFs have delevered by about 75% — framing the resulting selloff as a leverage-driven mechanical unwind, not a fundamentals repricing.</li><li><span class="dot" style="background:#8a6918;"></span>Key distinction he draws: the S&amp;P 500 equal-weight index <b>(RSP)</b> made fresh all-time highs repeatedly during this same stretch — the pain, in his framing, is concentrated specifically in the largest, most-levered hardware/AI names, not the broad market.</li><li><span class="dot" style="background:#8a6918;"></span>Expects the deleveraging phase to ease around August 3, which he calls short-term bullish for a bounce/recovery in the affected hardware names specifically — distinct from his separate, longer-term (2-5 year) concern about labor market decay.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;There should be no freaking surprise the stock market is having trouble going to all-time new highs on hardware.&#8221;<cite>— Kevin Paffrath</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Raised $80 billion, cited as one of the largest contributors to recent market liquidity drain.</span></div><div class="namechip"><b>SpaceX<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Raised $85 billion, cited alongside Google as a major liquidity-draining capital raise.</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Also went to capital markets to raise money during the same window; earnings due within days of this video.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Kevin is explicit this is a short-term, technical bullish call (a bounce/recovery in oversold names) layered on top of a separate, more cautious 2-5 year view on labor market weakness — the two aren't the same call.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;There should be no freaking surprise the stock market is having trouble going to all-time new highs on hardware.&#8221;<cite>— Kevin Paffrath</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Raised $80 billion, cited as one of the largest contributors to recent market liquidity drain.</span></div><div class="namechip"><b>SpaceX<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Raised $85 billion, cited alongside Google as a major liquidity-draining capital raise.</span></div><div class="namechip"><b>Meta (META)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Also went to capital markets to raise money during the same window; earnings due within days of this video.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Kevin is explicit this is a short-term, technical bullish call (a bounce/recovery in oversold names) layered on top of a separate, more cautious 2-5 year view on labor market weakness — the two aren't the same call.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="kospi-concentration">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">WATCHING — leverage unwind, not a memory-demand problem</span><span class="ttag">semis</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">KOSPI's 50% Memory Concentration vs. the S&amp;P's 2.5% — a Leverage Unwind, Not a Fundamentals Break</h2>
+  <h2 style="border-left:4px solid #8a6918;">KOSPI's 50% Memory Concentration vs. the S&amp;P's 2.5% — a Leverage Unwind, Not a Fundamentals Break</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>Kevin draws a direct index-composition comparison to argue the Korean memory-stock selloff is structurally different from anything happening in the US market.</b></p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>South Korea's KOSPI index had become roughly <b>50%</b> memory stocks, driven almost entirely by Samsung and SK Hynix — he compares this to imagining half the S&amp;P 500 being one single sector, calling the concentration itself the core risk factor.</li><li><span class="dot" style="background:#93711b;"></span>By contrast, memory represents only about <b>2.5%</b> of the S&amp;P 500 — meaning even a violent memory-sector unwind has structurally limited ability to drag down the broader US index the way it can crater the KOSPI.</li><li><span class="dot" style="background:#93711b;"></span>Frames the Korean selloff explicitly as a leverage/margin/debt unwind within an overconcentrated index rather than a genuine memory-demand or pricing problem — 'earnings have been fan-frickin-tastic,' in his words, even as the stocks got hit.</li><li><span class="dot" style="background:#93711b;"></span>Reiterates that DRAM and NAND prices are up roughly 4x year-over-year, underscoring that the selloff is a positioning/leverage story layered on top of, not a reflection of, weak underlying memory fundamentals.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>South Korea's KOSPI index had become roughly <b>50%</b> memory stocks, driven almost entirely by Samsung and SK Hynix — he compares this to imagining half the S&amp;P 500 being one single sector, calling the concentration itself the core risk factor.</li><li><span class="dot" style="background:#8a6918;"></span>By contrast, memory represents only about <b>2.5%</b> of the S&amp;P 500 — meaning even a violent memory-sector unwind has structurally limited ability to drag down the broader US index the way it can crater the KOSPI.</li><li><span class="dot" style="background:#8a6918;"></span>Frames the Korean selloff explicitly as a leverage/margin/debt unwind within an overconcentrated index rather than a genuine memory-demand or pricing problem — 'earnings have been fan-frickin-tastic,' in his words, even as the stocks got hit.</li><li><span class="dot" style="background:#8a6918;"></span>Reiterates that DRAM and NAND prices are up roughly 4x year-over-year, underscoring that the selloff is a positioning/leverage story layered on top of, not a reflection of, weak underlying memory fundamentals.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Imagine memory literally being 50% of the S&amp;P 500. That'd be crazy.&#8221;<cite>— Kevin Paffrath</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Samsung Electronics<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>One of two companies (with SK Hynix) responsible for KOSPI's roughly 50% memory-sector concentration.</span></div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Imagine memory literally being 50% of the S&amp;P 500. That'd be crazy.&#8221;<cite>— Kevin Paffrath</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Samsung Electronics<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>One of two companies (with SK Hynix) responsible for KOSPI's roughly 50% memory-sector concentration.</span></div></div>
       
     </div>
   </div>
@@ -202,7 +211,7 @@ html.dark .namechip .stance{color:#fff;}
     </div>
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;83% margin is so freaking good. It is such good margin.&#8221;<cite>— Kevin Paffrath</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SK Hynix<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Missed revenue by 5.4% (a pricing-mix artifact from HBM long-term contracts) but posted 83%+ margins and signed 10 new long-term HBM contracts.</span></div><div class="namechip"><b>Micron (MU)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Referenced for comparison, carrying a lower proportion of HBM in its product mix than SK Hynix.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>SK Hynix<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High</span></b><span>Missed revenue by 5.4% (a pricing-mix artifact from HBM long-term contracts) but posted 83%+ margins and signed 10 new long-term HBM contracts.</span></div><div class="namechip"><b>Micron (MU)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Referenced for comparison, carrying a lower proportion of HBM in its product mix than SK Hynix.</span></div></div>
       
     </div>
   </div>
@@ -210,19 +219,19 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="fed-hawkish-hold">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Contested</span>
+    <span class="badge" style="background:#8a6918;">Contested</span>
     <span class="theme-status">WATCHING — September 16 flagged as the real risk meeting</span><span class="ttag">macro-rates</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Fed Preview: A 'Hawkish Hold' Today, With September as the Real Risk Meeting</h2>
+  <h2 style="border-left:4px solid #8a6918;">Fed Preview: A 'Hawkish Hold' Today, With September as the Real Risk Meeting</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead"><b>Kevin's specific, dated Fed call:</b> no hike at this meeting, but a deliberately non-committal tone from Kevin Warsh that leaves the door wide open for September.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Predicts Warsh holds rates (market pricing implies roughly <b>35%</b> odds of a hike today) while explicitly avoiding forward guidance, buying time to see two more full months of employment data (July and August) before the September 16 meeting.</li><li><span class="dot" style="background:#93711b;"></span>Flags a clear week-over-week decay trend in labor data even as headline numbers (like ADP at 15K) stay roughly stable versus the prior week — treats this decay trend, not the headline print, as the more important signal for long-term positioning.</li><li><span class="dot" style="background:#93711b;"></span>Notes market-implied odds of a hike jump to roughly <b>80%</b> for the September 16 meeting, up sharply from today's ~35% — largely because 'any reason to hold is starting to evaporate' given the resumed Iran conflict's inflationary pressure.</li><li><span class="dot" style="background:#93711b;"></span>Separately flags that 2026 has already produced more technology-sector layoffs than all of 2025 combined, pushing back on venture-capital claims (citing a Ramp study) that AI is a net job creator in the near term — argues that's likely true over 50-100 years but the opposite in the near term.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Predicts Warsh holds rates (market pricing implies roughly <b>35%</b> odds of a hike today) while explicitly avoiding forward guidance, buying time to see two more full months of employment data (July and August) before the September 16 meeting.</li><li><span class="dot" style="background:#8a6918;"></span>Flags a clear week-over-week decay trend in labor data even as headline numbers (like ADP at 15K) stay roughly stable versus the prior week — treats this decay trend, not the headline print, as the more important signal for long-term positioning.</li><li><span class="dot" style="background:#8a6918;"></span>Notes market-implied odds of a hike jump to roughly <b>80%</b> for the September 16 meeting, up sharply from today's ~35% — largely because 'any reason to hold is starting to evaporate' given the resumed Iran conflict's inflationary pressure.</li><li><span class="dot" style="background:#8a6918;"></span>Separately flags that 2026 has already produced more technology-sector layoffs than all of 2025 combined, pushing back on venture-capital claims (citing a Ramp study) that AI is a net job creator in the near term — argues that's likely true over 50-100 years but the opposite in the near term.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;No hike today, but get ready September — especially with the resumption of the Iran war. Any reason to hold is starting to evaporate, which isn't good.&#8221;<cite>— Kevin Paffrath</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;No hike today, but get ready September — especially with the resumption of the Iran war. Any reason to hold is starting to evaporate, which isn't good.&#8221;<cite>— Kevin Paffrath</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Kevin explicitly separates his short-term bullish call (post-deleveraging bounce) from his medium-term caution on the labor market — he says labor weakness won't get priced into stocks over 1-6 months, but matters for not being reckless with leverage over a 2-5 year horizon.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Kevin explicitly separates his short-term bullish call (post-deleveraging bounce) from his medium-term caution on the labor market — he says labor weakness won't get priced into stocks over 1-6 months, but matters for not being reckless with leverage over a 2-5 year horizon.</div></div>
     </div>
   </div>
 </section>
@@ -241,11 +250,12 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;On one axis you've got the US, Israel, and Ukraine, and on the other axis you have Russia, China, and Iran. That's starting to sound like things are going more in the direction of World War III.&#8221;<cite>— Kevin Paffrath</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">Kevin explicitly frames this as pattern-matching on his part, not a confirmed prediction — he stops short of forecasting a broader war.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Kevin explicitly frames this as pattern-matching on his part, not a confirmed prediction — he stops short of forecasting a broader war.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>

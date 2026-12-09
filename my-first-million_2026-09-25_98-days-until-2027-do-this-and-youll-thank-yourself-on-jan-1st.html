@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
   border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
 .backlink a:hover{color:var(--brand);border-color:var(--brand);}
-.hero h1{font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
   letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
 .byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
 .byline b{color:var(--ink);font-weight:600;}
@@ -45,6 +45,14 @@ section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
 .snap{list-style:none;margin:0;padding:0;}
 .snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
 .snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
 .theme{padding:36px 0;border-bottom:1px solid var(--line);}
 .theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
 .badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
@@ -98,14 +106,14 @@ i{font-style:italic;}
 .riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
 .riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
 .riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
-.riskbox .tag{font-size:11px;color:#8a8d81;margin-left:6px;}
-.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
-.theme-badgerow .ttag{font-size:11px;color:#8a8d81;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .tag{font-size:11px;color:#6b6e63;margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:#6b6e63;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
 .riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
 .riskbox .ritem+.ritem{border-top:1px solid var(--line);}
 .riskcard.takecard::before{background:#6d4b9c;}
 .riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
-.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#8a8d81;font-style:normal;white-space:nowrap;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:#6b6e63;font-style:normal;white-space:nowrap;}
 .riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
 .gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
@@ -151,6 +159,7 @@ html.dark .namechip .stance{color:#fff;}
     </section>
 
     
+    
 <section class="theme" id="99-day-sprint">
   <div class="theme-badgerow">
     <span class="badge" style="background:#3f6b2e;">Recommendation</span>
@@ -184,26 +193,26 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;What's an event so good that I would pay to host it?&#8221;<cite>— Shaan Puri</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The hosts run the events and the podcast they discuss.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The hosts run the events and the podcast they discuss.</div></div>
     </div>
   </div>
 </section>
 
 <section class="theme" id="jelly-bean-investing">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Structural critique</span>
+    <span class="badge" style="background:#8a6918;">Structural critique</span>
     <span class="theme-status">GREENBLATT'S JELLY-BEAN DEMO</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Write your number before you hear the crowd: the jelly-bean lesson for investors</h2>
+  <h2 style="border-left:4px solid #8a6918;">Write your number before you hear the crowd: the jelly-bean lesson for investors</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">A host retells Joel Greenblatt's demo to argue that independent estimates beat consensus, and that hearing others' numbers wrecks even smart people.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Greenblatt put a jar at the front of an auditorium; about 100 people wrote private guesses, and the average was <b>1,771</b> against 1,776 actual beans — five off.</li><li><span class="dot" style="background:#93711b;"></span>He then had guesses called out loud; the first said 850, later guessers anchored down, and the average fell to ~900 — about <b>50%</b> off, same people and same jar.</li><li><span class="dot" style="background:#93711b;"></span>His point: the stock market works the same way. Smart people underperform because they let the news, Jim Cramer, analyst reports and the ticker influence their view of what a business is worth.</li><li><span class="dot" style="background:#93711b;"></span>Advice: write down your own estimate of true value and ignore the noise. It's hard enough that Buffett, and the host, still tell people to buy low-cost index funds even though they don't.</li><li><span class="dot" style="background:#93711b;"></span>Related, Buffett's 'too hard' pile: a few investments are obvious yeses, a few obvious duds, and ~<b>90%</b> too close to call, so he keeps a pile on his desk for them and needn't decide.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Greenblatt put a jar at the front of an auditorium; about 100 people wrote private guesses, and the average was <b>1,771</b> against 1,776 actual beans — five off.</li><li><span class="dot" style="background:#8a6918;"></span>He then had guesses called out loud; the first said 850, later guessers anchored down, and the average fell to ~900 — about <b>50%</b> off, same people and same jar.</li><li><span class="dot" style="background:#8a6918;"></span>His point: the stock market works the same way. Smart people underperform because they let the news, Jim Cramer, analyst reports and the ticker influence their view of what a business is worth.</li><li><span class="dot" style="background:#8a6918;"></span>Advice: write down your own estimate of true value and ignore the noise. It's hard enough that Buffett, and the host, still tell people to buy low-cost index funds even though they don't.</li><li><span class="dot" style="background:#8a6918;"></span>Related, Buffett's 'too hard' pile: a few investments are obvious yeses, a few obvious duds, and ~<b>90%</b> too close to call, so he keeps a pile on his desk for them and needn't decide.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;The average of this group of a hundred people was incredibly close... the only thing that changed was hearing what other people thought.&#8221;<cite>— Host, retelling Joel Greenblatt</cite></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;The average of this group of a hundred people was incredibly close... the only thing that changed was hearing what other people thought.&#8221;<cite>— Host, retelling Joel Greenblatt</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The host retells the Greenblatt story from memory and says he's 'trying to get' details right; the hosts say they don't themselves buy index funds.</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The host retells the Greenblatt story from memory and says he's 'trying to get' details right; the hosts say they don't themselves buy index funds.</div></div>
     </div>
   </div>
 </section>
@@ -222,7 +231,7 @@ html.dark .namechip .stance{color:#fff;}
     <div class="theme-side">
       <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;You are not me. You are my roommate.&#8221;<cite>— Host, on negative self-talk</cite></div>
       
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The roommate and hats ideas are the hosts' own uses; the source of the roommate idea is attributed loosely (the host recalls a line about TM's founder and does not confirm it).</div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The roommate and hats ideas are the hosts' own uses; the source of the roommate idea is attributed loosely (the host recalls a line about TM's founder and does not confirm it).</div></div>
     </div>
   </div>
 </section>
@@ -248,23 +257,24 @@ html.dark .namechip .stance{color:#fff;}
 
 <section class="theme" id="advance-know-your-business">
   <div class="theme-badgerow">
-    <span class="badge" style="background:#93711b;">Recommendation</span>
+    <span class="badge" style="background:#8a6918;">Recommendation</span>
     <span class="theme-status">PRIVATE FAMILY EMPIRE</span><span class="ttag">consumer</span><span class="ttag">finance</span>
   </div>
-  <h2 style="border-left:4px solid #93711b;">Advance Publications: buy boring, own forever, and know what business you're in</h2>
+  <h2 style="border-left:4px solid #8a6918;">Advance Publications: buy boring, own forever, and know what business you're in</h2>
   <div class="theme-body">
     <div class="theme-main">
       <p class="lead">A host tells the Newhouse story as proof that a simple, unglamorous model held for decades beats chasing prestige, then contrasts Jaguar's rebrand and Nike's drift.</p>
-      <ul class="bullets"><li><span class="dot" style="background:#93711b;"></span>Sam Newhouse (b. ~1895) left school at 13-14 when his father fell ill, learned bookkeeping by mail, and at 15-17 turned around a local newspaper for a percentage and equity; about three years in he bought his first, the Staten Island Advance, with family loans — hence Advance Publications.</li><li><span class="dot" style="background:#93711b;"></span>His model: it's about selling ads, keep costs down, value a paper on 10-year profit (<b>$8M</b> over ten years means paying $4M; roughly 6-8x earnings). He bought one about every three years for ~60 years at 15-20% annual revenue growth.</li><li><span class="dot" style="background:#93711b;"></span>Style: no office, a briefcase, handshake deals, no partners or executive team even at ~<b>$1B</b> of revenue in 1980; he drove around visiting each publisher. Advance now does roughly $8B a year.</li><li><span class="dot" style="background:#93711b;"></span>His sons chased prestige: The New Yorker and Condé Nast (Vanity Fair, Vogue, GQ), hiring star editors (Anna Wintour ~30 years). Advance paid <b>$10M</b> for Reddit, now worth $2-3B, and still holds ~30%.</li><li><span class="dot" style="background:#93711b;"></span>Today, per the host: Steven Newhouse recently bought Ironman and a mountain-biking event; Advance owns Turnitin (bought for over <b>$1B</b>), ~4% of Warner Bros. Discovery and ~14% of Charter.</li><li><span class="dot" style="background:#93711b;"></span>Lessons the hosts draw: keep each business independent rather than consolidating the back office; know what you are and stay with it; their own podcast's job-to-be-done is entertainment and inspiration, not business ideas people will execute.</li><li><span class="dot" style="background:#93711b;"></span>Cautionary tales: Jaguar's rebrand strayed from its 'cool guy car' customer; Nike's premium came from celebrating greatness, and Shaan says it drifted to non-elite athletes. Nike stock is <b>$36 </b>from a $170 peak, a $53B market cap on $46B revenue — ~1x revenue.</li></ul>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Sam Newhouse (b. ~1895) left school at 13-14 when his father fell ill, learned bookkeeping by mail, and at 15-17 turned around a local newspaper for a percentage and equity; about three years in he bought his first, the Staten Island Advance, with family loans — hence Advance Publications.</li><li><span class="dot" style="background:#8a6918;"></span>His model: it's about selling ads, keep costs down, value a paper on 10-year profit (<b>$8M</b> over ten years means paying $4M; roughly 6-8x earnings). He bought one about every three years for ~60 years at 15-20% annual revenue growth.</li><li><span class="dot" style="background:#8a6918;"></span>Style: no office, a briefcase, handshake deals, no partners or executive team even at ~<b>$1B</b> of revenue in 1980; he drove around visiting each publisher. Advance now does roughly $8B a year.</li><li><span class="dot" style="background:#8a6918;"></span>His sons chased prestige: The New Yorker and Condé Nast (Vanity Fair, Vogue, GQ), hiring star editors (Anna Wintour ~30 years). Advance paid <b>$10M</b> for Reddit, now worth $2-3B, and still holds ~30%.</li><li><span class="dot" style="background:#8a6918;"></span>Today, per the host: Steven Newhouse recently bought Ironman and a mountain-biking event; Advance owns Turnitin (bought for over <b>$1B</b>), ~4% of Warner Bros. Discovery and ~14% of Charter.</li><li><span class="dot" style="background:#8a6918;"></span>Lessons the hosts draw: keep each business independent rather than consolidating the back office; know what you are and stay with it; their own podcast's job-to-be-done is entertainment and inspiration, not business ideas people will execute.</li><li><span class="dot" style="background:#8a6918;"></span>Cautionary tales: Jaguar's rebrand strayed from its 'cool guy car' customer; Nike's premium came from celebrating greatness, and Shaan says it drifted to non-elite athletes. Nike stock is <b>$36 </b>from a $170 peak, a $53B market cap on $46B revenue — ~1x revenue.</li></ul>
     </div>
     <div class="theme-side">
-      <div class="sidecard quote" style="--sc-accent:#93711b;"><div class="lbl">Pull quote</div>&#8220;Nobody wants to buy the brand of non-excellent athletic performance for an athletic shoe.&#8221;<cite>— Shaan Puri</cite></div>
-      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Advance Publications<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Newhouse family holding built from local papers; stakes in Reddit, Charter and Warner Bros. Discovery.</span></div><div class="namechip"><b>Reddit (RDDT)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Advance's $10M investment, said to be worth $2-3B; Advance still holds ~30%.</span></div><div class="namechip"><b>Charter Communications (CHTR)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Advance owns ~14%.</span></div><div class="namechip"><b>Warner Bros. Discovery (WBD)<span class="stance" style="background:#93711b;">CASUAL MENTION</span></b><span>Advance owns ~4%.</span></div><div class="namechip"><b>Nike (NKE)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Stock at $36 vs $170 peak, $53B market cap, ~1x revenue; hosts blame brand drift from greatness.</span></div></div>
-      <div class="sidecard" style="--sc-accent:#93711b;"><div class="lbl">Worth noting</div><div class="txt">The Newhouse timeline, holdings percentages and Reddit outcome are told from memory and partly hedged ('I think'); Shaan says brand drift is 'one of the popular reasons' for Nike's fall, not the full one.</div></div>
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Nobody wants to buy the brand of non-excellent athletic performance for an athletic shoe.&#8221;<cite>— Shaan Puri</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Advance Publications<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Newhouse family holding built from local papers; stakes in Reddit, Charter and Warner Bros. Discovery.</span></div><div class="namechip"><b>Reddit (RDDT)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Advance's $10M investment, said to be worth $2-3B; Advance still holds ~30%.</span></div><div class="namechip"><b>Charter Communications (CHTR)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Advance owns ~14%.</span></div><div class="namechip"><b>Warner Bros. Discovery (WBD)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Advance owns ~4%.</span></div><div class="namechip"><b>Nike (NKE)<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Low</span></b><span>Stock at $36 vs $170 peak, $53B market cap, ~1x revenue; hosts blame brand drift from greatness.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The Newhouse timeline, holdings percentages and Reddit outcome are told from memory and partly hedged ('I think'); Shaan says brand drift is 'one of the popular reasons' for Nike's fall, not the full one.</div></div>
     </div>
   </div>
 </section>
 
+    
 
     <section class="sec">
       <div class="sec-eye">What to do with this</div>
