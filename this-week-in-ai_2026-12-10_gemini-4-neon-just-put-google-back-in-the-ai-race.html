@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>(function(){var d=document.documentElement,t,m=matchMedia('(prefers-color-scheme: dark)');try{t=localStorage.getItem('theme')}catch(e){}function a(){d.classList.toggle('dark',t?t==='dark':m.matches)}a();m.addEventListener('change',function(){if(!t)a()});window.toggleTheme=function(){t=d.classList.contains('dark')?'light':'dark';try{localStorage.setItem('theme',t)}catch(e){}a()}})();</script>
+<title>Research: Gemini 4 Neon Just Put Google Back in the AI Race</title>
+<meta name="description" content="This Week in AI · 6 threads · Neon, multi-agent interop, routing economics, who wins, org design, world models">
+<meta property="og:site_name" content="YouTube Research Briefs">
+<meta property="og:title" content="Gemini 4 Neon Just Put Google Back in the AI Race">
+<meta property="og:description" content="This Week in AI · 6 threads · Neon, multi-agent interop, routing economics, who wins, org design, world models">
+<meta property="og:image" content="https://hutuleac.github.io/YT-Stocks-Brain/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --ink:#20231f; --muted:#6b6f66; --faint:#8a8d81; --line:#e4e2d8; --card:#fffdf8; --bg:#efece2;
+  --brand:#8a5a2e; --serif:'Iowan Old Style','Palatino Linotype',Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  font-size:clamp(15px,1.05vw,18px);line-height:1.7;-webkit-font-smoothing:antialiased;}
+.page{max-width:1600px;width:100%;margin:0 auto;background:var(--card);box-shadow:0 0 0 1px var(--line);}
+.hero{padding:clamp(18px,2.4vw,34px) clamp(18px,4vw,56px) clamp(14px,1.8vw,22px);border-bottom:1px solid var(--line);}
+.kicker{font-family:var(--serif);font-style:italic;font-size:clamp(13px,1vw,16px);color:var(--brand);margin-bottom:10px;}
+.backlink{margin-bottom:12px;}
+.backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
+  border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
+.backlink a:hover{color:var(--brand);border-color:var(--brand);}
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+  letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
+.byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
+.byline b{color:var(--ink);font-weight:600;}
+.stats-line{font-family:var(--serif);font-style:italic;color:var(--brand);font-size:clamp(12.5px,.95vw,14.5px);margin-top:4px;}
+.stats-line a{color:var(--brand);}
+.inner{padding:10px clamp(18px,4vw,56px) 48px;}
+section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
+.sec-eye{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--brand);margin-bottom:4px;}
+.sec h2{font-family:var(--serif);margin:0;font-size:clamp(20px,2vw,26px);font-weight:600;color:#171916;
+  border-bottom:2px solid var(--brand);display:inline-block;padding-bottom:5px;}
+.card{background:#fbf7ef;border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px);}
+.snap{list-style:none;margin:0;padding:0;}
+.snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
+.snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
+.theme{padding:36px 0;border-bottom:1px solid var(--line);}
+.theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
+.badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
+  white-space:nowrap;letter-spacing:.03em;text-transform:uppercase;color:#fffdf8;}
+.theme-status{font-family:var(--serif);font-style:italic;font-size:13.5px;color:var(--muted);}
+.theme h2{font-family:var(--serif);margin:0 0 20px;font-size:clamp(20px,2.2vw,28px);font-weight:600;
+  color:#171916;line-height:1.25;max-width:32ch;padding-left:16px;}
+.theme-body{display:flex;flex-wrap:wrap;gap:28px;}
+.theme-main{flex:3 1 400px;min-width:0;}
+.theme-side{flex:2 1 260px;min-width:0;}
+.lead{margin:0 0 18px;font-size:clamp(16px,1.15vw,19px);line-height:1.6;color:#171916;font-weight:600;max-width:70ch;}
+.bullets{list-style:none;margin:0 0 22px;padding:0;max-width:76ch;}
+.bullets li{position:relative;padding:9px 0 9px 20px;border-bottom:1px solid var(--line);
+  font-size:clamp(14px,.95vw,15.5px);line-height:1.65;color:#2c2f28;}
+.bullets li .dot{position:absolute;left:0;top:16px;width:7px;height:7px;border-radius:50%;}
+.sidecard{position:relative;background:#fffefb;border:1px solid var(--line);border-radius:12px;
+  padding:14px 16px 14px 26px;max-width:76ch;margin:0 0 18px;}
+.sidecard:last-child{margin-bottom:0;}
+.sidecard::before{content:"";position:absolute;left:11px;top:12px;bottom:12px;width:7px;border-radius:5px;
+  background:var(--sc-accent);}
+.sidecard .lbl{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--sc-accent);margin-bottom:8px;}
+.sidecard.quote{font-family:var(--serif);font-style:italic;font-size:clamp(15px,1.1vw,18px);
+  line-height:1.5;color:#2c2f28;}
+.sidecard.quote .lbl{font-family:-apple-system,sans-serif;font-style:normal;}
+.sidecard.quote cite{display:block;font-family:-apple-system,sans-serif;font-style:normal;font-size:13px;
+  color:var(--muted);margin-top:9px;}
+.sidecard .txt{font-size:14.5px;line-height:1.55;color:#3a3d35;}
+.namechip{padding:0 0 10px;margin:0 0 10px;border-bottom:1px solid var(--line);}
+.namechip:last-child{padding-bottom:0;margin-bottom:0;border-bottom:none;}
+.namechip b{display:block;font-weight:600;font-size:14.5px;color:#171916;}
+.namechip span{font-size:13px;color:#4a4d44;line-height:1.5;}
+.icardbox{background:#fffefb;border:1px solid var(--line);border-radius:12px;padding:2px 18px;}
+.irow{display:flex;gap:14px;align-items:flex-start;padding:13px 0;}
+.irow+.irow{border-top:1px solid var(--line);}
+.irow .ic{flex:none;width:30px;height:30px;border-radius:6px;display:grid;place-items:center;
+  font-size:14px;background:#f4e9db;line-height:1;}
+.irow .title{font-weight:600;font-size:clamp(14px,.95vw,15.5px);color:#171916;line-height:1.42;}
+.irow .tag{display:inline-block;font-family:var(--serif);font-style:italic;font-size:12.5px;font-weight:600;color:var(--brand);margin-left:6px;}
+.irow .detail{font-size:13.5px;color:#4a4d44;line-height:1.55;margin-top:4px;}
+.irow .tline{font-size:clamp(14px,.95vw,15.5px);line-height:1.48;}
+.irow .tline .cat{font-family:var(--serif);font-style:italic;font-weight:700;color:var(--brand);margin-right:6px;}
+.irow .tline .txt{font-weight:600;color:#171916;}
+b{font-weight:700;}
+i{font-style:italic;}
+.riskcard{position:relative;background:#fffefb;border:1px solid var(--line);border-radius:12px;
+  padding:14px 18px 14px 28px;margin:11px 0;}
+.riskcard::before{content:"";position:absolute;left:11px;top:12px;bottom:12px;width:7px;border-radius:5px;background:#a23f22;}
+.riskbox{position:relative;background:#fffefb;border:1px solid var(--line);border-radius:12px;
+  padding:2px 18px 2px 28px;}
+.riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
+.riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
+.riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
+.riskbox .tag{font-size:11px;color:var(--faint);margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:var(--faint);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
+.riskbox .ritem+.ritem{border-top:1px solid var(--line);}
+.riskcard.takecard::before{background:#6d4b9c;}
+.riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:var(--faint);font-style:normal;white-space:nowrap;}
+.riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
+.gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
+.gloss b{font-family:var(--serif);color:#171916;}
+.empty{color:var(--muted);font-style:italic;font-size:14.5px;}
+html{-webkit-text-size-adjust:100%;}
+@media (max-width:640px){.riskbox .cmeta,.badge{white-space:normal;}.theme h2{padding-left:0;}}
+html.dark{color-scheme:dark;}
+.hero{position:relative;}
+.theme-toggle{position:absolute;top:clamp(14px,2vw,26px);right:clamp(14px,3vw,40px);width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--muted);display:grid;place-items:center;cursor:pointer;padding:0;}
+.theme-toggle:hover{color:var(--brand);border-color:var(--brand);}
+.theme-toggle .sun,html.dark .theme-toggle .moon{display:none;}
+html.dark .theme-toggle .sun{display:block;}
+html.dark{--ink:#e6e2d6;--muted:#9c978a;--faint:#c4bfb2;--line:#34322b;--card:#1b1a17;--bg:#121210;--brand:#d39c63;}
+html.dark .hero h1,html.dark .sec h2,html.dark .theme h2,html.dark .lead,html.dark .namechip b,html.dark .irow .title,html.dark .irow .tline .txt,html.dark .riskbox .ritem,html.dark .riskcard .txt,html.dark .gloss b{color:#f2eee3;}
+html.dark .bullets li,html.dark .sidecard.quote{color:#d4cfc2;}
+html.dark .sidecard .txt,html.dark .namechip span,html.dark .irow .detail{color:#b3ae9f;}
+html.dark .card{background:#211f1b;}
+html.dark .sidecard,html.dark .icardbox,html.dark .riskcard,html.dark .riskbox{background:#23211d;}
+html.dark .irow .ic{background:#342c22;}
+html.dark .riskbox .cmeta{color:#74c79b;}
+html.dark .riskbox .rel{color:#93b4e6;}
+html.dark .namechip .stance{color:#fff;}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle light/dark mode" title="Toggle light/dark mode"><svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <div class="backlink"><a href="index.html">&#8592; All Research Briefs</a></div>
+    <div class="kicker">A YouTube Research Brief</div>
+    <h1>Gemini 4 Neon Just Put Google Back in the AI Race</h1>
+    <div class="byline">
+      Channel: <b>This Week in AI</b> &middot; Speaker: <b>Jason Calacanis, Lon Harris, Eno Reyes (Factory), Andrew Farah (Density)</b> &middot; <b>2026-12-10</b>
+      <div class="stats-line">6 threads · Neon, multi-agent interop, routing economics, who wins, org design, world models &middot; <a href="https://www.youtube.com/watch?v=Mim2RU7zMqo" target="_blank" rel="noopener">Watch on YouTube &#8599;</a></div>
+    </div>
+  </header>
+  <div class="inner">
+    <section class="sec">
+      <div class="sec-eye">The one-paragraph takeaway</div>
+      <h2>Video Snapshot</h2>
+      <div class="card" style="margin-top:16px;"><ol class="snap"><li>Gemini 4 Neon puts Google back at the frontier; the panel treats a third strong lab as good for buyers</li><li>Orchestrating several bots is turning into overhead, and a new OpenAI/Microsoft/Nvidia/Notion letter promises shared standards</li><li>Routers and subsidized <b>$200 </b>plans point to a fight over model margins</li><li>Eno Reyes calls OpenAI and Anthropic the IBM and Oracle of a mainframe-era AI; Jason Calacanis was looking at Anthropic as a potential buy at about <b>$80 </b>a share</li><li>Firms should organize around outcomes with humans at accountability points; seniority is decoupling from impact</li><li>World models and driverless rollouts push the panel into simulation theory; the captured recording ends mid-sentence</li></ol></div>
+    </section>
+
+    
+    
+<section class="theme" id="neon">
+  <div class="theme-badgerow">
+    <span class="badge" style="background:#3f6b2e;">Confirmed event</span>
+    <span class="theme-status">RELEASED NOVEMBER 18, 2026</span><span class="ttag">ai-infra</span><span class="ttag">software</span>
+  </div>
+  <h2 style="border-left:4px solid #3f6b2e;">Gemini 4 Neon beats other mid-tier models and keeps Google in the frontier race</h2>
+  <div class="theme-body">
+    <div class="theme-main">
+      <p class="lead">A mid-tier Google model is drawing frontier-level praise, which strengthens the case for switching models freely.</p>
+      <ul class="bullets"><li><span class="dot" style="background:#3f6b2e;"></span>Google's Logan Kilpatrick says <b>100 trillion</b> Neon tokens have gone through the Gemini API since the November 18th launch; it is the middle Gemini 4 model at $3 per million input tokens and $15 output</li><li><span class="dot" style="background:#3f6b2e;"></span>DHH put the value of a <b>$200</b>-a-month Gemini Ultra subscription at $1 million or more; Tim Sweeney and a16z's Martin Casado also praised it, Casado saying he had almost switched fully</li><li><span class="dot" style="background:#3f6b2e;"></span>Reyes: it outperforms mid-tier Opus 5.5 and OpenAI equivalents, and reminds enterprises that model independence matters</li><li><span class="dot" style="background:#3f6b2e;"></span>Farah pairs Neon with Opus 5.5 for implementation inside Antigravity, and suggests pointing it at a codebase another model built to see how they differ</li><li><span class="dot" style="background:#3f6b2e;"></span>Calacanis couldn't tell the difference for knowledge work; Lon Harris says Cursor's dashboard shows only 5-<b>10%</b> of his tasks going to Opus, the rest to Grok</li><li><span class="dot" style="background:#3f6b2e;"></span>Google also shipped <b>Nano Banana 3</b>, which splits an image into editable layers</li></ul>
+    </div>
+    <div class="theme-side">
+      <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;it is just it's awesome that we have a third player&#8221;<cite>— Andrew Farah</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Google (GOOGL)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>Neon puts it at the frontier</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Praise is early and largely from social posts and the panel's own first use.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="theme" id="interop">
+  <div class="theme-badgerow">
+    <span class="badge" style="background:#8a6918;">Contested</span>
+    <span class="theme-status">STANDARDS LETTER PUBLISHED</span><span class="ttag">ai-infra</span><span class="ttag">dev-workflow</span>
+  </div>
+  <h2 style="border-left:4px solid #8a6918;">Multi-bot overhead meets a shared-standards letter</h2>
+  <div class="theme-body">
+    <div class="theme-main">
+      <p class="lead">Users want agents that share context across vendors, and the panel doubts a new letter is the way there.</p>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>OpenAI, Microsoft, Nvidia and Notion committed to shared standards for knowledge bases, skills, plugins and instructions, building on MCP, agents.md and agent skills; memories and chat histories stay private</li><li><span class="dot" style="background:#8a6918;"></span>Obsidian CEO Steph Ango objects that API access is only permissioned access; real interoperability is open files such as markdown that you own. Reyes leans the same way and Farah is file over app</li><li><span class="dot" style="background:#8a6918;"></span>Farah: <b>permissions</b> are the part worth solving, one place instead of nine logins; Notion's big upside is becoming the database for your context</li><li><span class="dot" style="background:#8a6918;"></span>Calacanis runs Grokbot (upgraded from <b>$100 </b>to $200 a month) and OpenAI's dot in Slack but can't get them to work together; he points to Ando, a multi-bot Slack built by a Thiel fellow</li><li><span class="dot" style="background:#8a6918;"></span>Workaround: let Codex orchestrate other logged-in CLI models; Farah's open-source onboard.computer sets this up without living in a terminal</li><li><span class="dot" style="background:#8a6918;"></span>Reyes: mirroring a human org chart in agents hits a limit because all the context lands on the user; the product opening is an app that hides the orchestration</li></ul>
+    </div>
+    <div class="theme-side">
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;replicating this org chart that humans have just in AI world sort of has a very fast limit&#8221;<cite>— Eno Reyes</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Co-signed the standards letter</span></div><div class="namechip"><b>Microsoft (MSFT)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Co-signed the standards letter</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Co-signed the standards letter</span></div><div class="namechip"><b>Notion<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Stands to become the context database</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Reyes's company Factory sells a model-independent agent harness.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="theme" id="routing">
+  <div class="theme-badgerow">
+    <span class="badge" style="background:#8a6918;">Margin pressure</span>
+    <span class="theme-status">ROUTERS VS SUBSIDIZED PLANS</span><span class="ttag">ai-infra</span><span class="ttag">finance</span>
+  </div>
+  <h2 style="border-left:4px solid #8a6918;">Model routers and subsidized plans set up a fight over margin</h2>
+  <div class="theme-body">
+    <div class="theme-main">
+      <p class="lead">Flat-fee plans sell far more inference than they charge for, while routers make models easier to swap.</p>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Perplexity's orchestrator API, launched November 17th, offers 45+ models with no platform fee; Aravind Srinivas reports 8.59 trillion tokens in 18 days, a ~15 trillion monthly pace, <b>11%</b> weekly growth and 6x the active organizations</li><li><span class="dot" style="background:#8a6918;"></span>A $200 plan carries roughly <b>$6,000-12,000</b> of API-priced usage a month (Reyes later cites close to $20,000); heavy users are paid for by light ones, and Farah holds three such plans</li><li><span class="dot" style="background:#8a6918;"></span>Reyes: Anthropic's IPO documents show 80-<b>90%</b> margin on the API, so $200 could cover near $1,000 of list-price inference at breakeven; OpenAI has a $500 plan</li><li><span class="dot" style="background:#8a6918;"></span>Farah: app-layer <b>auto</b> routing can send cheap tasks to Haiku and keep the spread; OpenRouter, which Stripe bought, is different because builders choose the model on one key</li><li><span class="dot" style="background:#8a6918;"></span>Reyes: app-layer aggregators will force models to price at the nearest comparable, with local and open models speeding it up</li><li><span class="dot" style="background:#8a6918;"></span>Calacanis found a Thinking Machines model too slow on a new 256GB Mac Studio; he can see <b>$500</b>-1,000 a month per employee being fine, and wonders when the subsidies end</li></ul>
+    </div>
+    <div class="theme-side">
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;auto obscures a little bit&#8221;<cite>— Andrew Farah</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Perplexity<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Launched an orchestrator API across 45+ models</span></div><div class="namechip"><b>OpenRouter<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Medium</span></b><span>One API key to many models; bought by Stripe</span></div><div class="namechip"><b>Stripe<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · Low</span></b><span>Acquired OpenRouter</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Reyes says the real subsidy numbers haven't been precisely described; the plan-value figures are estimates.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="theme" id="who-wins">
+  <div class="theme-badgerow">
+    <span class="badge" style="background:#8a6918;">Contested</span>
+    <span class="theme-status">WHERE VALUE ACCRUES</span><span class="ttag">ai-infra</span><span class="ttag">finance</span><span class="ttag">software</span>
+  </div>
+  <h2 style="border-left:4px solid #8a6918;">Are OpenAI and Anthropic the next hyperscalers, the next IBM, or the last company?</h2>
+  <div class="theme-body">
+    <div class="theme-main">
+      <p class="lead">The panel splits on whether today's labs keep the value as models commoditize.</p>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Calacanis on Anthropic at about $80 a share: $300-400 billion revenue at a 20-30% margin could support <b>$3 trillion</b> at 30x earnings, but OpenAI might commoditize Claude as Claude is commoditizing Microsoft's tools</li><li><span class="dot" style="background:#8a6918;"></span>Reyes: the Microsoft, Google and Amazon of AI aren't crowned yet and will be aggregators; labs may shift to bio, science and math (a next GLP-1) as office and coding work gets margin-crushed</li><li><span class="dot" style="background:#8a6918;"></span>Farah disagrees: it is a clunky first-iPhone moment with compounding effects; with internal models and perhaps <b>40%</b> (up to 70% by some estimates) of Anthropic's token spend internal, per a Situational Awareness filing, they are going after Apple's share</li><li><span class="dot" style="background:#8a6918;"></span>Reyes counters that internal models are only weeks ahead, competition forces release, and Dario's race to the top keeps others within about a month</li><li><span class="dot" style="background:#8a6918;"></span>Calacanis predicts Anthropic email, Slack and OS rivals, floating Claude laptops in 2028, pointing to DHH writing firmware on demand in Omarchy</li><li><span class="dot" style="background:#8a6918;"></span>Reyes: Microsoft has the products (Copilot, Copilot Cowork, GitHub Copilot) but lost mindshare on branding; its likely play is the layer around others' models</li><li><span class="dot" style="background:#8a6918;"></span>Farah: engineering was called dead about 60 days after Opus 4.5 a year ago; some of Farah's engineers haven't written code in nine months, and nobody would now choose that model</li></ul>
+    </div>
+    <div class="theme-side">
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;we're still in my mind in the mainframe era of AI&#8221;<cite>— Eno Reyes</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic (ANT)<span class="stance" style="background:#8a6918;">WATCHING · Low</span></b><span>Calacanis weighed buying at ~$80</span></div><div class="namechip"><b>Apple (AAPL)<span class="stance" style="background:#8a6918;">UNCERTAIN · Low</span></b><span>Farah thinks AI labs are after its market share</span></div><div class="namechip"><b>IBM (IBM)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Reyes's analogy for today's labs</span></div><div class="namechip"><b>Oracle (ORCL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Reyes's analogy for today's labs</span></div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Possible place value accrues via cloud</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Anthropic IPO and revenue figures are the panel's own math and recollection.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="theme" id="org-design">
+  <div class="theme-badgerow">
+    <span class="badge" style="background:#3f6b2e;">Framework</span>
+    <span class="theme-status">OUTCOME-BASED ORGS</span><span class="ttag">career</span><span class="ttag">dev-workflow</span>
+  </div>
+  <h2 style="border-left:4px solid #3f6b2e;">Organize around outcomes, not agents dressed as employees</h2>
+  <div class="theme-body">
+    <div class="theme-main">
+      <p class="lead">Humans hold accountability and ambition while agents fill the gap to the goal.</p>
+      <ul class="bullets"><li><span class="dot" style="background:#3f6b2e;"></span>Reyes: pitching agents as AI engineers or AI finance partners copies a structure built for human limits; assemble teams around a launch and allocate inference to outcomes. Large banks (GSIBs), telcos and healthcare firms see it coming without a first step</li><li><span class="dot" style="background:#3f6b2e;"></span>Accountability stays human, citing an old IBM poster that a computer must never make a management decision; agents can be traced and priced far better than people, which unsettles the theory of the firm</li><li><span class="dot" style="background:#3f6b2e;"></span>Farah's <b>ambition machines</b>: the skill is describing end states and asking good questions; Sutton's Bitter Lesson says over-restrictive harnesses underperform the vanilla model, so give staff near-limitless frontier access</li><li><span class="dot" style="background:#3f6b2e;"></span>Sprawl is real: three people vibe-code the same VC intro tool, so Calacanis assigned a CTO to direct traffic; Farah's rule is no <b>slop grenades</b>, own outcomes end to end</li><li><span class="dot" style="background:#3f6b2e;"></span>A Density junior accountant turned senior accountant now builds internal tools and will never be an accountant again</li><li><span class="dot" style="background:#3f6b2e;"></span>Harris now hires for passion and chemistry over task skill; Calacanis says seniority no longer correlates with impact, straining venture carry tiers that double by rank</li><li><span class="dot" style="background:#3f6b2e;"></span>Calacanis caught a mouse jiggler by feeding monitoring-software data to Grok, and let the person go</li></ul>
+    </div>
+    <div class="theme-side">
+      <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;I essentially believe that humans are becoming ambition machines&#8221;<cite>— Andrew Farah</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Factory<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Reyes's coding-agent company, run by outcomes</span></div><div class="namechip"><b>Density<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Farah's occupancy-sensor company</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Reyes adds that domain vocabulary (design especially) still separates great output from median.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="theme" id="world-models">
+  <div class="theme-badgerow">
+    <span class="badge" style="background:#65695f;">Speculative</span>
+    <span class="theme-status">THINGS ARE GETTING STRANGE</span><span class="ttag">robotics</span><span class="ttag">ai-infra</span>
+  </div>
+  <h2 style="border-left:4px solid #65695f;">World models, driverless rollout and the simulation question</h2>
+  <div class="theme-body">
+    <div class="theme-main">
+      <p class="lead">Real-time generated worlds are becoming buildable by small teams, and the panel takes it to the edge of philosophy.</p>
+      <ul class="bullets"><li><span class="dot" style="background:#65695f;"></span>A weird fantasy AI video passed <b>15 million views</b>; Farah believes its artist filmed their own facial performances and fed them in, a solo feat that was out of reach a few years ago</li><li><span class="dot" style="background:#65695f;"></span>Korean students built an open-source world model of Seoul; Tesla and Waymo spent 20 years on what people now build in the open</li><li><span class="dot" style="background:#65695f;"></span>Calacanis: Nuro, Avride, May Mobility, BYD and others now run driverless cars with no major accident heard; Calacanis still holds some Uber stake plus other self-driving investments and Zipline</li><li><span class="dot" style="background:#65695f;"></span>Farah expects a new gaming medium with the player as protagonist, immersive and possibly very dystopian (Ready Player One, entertainment to death), though Farah doesn't expect that end</li><li><span class="dot" style="background:#65695f;"></span>Math results now arrive too big to read (the panel mentions about 250,000 pages), which Calacanis and Reyes link to AI-era religion, as in Asimov's The Last Question</li><li><span class="dot" style="background:#65695f;"></span>Calacanis puts simulation odds at <b>50/50</b>; Farah's P doom is negative 100 because humans are asking who made us; Reyes wonders whether physics or immersive simulation arrives first (a Fermi paradox answer)</li></ul>
+    </div>
+    <div class="theme-side">
+      <div class="sidecard quote" style="--sc-accent:#65695f;"><div class="lbl">Pull quote</div>&#8220;Like it's getting strange&#8221;<cite>— Jason Calacanis</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Tesla (TSLA)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Builds a real-time world model from its cameras</span></div><div class="namechip"><b>Uber (UBER)<span class="stance" style="background:#3f6b2e;">OWNS</span></b><span>Calacanis still holds some stake</span></div><div class="namechip"><b>Zipline<span class="stance" style="background:#3f6b2e;">OWNS</span></b><span>Calacanis is invested</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Calacanis holds stakes in Uber and self-driving companies.</div></div>
+    </div>
+  </div>
+</section>
+
+    
+
+    <section class="sec">
+      <div class="sec-eye">What to do with this</div>
+      <h2>Best Actionable Takeaways</h2>
+      <div style="margin-top:16px;"><div class="icardbox"><div class="irow"><div class="ic">🔁</div><div class="tline"><span class="cat">AI tooling:</span> <span class="txt">Keep your stack model-independent and your context in plain files you own</span></div></div><div class="irow"><div class="ic">🧪</div><div class="tline"><span class="cat">Models:</span> <span class="txt">Test each frontier model on real work instead of trusting auto routing</span></div></div><div class="irow"><div class="ic">💸</div><div class="tline"><span class="cat">Costs:</span> <span class="txt">Plan for flat-fee subsidies to shrink before building budgets on them</span></div></div><div class="irow"><div class="ic">🎯</div><div class="tline"><span class="cat">Management:</span> <span class="txt">Name a human owner for each outcome and point agents at it</span></div></div><div class="irow"><div class="ic">🚦</div><div class="tline"><span class="cat">Engineering:</span> <span class="txt">Assign one person to coordinate vibe-coded tools before they multiply</span></div></div><div class="irow"><div class="ic">📈</div><div class="tline"><span class="cat">Markets:</span> <span class="txt">Watch whether value accrues to labs, clouds or app-layer aggregators</span></div></div></div></div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-eye">Where they stuck their neck out</div>
+      <h2>Hot Takes &amp; Personal Convictions</h2>
+      <div style="margin-top:16px;"><div class="riskcard takecard"><div class="txt">&#8220;OpenAI and Anthropic in my mind are IBM and Oracle.&#8221; <cite>— Eno Reyes</cite></div></div><div class="riskcard takecard"><div class="txt">&#8220;I think they are trying to be the last company of all time.&#8221; <cite>— Jason Calacanis</cite></div></div><div class="riskcard takecard"><div class="txt">&#8220;Those secret models that they have are probably only a couple of weeks beyond&#8221; <cite>— Eno Reyes</cite></div></div><div class="riskcard takecard"><div class="txt">&#8220;it's no longer correlated with productivity&#8221; <cite>— Jason Calacanis (on seniority)</cite></div></div><div class="riskcard takecard"><div class="txt">&#8220;I literally put it at 50/50 right now that we live in some sort of a simulation&#8221; <cite>— Jason Calacanis</cite></div></div><div class="riskcard takecard"><div class="txt">&#8220;my P doom is negative 100&#8221; <cite>— Andrew Farah</cite></div></div></div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-eye">Numbers and dates someone can be held to</div>
+      <h2>Predictions &amp; Dated Calls</h2>
+      <div style="margin-top:16px;"><div class="riskbox" style="--box-accent:#2d6a4f;"><div class="ritem"><b>Jason Calacanis:</b> Anthropic could reach $300-400B revenue and be worth about $3 trillion at 30x earnings <span class="cmeta">revenue · $300-400B</span> <i>if 20-30% margin</i> <span class="tag">Anthropic (ANT)</span></div><div class="ritem"><b>Andrew Farah:</b> A major lab will ship a model that tops Neon <span class="cmeta">model quality · tops Neon · 2026-12</span> <span class="tag">Google (GOOGL)</span></div><div class="ritem"><b>Jason Calacanis:</b> Anthropic will launch Claude-branded laptops along with email, Slack and OS rivals <span class="cmeta">product launch · Claude laptops · 2028</span> <span class="tag">Anthropic (ANT)</span></div><div class="ritem"><b>Eno Reyes:</b> The defining AI-era companies will emerge as aggregators <span class="cmeta">market structure · aggregators · next couple years</span></div><div class="ritem"><b>Eno Reyes:</b> Model prices will be pushed down to the nearest comparable model <span class="cmeta">model margin · compressed</span> <i>if aggregators and auto routing mature</i></div><div class="ritem"><b>Eno Reyes:</b> Research and scientific discovery become the labs' most profitable work <span class="cmeta">profit mix · research first</span> <i>if labs find GLP-1-scale discoveries</i> <span class="tag">Anthropic (ANT)</span></div><div class="ritem"><b>Andrew Farah:</b> Games where you are materially the protagonist become a new medium <span class="cmeta">new medium · player-as-protagonist games</span></div></div></div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-eye">Who is tied to whom</div>
+      <h2>Relationships</h2>
+      <div style="margin-top:16px;"><div class="riskbox" style="--box-accent:#3b5b8c;"><div class="ritem"><b>Stripe</b> <span class="rel">acquires</span> <b>OpenRouter</b> &mdash; Stated by the panel</div><div class="ritem"><b>OpenAI</b> <span class="rel">partners with</span> <b>Microsoft (MSFT)</b> &mdash; Joint standards letter</div><div class="ritem"><b>OpenAI</b> <span class="rel">partners with</span> <b>Nvidia (NVDA)</b> &mdash; Joint standards letter</div><div class="ritem"><b>OpenAI</b> <span class="rel">partners with</span> <b>Notion</b> &mdash; Joint standards letter</div></div></div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-eye">Beyond the main threads</div>
+      <h2>Other Notable News</h2>
+      <div style="margin-top:16px;"><div class="icardbox"><div class="irow"><div class="ic">🌐</div><div><div class="title">Elon Musk could open-source Grok if xAI stays around fourth place, Calacanis speculates <span class="tag">Models</span></div></div></div><div class="irow"><div class="ic">🧩</div><div><div class="title">DoorDash and Uber have built their own orchestration layers, Calacanis says, a possible threat to frontier model companies <span class="tag">Enterprise</span></div></div></div><div class="irow"><div class="ic">🎬</div><div><div class="title">Calacanis made a Blade Runner clip of himself from a headshot in under a minute, likely with Omni and Nano Banana <span class="tag">Media</span></div></div></div><div class="irow"><div class="ic">📚</div><div><div class="title">Referenced: Richard Sutton's Bitter Lesson, Dwarkesh, FX's Devs, Star Trek, and Reyes's note that Factory began three and a half years ago after watching people copy code out of ChatGPT <span class="tag">Sources</span></div></div></div><div class="irow"><div class="ic">⌛</div><div><div class="title">Calacanis: going from pre-internet to post-AI happens only once; Gen X and Millennials lived it <span class="tag">Culture</span></div></div></div><div class="irow"><div class="ic">✂</div><div><div class="title">The captured recording ends mid-sentence <span class="tag">Note</span></div></div></div></div></div>
+    </section>
+
+    <section class="sec" style="border-bottom:none;">
+      <div class="sec-eye">Names and terms at a glance</div>
+      <h2>Glossary &amp; Entities</h2>
+      <div style="margin-top:16px;"><div class="gloss"><div><b>Harness</b> &mdash; The software around a model that runs tools, manages context and drives agent loops.</div><div><b>Orchestrator</b> &mdash; A lead agent or service that assigns work across other agents or models.</div><div><b>Auto routing</b> &mdash; The app picks which model handles each request.</div><div><b>World model</b> &mdash; A model that generates or predicts an interactive 3D environment.</div><div><b>Slop grenade</b> &mdash; Unchecked AI output tossed to someone else to clean up.</div><div><b>P doom</b> &mdash; A person's estimated probability of catastrophic outcomes from AI.</div></div></div>
+    </section>
+  </div>
+</div>
+</body>
+</html>
