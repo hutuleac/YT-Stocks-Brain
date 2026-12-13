@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>(function(){var d=document.documentElement,t,m=matchMedia('(prefers-color-scheme: dark)');try{t=localStorage.getItem('theme')}catch(e){}function a(){d.classList.toggle('dark',t?t==='dark':m.matches)}a();m.addEventListener('change',function(){if(!t)a()});window.toggleTheme=function(){t=d.classList.contains('dark')?'light':'dark';try{localStorage.setItem('theme',t)}catch(e){}a()}})();</script>
+<title>Research: He Helped Build Grok. Now He’s Betting Against the Labs.</title>
+<meta name="description" content="Y Combinator · 6 threads · own your model · why fine-tuning flipped back · open weights and compute · running agent teams · what agents still lack · concentration and cyber defence">
+<meta property="og:site_name" content="YouTube Research Briefs">
+<meta property="og:title" content="He Helped Build Grok. Now He’s Betting Against the Labs.">
+<meta property="og:description" content="Y Combinator · 6 threads · own your model · why fine-tuning flipped back · open weights and compute · running agent teams · what agents still lack · concentration and cyber defence">
+<meta property="og:image" content="https://hutuleac.github.io/YT-Stocks-Brain/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --ink:#20231f; --muted:#6b6f66; --faint:#8a8d81; --line:#e4e2d8; --card:#fffdf8; --bg:#efece2;
+  --brand:#8a5a2e; --serif:'Iowan Old Style','Palatino Linotype',Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  font-size:clamp(15px,1.05vw,18px);line-height:1.7;-webkit-font-smoothing:antialiased;}
+.page{max-width:1600px;width:100%;margin:0 auto;background:var(--card);box-shadow:0 0 0 1px var(--line);}
+.hero{padding:clamp(18px,2.4vw,34px) clamp(18px,4vw,56px) clamp(14px,1.8vw,22px);border-bottom:1px solid var(--line);}
+.kicker{font-family:var(--serif);font-style:italic;font-size:clamp(13px,1vw,16px);color:var(--brand);margin-bottom:10px;}
+.backlink{margin-bottom:12px;}
+.backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
+  border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
+.backlink a:hover{color:var(--brand);border-color:var(--brand);}
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+  letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
+.byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
+.byline b{color:var(--ink);font-weight:600;}
+.stats-line{font-family:var(--serif);font-style:italic;color:var(--brand);font-size:clamp(12.5px,.95vw,14.5px);margin-top:4px;}
+.stats-line a{color:var(--brand);}
+.inner{padding:10px clamp(18px,4vw,56px) 48px;}
+section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
+.sec-eye{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--brand);margin-bottom:4px;}
+.sec h2{font-family:var(--serif);margin:0;font-size:clamp(20px,2vw,26px);font-weight:600;color:#171916;
+  border-bottom:2px solid var(--brand);display:inline-block;padding-bottom:5px;}
+.card{background:#fbf7ef;border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px);}
+.snap{list-style:none;margin:0;padding:0;}
+.snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
+.snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
+.theme{padding:36px 0;border-bottom:1px solid var(--line);}
+.theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
+.badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
+  white-space:nowrap;letter-spacing:.03em;text-transform:uppercase;color:#fffdf8;}
+.theme-status{font-family:var(--serif);font-style:italic;font-size:13.5px;color:var(--muted);}
+.theme h2{font-family:var(--serif);margin:0 0 20px;font-size:clamp(20px,2.2vw,28px);font-weight:600;
+  color:#171916;line-height:1.25;max-width:32ch;padding-left:16px;}
+.theme-body{display:flex;flex-wrap:wrap;gap:28px;}
+.theme-main{flex:3 1 400px;min-width:0;}
+.theme-side{flex:2 1 260px;min-width:0;}
+.lead{margin:0 0 18px;font-size:clamp(16px,1.15vw,19px);line-height:1.6;color:#171916;font-weight:600;max-width:70ch;}
+.bullets{list-style:none;margin:0 0 22px;padding:0;max-width:76ch;}
+.bullets li{position:relative;padding:9px 0 9px 20px;border-bottom:1px solid var(--line);
+  font-size:clamp(14px,.95vw,15.5px);line-height:1.65;color:#2c2f28;}
+.bullets li .dot{position:absolute;left:0;top:16px;width:7px;height:7px;border-radius:50%;}
+.sidecard{position:relative;background:#fffefb;border:1px solid var(--line);border-radius:12px;
+  padding:14px 16px 14px 26px;max-width:76ch;margin:0 0 18px;}
+.sidecard:last-child{margin-bottom:0;}
+.sidecard::before{content:"";position:absolute;left:11px;top:12px;bottom:12px;width:7px;border-radius:5px;
+  background:var(--sc-accent);}
+.sidecard .lbl{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--sc-accent);margin-bottom:8px;}
+.sidecard.quote{font-family:var(--serif);font-style:italic;font-size:clamp(15px,1.1vw,18px);
+  line-height:1.5;color:#2c2f28;}
+.sidecard.quote .lbl{font-family:-apple-system,sans-serif;font-style:normal;}
+.sidecard.quote cite{display:block;font-family:-apple-system,sans-serif;font-style:normal;font-size:13px;
+  color:var(--muted);margin-top:9px;}
+.sidecard .txt{font-size:14.5px;line-height:1.55;color:#3a3d35;}
+.namechip{padding:0 0 10px;margin:0 0 10px;border-bottom:1px solid var(--line);}
+.namechip:last-child{padding-bottom:0;margin-bottom:0;border-bottom:none;}
+.namechip b{display:block;font-weight:600;font-size:14.5px;color:#171916;}
+.namechip span{font-size:13px;color:#4a4d44;line-height:1.5;}
+.icardbox{background:#fffefb;border:1px solid var(--line);border-radius:12px;padding:2px 18px;}
+.irow{display:flex;gap:14px;align-items:flex-start;padding:13px 0;}
+.irow+.irow{border-top:1px solid var(--line);}
+.irow .ic{flex:none;width:30px;height:30px;border-radius:6px;display:grid;place-items:center;
+  font-size:14px;background:#f4e9db;line-height:1;}
+.irow .title{font-weight:600;font-size:clamp(14px,.95vw,15.5px);color:#171916;line-height:1.42;}
+.irow .tag{display:inline-block;font-family:var(--serif);font-style:italic;font-size:12.5px;font-weight:600;color:var(--brand);margin-left:6px;}
+.irow .detail{font-size:13.5px;color:#4a4d44;line-height:1.55;margin-top:4px;}
+.irow .tline{font-size:clamp(14px,.95vw,15.5px);line-height:1.48;}
+.irow .tline .cat{font-family:var(--serif);font-style:italic;font-weight:700;color:var(--brand);margin-right:6px;}
+.irow .tline .txt{font-weight:600;color:#171916;}
+b{font-weight:700;}
+i{font-style:italic;}
+.riskcard{position:relative;background:#fffefb;border:1px solid var(--line);border-radius:12px;
+  padding:14px 18px 14px 28px;margin:11px 0;}
+.riskcard::before{content:"";position:absolute;left:11px;top:12px;bottom:12px;width:7px;border-radius:5px;background:#a23f22;}
+.riskbox{position:relative;background:#fffefb;border:1px solid var(--line);border-radius:12px;
+  padding:2px 18px 2px 28px;}
+.riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
+.riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
+.riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
+.riskbox .tag{font-size:11px;color:var(--faint);margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:var(--faint);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
+.riskbox .ritem+.ritem{border-top:1px solid var(--line);}
+.riskcard.takecard::before{background:#6d4b9c;}
+.riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:var(--faint);font-style:normal;white-space:nowrap;}
+.riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
+.gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
+.gloss b{font-family:var(--serif);color:#171916;}
+.empty{color:var(--muted);font-style:italic;font-size:14.5px;}
+html{-webkit-text-size-adjust:100%;}
+@media (max-width:640px){.riskbox .cmeta,.badge{white-space:normal;}.theme h2{padding-left:0;}}
+html.dark{color-scheme:dark;}
+.hero{position:relative;}
+.theme-toggle{position:absolute;top:clamp(14px,2vw,26px);right:clamp(14px,3vw,40px);width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--muted);display:grid;place-items:center;cursor:pointer;padding:0;}
+.theme-toggle:hover{color:var(--brand);border-color:var(--brand);}
+.theme-toggle .sun,html.dark .theme-toggle .moon{display:none;}
+html.dark .theme-toggle .sun{display:block;}
+html.dark{--ink:#e6e2d6;--muted:#9c978a;--faint:#c4bfb2;--line:#34322b;--card:#1b1a17;--bg:#121210;--brand:#d39c63;}
+html.dark .hero h1,html.dark .sec h2,html.dark .theme h2,html.dark .lead,html.dark .namechip b,html.dark .irow .title,html.dark .irow .tline .txt,html.dark .riskbox .ritem,html.dark .riskcard .txt,html.dark .gloss b{color:#f2eee3;}
+html.dark .bullets li,html.dark .sidecard.quote{color:#d4cfc2;}
+html.dark .sidecard .txt,html.dark .namechip span,html.dark .irow .detail{color:#b3ae9f;}
+html.dark .card{background:#211f1b;}
+html.dark .sidecard,html.dark .icardbox,html.dark .riskcard,html.dark .riskbox{background:#23211d;}
+html.dark .irow .ic{background:#342c22;}
+html.dark .riskbox .cmeta{color:#74c79b;}
+html.dark .riskbox .rel{color:#93b4e6;}
+html.dark .namechip .stance{color:#fff;}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle light/dark mode" title="Toggle light/dark mode"><svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <div class="backlink"><a href="index.html">&#8592; All Research Briefs</a></div>
+    <div class="kicker">A YouTube Research Brief</div>
+    <h1>He Helped Build Grok. Now He’s Betting Against the Labs.</h1>
+    <div class="byline">
+      Channel: <b>Y Combinator</b> &middot; Speaker: <b>Igor Babuschkin, Garry Tan, Jared Friedman, Y Combinator co-hosts</b> &middot; <b>2026-12-02</b>
+      <div class="stats-line">6 threads · own your model · why fine-tuning flipped back · open weights and compute · running agent teams · what agents still lack · concentration and cyber defence &middot; <a href="https://youtu.be/78uR65ljtUU" target="_blank" rel="noopener">Watch on YouTube &#8599;</a></div>
+    </div>
+  </header>
+  <div class="inner">
+    <section class="sec">
+      <div class="sec-eye">The one-paragraph takeaway</div>
+      <h2>Video Snapshot</h2>
+      <div class="card" style="margin-top:16px;"><ol class="snap"><li>Igor Babuschkin, xAI co-founder who led Grok 1 through Grok 4, is now building <b>River AI</b> on the bet that companies should train and own their models instead of renting them.</li><li>River AI raised over <b>$1 billion</b>, has passed $100 million ARR and says it is limited mainly by GPUs.</li><li>A host's demo: a fine-tuned <b>Qwen 35B</b> slightly beat Claude Fable 5.2 on a narrow task at about <b>1,000 times</b> lower cost, for $46.</li><li>Coding agents and better open-weight models have flipped the old advice not to train your own model.</li><li>His biggest worry is <b>recursive self-improvement</b> letting one lab pull 10x or 100x ahead; open weights help hold the field together.</li><li>Agents still lack continual learning and "Einstein moments", so humans keep an edge on long, hard problems.</li></ol></div>
+    </section>
+
+    
+    
+<section class="theme" id="own-your-model">
+  <div class="theme-badgerow">
+    <span class="badge" style="background:#3f6b2e;">High conviction</span>
+    <span class="theme-status">RIVER AI · PAST $100M ARR</span><span class="ttag">ai-infra</span><span class="ttag">software</span>
+  </div>
+  <h2 style="border-left:4px solid #3f6b2e;">River AI: every company, and maybe every person, owns a model that keeps improving</h2>
+  <div class="theme-body">
+    <div class="theme-main">
+      <p class="lead">Open weights let anyone update a model, so intelligence need not sit with one central provider.</p>
+      <ul class="bullets"><li><span class="dot" style="background:#3f6b2e;"></span>River AI raised <b>over $1 billion</b> and passed $100 million ARR; it says it is GPU limited, so each GPU brought up takes on another customer.</li><li><span class="dot" style="background:#3f6b2e;"></span>It builds tools for personalisation, on-prem deployment, fine-tuning and <b>reinforcement learning</b>; Perplexity is a user.</li><li><span class="dot" style="background:#3f6b2e;"></span>Demand comes first from AI-native consumer companies that start on a frontier model, then face a huge token bill and want their <b>own flywheel</b> so a lab cannot do their job better.</li><li><span class="dot" style="background:#3f6b2e;"></span>A fine-tune on high-quality data in a narrow domain can beat Astra 6.2 or Fable 5.2 and be <b>100 times cheaper</b>; big labs are pushing generality and AGI instead.</li><li><span class="dot" style="background:#3f6b2e;"></span>Versus white-glove rivals (Applied Compute was just bought), River bets on tools that leave the customer's own people able to train: teach them to fish.</li><li><span class="dot" style="background:#3f6b2e;"></span>Fortune 500 flywheels, models that measurably improve from their own use, are still early.</li></ul>
+    </div>
+    <div class="theme-side">
+      <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;hopefully we'll have like a million models&#8221;<cite>— Igor Babuschkin</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>River AI<span class="stance" style="background:#3f6b2e;">OWNS · High · 10 years</span></b><span>Fine-tuning and inference platform for companies owning their models; raised over $1B, past $100M ARR.</span></div><div class="namechip"><b>Perplexity<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>A River AI user training its own models.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Babuschkin founded River AI and sells the fine-tuning and compute this case rests on.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="theme" id="fine-tuning-flip">
+  <div class="theme-badgerow">
+    <span class="badge" style="background:#3f6b2e;">Contested</span>
+    <span class="theme-status">THE 2025 ADVICE HAS FLIPPED</span><span class="ttag">ai-infra</span><span class="ttag">software</span>
+  </div>
+  <h2 style="border-left:4px solid #3f6b2e;">Why training your own model went from waste of money to early move</h2>
+  <div class="theme-body">
+    <div class="theme-main">
+      <p class="lead">Coding agents now handle much of the training expertise, and open-weight starting points are good enough.</p>
+      <ul class="bullets"><li><span class="dot" style="background:#3f6b2e;"></span>Jared Friedman's account: in 2023-2024 companies such as Harvey spent millions on in-house models and learned the bitter lesson; YC's 2025 advice was to just use a frontier model.</li><li><span class="dot" style="background:#3f6b2e;"></span>Friedman's demo: one prompt, about 30 minutes of machine time and 2 of human time, <b>$46</b> of credits; the Qwen 35B fine-tune beat Claude Fable 5.2 slightly at <b>1,000 times</b> less cost.</li><li><span class="dot" style="background:#3f6b2e;"></span>No team of 50 needed: agents tune hyperparameters and build the dataset, so a team can test it in an afternoon.</li><li><span class="dot" style="background:#3f6b2e;"></span>Chinese labs tend to have the best open releases today; Babuschkin expects <b>US open-weight models</b> to take over.</li><li><span class="dot" style="background:#3f6b2e;"></span>The catch is 80/20: a production business still spends most effort on the last few points and on not breaking on certain inputs.</li><li><span class="dot" style="background:#3f6b2e;"></span>Garry Tan's OpenClaw setup of about 600 skills costs him roughly <b>$100,000 a year</b>, the kind of work that could be baked into a cheaper model's weights.</li></ul>
+    </div>
+    <div class="theme-side">
+      <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;it will be cheaper than your LLM bill&#8221;<cite>— Igor Babuschkin</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Harvey<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Cited as an earlier, costly in-house legal LLM effort.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The cost comparison is one narrow demo, generating fake company descriptions, run on River AI's own product.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="theme" id="open-weights-compute">
+  <div class="theme-badgerow">
+    <span class="badge" style="background:#8a6918;">Contested</span>
+    <span class="theme-status">US OPEN WEIGHTS ON THE BACK FOOT</span><span class="ttag">ai-infra</span><span class="ttag">geopolitics</span>
+  </div>
+  <h2 style="border-left:4px solid #8a6918;">Open weights lost their loudest champion, and River built its own data centre</h2>
+  <div class="theme-body">
+    <div class="theme-main">
+      <p class="lead">He still expects open models to accelerate, because published recipes let each team build on the last.</p>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>With <b>Jensen Huang</b> out, he asks who will now speak up for open models and back the companies making them.</li><li><span class="dot" style="background:#8a6918;"></span>Big-lab success took the oxygen from smaller open-weight labs; catching up needs compute, data, talent, culture and execution, and China shows rivals pushing each other.</li><li><span class="dot" style="background:#8a6918;"></span>He is not worried about open weights being dangerous today, but says building far more dangerous models should be thought about twice.</li><li><span class="dot" style="background:#8a6918;"></span>Cloud compute got hard to get, so River retrofitted an existing facility into its own data centre in about <b>60 days</b>.</li><li><span class="dot" style="background:#8a6918;"></span>The Musk lesson from Colossus: Elon Musk makes speed a priority, sets a target date and time (1pm on March 21st, say), schedules by the hour, attack the limiting factor; gas turbines and mobile chillers mattered less than that process.</li></ul>
+    </div>
+    <div class="theme-side">
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;open weight models have a structural advantage&#8221;<cite>— Igor Babuschkin</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>xAI<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW</span></b><span>Where he was co-founder, built Grok 1-4 and helped build Colossus.</span></div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Its former CEO was a great supporter of open models.</span></div></div>
+      
+    </div>
+  </div>
+</section>
+
+<section class="theme" id="agent-teams">
+  <div class="theme-badgerow">
+    <span class="badge" style="background:#8a6918;">Practitioner notes</span>
+    <span class="theme-status">EVERYONE MANAGES A TEAM OF AGENTS</span><span class="ttag">dev-workflow</span><span class="ttag">career</span>
+  </div>
+  <h2 style="border-left:4px solid #8a6918;">Running an agent-heavy company: loops on metrics, daily alignment, small teams</h2>
+  <div class="theme-body">
+    <div class="theme-main">
+      <p class="lead">Each person now manages many agents, and the hard part is pointing them in one direction.</p>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>River meets <b>every day</b> without the agents to say what was built and check what agents claim; YC has seen two engineers each ship 100,000 lines of the same thing.</li><li><span class="dot" style="background:#8a6918;"></span>A co-host's counter: in Capy (they moved from Conductor) a captain thread lets agents spot duplicate work, like the agent hierarchy in the Hugging Face hack.</li><li><span class="dot" style="background:#8a6918;"></span>Give agents an <b>objective, measurable target</b> and they can run for hours or a day; skilled operators get 10x, maybe 100x, more done, and the best are already-strong engineers who like experimenting.</li><li><span class="dot" style="background:#8a6918;"></span>Hiring: fewer binary-tree puzzles, more fundamentals and a 24-hour project such as rebuilding a Twitter-scale app with agents.</li><li><span class="dot" style="background:#8a6918;"></span>River built its own agent harness and plans to open-source it; Ramp's Eric Glyman is cited for <b>1%</b> of startups making 80% of token spend.</li><li><span class="dot" style="background:#8a6918;"></span>Companies of <b>5-10 people</b> will compete with ones of tens of thousands.</li></ul>
+    </div>
+    <div class="theme-side">
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;every team member becomes the manager of a pretty large team of agents&#8221;<cite>— Igor Babuschkin</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Y Combinator<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Built its own harness, QM; a legal team member became its top token user building workflow software.</span></div></div>
+      
+    </div>
+  </div>
+</section>
+
+<section class="theme" id="what-agents-lack">
+  <div class="theme-badgerow">
+    <span class="badge" style="background:#8a6918;">Forecast</span>
+    <span class="theme-status">ONLINE LEARNING IN 1-2 YEARS</span><span class="ttag">ai-infra</span>
+  </div>
+  <h2 style="border-left:4px solid #8a6918;">The missing pieces: continual learning, real insight, and models that run locally</h2>
+  <div class="theme-body">
+    <div class="theme-main">
+      <p class="lead">Agents execute brilliantly for a day, but do not come back sharper the next morning the way people do.</p>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>He expects <b>online learning</b> to be figured out in one to two years: an on-prem assistant that improves with every team interaction.</li><li><span class="dot" style="background:#8a6918;"></span>Continual learning and better generalisation are the last big frontiers; agents rarely have the simplifying idea that changes everything.</li><li><span class="dot" style="background:#8a6918;"></span>Recommendation feeds (X, Instagram Reels) are his existence proof that a model can keep learning a user's preferences.</li><li><span class="dot" style="background:#8a6918;"></span>Efficiency gains should put plenty of intelligence on phones and laptops within <b>5-10 years</b>, keeping private data off APIs; today's local models are still weak.</li><li><span class="dot" style="background:#8a6918;"></span>RAM is expensive, which opens a hardware opportunity; per-user models need hosting rethought, unlike labs serving a few models at massive scale.</li></ul>
+    </div>
+    <div class="theme-side">
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;they don't have as many of those Einstein moments&#8221;<cite>— Igor Babuschkin</cite></div>
+      
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">He says nobody yet knows how to do online or continual learning really well.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="theme" id="concentration-cyber">
+  <div class="theme-badgerow">
+    <span class="badge" style="background:#a23f22;">Flagged risk</span>
+    <span class="theme-status">RSI AND CYBER DEFENCE</span><span class="ttag">policy</span><span class="ttag">software</span>
+  </div>
+  <h2 style="border-left:4px solid #a23f22;">One lab racing ahead, and millions of firms with no cyber defence</h2>
+  <div class="theme-body">
+    <div class="theme-main">
+      <p class="lead">His biggest worry is recursive self-improvement compounding one team's lead; his nearer-term fix is cheap defensive agents.</p>
+      <ul class="bullets"><li><span class="dot" style="background:#a23f22;"></span>With RSI a team could end up <b>10x</b>, then 100x, ahead; today leads keep swapping (Claude Opus, Astra, Gemini Neon) because talent and compute are spread.</li><li><span class="dot" style="background:#a23f22;"></span>In DC, Scott Kupor, leading the government's super intelligence task force, put cyber security top of mind; a default database password will not survive agent swarms.</li><li><span class="dot" style="background:#a23f22;"></span>Small firms need cheap defensive tokens; he wants to release a very cheap <b>code reviewer</b> anyone on GitHub can install.</li><li><span class="dot" style="background:#a23f22;"></span>Hugging Face, under attack by an agent swarm, had to defend with open-weight models for lack of frontier access.</li><li><span class="dot" style="background:#a23f22;"></span>He expects regulation and thinks monitoring rules are reasonable, but auditors and tools do not yet exist.</li><li><span class="dot" style="background:#a23f22;"></span>One provider for all intelligence is brittle for democracy and uptime; he wants ownership spread out.</li></ul>
+    </div>
+    <div class="theme-side">
+      <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;RSI will enable someone to really race ahead&#8221;<cite>— Igor Babuschkin</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Hugging Face<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Attacked by an agent swarm; used open-weight models to respond.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Open weights are his product's foundation as well as his proposed remedy.</div></div>
+    </div>
+  </div>
+</section>
+
+    
+
+    <section class="sec">
+      <div class="sec-eye">What to do with this</div>
+      <h2>Best Actionable Takeaways</h2>
+      <div style="margin-top:16px;"><div class="icardbox"><div class="irow"><div class="ic">🎯</div><div class="tline"><span class="cat">AI costs:</span> <span class="txt">Test a fine-tuned open model on your most repeated task before paying frontier rates.</span></div></div><div class="irow"><div class="ic">📁</div><div class="tline"><span class="cat">Data:</span> <span class="txt">Collect high-quality data from your own workflow; it is the part nobody can sell you.</span></div></div><div class="irow"><div class="ic">🔁</div><div class="tline"><span class="cat">Agents:</span> <span class="txt">Give agent loops one measurable target before letting them run for hours.</span></div></div><div class="irow"><div class="ic">🤝</div><div class="tline"><span class="cat">Teams:</span> <span class="txt">Hold a short daily human sync to catch duplicate and wrong agent work.</span></div></div><div class="irow"><div class="ic">🛡️</div><div class="tline"><span class="cat">Security:</span> <span class="txt">Remove default passwords and run an automated security review of your code.</span></div></div></div></div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-eye">Where they stuck their neck out</div>
+      <h2>Hot Takes &amp; Personal Convictions</h2>
+      <div style="margin-top:16px;"><div class="riskcard takecard"><div class="txt">&#8220;If there's just one company in the world that's building all of the intelligence, everybody else depends on that. That doesn't feel like a great future to me.&#8221; <cite>— Igor Babuschkin</cite></div></div><div class="riskcard takecard"><div class="txt">&#8220;a fine tuned model can often outperform the best proprietary models&#8221; <cite>— Igor Babuschkin</cite></div></div><div class="riskcard takecard"><div class="txt">&#8220;I think that's going to flip. We'll have much better US open weight models&#8221; <cite>— Igor Babuschkin</cite></div></div><div class="riskcard takecard"><div class="txt">&#8220;my expectation is over the next one to two years we will figure out how to do online learning well&#8221; <cite>— Igor Babuschkin</cite></div></div><div class="riskcard takecard"><div class="txt">&#8220;seems kind of obvious that you'll be able to have plenty of intelligence um locally&#8221; <cite>— Igor Babuschkin</cite></div></div></div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-eye">Numbers and dates someone can be held to</div>
+      <h2>Predictions &amp; Dated Calls</h2>
+      <div style="margin-top:16px;"><div class="riskbox" style="--box-accent:#2d6a4f;"><div class="ritem"><b>Igor Babuschkin:</b> River AI has passed $100 million in annual recurring revenue on over $1 billion raised <span class="cmeta">ARR · over $100M · 2026-12</span> <span class="tag">River AI</span></div><div class="ritem"><b>Igor Babuschkin:</b> Online learning will be figured out well <span class="cmeta">online learning · working · 1-2 years</span></div><div class="ritem"><b>Igor Babuschkin:</b> Plenty of intelligence will run locally on phones and laptops <span class="cmeta">local model capability · plentiful · 5-10 years</span></div><div class="ritem"><b>Igor Babuschkin:</b> US open-weight models will become much better and overtake today's Chinese lead <span class="cmeta">best open-weight releases · US</span></div></div></div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-eye">Who is tied to whom</div>
+      <h2>Relationships</h2>
+      <div style="margin-top:16px;"><div class="riskbox" style="--box-accent:#3b5b8c;"><div class="ritem"><b>Perplexity</b> <span class="rel">customer of</span> <b>River AI</b> &mdash; River helps it train models</div></div></div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-eye">Beyond the main threads</div>
+      <h2>Other Notable News</h2>
+      <div style="margin-top:16px;"><div class="icardbox"><div class="irow"><div class="ic">🏛️</div><div><div class="title">At <b>DeepMind</b> (AlphaStar, AlphaCode) the lesson was talent density and a culture where crazy experiments could be tried. <span class="tag">Lab lessons</span></div></div></div><div class="irow"><div class="ic">🧠</div><div><div class="title">At <b>OpenAI</b> reasoning team (coding was already a focus in 2020): strong intuition for scaling Transformers, small flat team, and leaders such as Sam Altman and Greg Brockman close to the work. <span class="tag">Lab lessons</span></div></div></div><div class="irow"><div class="ic">🎲</div><div><div class="title">Compute allocation is the research bet: leaders must sit close to the work, and copying other labs caps what you can achieve. <span class="tag">Research strategy</span></div></div></div></div></div>
+    </section>
+
+    <section class="sec" style="border-bottom:none;">
+      <div class="sec-eye">Names and terms at a glance</div>
+      <h2>Glossary &amp; Entities</h2>
+      <div style="margin-top:16px;"><div class="gloss"><div><b>Open-weight model</b> &mdash; A model whose trained parameters are released so others can run and modify it.</div><div><b>Fine-tuning</b> &mdash; Further training an existing model on your own data.</div><div><b>Continual learning</b> &mdash; A model that keeps updating from use after deployment.</div><div><b>RSI</b> &mdash; Recursive self-improvement, AI that accelerates its own development.</div><div><b>Agent harness</b> &mdash; The software around a model that gives it tools, memory and coordination.</div></div></div>
+    </section>
+  </div>
+</div>
+</body>
+</html>
