@@ -1,0 +1,2255 @@
+1
+00:00:00,000 --> 00:00:05,040
+Organizations are being DDoSed internally because there's so much activity. But now
+
+2
+00:00:05,040 --> 00:00:06,000
+the speed is so
+
+3
+00:00:06,000 --> 00:00:11,500
+quick that it becomes harder to steer the work. People are feeling that they're
+
+4
+00:00:11,500 --> 00:00:12,400
+doing a lot of
+
+5
+00:00:12,400 --> 00:00:17,100
+things, running a lot of agents. At the end of the day, they feel kind of confused
+
+6
+00:00:17,100 --> 00:00:18,080
+even what did I
+
+7
+00:00:18,079 --> 00:00:22,629
+actually accomplish? Put your mental energy to the things that you actually do care
+
+8
+00:00:22,629 --> 00:00:23,119
+about.
+
+9
+00:00:26,399 --> 00:00:30,320
+All right, I'm really excited today to be joining Karri, Linear's co-founder at
+
+10
+00:00:30,320 --> 00:00:31,039
+Linear's very first
+
+11
+00:00:31,039 --> 00:00:34,899
+conference, Orbit. Karri, first let me get your hot take on some things that's
+
+12
+00:00:34,899 --> 00:00:36,559
+happening. People on
+
+13
+00:00:36,560 --> 00:00:40,359
+twitter are bragging about shipping 3,000 PRs in a month and building these
+
+14
+00:00:40,359 --> 00:00:41,359
+software factories. What
+
+15
+00:00:41,359 --> 00:00:45,250
+are your thoughts on all this? What tasks actually software factories can support
+
+16
+00:00:45,250 --> 00:00:46,159
+versus cannot?
+
+17
+00:00:46,159 --> 00:00:49,839
+Thanks for having me. I think a lot of people are noticing that the discourse and
+
+18
+00:00:49,840 --> 00:00:50,160
+the software
+
+19
+00:00:50,159 --> 00:00:53,649
+factors is really challenging because I don't think there's a very clear definition
+
+20
+00:00:53,649 --> 00:00:54,320
+what it means to
+
+21
+00:00:54,320 --> 00:01:01,020
+people. And the way I think about it is really that as we have this technology of
+
+22
+00:01:01,020 --> 00:01:02,160
+AI and agents,
+
+23
+00:01:02,159 --> 00:01:06,489
+I think there's opportunity to automate work. So if you just think about automating
+
+24
+00:01:06,489 --> 00:01:07,280
+work and you
+
+25
+00:01:07,280 --> 00:01:11,040
+can call it a software factory, you can call it automation. But to me, it's more
+
+26
+00:01:11,040 --> 00:01:11,600
+clear when you
+
+27
+00:01:11,599 --> 00:01:15,519
+think it as an automation. So automation means that there's some kind of trigger,
+
+28
+00:01:15,519 --> 00:01:16,079
+some kind of
+
+29
+00:01:16,079 --> 00:01:20,789
+work comes in and then something happens to it. And so inside Linear, we have a bug
+
+30
+00:01:20,790 --> 00:01:22,400
+fixing factory. So
+
+31
+00:01:22,400 --> 00:01:26,980
+it's this automation that runs the bug fixing, investigation, verification, and
+
+32
+00:01:26,980 --> 00:01:27,600
+that. And I
+
+33
+00:01:27,599 --> 00:01:31,640
+think when people start talking about these broad factories, that factory builds my
+
+34
+00:01:31,640 --> 00:01:32,719
+whole product.
+
+35
+00:01:32,719 --> 00:01:38,000
+Right now, I don't know if that's feasible or a good idea, but I think it's a lot
+
+36
+00:01:38,000 --> 00:01:38,640
+simpler and
+
+37
+00:01:38,640 --> 00:01:44,250
+feasible. You start thinking about what are the frequent types of tasks that happen
+
+38
+00:01:44,250 --> 00:01:45,359
+all the time
+
+39
+00:01:45,359 --> 00:01:49,120
+and could be automated. I don't think you necessarily need to automate creative
+
+40
+00:01:49,120 --> 00:01:49,920
+work unless
+
+41
+00:01:49,920 --> 00:01:55,159
+you are making assets or something all the time. But so to me, it's the types of
+
+42
+00:01:55,159 --> 00:01:56,079
+automation we run
+
+43
+00:01:56,079 --> 00:01:59,739
+is those bug fixing ones and some code maintenance stuff, like removing stuff from
+
+44
+00:01:59,739 --> 00:02:00,559
+the codes. For
+
+45
+00:02:00,560 --> 00:02:04,790
+example, it scans the code base every now and then, looks for feature flags that
+
+46
+00:02:04,790 --> 00:02:06,000
+are no longer used.
+
+47
+00:02:06,000 --> 00:02:10,080
+It checks the Datadog that are they actually being used and then it proposes, no,
+
+48
+00:02:10,080 --> 00:02:10,400
+it's not
+
+49
+00:02:10,400 --> 00:02:15,030
+being used. So I propose to remove this. It will open a PR and then it will notify
+
+50
+00:02:15,030 --> 00:02:15,680
+the person who's
+
+51
+00:02:15,680 --> 00:02:19,650
+like, I'm going to remove your feature flag. Are you okay with that? And that's
+
+52
+00:02:19,650 --> 00:02:20,240
+kind of like
+
+53
+00:02:21,199 --> 00:02:25,280
+what I think a lot of companies should be first doing is to think about what are
+
+54
+00:02:25,280 --> 00:02:26,240
+the annoying
+
+55
+00:02:26,240 --> 00:02:30,900
+maintenance tasks or recurring tasks that we think should happen, but it's as
+
+56
+00:02:30,900 --> 00:02:32,240
+painful or annoying to
+
+57
+00:02:32,240 --> 00:02:37,530
+do. I did also write about, I think the software factory as a term, it rubs people
+
+58
+00:02:37,530 --> 00:02:38,479
+a lot because
+
+59
+00:02:38,479 --> 00:02:42,789
+you kind of start imagining something like factory. Yeah. You start imagining this
+
+60
+00:02:42,789 --> 00:02:43,599
+kind of conveyor
+
+61
+00:02:43,599 --> 00:02:48,229
+belts where software comes through and software is never the same thing. You never
+
+62
+00:02:48,229 --> 00:02:48,879
+almost built
+
+63
+00:02:48,879 --> 00:02:52,000
+the same thing. You're always building a different thing. That's why it's so
+
+64
+00:02:52,000 --> 00:02:53,120
+historically has been so
+
+65
+00:02:53,120 --> 00:02:57,360
+hard. So I was thinking about a different term, like a foundry. If you look at the
+
+66
+00:02:57,360 --> 00:02:57,760
+history of
+
+67
+00:02:57,759 --> 00:03:02,159
+foundries, it's basically a place where you cast something. You can cast candles,
+
+68
+00:03:02,159 --> 00:03:04,719
+metal, ceramics,
+
+69
+00:03:04,719 --> 00:03:08,810
+glass, and different things. And the idea is you bring this environment where you
+
+70
+00:03:08,810 --> 00:03:09,199
+have
+
+71
+00:03:10,000 --> 00:03:14,550
+some types of machinery and some kind of automated pipelines, but you also still
+
+72
+00:03:14,550 --> 00:03:14,640
+have
+
+73
+00:03:14,639 --> 00:03:19,549
+the people kind of like in there monitoring it and often also engaging directly,
+
+74
+00:03:19,550 --> 00:03:20,320
+like shaping
+
+75
+00:03:20,319 --> 00:03:25,680
+the things. So in my post, I kind of used the class where company as an example,
+
+76
+00:03:25,680 --> 00:03:26,319
+where it's,
+
+77
+00:03:26,319 --> 00:03:32,650
+they still hand blow some of the class because it's like, that's too complicated
+
+78
+00:03:32,650 --> 00:03:33,520
+designs to
+
+79
+00:03:33,520 --> 00:03:37,590
+build tooling for. And I think software is a lot of times like that. Yeah. You
+
+80
+00:03:37,590 --> 00:03:38,240
+could technically
+
+81
+00:03:38,240 --> 00:03:42,159
+automate anything, but is it actually worthwhile? Maybe sometimes you just manually
+
+82
+00:03:42,159 --> 00:03:42,879
+prompt things
+
+83
+00:03:42,879 --> 00:03:46,769
+because it's so specific and you don't need to build this automated pipelines for
+
+84
+00:03:46,770 --> 00:03:47,520
+anything.
+
+85
+00:03:47,520 --> 00:03:51,900
+So for me, with this mixture of that modern company today should be more like a
+
+86
+00:03:51,900 --> 00:03:53,120
+foundry where
+
+87
+00:03:53,120 --> 00:03:58,080
+you have some amount of machinery and this automated aspects of it, but then you
+
+88
+00:03:58,080 --> 00:03:58,320
+also
+
+89
+00:03:58,319 --> 00:04:03,599
+still have the people that can manually do a lot of stuff and kind of like realize
+
+90
+00:04:03,599 --> 00:04:04,239
+the
+
+91
+00:04:04,240 --> 00:04:08,879
+designs versus, Oh, we must automate everything in this company. I think the way
+
+92
+00:04:08,879 --> 00:04:09,439
+that software
+
+93
+00:04:09,439 --> 00:04:13,280
+factory is framed is almost implies that if you're not autonomously shipping new
+
+94
+00:04:13,280 --> 00:04:13,599
+features
+
+95
+00:04:13,599 --> 00:04:16,560
+with the stuff that you don't actually not as good. I think that's true. I think
+
+96
+00:04:16,560 --> 00:04:16,800
+what you
+
+97
+00:04:16,800 --> 00:04:20,400
+said is right. It's like automating bug reports, performance optimization, but I
+
+98
+00:04:20,399 --> 00:04:20,879
+don't think you
+
+99
+00:04:20,879 --> 00:04:23,600
+should ship new features without the human in the loop. Right. I mean, I don't know
+
+100
+00:04:23,600 --> 00:04:24,560
+how you feel.
+
+101
+00:04:24,560 --> 00:04:28,079
+Yeah. Yeah. I think there's the depends. Where is it coming from? Something I did
+
+102
+00:04:28,079 --> 00:04:29,039
+in my personal
+
+103
+00:04:29,040 --> 00:04:33,460
+apps is that I created kind of like a feedback tool where it's like, I'm using this
+
+104
+00:04:33,459 --> 00:04:34,000
+email client
+
+105
+00:04:34,000 --> 00:04:37,750
+that I build, and then I know there's something wrong with it. So I can just open
+
+106
+00:04:37,750 --> 00:04:39,439
+like comment K O
+
+107
+00:04:39,439 --> 00:04:44,719
+and then it gives me a little input field. I write my feedback, this screen, there's
+
+108
+00:04:44,720 --> 00:04:45,680
+this problem or
+
+109
+00:04:45,680 --> 00:04:51,129
+this feature didn't work properly. And that sends the work into the Linear triage.
+
+110
+00:04:51,129 --> 00:04:51,920
+And then from
+
+111
+00:04:51,920 --> 00:04:56,770
+there, our automation will pick it up and then start working on it. And the value
+
+112
+00:04:56,769 --> 00:04:57,599
+with that is
+
+113
+00:04:57,600 --> 00:05:02,390
+not really the, I don't know, the factorizing it. It's more that, you know, this
+
+114
+00:05:02,389 --> 00:05:03,439
+problem. So the
+
+115
+00:05:03,439 --> 00:05:07,040
+first step is to report the problem and then the system at the back end can start
+
+116
+00:05:07,040 --> 00:05:08,879
+fixing it based
+
+117
+00:05:08,879 --> 00:05:13,509
+on the context or based on the rules you have. So I do think there is that kind of
+
+118
+00:05:13,509 --> 00:05:15,039
+aspect of also
+
+119
+00:05:15,040 --> 00:05:19,410
+feeling like streamlined. So not everything has to start from your manual prompt in
+
+120
+00:05:19,410 --> 00:05:19,680
+the
+
+121
+00:05:19,680 --> 00:05:25,199
+agent chat. This work also could happen from other places, from the application you're
+
+122
+00:05:25,199 --> 00:05:26,079
+using.
+
+123
+00:05:26,079 --> 00:05:29,039
+And I was thinking of building this for Linear. Then I realized, oh, Linear is
+
+124
+00:05:29,040 --> 00:05:29,840
+already that for
+
+125
+00:05:29,839 --> 00:05:34,159
+us. I can finally choose into that Linear triage and then it will build stuff. But
+
+126
+00:05:34,160 --> 00:05:34,880
+I agree with you
+
+127
+00:05:34,879 --> 00:05:39,159
+that no product is really just a collection of features. I think great products
+
+128
+00:05:39,160 --> 00:05:39,920
+that also it's
+
+129
+00:05:39,920 --> 00:05:45,610
+like a cohesion or some kind of editorial direction and also curation of the
+
+130
+00:05:45,610 --> 00:05:46,400
+features
+
+131
+00:05:46,399 --> 00:05:52,039
+that exist. So I think every addition, even though it's kind of can be useful for
+
+132
+00:05:52,040 --> 00:05:52,480
+some
+
+133
+00:05:52,480 --> 00:05:57,920
+customer or user, it can also add to the overall cost of the complexity of the
+
+134
+00:05:57,920 --> 00:05:58,720
+product. And if
+
+135
+00:05:58,720 --> 00:06:02,860
+you ever see feedback on products, products that have existed for a long time,
+
+136
+00:06:02,860 --> 00:06:04,000
+usually people say
+
+137
+00:06:04,000 --> 00:06:08,870
+it's too complex. And that's one of the biggest feedback for any kind of product
+
+138
+00:06:08,870 --> 00:06:10,000
+out there.
+
+139
+00:06:10,000 --> 00:06:14,160
+People even say it about our product and we know it. We sometimes go back and, oh,
+
+140
+00:06:14,160 --> 00:06:19,040
+can we remove some stuff? And we'd feel bad about it too. So we also sometimes have
+
+141
+00:06:19,040 --> 00:06:19,600
+to go back and
+
+142
+00:06:19,600 --> 00:06:22,480
+remove things. Yeah, that makes sense. Yeah. Because the AI would just add whatever
+
+143
+00:06:22,480 --> 00:06:22,800
+features
+
+144
+00:06:22,800 --> 00:06:26,590
+people want, just keep going. And I think what we notice also, it's very easy to
+
+145
+00:06:26,589 --> 00:06:27,279
+add things like
+
+146
+00:06:27,279 --> 00:06:31,119
+additive changes are always easier. Where it gets hard is we already have something
+
+147
+00:06:31,120 --> 00:06:31,759
+existing, and
+
+148
+00:06:31,759 --> 00:06:35,920
+then we start thinking about how it could be better. And that gets into more
+
+149
+00:06:35,920 --> 00:06:37,840
+opinions and
+
+150
+00:06:37,839 --> 00:06:42,569
+discussions and maybe customer feedback. And it's not as simple of, yeah, let's
+
+151
+00:06:42,569 --> 00:06:43,439
+just add it. That
+
+152
+00:06:43,439 --> 00:06:48,089
+seems cool. But now we're like, oh, if we change this, what will happen? Is it
+
+153
+00:06:48,089 --> 00:06:49,759
+going to break
+
+154
+00:06:49,759 --> 00:06:53,709
+someone's workflow or is it going to make it better? So I think that's also another
+
+155
+00:06:53,709 --> 00:06:54,399
+reason why
+
+156
+00:06:55,040 --> 00:07:01,629
+people find it so maybe fun to add things because you don't have any responsibility
+
+157
+00:07:01,629 --> 00:07:02,159
+kind of,
+
+158
+00:07:02,160 --> 00:07:07,210
+because it's at the moment, the responsibility comes later when the app bloats too
+
+159
+00:07:07,209 --> 00:07:08,000
+much or
+
+160
+00:07:08,000 --> 00:07:11,480
+things get too complex, but not at the moment. So you don't have to carry the
+
+161
+00:07:11,480 --> 00:07:12,080
+responsibility
+
+162
+00:07:12,079 --> 00:07:15,000
+at the moment. If you're building software for yourself, you can add things, you
+
+163
+00:07:15,000 --> 00:07:15,279
+can remove
+
+164
+00:07:15,279 --> 00:07:17,569
+things, it doesn't matter. But if you have enterprise customers, I think it matters
+
+165
+00:07:17,569 --> 00:07:18,079
+a lot.
+
+166
+00:07:18,079 --> 00:07:22,800
+Yeah. And we often think about the risk factors of how many people this is. If you
+
+167
+00:07:22,800 --> 00:07:23,280
+change the
+
+168
+00:07:23,279 --> 00:07:28,839
+site, navigation of the application is going to impact 100% of the users. If you
+
+169
+00:07:28,839 --> 00:07:29,519
+change something
+
+170
+00:07:29,519 --> 00:07:34,149
+in this little menu somewhere, it maybe impacts only 1% of the users. So the risk
+
+171
+00:07:34,149 --> 00:07:35,039
+factor is very
+
+172
+00:07:35,040 --> 00:07:41,090
+different. If you get that 100% example wrong, a lot of people might get mad or
+
+173
+00:07:41,089 --> 00:07:42,159
+their workflows
+
+174
+00:07:42,160 --> 00:07:45,970
+might break because something gets lost now. But then if you change that little
+
+175
+00:07:45,970 --> 00:07:46,720
+thing somewhere,
+
+176
+00:07:46,720 --> 00:07:50,240
+then it's likely people are not going to care about it that much and it doesn't
+
+177
+00:07:50,240 --> 00:07:50,720
+impact that
+
+178
+00:07:50,720 --> 00:07:53,770
+many people. Let's talk about code. It used to be really expensive, so people did a
+
+179
+00:07:53,769 --> 00:07:54,319
+lot of planning
+
+180
+00:07:54,319 --> 00:07:57,370
+upfront and design and stuff. And now code is a lot cheaper, but I think human
+
+181
+00:07:57,370 --> 00:07:58,319
+attention is very
+
+182
+00:07:58,319 --> 00:08:01,069
+expensive. I think it's hard for humans to even keep track of what all the agents
+
+183
+00:08:01,069 --> 00:08:01,680
+are just doing
+
+184
+00:08:01,680 --> 00:08:04,879
+in general, right? And maybe talk about how you have the new Linear and how it kind
+
+185
+00:08:04,879 --> 00:08:05,360
+of helps with
+
+186
+00:08:05,360 --> 00:08:09,449
+that, like product development end to end. Yeah. So we also started filming this
+
+187
+00:08:09,449 --> 00:08:09,680
+too,
+
+188
+00:08:09,680 --> 00:08:15,120
+that as a designer, I'm more like a visual person. I always found the just pure
+
+189
+00:08:15,120 --> 00:08:16,240
+agent chats and this
+
+190
+00:08:16,240 --> 00:08:22,189
+kind of list of threads very hard to mentally manage. And I think that's what we
+
+191
+00:08:22,189 --> 00:08:23,040
+wanted to
+
+192
+00:08:23,040 --> 00:08:26,430
+work with. So one of the things we're announcing today is the workbench. It's like
+
+193
+00:08:26,430 --> 00:08:26,879
+an agent
+
+194
+00:08:26,879 --> 00:08:31,370
+orchestration development environment, so similar to other agenda coding tools. So
+
+195
+00:08:31,370 --> 00:08:31,840
+you can do some
+
+196
+00:08:31,839 --> 00:08:35,409
+more stuff there. But what we tried to do with it, also think about that, what is
+
+197
+00:08:35,409 --> 00:08:36,079
+the experience
+
+198
+00:08:36,080 --> 00:08:39,570
+for the person using this and how do we make it easier and how do we build the
+
+199
+00:08:39,570 --> 00:08:40,400
+features that
+
+200
+00:08:40,960 --> 00:08:45,710
+maximize that human attention, but maybe make the person feel good about the work.
+
+201
+00:08:45,710 --> 00:08:46,480
+Because I think
+
+202
+00:08:46,480 --> 00:08:50,870
+there's this aspect of people feeling that they're doing a lot of things, running a
+
+203
+00:08:50,870 --> 00:08:51,679
+lot of agents.
+
+204
+00:08:51,679 --> 00:08:55,269
+At the end of the day, they feel kind of confused even what did I actually
+
+205
+00:08:55,269 --> 00:08:56,159
+accomplish
+
+206
+00:08:56,159 --> 00:09:00,959
+and what happened? I feel like one of the things why people love to do apps so much
+
+207
+00:09:00,960 --> 00:09:01,280
+is that
+
+208
+00:09:01,840 --> 00:09:05,120
+you have a list of things and then at the end of the day, you have checked off some
+
+209
+00:09:05,120 --> 00:09:05,840
+things. So you
+
+210
+00:09:05,840 --> 00:09:09,759
+feel like you actually did something today. If you just run around and I don't know,
+
+211
+00:09:09,759 --> 00:09:10,399
+write random
+
+212
+00:09:10,399 --> 00:09:13,549
+emails and things like that, you kind of end of the day, it's like what did I
+
+213
+00:09:13,549 --> 00:09:14,639
+actually accomplish?
+
+214
+00:09:14,639 --> 00:09:19,279
+What I found in my use cases too is that it helps that I have this idea, okay, we're
+
+215
+00:09:19,279 --> 00:09:19,759
+working on this
+
+216
+00:09:19,759 --> 00:09:25,870
+project so I can add that into my workbench and then all the context now and in the
+
+217
+00:09:25,870 --> 00:09:26,480
+future
+
+218
+00:09:26,480 --> 00:09:30,560
+will influence the work I will do with the agents. So today I'm building this
+
+219
+00:09:30,559 --> 00:09:31,119
+feature,
+
+220
+00:09:31,120 --> 00:09:35,519
+like maybe tomorrow we got some user feedback. Now that the user feedback can
+
+221
+00:09:35,519 --> 00:09:36,480
+funnel into that
+
+222
+00:09:36,480 --> 00:09:41,720
+project and then it funnels into my workbench as well as I work on these things.
+
+223
+00:09:41,720 --> 00:09:42,560
+And so it
+
+224
+00:09:42,559 --> 00:09:46,669
+connects me with more of the customer reality and the context or what other people
+
+225
+00:09:46,669 --> 00:09:47,279
+are doing
+
+226
+00:09:47,279 --> 00:09:51,079
+in the team. And also I think it creates issues and collects the work that you're
+
+227
+00:09:51,080 --> 00:09:52,480
+doing. So you
+
+228
+00:09:52,480 --> 00:09:56,769
+still have more of that better sense of like what did you accomplish? And we have
+
+229
+00:09:56,769 --> 00:09:57,840
+other ideas too.
+
+230
+00:09:57,840 --> 00:10:03,680
+How do we show the work? How do we pull you in when the agent is needing something?
+
+231
+00:10:03,679 --> 00:10:04,159
+So this is
+
+232
+00:10:04,159 --> 00:10:07,399
+the starting point what we're announcing today. Do you sometimes think about like
+
+233
+00:10:07,399 --> 00:10:08,399
+how to design
+
+234
+00:10:08,399 --> 00:10:12,389
+Linear both for humans and agents which are two very different customer types like
+
+235
+00:10:12,389 --> 00:10:13,120
+the agents can
+
+236
+00:10:13,120 --> 00:10:17,070
+read everything and the human needs like the TRDR. How do you think about like for
+
+237
+00:10:17,070 --> 00:10:17,920
+example even for
+
+238
+00:10:17,919 --> 00:10:21,909
+me when I use Linear for like video editing I just tell Claude hey go check out my
+
+239
+00:10:21,909 --> 00:10:22,959
+Linear tickets,
+
+240
+00:10:22,960 --> 00:10:27,200
+summarize them, tell me what's going on and so on and so forth. Yeah I think one of
+
+241
+00:10:27,200 --> 00:10:27,920
+the challenges
+
+242
+00:10:27,919 --> 00:10:32,709
+we've seen with some customers is that when you don't set the kind of guidance to
+
+243
+00:10:32,710 --> 00:10:33,600
+the agents like
+
+244
+00:10:33,600 --> 00:10:37,610
+how should they use this tool they can use them in the wrong ways. And so they
+
+245
+00:10:37,610 --> 00:10:38,560
+might create this
+
+246
+00:10:38,559 --> 00:10:44,019
+like nonsensical issues if you don't instruct them to do it properly. And so like
+
+247
+00:10:44,019 --> 00:10:45,199
+wherever I'm using
+
+248
+00:10:45,200 --> 00:10:49,370
+Linear I often set up in a way that like any issue, pull request, description,
+
+249
+00:10:49,370 --> 00:10:50,320
+anything it should
+
+250
+00:10:50,320 --> 00:10:54,100
+always just say like it's a short description what this is about. It's a human
+
+251
+00:10:54,100 --> 00:10:55,279
+readable description
+
+252
+00:10:55,279 --> 00:10:59,169
+like what this work is supposed to be if the agent is creating it. And if the agent
+
+253
+00:10:59,169 --> 00:11:00,079
+wants to create
+
+254
+00:11:00,080 --> 00:11:04,710
+any kind of additional notes it should create this like a hidden collab section
+
+255
+00:11:04,710 --> 00:11:05,440
+below that
+
+256
+00:11:05,440 --> 00:11:09,350
+notes all the random things it wants to note there but I don't have to see it if I
+
+257
+00:11:09,350 --> 00:11:10,560
+don't want to. So
+
+258
+00:11:10,559 --> 00:11:13,529
+there is definitely this aspect of like we've been thinking like should we provide
+
+259
+00:11:13,529 --> 00:11:14,639
+like a better UI
+
+260
+00:11:14,639 --> 00:11:20,000
+for this that like kind of separates the concerns of like the people and the agents
+
+261
+00:11:20,000 --> 00:11:20,320
+because the
+
+262
+00:11:20,320 --> 00:11:25,160
+agents can pick verbose and they can add details that are out of context for humans
+
+263
+00:11:25,159 --> 00:11:25,919
+they don't
+
+264
+00:11:25,919 --> 00:11:31,519
+understand what these details mean. So there is that aspect of we want Linear to be
+
+265
+00:11:31,519 --> 00:11:32,480
+like readable
+
+266
+00:11:32,480 --> 00:11:37,360
+both by humans and agents so we don't want to turn it into this agent I don't know
+
+267
+00:11:37,360 --> 00:11:38,240
+messaging board
+
+268
+00:11:38,240 --> 00:11:42,700
+that they write random things and then people can't understand what it means. Yeah
+
+269
+00:11:42,700 --> 00:11:43,040
+that makes
+
+270
+00:11:43,039 --> 00:11:46,689
+sense yeah. Personally like you wrote this article about how even as the CEO of
+
+271
+00:11:46,690 --> 00:11:47,520
+Linear which is like
+
+272
+00:11:47,519 --> 00:11:52,889
+200-person company you said maybe 100 or so engineers you have trouble keeping track of
+
+273
+00:11:52,889 --> 00:11:53,679
+what all your
+
+274
+00:11:53,679 --> 00:11:56,509
+engineers and product people are working on and you don't want to block them
+
+275
+00:11:56,509 --> 00:11:57,360
+necessarily but you
+
+276
+00:11:57,360 --> 00:12:00,129
+also want to make sure they're going in the right direction. So how do you do you
+
+277
+00:12:00,129 --> 00:12:00,799
+just like set the
+
+278
+00:12:00,799 --> 00:12:04,519
+vision up front and like go for it or how do you? Yeah I wrote it like in a way
+
+279
+00:12:04,519 --> 00:12:05,199
+that like that's
+
+280
+00:12:05,200 --> 00:12:09,350
+something I'm seeing in a lot of companies including ours that I call it the
+
+281
+00:12:09,350 --> 00:12:10,240
+organizations
+
+282
+00:12:10,240 --> 00:12:14,870
+are being DDoSed internally because there's so much activity and there was this
+
+283
+00:12:14,870 --> 00:12:16,080
+like kind of like
+
+284
+00:12:16,080 --> 00:12:20,710
+good and bad benefit of large companies before where the larger the company the
+
+285
+00:12:20,710 --> 00:12:21,600
+slower it becomes
+
+286
+00:12:21,600 --> 00:12:26,230
+so the kind of like even though you have more bandwidth in the company you also
+
+287
+00:12:26,230 --> 00:12:26,879
+have more like
+
+288
+00:12:26,879 --> 00:12:32,159
+slower moving processes so the leadership could more easily steer the work because
+
+289
+00:12:32,159 --> 00:12:32,639
+it wouldn't
+
+290
+00:12:32,639 --> 00:12:38,069
+happen in days or hours or something but now the speed is so quick that it becomes
+
+291
+00:12:38,070 --> 00:12:39,200
+harder to steer
+
+292
+00:12:39,200 --> 00:12:43,330
+the work so I do think what you said I think leadership should start thinking about
+
+293
+00:12:43,330 --> 00:12:44,000
+differently
+
+294
+00:12:44,000 --> 00:12:48,200
+about their role and I don't know if it's differently but I think the emphasis is
+
+295
+00:12:48,200 --> 00:12:48,320
+it has
+
+296
+00:12:48,320 --> 00:12:52,610
+to be more on the like setting up the values or the guidance of what are we doing
+
+297
+00:12:52,610 --> 00:12:54,000
+here and how and
+
+298
+00:12:54,000 --> 00:12:59,679
+what are the next things and maybe using tools to also keep track of the actual
+
+299
+00:12:59,679 --> 00:13:00,639
+reality of what is
+
+300
+00:13:00,639 --> 00:13:05,519
+happening which I think Linear is really good for me because I often set up this
+
+301
+00:13:05,519 --> 00:13:07,039
+agents to monitor
+
+302
+00:13:07,039 --> 00:13:11,669
+certain projects for me that I care about so I can get kind of like daily very
+
+303
+00:13:11,669 --> 00:13:12,799
+short updates of like
+
+304
+00:13:12,799 --> 00:13:16,639
+how is it progressing so I don't have to like go ask the team at all the time and I
+
+305
+00:13:16,639 --> 00:13:17,279
+can set it up
+
+306
+00:13:17,279 --> 00:13:22,360
+in a way like this is the format I want to understand this information so for me as
+
+307
+00:13:22,360 --> 00:13:22,560
+a
+
+308
+00:13:22,559 --> 00:13:26,799
+leader I can get this these notes every day and then kind of keep touch on the some
+
+309
+00:13:26,799 --> 00:13:27,759
+of the projects
+
+310
+00:13:28,639 --> 00:13:33,269
+but I do think it's like the hard part is now as things move so fast it's really
+
+311
+00:13:33,269 --> 00:13:33,919
+hard steer the
+
+312
+00:13:33,919 --> 00:13:38,979
+work after doing the work or after the work because either you end up very reactive
+
+313
+00:13:38,980 --> 00:13:39,200
+or
+
+314
+00:13:39,759 --> 00:13:44,610
+you end up too late and so you kind of have to start thinking a lot more of what
+
+315
+00:13:44,610 --> 00:13:45,200
+are we doing
+
+316
+00:13:45,200 --> 00:13:48,770
+now but also what is the direction what are we doing next month or next week or
+
+317
+00:13:48,769 --> 00:13:49,360
+something
+
+318
+00:13:49,360 --> 00:13:52,159
+got it let's talk about this I think you came out with a blog post saying issue
+
+319
+00:13:52,159 --> 00:13:53,039
+tracking is dead I
+
+320
+00:13:53,039 --> 00:13:56,529
+think this is back in the summer or something in March okay and you've been kind of
+
+321
+00:13:56,529 --> 00:13:57,360
+thinking about
+
+322
+00:13:57,360 --> 00:14:01,990
+the reinventing Linear maybe this whole year so maybe you can talk about what made
+
+323
+00:14:01,990 --> 00:14:02,320
+you start
+
+324
+00:14:02,320 --> 00:14:05,480
+thinking about this and how we landed on some new direction of end-to-end product
+
+325
+00:14:05,480 --> 00:14:06,080
+development
+
+326
+00:14:06,080 --> 00:14:10,150
+yeah in our category issue tracking and project management I think the status quo
+
+327
+00:14:10,149 --> 00:14:10,959
+was kind of like
+
+328
+00:14:10,960 --> 00:14:15,590
+this often and especially in large companies the tracking of the work became really
+
+329
+00:14:15,590 --> 00:14:16,320
+complicated
+
+330
+00:14:16,320 --> 00:14:20,010
+because there's all kinds of reporting needs and so you end up with the tools that
+
+331
+00:14:20,009 --> 00:14:20,960
+have 40 different
+
+332
+00:14:20,960 --> 00:14:25,590
+fields the person has to fill in yeah just a file of bug or even any kind of issue
+
+333
+00:14:25,590 --> 00:14:27,200
+and we've seen
+
+334
+00:14:27,200 --> 00:14:33,040
+customers that have 40 states for bug tracking just the bug has to go to 40
+
+335
+00:14:33,039 --> 00:14:34,399
+different states
+
+336
+00:14:34,399 --> 00:14:38,079
+and that all does something different really okay and then if you think about the
+
+337
+00:14:38,080 --> 00:14:38,879
+reality now you
+
+338
+00:14:38,879 --> 00:14:43,230
+can fix the bug in five minutes are you gonna run your bugs through this 40
+
+339
+00:14:43,230 --> 00:14:44,399
+different steps that
+
+340
+00:14:44,399 --> 00:14:48,240
+maybe take weeks to run okay we just don't bother finding the bug anymore yeah yeah
+
+341
+00:14:48,240 --> 00:14:48,799
+my point with
+
+342
+00:14:48,799 --> 00:14:52,079
+that was like the way we understand this issue tracking is fully dead though we
+
+343
+00:14:52,080 --> 00:14:52,800
+shouldn't have
+
+344
+00:14:52,799 --> 00:14:56,729
+this very heavy processes of tracking the work I do think that tracking the work is
+
+345
+00:14:56,730 --> 00:14:57,759
+still meaningful
+
+346
+00:14:57,759 --> 00:15:02,389
+because companies and teams and leaders they need visibility there needs to be some
+
+347
+00:15:02,389 --> 00:15:02,720
+level of
+
+348
+00:15:02,720 --> 00:15:06,759
+coordination and some of this context should be shared so I do think tracking the
+
+349
+00:15:06,759 --> 00:15:07,439
+things is still
+
+350
+00:15:07,440 --> 00:15:12,300
+useful but yeah what we now landed in with Linear is we think that tracking the
+
+351
+00:15:12,299 --> 00:15:13,679
+work and the context
+
+352
+00:15:13,679 --> 00:15:18,059
+doesn't have to live outside of doing the work so the workbench combines these
+
+353
+00:15:18,059 --> 00:15:19,039
+things you work
+
+354
+00:15:19,039 --> 00:15:23,879
+within the context with the modern authentic tooling we have the code review agent
+
+355
+00:15:23,879 --> 00:15:24,399
+as well
+
+356
+00:15:24,399 --> 00:15:28,750
+that can learn from the context and help you to improve the work you're doing and
+
+357
+00:15:28,750 --> 00:15:29,840
+then like all
+
+358
+00:15:29,840 --> 00:15:35,600
+these issues or updates or projects can automatically update from that work so the
+
+359
+00:15:35,600 --> 00:15:36,560
+tracking becomes more
+
+360
+00:15:36,559 --> 00:15:42,009
+like an automated function the work versus you go from this traditional model was
+
+361
+00:15:42,009 --> 00:15:42,399
+like
+
+362
+00:15:42,399 --> 00:15:47,360
+you create an issue bm creates an issue to engineering then engineering and does
+
+363
+00:15:47,360 --> 00:15:47,680
+something
+
+364
+00:15:47,679 --> 00:15:53,529
+with it then they eventually start working on it and it was kind of like a like a
+
+365
+00:15:53,529 --> 00:15:54,319
+setup in a
+
+366
+00:15:54,320 --> 00:15:57,950
+restaurant where it's like the orders come in and then the cooks pick up the next
+
+367
+00:15:57,950 --> 00:15:58,879
+order the ticket
+
+368
+00:15:58,879 --> 00:16:02,500
+and like we at Linear never work that way a lot of times our engineering create
+
+369
+00:16:02,500 --> 00:16:03,679
+their own tickets or
+
+370
+00:16:03,679 --> 00:16:07,309
+issues it's just a way to structure or think about your work like what do you want
+
+371
+00:16:07,309 --> 00:16:08,079
+to accomplish
+
+372
+00:16:08,639 --> 00:16:11,919
+and sometimes it's easy to think about the project and list all the things you want
+
+373
+00:16:11,919 --> 00:16:12,959
+to do with it
+
+374
+00:16:12,960 --> 00:16:16,870
+make those into issues and then tell the agents go work on it and then as the
+
+375
+00:16:16,870 --> 00:16:18,399
+things is being
+
+376
+00:16:18,399 --> 00:16:22,750
+worked it's a lot easier for people to see oh what are you working on or even for
+
+377
+00:16:22,750 --> 00:16:23,759
+yourself remember
+
+378
+00:16:23,759 --> 00:16:27,360
+what did you work today and what did you actually got done and what are the things
+
+379
+00:16:27,360 --> 00:16:28,000
+that you're still
+
+380
+00:16:28,000 --> 00:16:31,500
+in progress with yeah there's this whole pseudoscience around issue tracking spring
+
+381
+00:16:31,500 --> 00:16:31,759
+planning
+
+382
+00:16:32,399 --> 00:16:34,919
+agile all that kind of stuff that hopefully is dead now but like people keep
+
+383
+00:16:34,919 --> 00:16:35,679
+talking about it
+
+384
+00:16:35,679 --> 00:16:39,569
+right yeah yeah I think like we never built Linear around the agile because we
+
+385
+00:16:39,570 --> 00:16:40,640
+never saw it
+
+386
+00:16:40,639 --> 00:16:45,039
+in silken valley like software companies yeah people run sprints but it was more
+
+387
+00:16:46,159 --> 00:16:51,839
+like a way to let's just talk about things that we want to do next I think and like
+
+388
+00:16:51,840 --> 00:16:52,320
+create some
+
+389
+00:16:52,320 --> 00:16:57,550
+level of focus and I think there was also this like a like a safety factor where
+
+390
+00:16:57,549 --> 00:16:58,799
+leadership
+
+391
+00:16:58,799 --> 00:17:01,829
+might be sometimes a little bit unreasonable as they would come to the team it's
+
+392
+00:17:01,830 --> 00:17:02,480
+like why haven't
+
+393
+00:17:02,480 --> 00:17:06,440
+you done this and then you could say well we prioritize these things so we worked
+
+394
+00:17:06,440 --> 00:17:07,039
+on it first
+
+395
+00:17:07,039 --> 00:17:12,369
+so next week come to us and then like kind of like throw a wrench on our plan so I
+
+396
+00:17:12,369 --> 00:17:13,119
+think there was
+
+397
+00:17:13,119 --> 00:17:17,519
+also this aspect of protecting the team's time that yeah we can change the plan but
+
+398
+00:17:17,519 --> 00:17:18,160
+you're gonna
+
+399
+00:17:18,160 --> 00:17:21,890
+have to understand if you're adding new things into our plate it will also move
+
+400
+00:17:21,890 --> 00:17:22,880
+these other things
+
+401
+00:17:22,880 --> 00:17:28,250
+yeah and so you have to be okay with that responsibility makes us so Linear is like
+
+402
+00:17:28,250 --> 00:17:28,720
+a very
+
+403
+00:17:28,720 --> 00:17:32,049
+opinionated piece of software but I think these days people really like taking open
+
+404
+00:17:32,049 --> 00:17:32,799
+source projects
+
+405
+00:17:32,799 --> 00:17:36,039
+and personalizing for themselves and adding removing features themselves have you
+
+406
+00:17:36,039 --> 00:17:36,399
+thought
+
+407
+00:17:36,400 --> 00:17:39,380
+about what some of the other companies are doing on mods to Linear or like some of
+
+408
+00:17:39,380 --> 00:17:39,680
+these
+
+409
+00:17:39,680 --> 00:17:44,080
+extensions or you want to keep it simple I think it's become more interesting with
+
+410
+00:17:44,079 --> 00:17:44,480
+the
+
+411
+00:17:44,480 --> 00:17:49,110
+I think with the academic tooling there's a difference between individual tools or
+
+412
+00:17:49,109 --> 00:17:49,839
+solo tools
+
+413
+00:17:49,839 --> 00:17:55,069
+versus company like shared tools and the reason why Linear is more opinionated than
+
+414
+00:17:55,069 --> 00:17:55,919
+has this like
+
+415
+00:17:56,880 --> 00:18:02,480
+kind of restricted structures is that we found that while flexible tools can be
+
+416
+00:18:02,480 --> 00:18:03,839
+really fun and
+
+417
+00:18:03,839 --> 00:18:08,419
+interesting in the beginning over time because there's no boundaries it will create
+
+418
+00:18:08,420 --> 00:18:09,120
+more and more
+
+419
+00:18:09,759 --> 00:18:14,660
+mess in the company and the bigger it gets the worse the mess gets and then when
+
+420
+00:18:14,660 --> 00:18:15,360
+the tool doesn't
+
+421
+00:18:15,359 --> 00:18:19,990
+have its own definitions of the structure every team or person kind of invents
+
+422
+00:18:19,990 --> 00:18:21,039
+their own thinking
+
+423
+00:18:21,039 --> 00:18:26,049
+yeah but we always thought it's okay like what we try to do with the structure is
+
+424
+00:18:26,049 --> 00:18:27,599
+create this shared
+
+425
+00:18:27,599 --> 00:18:31,279
+language inside the company so like a project is this it means this it has this
+
+426
+00:18:31,279 --> 00:18:32,319
+functionality if
+
+427
+00:18:32,319 --> 00:18:35,569
+you're working on a project or a feature it probably should be a project and
+
+428
+00:18:35,569 --> 00:18:36,079
+everyone
+
+429
+00:18:36,079 --> 00:18:40,089
+understands what it is it's not like a document that just describes oh this is a
+
+430
+00:18:40,089 --> 00:18:41,039
+project there's
+
+431
+00:18:41,039 --> 00:18:46,279
+actually an entity type for it and it has the tooling that it needs but I think
+
+432
+00:18:46,279 --> 00:18:47,119
+like these days
+
+433
+00:18:47,119 --> 00:18:51,289
+I think there is a little more interest that like within those structures could you
+
+434
+00:18:51,289 --> 00:18:51,920
+expand the
+
+435
+00:18:51,920 --> 00:18:55,700
+projects could you expand the workbench or some of these things we haven't built
+
+436
+00:18:55,700 --> 00:18:56,640
+anything towards
+
+437
+00:18:56,640 --> 00:19:02,800
+that direction yet but I think it's it's more interesting to me now that we could
+
+438
+00:19:02,799 --> 00:19:03,839
+better support
+
+439
+00:19:03,839 --> 00:19:10,129
+some of the company specific things without codifying it for everyone there could
+
+440
+00:19:10,130 --> 00:19:10,720
+be a little
+
+441
+00:19:10,720 --> 00:19:15,210
+bit of that flexibility that we could add into the structure but it's not something
+
+442
+00:19:15,210 --> 00:19:15,840
+we've been
+
+443
+00:19:15,839 --> 00:19:19,439
+working on yet yeah Linear is in some ways is the context layer for a lot of
+
+444
+00:19:19,440 --> 00:19:20,080
+companies
+
+445
+00:19:20,079 --> 00:19:22,980
+but I think you guys had a retreat in Montreal you decided you don't want to just
+
+446
+00:19:22,980 --> 00:19:23,360
+be the contact
+
+447
+00:19:23,359 --> 00:19:27,359
+layer but coding agent space is like super crowded so if you were to summarize like
+
+448
+00:19:27,359 --> 00:19:27,839
+where you want to
+
+449
+00:19:27,839 --> 00:19:32,529
+compete here what's the value here what would Linear be well I kind of like go back
+
+450
+00:19:32,529 --> 00:19:32,960
+to the
+
+451
+00:19:32,960 --> 00:19:36,440
+beginning why we started when there was that we weren't happy with the existing
+
+452
+00:19:36,440 --> 00:19:37,279
+tooling and it was
+
+453
+00:19:37,279 --> 00:19:42,009
+too slow or complicated and we wanted to make something faster and streamlined and
+
+454
+00:19:42,009 --> 00:19:42,799
+so now as
+
+455
+00:19:42,799 --> 00:19:46,809
+we've been building more we're starting to feel like the tooling which we have
+
+456
+00:19:46,809 --> 00:19:48,000
+access to also has
+
+457
+00:19:48,000 --> 00:19:52,799
+similar problems it's not that streamlined or fast or it doesn't work on things and
+
+458
+00:19:52,799 --> 00:19:53,919
+to me the context
+
+459
+00:19:53,920 --> 00:19:59,160
+layer idea is it's a little bit I feel like not that interesting in some ways I
+
+460
+00:19:59,160 --> 00:20:00,080
+hate the word
+
+461
+00:20:00,079 --> 00:20:04,629
+context because it's so vague like what it means because a human discussion if we
+
+462
+00:20:04,630 --> 00:20:05,680
+talk about context
+
+463
+00:20:05,680 --> 00:20:09,820
+does this person have the context it means that do they understand enough about the
+
+464
+00:20:09,819 --> 00:20:10,399
+situation
+
+465
+00:20:10,400 --> 00:20:14,800
+and that I don't have to explain it to you again but that often is also kind of
+
+466
+00:20:14,799 --> 00:20:16,319
+contextual itself
+
+467
+00:20:16,319 --> 00:20:19,919
+there might be a lot of things we talked in the past that doesn't relate to this
+
+468
+00:20:19,920 --> 00:20:20,720
+situation right
+
+469
+00:20:20,720 --> 00:20:24,799
+now so what do we think about the software that all my workflows yeah you can
+
+470
+00:20:24,799 --> 00:20:25,759
+capture all kinds
+
+471
+00:20:25,759 --> 00:20:32,079
+of data but I think that data is not that useful if it doesn't tie correctly to to
+
+472
+00:20:32,079 --> 00:20:32,720
+the person's
+
+473
+00:20:32,720 --> 00:20:37,350
+current workflow or context they're trying to do so if you're trying to review code
+
+474
+00:20:37,349 --> 00:20:38,399
+we should find
+
+475
+00:20:38,400 --> 00:20:43,740
+you the relevant context about what you did and what happens around that code
+
+476
+00:20:43,740 --> 00:20:44,799
+chains or something
+
+477
+00:20:44,799 --> 00:20:49,430
+it's like we create the surface of Linear's are always contextual itself you're
+
+478
+00:20:49,430 --> 00:20:50,080
+either planning
+
+479
+00:20:50,079 --> 00:20:53,599
+a project you're working on a project you are reviewing the work from the project
+
+480
+00:20:53,599 --> 00:20:54,240
+or something
+
+481
+00:20:54,240 --> 00:21:00,309
+and so then we have a little bit better ways of giving you relevant information or
+
+482
+00:21:00,309 --> 00:21:01,519
+context about
+
+483
+00:21:01,519 --> 00:21:05,559
+what you might need at this moment versus it's this black box of all kinds of
+
+484
+00:21:05,559 --> 00:21:06,240
+context and you
+
+485
+00:21:06,240 --> 00:21:10,819
+have to prompt to find it and so we think that's a unique aspect of Linear's we try
+
+486
+00:21:10,819 --> 00:21:11,839
+to like you
+
+487
+00:21:11,839 --> 00:21:15,599
+automatically feed me the context yeah in the right time and to the right person we
+
+488
+00:21:15,599 --> 00:21:15,839
+are kind
+
+489
+00:21:15,839 --> 00:21:20,599
+of combining the context with the work itself which is how it should be though it's
+
+490
+00:21:20,599 --> 00:21:21,359
+like any
+
+491
+00:21:21,359 --> 00:21:25,990
+person who has the right context they can do the better work but if it's just vague
+
+492
+00:21:25,990 --> 00:21:26,559
+database
+
+493
+00:21:26,559 --> 00:21:30,669
+somewhere I don't think it's as useful because the agents would have to somehow
+
+494
+00:21:30,670 --> 00:21:31,840
+then now figure out
+
+495
+00:21:31,839 --> 00:21:36,539
+well what if this document relates to me right now and then some of this context is
+
+496
+00:21:36,539 --> 00:21:37,200
+not human
+
+497
+00:21:37,200 --> 00:21:40,759
+it's not only for the agents it's also for the human so one of the with the code
+
+498
+00:21:40,759 --> 00:21:42,319
+review agent
+
+499
+00:21:42,319 --> 00:21:46,950
+what we did is it also looks into situations that are beyond the code so it can
+
+500
+00:21:46,950 --> 00:21:47,440
+look for
+
+501
+00:21:48,079 --> 00:21:52,429
+oh someone in the company has already worked on this I say and then it can look
+
+502
+00:21:52,430 --> 00:21:54,000
+into someone did
+
+503
+00:21:54,000 --> 00:21:59,279
+this a couple weeks ago but then reverted it and then it can look into if you make
+
+504
+00:21:59,279 --> 00:21:59,920
+this change
+
+505
+00:21:59,920 --> 00:22:03,519
+you're also going to derail some of these other projects so it's trying to make you
+
+506
+00:22:03,519 --> 00:22:04,079
+understand
+
+507
+00:22:04,079 --> 00:22:08,470
+the stuff you're making here it might cause problems to other people inside the
+
+508
+00:22:08,470 --> 00:22:09,039
+company
+
+509
+00:22:09,039 --> 00:22:12,920
+and so it's giving you the understanding and you can decide what you want to do
+
+510
+00:22:12,920 --> 00:22:13,759
+with it maybe you
+
+511
+00:22:13,759 --> 00:22:17,589
+don't care maybe it's fine or maybe you need to care and maybe you should chat with
+
+512
+00:22:17,589 --> 00:22:18,399
+that person
+
+513
+00:22:18,400 --> 00:22:22,769
+say hey how do we fix this because we are both changing the same thing I see so
+
+514
+00:22:22,769 --> 00:22:23,519
+that's the
+
+515
+00:22:23,519 --> 00:22:26,309
+differentiators the context is more structuring Linear and you can deliver the
+
+516
+00:22:26,309 --> 00:22:26,960
+right person at
+
+517
+00:22:26,960 --> 00:22:30,240
+the right time of the right agent at the right time yeah right okay got it I guess
+
+518
+00:22:30,240 --> 00:22:30,640
+very last
+
+519
+00:22:30,640 --> 00:22:33,880
+question I want your hot take on this because it's so easy to make software now
+
+520
+00:22:33,880 --> 00:22:34,720
+people are saying hey
+
+521
+00:22:34,720 --> 00:22:38,549
+let's just open source everything I charge money for software just make everything
+
+522
+00:22:38,549 --> 00:22:39,039
+free and they
+
+523
+00:22:39,039 --> 00:22:41,649
+feel that's all become consultants or something what are your thoughts what is the
+
+524
+00:22:41,650 --> 00:22:42,000
+value of
+
+525
+00:22:42,000 --> 00:22:46,049
+software long term I mean I agree a lot of people say one is the maintenance part
+
+526
+00:22:46,049 --> 00:22:46,319
+and
+
+527
+00:22:47,519 --> 00:22:51,670
+when you start building everything in your stack yourself now I think you are
+
+528
+00:22:51,670 --> 00:22:53,440
+starting to put more
+
+529
+00:22:53,440 --> 00:22:57,640
+of your mental thinking into those things as well so every time you're doing
+
+530
+00:22:57,640 --> 00:22:58,880
+something you're like
+
+531
+00:22:58,880 --> 00:23:03,920
+constantly oh maybe we should change this tool that I'm using and the point is not
+
+532
+00:23:03,920 --> 00:23:04,640
+usually to
+
+533
+00:23:04,640 --> 00:23:08,220
+build those tools the point is you're building your own thing your product and
+
+534
+00:23:08,220 --> 00:23:09,039
+whenever I see
+
+535
+00:23:09,039 --> 00:23:12,220
+public companies and companies talking about this oh we're building a lot of our
+
+536
+00:23:12,220 --> 00:23:12,799
+own tooling
+
+537
+00:23:13,599 --> 00:23:17,480
+I'm like as a shareholder do I really want you to do that if you're a business I
+
+538
+00:23:17,480 --> 00:23:18,000
+don't know
+
+539
+00:23:18,000 --> 00:23:22,400
+selling shoes I don't know maybe there's some tooling you should be building but
+
+540
+00:23:22,400 --> 00:23:22,800
+maybe you
+
+541
+00:23:22,799 --> 00:23:25,940
+shouldn't be building all the stuff that maybe you shouldn't be building your own
+
+542
+00:23:25,940 --> 00:23:26,480
+Slack and I
+
+543
+00:23:26,480 --> 00:23:31,360
+don't know if it's like it increases the revenue of your shoe business for you to
+
+544
+00:23:31,359 --> 00:23:32,319
+build this Slack
+
+545
+00:23:32,319 --> 00:23:36,579
+I feel like there will be some pendulum swing back that people realize no I don't
+
+546
+00:23:36,579 --> 00:23:37,199
+want to be
+
+547
+00:23:37,839 --> 00:23:42,470
+the builder and a designer of all my tooling and sometimes it's okay let's just buy
+
+548
+00:23:42,470 --> 00:23:43,120
+something and
+
+549
+00:23:43,680 --> 00:23:47,440
+just forget about it don't think about it just use it and then put your mental
+
+550
+00:23:47,440 --> 00:23:48,160
+energy to the
+
+551
+00:23:48,160 --> 00:23:53,100
+things that you actually do care about all right I hope you enjoyed that interview
+
+552
+00:23:53,099 --> 00:23:54,079
+with Karri Karri
+
+553
+00:23:54,079 --> 00:23:58,429
+is one of my favorite founders because he's like the voice of reason in tech when
+
+554
+00:23:58,430 --> 00:23:59,519
+everyone else is
+
+555
+00:23:59,519 --> 00:24:05,359
+over hyping shipping thousands of PRs and software factories instead what I think Karri
+
+556
+00:24:05,359 --> 00:24:06,319
+and I believe
+
+557
+00:24:06,319 --> 00:24:10,950
+really matters is answering the hard questions like why was this even built in the
+
+558
+00:24:10,950 --> 00:24:12,000
+first place
+
+559
+00:24:12,000 --> 00:24:16,369
+and does it actually solve anyone's problem these questions I think you need a
+
+560
+00:24:16,369 --> 00:24:16,959
+human to
+
+561
+00:24:16,960 --> 00:24:22,319
+loop to answer instead of trying to automate everything with AI if you enjoyed this
+
+562
+00:24:22,319 --> 00:24:22,879
+interview
+
+563
+00:24:22,880 --> 00:24:28,310
+please like and subscribe and check out Linear's new products at linear.app I'll
+
+564
+00:24:28,309 --> 00:24:30,319
+see you next time
