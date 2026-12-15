@@ -1,7 +1,7 @@
 META = {
     "title": "Former Yahoo CEO: How to Find Your Next Big AI Idea (Without Copying) | Marissa Mayer",
     "channel": "Silicon Valley Girl",
-    "speakers": "Marissa Mayer (guest, Dazzle co-founder, ex-Yahoo CEO), Natasha (host)",
+    "speakers": "Marissa Mayer (guest, Dazzle co-founder, ex-Yahoo CEO), host (Silicon Valley Girl)",
     "date": "2026-12-15",
     "video_url": "https://www.youtube.com/watch?v=wUjO8qWBHeg",
     "thread_line": "4 threads · AI bigger than search and mobile · agent-written code · Dazzle's pictures-not-prompts assistant · picking big problems",
