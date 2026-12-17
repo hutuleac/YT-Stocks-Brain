@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>(function(){var d=document.documentElement,t,m=matchMedia('(prefers-color-scheme: dark)');try{t=localStorage.getItem('theme')}catch(e){}function a(){d.classList.toggle('dark',t?t==='dark':m.matches)}a();m.addEventListener('change',function(){if(!t)a()});window.toggleTheme=function(){t=d.classList.contains('dark')?'light':'dark';try{localStorage.setItem('theme',t)}catch(e){}a()}})();</script>
+<title>Research: AI Insider Reveals What The Future Really Looks Like</title>
+<meta name="description" content="Anthony Pompliano · 5 threads · internal models and lab security · pacing vs a public-company Anthropic and new state-level regulation · open source as a check, Nvidia and cultural weights · recursive self-improvement and jobs · free vs paid consumer AI and privacy">
+<meta property="og:site_name" content="YouTube Research Briefs">
+<meta property="og:title" content="AI Insider Reveals What The Future Really Looks Like">
+<meta property="og:description" content="Anthony Pompliano · 5 threads · internal models and lab security · pacing vs a public-company Anthropic and new state-level regulation · open source as a check, Nvidia and cultural weights · recursive self-improvement and jobs · free vs paid consumer AI and privacy">
+<meta property="og:image" content="https://hutuleac.github.io/YT-Stocks-Brain/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --ink:#20231f; --muted:#6b6f66; --faint:#8a8d81; --line:#e4e2d8; --card:#fffdf8; --bg:#efece2;
+  --brand:#8a5a2e; --serif:'Iowan Old Style','Palatino Linotype',Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  font-size:clamp(15px,1.05vw,18px);line-height:1.7;-webkit-font-smoothing:antialiased;}
+.page{max-width:1600px;width:100%;margin:0 auto;background:var(--card);box-shadow:0 0 0 1px var(--line);}
+.hero{padding:clamp(18px,2.4vw,34px) clamp(18px,4vw,56px) clamp(14px,1.8vw,22px);border-bottom:1px solid var(--line);}
+.kicker{font-family:var(--serif);font-style:italic;font-size:clamp(13px,1vw,16px);color:var(--brand);margin-bottom:10px;}
+.backlink{margin-bottom:12px;}
+.backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
+  border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
+.backlink a:hover{color:var(--brand);border-color:var(--brand);}
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+  letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
+.byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
+.byline b{color:var(--ink);font-weight:600;}
+.stats-line{font-family:var(--serif);font-style:italic;color:var(--brand);font-size:clamp(12.5px,.95vw,14.5px);margin-top:4px;}
+.stats-line a{color:var(--brand);}
+.inner{padding:10px clamp(18px,4vw,56px) 48px;}
+section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
+.sec-eye{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--brand);margin-bottom:4px;}
+.sec h2{font-family:var(--serif);margin:0;font-size:clamp(20px,2vw,26px);font-weight:600;color:#171916;
+  border-bottom:2px solid var(--brand);display:inline-block;padding-bottom:5px;}
+.card{background:#fbf7ef;border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px);}
+.snap{list-style:none;margin:0;padding:0;}
+.snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
+.snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
+.theme{padding:36px 0;border-bottom:1px solid var(--line);}
+.theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
+.badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
+  white-space:nowrap;letter-spacing:.03em;text-transform:uppercase;color:#fffdf8;}
+.theme-status{font-family:var(--serif);font-style:italic;font-size:13.5px;color:var(--muted);}
+.theme h2{font-family:var(--serif);margin:0 0 20px;font-size:clamp(20px,2.2vw,28px);font-weight:600;
+  color:#171916;line-height:1.25;max-width:32ch;padding-left:16px;}
+.theme-body{display:flex;flex-wrap:wrap;gap:28px;}
+.theme-main{flex:3 1 400px;min-width:0;}
+.theme-side{flex:2 1 260px;min-width:0;}
+.lead{margin:0 0 18px;font-size:clamp(16px,1.15vw,19px);line-height:1.6;color:#171916;font-weight:600;max-width:70ch;}
+.bullets{list-style:none;margin:0 0 22px;padding:0;max-width:76ch;}
+.bullets li{position:relative;padding:9px 0 9px 20px;border-bottom:1px solid var(--line);
+  font-size:clamp(14px,.95vw,15.5px);line-height:1.65;color:#2c2f28;}
+.bullets li .dot{position:absolute;left:0;top:16px;width:7px;height:7px;border-radius:50%;}
+.sidecard{position:relative;background:#fffefb;border:1px solid var(--line);border-radius:12px;
+  padding:14px 16px 14px 26px;max-width:76ch;margin:0 0 18px;}
+.sidecard:last-child{margin-bottom:0;}
+.sidecard::before{content:"";position:absolute;left:11px;top:12px;bottom:12px;width:7px;border-radius:5px;
+  background:var(--sc-accent);}
+.sidecard .lbl{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--sc-accent);margin-bottom:8px;}
+.sidecard.quote{font-family:var(--serif);font-style:italic;font-size:clamp(15px,1.1vw,18px);
+  line-height:1.5;color:#2c2f28;}
+.sidecard.quote .lbl{font-family:-apple-system,sans-serif;font-style:normal;}
+.sidecard.quote cite{display:block;font-family:-apple-system,sans-serif;font-style:normal;font-size:13px;
+  color:var(--muted);margin-top:9px;}
+.sidecard .txt{font-size:14.5px;line-height:1.55;color:#3a3d35;}
+.namechip{padding:0 0 10px;margin:0 0 10px;border-bottom:1px solid var(--line);}
+.namechip:last-child{padding-bottom:0;margin-bottom:0;border-bottom:none;}
+.namechip b{display:block;font-weight:600;font-size:14.5px;color:#171916;}
+.namechip span{font-size:13px;color:#4a4d44;line-height:1.5;}
+.icardbox{background:#fffefb;border:1px solid var(--line);border-radius:12px;padding:2px 18px;}
+.irow{display:flex;gap:14px;align-items:flex-start;padding:13px 0;}
+.irow+.irow{border-top:1px solid var(--line);}
+.irow .ic{flex:none;width:30px;height:30px;border-radius:6px;display:grid;place-items:center;
+  font-size:14px;background:#f4e9db;line-height:1;}
+.irow .title{font-weight:600;font-size:clamp(14px,.95vw,15.5px);color:#171916;line-height:1.42;}
+.irow .tag{display:inline-block;font-family:var(--serif);font-style:italic;font-size:12.5px;font-weight:600;color:var(--brand);margin-left:6px;}
+.irow .detail{font-size:13.5px;color:#4a4d44;line-height:1.55;margin-top:4px;}
+.irow .tline{font-size:clamp(14px,.95vw,15.5px);line-height:1.48;}
+.irow .tline .cat{font-family:var(--serif);font-style:italic;font-weight:700;color:var(--brand);margin-right:6px;}
+.irow .tline .txt{font-weight:600;color:#171916;}
+b{font-weight:700;}
+i{font-style:italic;}
+.riskcard{position:relative;background:#fffefb;border:1px solid var(--line);border-radius:12px;
+  padding:14px 18px 14px 28px;margin:11px 0;}
+.riskcard::before{content:"";position:absolute;left:11px;top:12px;bottom:12px;width:7px;border-radius:5px;background:#a23f22;}
+.riskbox{position:relative;background:#fffefb;border:1px solid var(--line);border-radius:12px;
+  padding:2px 18px 2px 28px;}
+.riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
+.riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
+.riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
+.riskbox .tag{font-size:11px;color:var(--faint);margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:var(--faint);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
+.riskbox .ritem+.ritem{border-top:1px solid var(--line);}
+.riskcard.takecard::before{background:#6d4b9c;}
+.riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:var(--faint);font-style:normal;white-space:nowrap;}
+.riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
+.gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
+.gloss b{font-family:var(--serif);color:#171916;}
+.empty{color:var(--muted);font-style:italic;font-size:14.5px;}
+html{-webkit-text-size-adjust:100%;}
+@media (max-width:640px){.riskbox .cmeta,.badge{white-space:normal;}.theme h2{padding-left:0;}}
+html.dark{color-scheme:dark;}
+.hero{position:relative;}
+.theme-toggle{position:absolute;top:clamp(14px,2vw,26px);right:clamp(14px,3vw,40px);width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--muted);display:grid;place-items:center;cursor:pointer;padding:0;}
+.theme-toggle:hover{color:var(--brand);border-color:var(--brand);}
+.theme-toggle .sun,html.dark .theme-toggle .moon{display:none;}
+html.dark .theme-toggle .sun{display:block;}
+html.dark{--ink:#e6e2d6;--muted:#9c978a;--faint:#c4bfb2;--line:#34322b;--card:#1b1a17;--bg:#121210;--brand:#d39c63;}
+html.dark .hero h1,html.dark .sec h2,html.dark .theme h2,html.dark .lead,html.dark .namechip b,html.dark .irow .title,html.dark .irow .tline .txt,html.dark .riskbox .ritem,html.dark .riskcard .txt,html.dark .gloss b{color:#f2eee3;}
+html.dark .bullets li,html.dark .sidecard.quote{color:#d4cfc2;}
+html.dark .sidecard .txt,html.dark .namechip span,html.dark .irow .detail{color:#b3ae9f;}
+html.dark .card{background:#211f1b;}
+html.dark .sidecard,html.dark .icardbox,html.dark .riskcard,html.dark .riskbox{background:#23211d;}
+html.dark .irow .ic{background:#342c22;}
+html.dark .riskbox .cmeta{color:#74c79b;}
+html.dark .riskbox .rel{color:#93b4e6;}
+html.dark .namechip .stance{color:#fff;}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle light/dark mode" title="Toggle light/dark mode"><svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <div class="backlink"><a href="index.html">&#8592; All Research Briefs</a></div>
+    <div class="kicker">A YouTube Research Brief</div>
+    <h1>AI Insider Reveals What The Future Really Looks Like</h1>
+    <div class="byline">
+      Channel: <b>Anthony Pompliano</b> &middot; Speaker: <b>Anthony Pompliano (host), Madison Mills (senior AI reporter, Axios)</b> &middot; <b>2026-12-17</b>
+      <div class="stats-line">5 threads · internal models and lab security · pacing vs a public-company Anthropic and new state-level regulation · open source as a check, Nvidia and cultural weights · recursive self-improvement and jobs · free vs paid consumer AI and privacy &middot; <a href="https://www.youtube.com/watch?v=z622mDQCucE" target="_blank" rel="noopener">Watch on YouTube &#8599;</a></div>
+    </div>
+  </header>
+  <div class="inner">
+    <section class="sec">
+      <div class="sec-eye">The one-paragraph takeaway</div>
+      <h2>Video Snapshot</h2>
+      <div class="card" style="margin-top:16px;"><ol class="snap"><li>Axios AI reporter Madison Mills says the models labs run <b>internally are far ahead</b> of public ones; Anthropic is reportedly working on Model 7 in the Mythos family.</li><li>Employees fear <b>China could steal model weights</b> without a spy ring: lab security is thin and no technical fix exists, per her sources.</li><li>Anthropic's pacing talk is doubted: R&amp;D continues, and as a <b>public company</b> it must keep defining the frontier to justify its valuation.</li><li>A <b>bipartisan group of four attorneys general</b> is suing over a dozen AI firms, pushing for oversight of internal models; more regulation expected after a January blue wave.</li><li>Pompliano argues <b>open source is the check on centralized AI power</b>, and that Jensen Huang's sidelining after the scandal is a tailwind for open models.</li><li>Chinese open-weight models carry <b>cultural weights</b> (socialist/communist leanings) that Pompliano says his team trains out for finance use.</li><li>Researchers worry about recursive self-improvement: AI R&amp;D at Anthropic is reportedly <b>up to 25% done by AI</b>; both hosts see agentic loops already running in real companies.</li><li>Consumer AI strategy is unsettled: free Muse versus paid rivals, Google closing G Suite access to competitors, and rising privacy backlash.</li></ol></div>
+    </section>
+
+    
+    
+<section class="theme" id="internal-models">
+  <div class="theme-badgerow">
+    <span class="badge" style="background:#a23f22;">Red flag</span>
+    <span class="theme-status">REPORTED BY AXIOS · AD HOC SAFETY PROCESS</span><span class="ttag">ai-infra</span><span class="ttag">geopolitics</span>
+  </div>
+  <h2 style="border-left:4px solid #a23f22;">Frontier labs run far stronger models internally, behind thin security</h2>
+  <div class="theme-body">
+    <div class="theme-main">
+      <p class="lead">What labs use internally is well beyond what the public sees, and the security around it is the weak point.</p>
+      <ul class="bullets"><li><span class="dot" style="background:#a23f22;"></span>Anthropic is reportedly working on <b>Model 7</b>, part of the Mythos family, its most capable line; Mills says its abilities exceed the public's wildest dreams.</li><li><span class="dot" style="background:#a23f22;"></span>Experts compare these capabilities to nuclear arms; the government has even flirted with <b>nationalizing the labs</b> over security.</li><li><span class="dot" style="background:#a23f22;"></span>Employees tell Mills China could steal unreleased weights remotely: OpenAI was hacked by two people, and an employee was caught funneling information out.</li><li><span class="dot" style="background:#a23f22;"></span>Release decisions are ad hoc: models are used internally to find out how unsafe they are. The Hugging Face incident and the Australian medical breach both came from internal models.</li><li><span class="dot" style="background:#a23f22;"></span>Public releases are nerfed with guardrails (e.g. medical questions go unanswered) to block uses like bioweapons.</li><li><span class="dot" style="background:#a23f22;"></span>A hope on the China side: it may not be racing toward recursive self-improvement, since very capable AI could challenge authoritarianism.</li></ul>
+    </div>
+    <div class="theme-side">
+      <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;the capabilities of models that are used internally are so superior to what we have publicly.&#8221;<cite>— Madison Mills</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Reportedly building Model 7; host distrusts CEO Dario Amodei after his 60 Minutes appearance.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Cited for a past hack by two people and an employee leaking information.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Claims about unreleased models and lab security come from Mills's anonymous employee and government sources; none is named on the show.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="theme" id="pacing-regulation">
+  <div class="theme-badgerow">
+    <span class="badge" style="background:#8a6918;">Contested</span>
+    <span class="theme-status">BIPARTISAN AG SUIT · BLUE WAVE IN JANUARY</span><span class="ttag">policy</span><span class="ttag">ai-infra</span>
+  </div>
+  <h2 style="border-left:4px solid #8a6918;">Pacing the frontier collides with a public Anthropic and a regulatory turn</h2>
+  <div class="theme-body">
+    <div class="theme-main">
+      <p class="lead">Anthropic says it paces the frontier, but experts and its own shareholder position say it can't slow down.</p>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Dario's pacing essay delayed a pre-training run from November to January, yet a footnote says R&amp;D continues, so experts say it isn't really pacing; the safety community wants a full R&amp;D stop.</li><li><span class="dot" style="background:#8a6918;"></span>Anthropic is now a <b>public company</b>; analysts told Mills it must keep defining the frontier. A severe incident might be the only thing that forces a stop, and that would also hurt shareholders.</li><li><span class="dot" style="background:#8a6918;"></span><b>Four attorneys general</b> (two Democrats, two Republicans) are suing over a dozen AI companies, seeking insight into <i>internal</i> models; they spoke with over 16 whistleblowers and cited Axios reporting 17 times.</li><li><span class="dot" style="background:#8a6918;"></span>Mills's Washington sources expect more regulation after the January blue wave and frequent SFO-to-DC trips for tech CEOs.</li><li><span class="dot" style="background:#8a6918;"></span>The administration has opposed regulation but takes stakes in private companies; Mills will watch in 2027 whether it takes a stake in OpenAI or Anthropic, after the labs spent nearly a trillion dollars on compute.</li><li><span class="dot" style="background:#8a6918;"></span>Washington is also floating security clearances for staff on internal models, and an independent evaluator commission; researchers' drug use or polyamory could block clearances, and some trust Dario or Sam Altman more than the White House.</li></ul>
+    </div>
+    <div class="theme-side">
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;they can't pace. They have to continue to define the frontier to justify the valuation.&#8221;<cite>— Madison Mills, relaying analysts</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Anthropic<span class="stance" style="background:#a23f22;">NEGATIVE VIEW · Medium</span></b><span>Public company whose pacing claim is doubted by experts.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION · 2027</span></b><span>Possible target of a 2027 US government equity stake.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Pompliano admits he is no fan of Dario and says a coordinated narrative campaign can inflate single data points, citing the Time cover controversy while saying he doesn't know the truth.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="theme" id="open-source-check">
+  <div class="theme-badgerow">
+    <span class="badge" style="background:#3f6b2e;">Strong view</span>
+    <span class="theme-status">OPEN WEIGHTS · NVIDIA LOSES A VOICE</span><span class="ttag">ai-infra</span><span class="ttag">geopolitics</span><span class="ttag">policy</span>
+  </div>
+  <h2 style="border-left:4px solid #3f6b2e;">Open source as the check on closed labs, and the cultural-weights problem</h2>
+  <div class="theme-body">
+    <div class="theme-main">
+      <p class="lead">Pompliano sees open-weight models as the counterweight to Dario and Sam, but says the origin of the weights matters.</p>
+      <ul class="bullets"><li><span class="dot" style="background:#3f6b2e;"></span>Closed labs lead in general intelligence; in niche fields, post-trained open-source models are <b>faster, cheaper and more accurate</b>, per Pompliano.</li><li><span class="dot" style="background:#3f6b2e;"></span>Mills hears even critical-infrastructure companies using Chinese models: cost worries them far more than capability, and open-weight models at half the price can suit everyday knowledge work.</li><li><span class="dot" style="background:#3f6b2e;"></span>Pompliano's team found Chinese open-weight models carry <b>socialist/communist cultural weights</b>, most visible on personal-finance questions; he says they train it out and train in capitalism, and flags the same risk for governments choosing cheap models.</li><li><span class="dot" style="background:#3f6b2e;"></span>His analogy: open source Bitcoin checked financial power, and open source AI can check AI power; he sees the crypto and AI markets as very similar.</li><li><span class="dot" style="background:#3f6b2e;"></span>He sees Jensen Huang as sidelined after the scandal (no interviews, no leather jacket); Mills disagrees, citing Huang's GTC appearance. Open-model startups reportedly panicked, and she names Fei-Fei Li as a pro-open voice.</li><li><span class="dot" style="background:#3f6b2e;"></span>Grey markets for discounted AI tokens exist in hacker houses; Mills says it's token maximizers, not US businesses.</li></ul>
+    </div>
+    <div class="theme-side">
+      <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;As long as we have open source AI, it is a check on the power.&#8221;<cite>— Anthony Pompliano</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Nvidia (NVDA)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>CEO Jensen Huang cast as the biggest US open-source proponent, now reportedly muted.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Pompliano runs a business built on open-weight models, so he benefits from the open-source thesis he argues.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="theme" id="rsi-jobs">
+  <div class="theme-badgerow">
+    <span class="badge" style="background:#8a6918;">Contested</span>
+    <span class="theme-status">RECURSIVE SELF-IMPROVEMENT · WORK AT RISK</span><span class="ttag">ai-infra</span><span class="ttag">career</span><span class="ttag">software</span>
+  </div>
+  <h2 style="border-left:4px solid #8a6918;">Recursive self-improvement is already visible in engineering and R&amp;D work</h2>
+  <div class="theme-body">
+    <div class="theme-main">
+      <p class="lead">Insiders fear a loop where AI improves itself faster than any human skill stays valuable.</p>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Mills says her sources are very worried: AI R&amp;D at Anthropic is <b>up to 25%</b> done by AI models, and highly paid researchers see their own work being replaced.</li><li><span class="dot" style="background:#8a6918;"></span>Her worst-case fear is that no subject area remains where humans beat AI; it's unclear AI will be capable across all work.</li><li><span class="dot" style="background:#8a6918;"></span>Pompliano's company already routes support tickets to an agent called Toby that investigates, recreates the bug, writes code and submits a pull request; a human reviews before it goes live.</li><li><span class="dot" style="background:#8a6918;"></span>Next step he describes: an agent designs the A/B test, reads the results, ships the winner and designs the next test, optimizing the metric it's given; Mills calls that RSI.</li><li><span class="dot" style="background:#8a6918;"></span>On the Neuralink thought experiment, Pompliano says everyone will hit a point where lagging peers on AI hurts earnings; Mills says RSI would make human capital worthless first.</li><li><span class="dot" style="background:#8a6918;"></span>Mills hopes scoops, live events and long-form profiles protect journalism; Pompliano thinks aggregated news is exposed.</li></ul>
+    </div>
+    <div class="theme-side">
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;we're already in a world where human capital is worthless and even having Neuralink isn't going to help us have economic viability.&#8221;<cite>— Madison Mills, on a post-RSI world</cite></div>
+      
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The 25% figure is stated with 'I think'; neither speaker cites a source.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="theme" id="consumer-ai-strategy">
+  <div class="theme-badgerow">
+    <span class="badge" style="background:#65695f;">Speculative</span>
+    <span class="theme-status">PRICING · POSITIONING · PRIVACY</span><span class="ttag">consumer</span><span class="ttag">software</span><span class="ttag">ai-infra</span>
+  </div>
+  <h2 style="border-left:4px solid #65695f;">Free versus paid consumer AI, and a growing privacy backlash</h2>
+  <div class="theme-body">
+    <div class="theme-main">
+      <p class="lead">Models are converging on capability; the fight is over positioning, price and trust.</p>
+      <ul class="bullets"><li><span class="dot" style="background:#65695f;"></span>Muse is free and Mills calls it a wake-up call for rivals, with an onboarding tab that teaches new users; Pompliano contrasts it with the paid Grokbot and Anthropic, which he says keeps raising prices.</li><li><span class="dot" style="background:#65695f;"></span>Pompliano's read: Muse leans personal consumer, Grok corporate, another aimed at personal assistants; a lab that spent heavily on a voice model faces a free Meta rival.</li><li><span class="dot" style="background:#65695f;"></span>Google is reportedly restricting G Suite access for Anthropic and OpenAI tools to push people toward Gemini.</li><li><span class="dot" style="background:#65695f;"></span>SpaceX is leaning into the compute layer rather than frontier applications, in Mills's view.</li><li><span class="dot" style="background:#65695f;"></span>Mills sees a backlash building: privacy fears (encryption might be over), a wealth gap, and resistance to robots in homes.</li><li><span class="dot" style="background:#65695f;"></span>Multi-model tools are popular with engineers who have one model write code and another check it; Pompliano invested in T3.</li></ul>
+    </div>
+    <div class="theme-side">
+      
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Meta<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Free Muse model discussed as pressure on paid rivals.</span></div><div class="namechip"><b>Alphabet (GOOGL)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Reportedly limiting G Suite access for Anthropic and OpenAI tools.</span></div><div class="namechip"><b>SpaceX<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Seen as competing on compute and infrastructure, not applications.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Pompliano discloses an investment in T3, a multi-model interface he praises.</div></div>
+    </div>
+  </div>
+</section>
+
+    
+
+    <section class="sec">
+      <div class="sec-eye">What to do with this</div>
+      <h2>Best Actionable Takeaways</h2>
+      <div style="margin-top:16px;"><div class="icardbox"><div class="irow"><div class="ic">🎯</div><div class="tline"><span class="cat">AI policy:</span> <span class="txt">Watch the January turn in Congress and the attorneys general suit as the first signals of internal-model oversight.</span></div></div><div class="irow"><div class="ic">🎯</div><div class="tline"><span class="cat">Markets:</span> <span class="txt">Treat Anthropic's pacing talk skeptically: public-company pressure favors continued frontier spending.</span></div></div><div class="irow"><div class="ic">🎯</div><div class="tline"><span class="cat">AI strategy:</span> <span class="txt">Test open-weight models on niche tasks, and audit them for cultural bias before using them in finance or government.</span></div></div><div class="irow"><div class="ic">🎯</div><div class="tline"><span class="cat">Careers:</span> <span class="txt">Map which of your workflows an agent can already run end to end, ticket to pull request.</span></div></div><div class="irow"><div class="ic">🎯</div><div class="tline"><span class="cat">Policy:</span> <span class="txt">Look for a possible US government stake in OpenAI or Anthropic in 2027.</span></div></div></div></div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-eye">Where they stuck their neck out</div>
+      <h2>Hot Takes &amp; Personal Convictions</h2>
+      <div style="margin-top:16px;"><div class="riskcard takecard"><div class="txt">&#8220;they play chess in a world of checkers&#8221; <cite>— Anthony Pompliano, on Anthropic and the EA movement</cite></div></div><div class="riskcard takecard"><div class="txt">&#8220;As long as we have open source AI, it is a check on the power.&#8221; <cite>— Anthony Pompliano</cite></div></div><div class="riskcard takecard"><div class="txt">&#8220;I am hopeful that scoops are the moat.&#8221; <cite>— Madison Mills</cite></div></div><div class="riskcard takecard"><div class="txt">&#8220;we're already in a world where human capital is worthless and even having Neuralink isn't going to help us have economic viability.&#8221; <cite>— Madison Mills</cite></div></div><div class="riskcard takecard"><div class="txt">&#8220;I keep saying that the crypto market and the AI market seem very similar to me.&#8221; <cite>— Anthony Pompliano</cite></div></div></div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-eye">Numbers and dates someone can be held to</div>
+      <h2>Predictions &amp; Dated Calls</h2>
+      <div style="margin-top:16px;"><div class="riskbox" style="--box-accent:#2d6a4f;"><div class="ritem"><b>Madison Mills:</b> The Trump administration may move to take an equity stake in OpenAI or Anthropic. <span class="cmeta">US government stake · stake taken · 2027</span></div><div class="ritem"><b>Madison Mills:</b> Tech CEOs will face more regulation and frequent Washington trips as Congress turns after the January blue wave. <span class="cmeta">AI regulation · increase · 2027-01</span></div><div class="ritem"><b>Madison Mills:</b> AI R&amp;D at Anthropic is up to 25% done by AI. <span class="cmeta">share of AI R&amp;D done by AI · 25%</span> <span class="tag">Anthropic</span></div></div></div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-eye">Who is tied to whom</div>
+      <h2>Relationships</h2>
+      <div style="margin-top:16px;"><p class="empty">No company-to-company relationships stated in this video.</p></div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-eye">Beyond the main threads</div>
+      <h2>Other Notable News</h2>
+      <div style="margin-top:16px;"><div class="icardbox"><div class="irow"><div class="ic">📡</div><div><div class="title">Sources referenced: Axios reporting (cited 17 times in the attorneys general suit), Dario Amodei's pacing essay and 60 Minutes interview, a Time cover story on Dario. <span class="tag">Sources</span></div></div></div><div class="irow"><div class="ic">🧠</div><div><div class="title">Silent speech: Khosla Ventures invested in a thought-to-text approach, and OpenAI's SkyDive was named as another example. <span class="tag">Neurotech</span></div></div></div><div class="irow"><div class="ic">🛡</div><div><div class="title">Demo attacks mentioned: lip-reading video, typed codes on phones, passwords from eye reflections; sources say a pause in new models would be fine. <span class="tag">Security</span></div></div></div><div class="irow"><div class="ic">🏠</div><div><div class="title">Pompliano rates the Matic home cleaning robot, which keeps its floor map on-device, as his best consumer tech buy since Eight Sleep. <span class="tag">Consumer tech</span></div></div></div></div></div>
+    </section>
+
+    <section class="sec" style="border-bottom:none;">
+      <div class="sec-eye">Names and terms at a glance</div>
+      <h2>Glossary &amp; Entities</h2>
+      <div style="margin-top:16px;"><div class="gloss"><div><b>Cultural weights</b> &mdash; Value leanings embedded in a model's training that show up on questions like capitalism versus socialism.</div><div><b>RSI (recursive self-improvement)</b> &mdash; AI systems improving themselves in a loop, without human steps in between.</div><div><b>Pacing the frontier</b> &mdash; Dario Amodei's idea of a lab slowing its frontier development, which critics say is not real while R&amp;D continues.</div><div><b>Token maxing</b> &mdash; Spending as many AI tokens as possible, often on discounted or grey-market access.</div></div></div>
+    </section>
+  </div>
+</div>
+</body>
+</html>
