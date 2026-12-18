@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>(function(){var d=document.documentElement,t,m=matchMedia('(prefers-color-scheme: dark)');try{t=localStorage.getItem('theme')}catch(e){}function a(){d.classList.toggle('dark',t?t==='dark':m.matches)}a();m.addEventListener('change',function(){if(!t)a()});window.toggleTheme=function(){t=d.classList.contains('dark')?'light':'dark';try{localStorage.setItem('theme',t)}catch(e){}a()}})();</script>
+<title>Research: Andy Jassy: Amazon's AI Buildout, $1T AWS, Open Source, NYC vs Amazon &amp; the Data Center Fight</title>
+<meta name="description" content="All-In Podcast · 6 threads · AWS to $1T · full-stack AI and Argo · the CapEx math · data-center backlash · cyber, quantum and open weights · NYC delivery fight and how Amazon picks bets">
+<meta property="og:site_name" content="YouTube Research Briefs">
+<meta property="og:title" content="Andy Jassy: Amazon&#x27;s AI Buildout, $1T AWS, Open Source, NYC vs Amazon &amp; the Data Center Fight">
+<meta property="og:description" content="All-In Podcast · 6 threads · AWS to $1T · full-stack AI and Argo · the CapEx math · data-center backlash · cyber, quantum and open weights · NYC delivery fight and how Amazon picks bets">
+<meta property="og:image" content="https://hutuleac.github.io/YT-Stocks-Brain/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --ink:#20231f; --muted:#6b6f66; --faint:#8a8d81; --line:#e4e2d8; --card:#fffdf8; --bg:#efece2;
+  --brand:#8a5a2e; --serif:'Iowan Old Style','Palatino Linotype',Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  font-size:clamp(15px,1.05vw,18px);line-height:1.7;-webkit-font-smoothing:antialiased;}
+.page{max-width:1600px;width:100%;margin:0 auto;background:var(--card);box-shadow:0 0 0 1px var(--line);}
+.hero{padding:clamp(18px,2.4vw,34px) clamp(18px,4vw,56px) clamp(14px,1.8vw,22px);border-bottom:1px solid var(--line);}
+.kicker{font-family:var(--serif);font-style:italic;font-size:clamp(13px,1vw,16px);color:var(--brand);margin-bottom:10px;}
+.backlink{margin-bottom:12px;}
+.backlink a{font-size:clamp(12.5px,.95vw,14px);color:var(--muted);text-decoration:none;border:1px solid var(--line);
+  border-radius:20px;padding:5px 14px;transition:color .15s,border-color .15s;}
+.backlink a:hover{color:var(--brand);border-color:var(--brand);}
+.hero h1{text-wrap:balance;font-family:var(--serif);margin:0 0 14px;font-size:clamp(24px,3.4vw,42px);line-height:1.15;
+  letter-spacing:-.01em;font-weight:600;color:#171916;max-width:42ch;}
+.byline{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.6;}
+.byline b{color:var(--ink);font-weight:600;}
+.stats-line{font-family:var(--serif);font-style:italic;color:var(--brand);font-size:clamp(12.5px,.95vw,14.5px);margin-top:4px;}
+.stats-line a{color:var(--brand);}
+.inner{padding:10px clamp(18px,4vw,56px) 48px;}
+section.sec{padding:34px 0;border-bottom:1px solid var(--line);}
+.sec-eye{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--brand);margin-bottom:4px;}
+.sec h2{font-family:var(--serif);margin:0;font-size:clamp(20px,2vw,26px);font-weight:600;color:#171916;
+  border-bottom:2px solid var(--brand);display:inline-block;padding-bottom:5px;}
+.card{background:#fbf7ef;border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px);}
+.snap{list-style:none;margin:0;padding:0;}
+.snap li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:clamp(14.5px,.95vw,16.5px);}
+.snap li:last-child{border-bottom:none}
+.partnav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);}
+.partnav a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--brand);text-decoration:none;}
+h2.part{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brand);font-size:clamp(26px,3.4vw,40px);margin:0;padding:48px 0 0;}
+.playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.playbook h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;}
+.playbook ol{margin:0;padding-left:18px;font-size:14.5px;}
+.playbook li{margin-bottom:5px;}
+html.dark .playbook .card{background:var(--card);}
+.theme{padding:36px 0;border-bottom:1px solid var(--line);}
+.theme-badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;}
+.badge{display:inline-block;padding:5px 13px;border-radius:3px;font-size:12px;font-weight:700;
+  white-space:nowrap;letter-spacing:.03em;text-transform:uppercase;color:#fffdf8;}
+.theme-status{font-family:var(--serif);font-style:italic;font-size:13.5px;color:var(--muted);}
+.theme h2{font-family:var(--serif);margin:0 0 20px;font-size:clamp(20px,2.2vw,28px);font-weight:600;
+  color:#171916;line-height:1.25;max-width:32ch;padding-left:16px;}
+.theme-body{display:flex;flex-wrap:wrap;gap:28px;}
+.theme-main{flex:3 1 400px;min-width:0;}
+.theme-side{flex:2 1 260px;min-width:0;}
+.lead{margin:0 0 18px;font-size:clamp(16px,1.15vw,19px);line-height:1.6;color:#171916;font-weight:600;max-width:70ch;}
+.bullets{list-style:none;margin:0 0 22px;padding:0;max-width:76ch;}
+.bullets li{position:relative;padding:9px 0 9px 20px;border-bottom:1px solid var(--line);
+  font-size:clamp(14px,.95vw,15.5px);line-height:1.65;color:#2c2f28;}
+.bullets li .dot{position:absolute;left:0;top:16px;width:7px;height:7px;border-radius:50%;}
+.sidecard{position:relative;background:#fffefb;border:1px solid var(--line);border-radius:12px;
+  padding:14px 16px 14px 26px;max-width:76ch;margin:0 0 18px;}
+.sidecard:last-child{margin-bottom:0;}
+.sidecard::before{content:"";position:absolute;left:11px;top:12px;bottom:12px;width:7px;border-radius:5px;
+  background:var(--sc-accent);}
+.sidecard .lbl{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--sc-accent);margin-bottom:8px;}
+.sidecard.quote{font-family:var(--serif);font-style:italic;font-size:clamp(15px,1.1vw,18px);
+  line-height:1.5;color:#2c2f28;}
+.sidecard.quote .lbl{font-family:-apple-system,sans-serif;font-style:normal;}
+.sidecard.quote cite{display:block;font-family:-apple-system,sans-serif;font-style:normal;font-size:13px;
+  color:var(--muted);margin-top:9px;}
+.sidecard .txt{font-size:14.5px;line-height:1.55;color:#3a3d35;}
+.namechip{padding:0 0 10px;margin:0 0 10px;border-bottom:1px solid var(--line);}
+.namechip:last-child{padding-bottom:0;margin-bottom:0;border-bottom:none;}
+.namechip b{display:block;font-weight:600;font-size:14.5px;color:#171916;}
+.namechip span{font-size:13px;color:#4a4d44;line-height:1.5;}
+.icardbox{background:#fffefb;border:1px solid var(--line);border-radius:12px;padding:2px 18px;}
+.irow{display:flex;gap:14px;align-items:flex-start;padding:13px 0;}
+.irow+.irow{border-top:1px solid var(--line);}
+.irow .ic{flex:none;width:30px;height:30px;border-radius:6px;display:grid;place-items:center;
+  font-size:14px;background:#f4e9db;line-height:1;}
+.irow .title{font-weight:600;font-size:clamp(14px,.95vw,15.5px);color:#171916;line-height:1.42;}
+.irow .tag{display:inline-block;font-family:var(--serif);font-style:italic;font-size:12.5px;font-weight:600;color:var(--brand);margin-left:6px;}
+.irow .detail{font-size:13.5px;color:#4a4d44;line-height:1.55;margin-top:4px;}
+.irow .tline{font-size:clamp(14px,.95vw,15.5px);line-height:1.48;}
+.irow .tline .cat{font-family:var(--serif);font-style:italic;font-weight:700;color:var(--brand);margin-right:6px;}
+.irow .tline .txt{font-weight:600;color:#171916;}
+b{font-weight:700;}
+i{font-style:italic;}
+.riskcard{position:relative;background:#fffefb;border:1px solid var(--line);border-radius:12px;
+  padding:14px 18px 14px 28px;margin:11px 0;}
+.riskcard::before{content:"";position:absolute;left:11px;top:12px;bottom:12px;width:7px;border-radius:5px;background:#a23f22;}
+.riskbox{position:relative;background:#fffefb;border:1px solid var(--line);border-radius:12px;
+  padding:2px 18px 2px 28px;}
+.riskbox::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;border-radius:5px;background:var(--box-accent,#a23f22);}
+.riskbox .cmeta{font-weight:600;color:#2d6a4f;white-space:nowrap;}
+.riskbox .rel{font-family:var(--serif);font-style:italic;color:#3b5b8c;}
+.riskbox .tag{font-size:11px;color:var(--faint);margin-left:6px;}
+.namechip .stance{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle;}
+.theme-badgerow .ttag{font-size:11px;color:var(--faint);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;}
+.riskbox .ritem{font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;padding:13px 0;}
+.riskbox .ritem+.ritem{border-top:1px solid var(--line);}
+.riskcard.takecard::before{background:#6d4b9c;}
+.riskcard.takecard .txt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.3vw,19px);line-height:1.5;}
+.riskcard cite{display:inline;margin-left:6px;font-size:11px;color:var(--faint);font-style:normal;white-space:nowrap;}
+.riskcard .txt{font-weight:500;font-size:clamp(13.5px,.9vw,15px);color:#171916;line-height:1.55;}
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 30px;}
+.gloss div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.55;}
+.gloss b{font-family:var(--serif);color:#171916;}
+.empty{color:var(--muted);font-style:italic;font-size:14.5px;}
+html{-webkit-text-size-adjust:100%;}
+@media (max-width:640px){.riskbox .cmeta,.badge{white-space:normal;}.theme h2{padding-left:0;}}
+html.dark{color-scheme:dark;}
+.hero{position:relative;}
+.theme-toggle{position:absolute;top:clamp(14px,2vw,26px);right:clamp(14px,3vw,40px);width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--muted);display:grid;place-items:center;cursor:pointer;padding:0;}
+.theme-toggle:hover{color:var(--brand);border-color:var(--brand);}
+.theme-toggle .sun,html.dark .theme-toggle .moon{display:none;}
+html.dark .theme-toggle .sun{display:block;}
+html.dark{--ink:#e6e2d6;--muted:#9c978a;--faint:#c4bfb2;--line:#34322b;--card:#1b1a17;--bg:#121210;--brand:#d39c63;}
+html.dark .hero h1,html.dark .sec h2,html.dark .theme h2,html.dark .lead,html.dark .namechip b,html.dark .irow .title,html.dark .irow .tline .txt,html.dark .riskbox .ritem,html.dark .riskcard .txt,html.dark .gloss b{color:#f2eee3;}
+html.dark .bullets li,html.dark .sidecard.quote{color:#d4cfc2;}
+html.dark .sidecard .txt,html.dark .namechip span,html.dark .irow .detail{color:#b3ae9f;}
+html.dark .card{background:#211f1b;}
+html.dark .sidecard,html.dark .icardbox,html.dark .riskcard,html.dark .riskbox{background:#23211d;}
+html.dark .irow .ic{background:#342c22;}
+html.dark .riskbox .cmeta{color:#74c79b;}
+html.dark .riskbox .rel{color:#93b4e6;}
+html.dark .namechip .stance{color:#fff;}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle light/dark mode" title="Toggle light/dark mode"><svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <div class="backlink"><a href="index.html">&#8592; All Research Briefs</a></div>
+    <div class="kicker">A YouTube Research Brief</div>
+    <h1>Andy Jassy: Amazon's AI Buildout, $1T AWS, Open Source, NYC vs Amazon &amp; the Data Center Fight</h1>
+    <div class="byline">
+      Channel: <b>All-In Podcast</b> &middot; Speaker: <b>Andy Jassy (guest), David Friedberg (host)</b> &middot; <b>2026-12-16</b>
+      <div class="stats-line">6 threads · AWS to $1T · full-stack AI and Argo · the CapEx math · data-center backlash · cyber, quantum and open weights · NYC delivery fight and how Amazon picks bets &middot; <a href="https://www.youtube.com/watch?v=cvQpGNXe4kw" target="_blank" rel="noopener">Watch on YouTube &#8599;</a></div>
+    </div>
+  </header>
+  <div class="inner">
+    <section class="sec">
+      <div class="sec-eye">The one-paragraph takeaway</div>
+      <h2>Video Snapshot</h2>
+      <div class="card" style="margin-top:16px;"><ol class="snap"><li>Andy Jassy now expects AWS to pass <b>$1 trillion</b> in annual revenue within 10-20 years, up from 'a few hundred billion' three or four years ago.</li><li>AWS AI revenue is already over $25B run rate, about <b>440x</b> faster than AWS's own first three years.</li><li>Amazon plans to be at every layer of the AI stack: Trainium chips, Bedrock, its own open-weights model Argo, and agents.</li><li>CapEx: <b>$77B</b> in one quarter, ~$220B this year and 'meaningfully more' next; Jassy guides 40% revenue growth in 2027 and 2028 on a ~$185B run rate.</li><li>He calls data-center water and pollution claims myths and says ceding the build-out to China would be one of the country's greatest mistakes.</li><li>The biggest near-term AI risk is cyber, because patches take weeks or months to deploy; quantum is a few years out.</li><li>Banning open-weights models would be 'a very significant mistake'; Jassy says Dario Amodei believes there should be open models too.</li><li>NYC's Delivery Protection Act would 'almost surely' push Amazon's delivery operations outside the city.</li></ol></div>
+    </section>
+
+    
+    
+<section class="theme" id="aws-trillion">
+  <div class="theme-badgerow">
+    <span class="badge" style="background:#3f6b2e;">High conviction</span>
+    <span class="theme-status">AWS AI REVENUE OVER $25B RUN RATE</span><span class="ttag">ai-infra</span><span class="ttag">software</span>
+  </div>
+  <h2 style="border-left:4px solid #3f6b2e;">AWS raises its own ceiling to a trillion dollars</h2>
+  <div class="theme-body">
+    <div class="theme-main">
+      <p class="lead">Jassy says AI will rebuild every application, turning AWS from a few-hundred-billion business into one of Amazon's two trillion-dollar businesses.</p>
+      <ul class="bullets"><li><span class="dot" style="background:#3f6b2e;"></span>AWS's first three years reached a <b>$57M</b> run rate; the first three years of generative AI put AWS AI revenue above $25B, about 440x faster.</li><li><span class="dot" style="background:#3f6b2e;"></span>AWS should pass <b>$1 trillion</b> in annual revenue in 10-20 years; retail is the other candidate, and no business has ever reached $1T in revenue.</li><li><span class="dot" style="background:#3f6b2e;"></span>Demand is a <b>barbell</b>: AI labs, ChatGPT and Claude Code on one end, enterprise cost and productivity wins on the other, with most production apps not yet rewritten for inference.</li><li><span class="dot" style="background:#3f6b2e;"></span>Anthropic and OpenAI have made multi-year, multi-gigawatt commitments to Trainium and use Graviton CPUs.</li><li><span class="dot" style="background:#3f6b2e;"></span>About <b>80%</b> of the Fortune 1000 use Bedrock; the roughly $580B backlog is diversified, not one or two customers.</li><li><span class="dot" style="background:#3f6b2e;"></span>Enterprises avoid lock-in: 'there is no one tool to rule the world,' just as PyTorch overtook TensorFlow.</li><li><span class="dot" style="background:#3f6b2e;"></span>Every app and customer experience gets reinvented as a new winning solution within three to five years.</li></ul>
+    </div>
+    <div class="theme-side">
+      <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;We haven't had a trillion dollar revenue business in the history of business; and we think we have a chance to have two of them at Amazon&#8221;<cite>— Andy Jassy</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Amazon (AMZN)<span class="stance" style="background:#3f6b2e;">POSITIVE VIEW · High · 10-20 years</span></b><span>AWS to $1T+ annual revenue in 10-20 years.</span></div><div class="namechip"><b>Anthropic<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Multi-gigawatt Trainium commitment; Amazon owns roughly 20-25%.</span></div><div class="namechip"><b>OpenAI<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Multi-gigawatt Trainium commitment.</span></div></div>
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">The CEO is giving his own company's long-range revenue target.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="theme" id="full-stack-argo">
+  <div class="theme-badgerow">
+    <span class="badge" style="background:#3f6b2e;">Confirmed event</span>
+    <span class="theme-status">ARGO LAUNCHED — OPEN WEIGHTS</span><span class="ttag">ai-infra</span><span class="ttag">dev-workflow</span>
+  </div>
+  <h2 style="border-left:4px solid #3f6b2e;">Every layer of the stack, Argo included, and much smaller teams</h2>
+  <div class="theme-body">
+    <div class="theme-main">
+      <p class="lead">Amazon says it doesn't need a frontier model to win but wants its own to push inference costs down for itself and its customers.</p>
+      <ul class="bullets"><li><span class="dot" style="background:#3f6b2e;"></span>Owning a model gives control over cost, speed and features; inference is 'still too high' and the only way AI goes everywhere is cheaper inference.</li><li><span class="dot" style="background:#3f6b2e;"></span><b>Argo</b>, a reasoning model built for software development and agents, is open-weights; Jassy calls it the best open model, close to the leading closed models and cheaper and faster.</li><li><span class="dot" style="background:#3f6b2e;"></span>Capable companies will train smaller models on their own data rather than leak it to model providers; agents sit at the top of the stack.</li><li><span class="dot" style="background:#3f6b2e;"></span>Five or six AI-forward engineers rebuilt Bedrock's engine in about 65 days, a job that normally takes about 40 people a year.</li><li><span class="dot" style="background:#3f6b2e;"></span>Three or four people built word processing, spreadsheets and presentations into <b>Amazon Quick</b> in two weeks.</li><li><span class="dot" style="background:#3f6b2e;"></span>Teams get smaller and cross-functional; most apps must be rebuilt to work with agents, with teams' agents negotiating with each other, but judgment and creativity stay with people.</li><li><span class="dot" style="background:#3f6b2e;"></span>Competitive intelligence that took smart people a week now takes seconds to a couple of minutes.</li></ul>
+    </div>
+    <div class="theme-side">
+      <div class="sidecard quote" style="--sc-accent:#3f6b2e;"><div class="lbl">Pull quote</div>&#8220;We will be at every layer of the stack that you can imagine&#8221;<cite>— Andy Jassy</cite></div>
+      
+      
+    </div>
+  </div>
+</section>
+
+<section class="theme" id="capex-math">
+  <div class="theme-badgerow">
+    <span class="badge" style="background:#3f6b2e;">Confirmed event</span>
+    <span class="theme-status">~$220B CAPEX THIS YEAR — MORE NEXT YEAR</span><span class="ttag">ai-infra</span><span class="ttag">energy</span>
+  </div>
+  <h2 style="border-left:4px solid #3f6b2e;">The CapEx math: front-loaded spend, two-to-three-year break-even</h2>
+  <div class="theme-body">
+    <div class="theme-main">
+      <p class="lead">Jassy says the free-cash-flow hit is timing: the gear pays back in two to three years and data-center shells last 30.</p>
+      <ul class="bullets"><li><span class="dot" style="background:#3f6b2e;"></span><b>$77B</b> of CapEx last quarter and ~$220B this year; next year 'meaningfully more'.</li><li><span class="dot" style="background:#3f6b2e;"></span>Data-center shells are committed a little more than two years ahead and last 30 years, so they hold several generations of servers.</li><li><span class="dot" style="background:#3f6b2e;"></span>Server and networking gear (the larger share) is bought months ahead only on demand signals, lasts five to six years, sits on mostly five-year deals and breaks even in two to three years.</li><li><span class="dot" style="background:#3f6b2e;"></span>The 'One Big Beautiful Bill' accelerated depreciation helps only at the margin given spend this size.</li><li><span class="dot" style="background:#3f6b2e;"></span>Guides <b>40%</b> revenue growth in both 2027 and 2028 on a roughly $185B run rate; growth is limited by power, memory and chips.</li><li><span class="dot" style="background:#3f6b2e;"></span>Power: a lot is being added in 2025-2029, though less than wanted; hopes nuclear and SMRs become a meaningful part.</li></ul>
+    </div>
+    <div class="theme-side">
+      
+      
+      
+    </div>
+  </div>
+</section>
+
+<section class="theme" id="datacenter-backlash">
+  <div class="theme-badgerow">
+    <span class="badge" style="background:#8a6918;">Contested</span>
+    <span class="theme-status">BACKLASH — 6-9 MONTHS OF PUSHBACK</span><span class="ttag">policy</span><span class="ttag">energy</span>
+  </div>
+  <h2 style="border-left:4px solid #8a6918;">Data-center backlash: myths, taxes and a race with China</h2>
+  <div class="theme-body">
+    <div class="theme-main">
+      <p class="lead">Jassy concedes not every builder has been transparent with communities but calls the water and pollution claims myths.</p>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>The build-out is the biggest since the highways and bridges of the 1950s; ceding it to China would be 'one of the greatest mistakes in the history of the country.'</li><li><span class="dot" style="background:#8a6918;"></span>An average Amazon data center uses 13,000 gallons of water a day, not the 5 million often claimed; US golf courses use 200x more in a year.</li><li><span class="dot" style="background:#8a6918;"></span>Backup diesel generators must be registered as running <b>100%</b> of the time but run 0.1% of it, about 10 hours a year.</li><li><span class="dot" style="background:#8a6918;"></span>Power prices rose in some communities and fell in others; the US grid is 'aged', and AI only pushed it over faster.</li><li><span class="dot" style="background:#8a6918;"></span>St. Joseph County, Indiana gets over $3B in taxes versus about $1M from the old landowners; <b>Built Together</b> just added another $1B; Pennsylvania deal with Governor Shapiro.</li><li><span class="dot" style="background:#8a6918;"></span>Friedberg: lowest new jobless claims in 50 years, AI build-out about <b>6%</b> of GDP, and a rumor that trade unions won't back any 2028 Democrat who opposes data centers.</li></ul>
+    </div>
+    <div class="theme-side">
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;Our average data center consumes 13,000 gallons of water a day versus 5 million gallons a day.&#8221;<cite>— Andy Jassy</cite></div>
+      
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Amazon is one of the largest data-center builders, so it has a direct stake in this debate.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="theme" id="cyber-quantum-open">
+  <div class="theme-badgerow">
+    <span class="badge" style="background:#8a6918;">Risk flag</span>
+    <span class="theme-status">CYBER RISK 'NOT THEORETICAL'</span><span class="ttag">policy</span><span class="ttag">software</span>
+  </div>
+  <h2 style="border-left:4px solid #8a6918;">Cyber is the real risk; open weights must stay legal</h2>
+  <div class="theme-body">
+    <div class="theme-main">
+      <p class="lead">Jassy worries less about rogue AI than about models finding vulnerabilities faster than companies can patch.</p>
+      <ul class="bullets"><li><span class="dot" style="background:#8a6918;"></span>Companies using the latest models find vulnerabilities at an exponentially higher rate, but most deploy patches in weeks, big companies in months.</li><li><span class="dot" style="background:#8a6918;"></span>Older encryption schemes should be upgraded quickly; most of Amazon's systems are already post-quantum. 'Not a red hot panic' (Friedberg cited the NSA's post-quantum request).</li><li><span class="dot" style="background:#8a6918;"></span>AI won't replace quantum; Amazon is building its own quantum computer, but it is a few years from meaningful use cases.</li><li><span class="dot" style="background:#8a6918;"></span>Concentrating AI power in a couple of companies is dangerous for security, control, cost and innovation; think Linux, Postgres and MySQL versus Windows alone.</li><li><span class="dot" style="background:#8a6918;"></span>All leading open-weights models are Chinese, a practical and regulatory risk for US firms; 'the world desperately wants western open models.'</li><li><span class="dot" style="background:#8a6918;"></span>Expects 6-8 comparable western models, Anthropic, OpenAI and Amazon's among them; industry should set up pre-release vetting, fix SLAs and disclosure itself rather than wait for governments.</li></ul>
+    </div>
+    <div class="theme-side">
+      <div class="sidecard quote" style="--sc-accent:#8a6918;"><div class="lbl">Pull quote</div>&#8220;When I speak with Dario, um you know, I think he would tell you he actually believes there should be open weights models.&#8221;<cite>— Andy Jassy</cite></div>
+      
+      <div class="sidecard" style="--sc-accent:#8a6918;"><div class="lbl">Worth noting</div><div class="txt">Amazon just launched Argo as an open-weights model, so it benefits if open weights stay legal.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="theme" id="nyc-and-bets">
+  <div class="theme-badgerow">
+    <span class="badge" style="background:#a23f22;">Negative</span>
+    <span class="theme-status">NYC DELIVERY PROTECTION ACT — LIKELY EXIT</span><span class="ttag">policy</span><span class="ttag">consumer</span>
+  </div>
+  <h2 style="border-left:4px solid #a23f22;">NYC delivery fight and how Amazon picks and kills bets</h2>
+  <div class="theme-body">
+    <div class="theme-main">
+      <p class="lead">Jassy says NYC's law would push Amazon's delivery operations out of the city; he also explains Amazon's four-question test for new bets.</p>
+      <ul class="bullets"><li><span class="dot" style="background:#a23f22;"></span>Amazon uses dozens of delivery service providers (DSPs) in NYC; drivers average at least <b>$24 </b>an hour, and the vans carry Amazon's safety tech.</li><li><span class="dot" style="background:#a23f22;"></span>The bill bars Amazon from setting wage floors or putting tech in vehicles and lets an inexperienced body suspend operations over vague violations.</li><li><span class="dot" style="background:#a23f22;"></span>Expected result: delivery moved to surrounding areas, higher costs, lost jobs; Jassy expects voters to sour on such laws over time.</li><li><span class="dot" style="background:#a23f22;"></span>Friedberg frames it as an attack on capitalism; Jassy asks critics to name one place where those policies have worked.</li><li><span class="dot" style="background:#a23f22;"></span>Four questions for a new bet: could it move the needle, is it well served today, do we have a different approach, and do we have the expertise or can we hire it quickly?</li><li><span class="dot" style="background:#a23f22;"></span>Marketplace took years: auctions (too 'me too' vs half.com and eBay), then zShops, before third-party sellers moved onto main product pages; now about <b>60%</b> of units. Phones were dropped.</li><li><span class="dot" style="background:#a23f22;"></span>Time split: largest businesses, newer bets such as Amazon Leo, Zoox, healthcare and grocery, and culture; Amazon has 2 million sellers.</li></ul>
+    </div>
+    <div class="theme-side">
+      <div class="sidecard quote" style="--sc-accent:#a23f22;"><div class="lbl">Pull quote</div>&#8220;It's almost surely going to end up with us having to move our, you know, our delivery operations in the city outside the city&#8221;<cite>— Andy Jassy</cite></div>
+      <div class="sidecard" style="--sc-accent:#65695f;"><div class="lbl">Names in play</div><div class="namechip"><b>Zoox<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Amazon autonomous-driving unit Jassy spends time on.</span></div><div class="namechip"><b>eBay (EBAY)<span class="stance" style="background:#8a6918;">CASUAL MENTION</span></b><span>Its early marketplace success pulled Amazon into third-party selling.</span></div></div>
+      
+    </div>
+  </div>
+</section>
+
+    
+
+    <section class="sec">
+      <div class="sec-eye">What to do with this</div>
+      <h2>Best Actionable Takeaways</h2>
+      <div style="margin-top:16px;"><div class="icardbox"><div class="irow"><div class="ic">📈</div><div class="tline"><span class="cat">Markets:</span> <span class="txt">Track AWS growth against the <b>40%</b> guide for 2027-2028; a miss tests the $1T story.</span></div></div><div class="irow"><div class="ic">💵</div><div class="tline"><span class="cat">AI infra:</span> <span class="txt">Judge hyperscaler free-cash-flow dips by gear payback (2-3 years), not by spend alone.</span></div></div><div class="irow"><div class="ic">🔒</div><div class="tline"><span class="cat">Security:</span> <span class="txt">Shorten patch deployment cycles and move off old encryption before AI-found vulnerabilities pile up.</span></div></div><div class="irow"><div class="ic">🏛</div><div class="tline"><span class="cat">Policy:</span> <span class="txt">Watch open-weights regulation and NYC's delivery bill as tests of AI and gig-model politics.</span></div></div><div class="irow"><div class="ic">🧩</div><div class="tline"><span class="cat">Strategy:</span> <span class="txt">Use the four-question test (needle, underserved, different approach, expertise) for big bets.</span></div></div></div></div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-eye">Where they stuck their neck out</div>
+      <h2>Hot Takes &amp; Personal Convictions</h2>
+      <div style="margin-top:16px;"><div class="riskcard takecard"><div class="txt">&#8220;We think the AWS business in the next 10 to 20 years is going to end up being over a trillion dollars in annual revenue&#8221; <cite>— Andy Jassy</cite></div></div><div class="riskcard takecard"><div class="txt">&#8220;I cannot fathom a world right now where we don't build data centers in this country and we seed that leadership position and all the establishment of the norms to another country like China. I think that would be one of the greatest mistakes in the history of the country.&#8221; <cite>— Andy Jassy</cite></div></div><div class="riskcard takecard"><div class="txt">&#8220;I think it would be a very significant mistake to get rid of or to legislate out open weights models.&#8221; <cite>— Andy Jassy</cite></div></div><div class="riskcard takecard"><div class="txt">&#8220;I really believe the industry needs to stop talking about it and do something about it.&#8221; <cite>— Andy Jassy</cite></div></div><div class="riskcard takecard"><div class="txt">&#8220;They're all going to be reinvented in in a different winning solution in three to five years from now.&#8221; <cite>— Andy Jassy</cite></div></div></div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-eye">Numbers and dates someone can be held to</div>
+      <h2>Predictions &amp; Dated Calls</h2>
+      <div style="margin-top:16px;"><div class="riskbox" style="--box-accent:#2d6a4f;"><div class="ritem"><b>Andy Jassy:</b> AWS exceeds $1 trillion in annual revenue. <span class="cmeta">AWS annual revenue · &gt;$1 trillion · 10-20 years</span> <span class="tag">Amazon (AMZN)</span></div><div class="ritem"><b>Andy Jassy:</b> AWS grows revenue about 40% year over year in 2027 and 2028 from a ~$185B run rate. <span class="cmeta">AWS revenue growth · 40% YoY · 2028</span> <span class="tag">Amazon (AMZN)</span></div><div class="ritem"><b>Andy Jassy:</b> Amazon spends meaningfully more than ~$220B on CapEx next year. <span class="cmeta">CapEx · &gt;$220B · 2027</span> <span class="tag">Amazon (AMZN)</span></div><div class="ritem"><b>Andy Jassy:</b> Every application and customer experience is reinvented as a new winning solution. <span class="cmeta">application reinvention · all · three to five years</span></div><div class="ritem"><b>Andy Jassy:</b> About six to eight comparable western frontier models exist, Anthropic, OpenAI and Amazon's among them. <span class="cmeta">comparable western models · 6-8 · years</span></div><div class="ritem"><b>Andy Jassy:</b> Quantum computing solves meaningful computationally intensive use cases only a few years out, not within a year. <span class="cmeta">quantum usefulness · meaningful use cases · a few years</span></div><div class="ritem"><b>Andy Jassy:</b> Amazon moves NYC delivery operations outside the city if the Delivery Protection Act passes. <span class="cmeta">NYC delivery operations · moved outside city</span> <i>if if the NYC Delivery Protection Act passes as written</i> <span class="tag">Amazon (AMZN)</span></div></div></div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-eye">Who is tied to whom</div>
+      <h2>Relationships</h2>
+      <div style="margin-top:16px;"><div class="riskbox" style="--box-accent:#3b5b8c;"><div class="ritem"><b>Anthropic</b> <span class="rel">customer of</span> <b>Amazon (AMZN)</b> &mdash; multi-gigawatt Trainium commitment</div><div class="ritem"><b>OpenAI</b> <span class="rel">customer of</span> <b>Amazon (AMZN)</b> &mdash; multi-gigawatt Trainium commitment</div><div class="ritem"><b>Amazon (AMZN)</b> <span class="rel">owns stake</span> <b>Anthropic</b> &mdash; roughly 20-25%, per Friedberg</div><div class="ritem"><b>Amazon (AMZN)</b> <span class="rel">owns stake</span> <b>Zoox</b> &mdash; Amazon business</div></div></div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-eye">Beyond the main threads</div>
+      <h2>Other Notable News</h2>
+      <div style="margin-top:16px;"><div class="icardbox"><div class="irow"><div class="ic">👤</div><div><div class="title">Jassy has been at Amazon 29.5 years: assistant product manager in 1997, ran AWS from its 2003 vision doc through the 2006 launch until 2021. <span class="tag">Background</span></div></div></div><div class="irow"><div class="ic">📚</div><div><div class="title">Amazon started books-only; music, video, toys, kitchen and electronics once seemed radical. Its unifying mission is making customers' lives easier, with highly decentralized, separable teams. <span class="tag">Strategy</span></div></div></div></div></div>
+    </section>
+
+    <section class="sec" style="border-bottom:none;">
+      <div class="sec-eye">Names and terms at a glance</div>
+      <h2>Glossary &amp; Entities</h2>
+      <div style="margin-top:16px;"><div class="gloss"><div><b>Trainium / Graviton</b> &mdash; Amazon's custom AI accelerator and custom CPU.</div><div><b>Bedrock</b> &mdash; AWS's managed inference service offering many frontier models.</div><div><b>DSP</b> &mdash; Delivery service provider: an independent firm running Amazon delivery routes with its own staff.</div><div><b>Post-quantum encryption</b> &mdash; Cryptography designed to resist attacks from future quantum computers.</div><div><b>Open-weights model</b> &mdash; A model whose weights are published so others can run and post-train it.</div></div></div>
+    </section>
+  </div>
+</div>
+</body>
+</html>
